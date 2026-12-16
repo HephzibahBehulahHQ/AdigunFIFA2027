@@ -164,7 +164,9 @@ export default function SeasonHub({
                 })
               }
             >
-              Play your next fixture
+              {pendingPlayerFixture(active)?.stage === "extra-time"
+                ? "Play extra time"
+                : "Play your next fixture"}
             </button>
           )}
           {active.phase !== "league" && active.phase !== "complete" && (
@@ -221,8 +223,9 @@ export default function SeasonHub({
                     resolveTie(tie).needs,
                 ) && (
                   <p role="status">
-                    Your aggregate is tied. Playable extra time and shootouts
-                    are still being integrated; no winner has been invented.
+                    Your aggregate is still tied after extra time. Playable
+                    shootouts are still being integrated; no winner has been
+                    invented.
                   </p>
                 )}
             </div>

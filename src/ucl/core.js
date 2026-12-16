@@ -841,6 +841,34 @@ export function recordKnockoutLeg(
   next.revision++;
   return next;
 }
+export function recordKnockoutExtraTime(
+  state,
+  tieId,
+  result,
+  { revision } = {},
+) {
+  checkRevision(state, revision);
+  if (state.phase === "league" || state.phase === "complete")
+    throw Error("No knockout round is open");
+  const next = structuredClone(state),
+    tie = next.rounds[next.phase].find((t) => t.id === tieId);
+  if (
+    !tie ||
+    resolveTie(tie).needs !== "extra-time" ||
+    !score(result.home) ||
+    !score(result.away) ||
+    !["gameplay", "game-simulation"].includes(result.source)
+  )
+    throw Error("Extra time is not open or its result is invalid");
+  tie.extraTime = {
+    home: result.home,
+    away: result.away,
+    source: result.source,
+  };
+  tie.winnerId = resolveTie(tie).winnerId;
+  next.revision++;
+  return next;
+}
 export function simulateKnockoutRound(state) {
   if (state.phase === "league" || state.phase === "complete")
     throw Error("No knockout round is open");

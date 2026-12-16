@@ -2,6 +2,7 @@ import {
   validateSeason,
   recordLeagueResult,
   recordKnockoutLeg,
+  recordKnockoutExtraTime,
   simulateTie,
   seededRandom,
   resolveTie,
@@ -19,7 +20,18 @@ export function pendingPlayerFixture(state) {
     );
     if (!tie) return null;
     const legIndex = tie.legs.findIndex((leg) => leg.homeGoals === null);
-    if (legIndex < 0) return null;
+    if (legIndex < 0) {
+      if (resolveTie(tie).needs !== "extra-time") return null;
+      const last = tie.legs[tie.legs.length - 1];
+      return {
+        ...last,
+        id: tie.id + "-extra-time",
+        round: state.phase,
+        tieId: tie.id,
+        legIndex: tie.legs.length - 1,
+        stage: "extra-time",
+      };
+    }
     return {
       ...tie.legs[legIndex],
       id: tie.id + "-leg-" + legIndex,
@@ -80,6 +92,7 @@ export async function prepareSeasonMatch(state, readData) {
             round: fixture.round,
             tieId: fixture.tieId,
             legIndex: fixture.legIndex,
+            ...(fixture.stage ? { stage: fixture.stage } : {}),
           }
         : {}),
     },
@@ -101,11 +114,26 @@ export function applySeasonMatch(state, ticket, result) {
     (fixture.tieId &&
       (ticket.round !== fixture.round ||
         ticket.tieId !== fixture.tieId ||
-        ticket.legIndex !== fixture.legIndex))
+        ticket.legIndex !== fixture.legIndex ||
+        ticket.stage !== fixture.stage))
   )
     throw Error(
       "The saved season changed or this fixture was already completed. Its result was not overwritten.",
     );
+  if (fixture.stage === "extra-time") {
+    const tie = state.rounds[state.phase].find((t) => t.id === fixture.tieId);
+    const reversed = fixture.homeId !== tie.homeId;
+    return recordKnockoutExtraTime(
+      state,
+      fixture.tieId,
+      {
+        home: reversed ? result.away : result.home,
+        away: reversed ? result.home : result.away,
+        source: "gameplay",
+      },
+      { revision: ticket.revision },
+    );
+  }
   if (fixture.tieId)
     return recordKnockoutLeg(
       state,

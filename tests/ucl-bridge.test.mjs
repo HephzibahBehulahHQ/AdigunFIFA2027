@@ -181,7 +181,7 @@ test("tied player aggregate stays unresolved until actual extra time/shootout ex
       { home: 0, away: 0 },
     );
   }
-  assert.equal(pendingPlayerFixture(s), null);
+  assert.equal(pendingPlayerFixture(s).stage, "extra-time");
   assert.equal(resolveTie(s.rounds.playoff[0]).needs, "extra-time");
   assert.equal(s.rounds.playoff[0].winnerId, null);
 });
@@ -241,4 +241,75 @@ test("home opponents still attack and shoot when the user controls the away club
   m.tick(0.01, {});
   assert.equal(m.ball.last, 0);
   assert.ok(m.ball.vx > 0);
+});
+
+function extraTimeState() {
+  let s = playoffs();
+  for (let i = 0; i < 2; i++) {
+    const f = pendingPlayerFixture(s);
+    s = applySeasonMatch(
+      s,
+      { ...ticket(s), round: f.round, tieId: f.tieId, legIndex: f.legIndex },
+      { home: 0, away: 0 },
+    );
+  }
+  return s;
+}
+function extraTicket(s) {
+  const f = pendingPlayerFixture(s);
+  return {
+    ...ticket(s),
+    round: f.round,
+    tieId: f.tieId,
+    legIndex: f.legIndex,
+    stage: f.stage,
+  };
+}
+test("extra time is a separate playable fixture in the final leg's venue order", () => {
+  const s = extraTimeState(),
+    f = pendingPlayerFixture(s),
+    tie = s.rounds.playoff[0];
+  assert.equal(f.stage, "extra-time");
+  assert.equal(f.homeId, tie.awayId);
+  assert.equal(f.awayId, tie.homeId);
+  const n = applySeasonMatch(s, extraTicket(s), { home: 0, away: 1 });
+  assert.deepEqual(n.rounds.playoff[0].extraTime, {
+    home: 1,
+    away: 0,
+    source: "gameplay",
+  });
+  assert.equal(resolveTie(n.rounds.playoff[0]).winnerId, tie.homeId);
+  assert.equal(pendingPlayerFixture(n), null);
+});
+test("extra-time draws require penalties and do not invent a winner", () => {
+  const s = extraTimeState(),
+    n = applySeasonMatch(s, extraTicket(s), { home: 1, away: 1 });
+  assert.equal(resolveTie(n.rounds.playoff[0]).needs, "penalties");
+  assert.equal(n.rounds.playoff[0].winnerId, null);
+  assert.equal(pendingPlayerFixture(n), null);
+});
+test("extra-time stage and revision cannot be forged or replayed", () => {
+  const s = extraTimeState(),
+    t = extraTicket(s);
+  assert.throws(
+    () => applySeasonMatch(s, { ...t, stage: undefined }, { home: 1, away: 0 }),
+    /changed/,
+  );
+  const next = applySeasonMatch(s, t, { home: 2, away: 0 });
+  assert.throws(
+    () => applySeasonMatch(next, t, { home: 0, away: 9 }),
+    /changed/,
+  );
+});
+test("native period settings and clock show 90 to 120 minutes for extra time", async () => {
+  const { periodSettings, periodClock } =
+    await import("../football/src/period.js");
+  const s = { ucl: { stage: "extra-time" } };
+  assert.equal(periodSettings(s).duration, 60);
+  assert.equal(periodClock(0, s), "90:00");
+  assert.equal(periodClock(30, s), "105:00");
+  assert.equal(periodClock(60, s), "120:00");
+  assert.equal(periodClock(1000, s), "120:00");
+  assert.equal(periodClock(-10, s), "90:00");
+  assert.equal(periodClock(180, null), "90:00");
 });

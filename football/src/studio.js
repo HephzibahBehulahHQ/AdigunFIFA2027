@@ -1,3 +1,4 @@
+import { periodSettings, periodClock } from "./period.js";
 import {
   ACTIVE_MATCH_KEY,
   captureMatch,
@@ -66,6 +67,7 @@ if (!attract) {
 }
 let match = new Match({
     selection,
+    duration: periodSettings(selection).duration,
     difficulty: params.get("difficulty") || "normal",
     training: params.has("training"),
   }),
@@ -508,6 +510,7 @@ $("pause").addEventListener("cancel", (e) => {
 function restart() {
   match = new Match({
     selection,
+    duration: periodSettings(selection).duration,
     difficulty: params.get("difficulty") || "normal",
     training: params.has("training"),
   });
@@ -762,7 +765,7 @@ function loop(now) {
         recordResult();
         paused = true;
         $("match-summary").textContent =
-          `FULL TIME · ${selection?.home.name} ${match.score[0]} — ${match.score[1]} ${selection?.away.name}`;
+          `${periodSettings(selection).label} · ${selection?.home.name} ${match.score[0]} — ${match.score[1]} ${selection?.away.name}`;
         $("resume").textContent = "Play again ↗";
         $("pause").showModal();
       }
@@ -825,9 +828,7 @@ function loop(now) {
   renderer.render(scene, camera);
   if (!attract) {
     $("score").textContent = `${match.score[0]} : ${match.score[1]}`;
-    const minutes = Math.floor(match.time / 2);
-    $("clock").textContent =
-      `${String(minutes).padStart(2, "0")}:${String(Math.floor((match.time % 2) * 30)).padStart(2, "0")}`;
+    $("clock").textContent = periodClock(match.time, selection);
     $("player").textContent = `${cp.name.toUpperCase()} · ${cp.number}`;
     $("stamina").style.width = `${cp.stamina * 100}%`;
     $("power").style.width = `${charge * 100}%`;

@@ -51,3 +51,9 @@ The same sourced-squad launch and native full-time bridge now supports playoff, 
 Away-leg control is now explicitly assigned to the selected saved club. Switching, player search, passing, shooting direction, possession, opposition AI and saved control identity follow that club at either venue. New regression tests cover away shooting/switching, away continuation and home-opponent attacks. The complete domain suite now passes 103 tests. Four built-runtime UEFA hub/native-progression browser checks passed before the final away-control additions; their broader Actions regression is still required.
 
 The added actual Chromium away-team check passed: the native game starts and switches within the away squad, and player search selects the away player at the correct index.
+
+### Playable extra-time checkpoint
+
+A tied player aggregate now opens a separate native extra-time fixture using the final leg's actual home/away order and sourced squads. The native period lasts 60 simulation seconds (30 football minutes) and displays a 90:00–120:00 clock. Restart and continuation preserve the period identity. Native full time records only the period's actual goals, maps them back to the original aggregate club order and applies revision/duplicate/stage guards. A draw then requires penalties; no shootout winner is generated for the player.
+
+107 domain tests, production build and formatting pass. An actual Chromium test against the built runtime imports a tied season, resumes a real-squad extra-time period near its end, reaches the native finished state and verifies IndexedDB records its actual extra-time score with gameplay provenance. The extra-time fixture currently begins as a separate period; continuous match fatigue, substitutions and the full extra-time halftime rules remain part of the open complete-match-rules goal. Playable shootouts remain open.
