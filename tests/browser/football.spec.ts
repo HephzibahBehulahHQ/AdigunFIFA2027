@@ -1,5 +1,146 @@
-import {test,expect} from '@playwright/test';
-async function snapshot(page:any){return page.evaluate(()=>(window as any).adigunMatch.snapshot());}
-test('actual 22-player match moves, passes, shoots, pauses and replays',async({page})=>{const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('/football/');await expect.poll(async()=>{try{return (await snapshot(page)).players.length;}catch{return 0;}}).toBe(22);await page.locator('#pitch').click();let a=await snapshot(page);await page.keyboard.down('d');await page.waitForTimeout(1000);await page.keyboard.up('d');let b=await snapshot(page);expect(b.players[b.controlled].x).toBeGreaterThan(a.players[a.controlled].x);await page.keyboard.press('j');await expect.poll(async()=>(await snapshot(page)).stats.passes).toBe(1);await page.getByLabel('Pause match').click();await expect(page.getByRole('dialog')).toBeVisible();const paused=(await snapshot(page)).time;await page.waitForTimeout(300);expect((await snapshot(page)).time).toBe(paused);await page.getByRole('button',{name:'Resume match'}).click();await page.getByRole('button',{name:'Camera',exact:true}).click();await page.getByRole('button',{name:'Replay',exact:true}).click();await expect(page.getByRole('status')).toContainText('REPLAY');expect(errors).toEqual([]);});
-test('match restart clears score, stats and timer',async({page})=>{await page.goto('/football/');await expect.poll(async()=>{try{return (await snapshot(page)).time;}catch{return -1;}}).toBeGreaterThan(0);await page.locator('#pitch').click();await page.keyboard.press('j');await page.getByLabel('Pause match').click();await page.getByRole('button',{name:'Restart match',exact:true}).click();const s=await snapshot(page);expect(s.score).toEqual([0,0]);expect(s.stats.passes).toBe(0);expect(s.time).toBeLessThan(1);});
-test('touch controls move actual player and release a charged shot',async({page})=>{await page.setViewportSize({width:844,height:390});await page.emulateMedia({media:'screen'});await page.goto('/football/');await expect.poll(async()=>{try{return (await snapshot(page)).players.length;}catch{return 0;}}).toBe(22);await page.locator('#pitch').click();const before=await snapshot(page);await page.locator('[data-key=d]').dispatchEvent('pointerdown',{pointerId:1,pointerType:'touch'});await page.waitForTimeout(500);await page.locator('[data-key=d]').dispatchEvent('pointerup',{pointerId:1,pointerType:'touch'});const after=await snapshot(page);expect(after.players[9].x).toBeGreaterThan(before.players[9].x);await page.locator('[data-key=k]').dispatchEvent('pointerdown',{pointerId:2,pointerType:'touch'});await page.waitForTimeout(300);await page.locator('[data-key=k]').dispatchEvent('pointerup',{pointerId:2,pointerType:'touch'});expect((await snapshot(page)).stats.shots).toBe(1);});
+import { test, expect } from "@playwright/test";
+async function snapshot(page: any) {
+  return page.evaluate(() => (window as any).adigunMatch.snapshot());
+}
+test("actual 22-player match moves, passes, shoots, pauses and replays", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("/football/");
+  await expect
+    .poll(async () => {
+      try {
+        return (await snapshot(page)).players.length;
+      } catch {
+        return 0;
+      }
+    })
+    .toBe(22);
+  await page.locator("#pitch").click();
+  let a = await snapshot(page);
+  await page.keyboard.down("d");
+  await page.waitForTimeout(1000);
+  await page.keyboard.up("d");
+  let b = await snapshot(page);
+  expect(b.players[b.controlled].x).toBeGreaterThan(a.players[a.controlled].x);
+  await page.keyboard.press("j");
+  await expect.poll(async () => (await snapshot(page)).stats.passes).toBe(1);
+  await page.getByLabel("Pause match").click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  const paused = (await snapshot(page)).time;
+  await page.waitForTimeout(300);
+  expect((await snapshot(page)).time).toBe(paused);
+  await page.getByRole("button", { name: "Resume match" }).click();
+  await page.getByRole("button", { name: "Camera", exact: true }).click();
+  await page.getByRole("button", { name: "Replay", exact: true }).click();
+  await expect(page.getByRole("status")).toContainText("REPLAY");
+  expect(errors).toEqual([]);
+});
+test("match restart clears score, stats and timer", async ({ page }) => {
+  await page.goto("/football/");
+  await expect
+    .poll(async () => {
+      try {
+        return (await snapshot(page)).time;
+      } catch {
+        return -1;
+      }
+    })
+    .toBeGreaterThan(0);
+  await page.locator("#pitch").click();
+  await page.keyboard.press("j");
+  await page.getByLabel("Pause match").click();
+  await page
+    .getByRole("button", { name: "Restart match", exact: true })
+    .click();
+  const s = await snapshot(page);
+  expect(s.score).toEqual([0, 0]);
+  expect(s.stats.passes).toBe(0);
+  expect(s.time).toBeLessThan(1);
+});
+test("touch controls move actual player and release a charged shot", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({
+    hasTouch: true,
+    isMobile: true,
+    viewport: { width: 844, height: 390 },
+    baseURL: process.env.TEST_BASE_URL || "http://127.0.0.1:3000",
+  });
+  const page = await context.newPage();
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  try {
+    await page.goto("/football/");
+    await expect
+      .poll(async () => {
+        try {
+          return (await snapshot(page)).players.length;
+        } catch {
+          return 0;
+        }
+      })
+      .toBe(22);
+    const shoot = page.locator("[data-key=k]");
+    await expect(shoot).toBeVisible();
+    const before = await snapshot(page);
+    const move = await page.locator("[data-key=d]").boundingBox();
+    await page.mouse.move(
+      move!.x + move!.width / 2,
+      move!.y + move!.height / 2,
+    );
+    await page.mouse.down();
+    await page.waitForTimeout(600);
+    await page.mouse.up();
+    const after = await snapshot(page);
+    expect(after.players[9].x).toBeGreaterThan(before.players[9].x);
+    const shot = await shoot.boundingBox();
+    await page.mouse.move(
+      shot!.x + shot!.width / 2,
+      shot!.y + shot!.height / 2,
+    );
+    await page.mouse.down();
+    await page.waitForTimeout(350);
+    await page.mouse.up();
+    await expect.poll(async () => (await snapshot(page)).stats.shots).toBe(1);
+    expect(errors).toEqual([]);
+  } finally {
+    await context.close();
+  }
+});
+test("native search, four-language preferences and profile entry work", async ({
+  page,
+}) => {
+  await page.goto("/football/");
+  await expect
+    .poll(async () => {
+      try {
+        return (await snapshot(page)).players.length;
+      } catch {
+        return 0;
+      }
+    })
+    .toBe(22);
+  await page.getByLabel("Pause match").click();
+  await page.getByLabel("Player search", { exact: true }).fill("Tayo");
+  await expect(page.locator("#search-results button")).toHaveCount(1);
+  await page.locator("#search-results button").click();
+  expect((await snapshot(page)).controlled).toBe(1);
+  await page.getByLabel("Pause match").click();
+  for (const [id, title] of [
+    ["de", "Zeit zum Durchatmen."],
+    ["yo", "Sinmi díẹ̀."],
+    ["pcm", "Rest small."],
+    ["en", "Take a breath."],
+  ]) {
+    await page.getByLabel("Language", { exact: true }).selectOption(id);
+    await expect(page.getByRole("heading", { name: title })).toBeVisible();
+  }
+  await page.getByLabel("Switch theme").click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.getByRole("button", { name: "Account", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "Your player profile." }),
+  ).toBeVisible();
+});

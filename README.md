@@ -4,6 +4,8 @@ An original **Hephzibah Behulah browser console** with a full-viewport landing, 
 
 **Play:** https://adigunfifa2027.hephzibahbehulah.com/
 
+[Actual landing](docs/previews/landing.png) · [Console](docs/previews/console.png) · [3D match](docs/previews/match.png) · [Mobile match](docs/previews/mobile-match.png)
+
 ## Run
 
 ```sh

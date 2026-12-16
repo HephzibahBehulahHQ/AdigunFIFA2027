@@ -1,5 +1,5 @@
 // Registry maps a game to its playable minigame component + trophy triggers
-import { ComponentType } from 'react';
+import { ComponentType } from "react";
 
 export interface MiniGameProps {
   gameId: string;

@@ -1,0 +1,21 @@
+{
+  "viewports": [
+    {
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "nativePlayers": 22,
+  "actualPasses": 1,
+  "renderBuffer": {
+    "width": 1280,
+    "height": 720
+  },
+  "scriptErrors": [],
+  "video": "public/media/gameplay.webm",
+  "note": "Actual browser captures, software-rendered. Not proof of physical controller support or hardware frame rate."
+}

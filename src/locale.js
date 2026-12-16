@@ -1,69 +1,189 @@
-export const languages={en:'English',de:'Deutsch',yo:'Yorùbá',pcm:'Nigerian Pidgin'};
-const words={
-'Enter your console':['Konsole öffnen','Wọ inú kónsóòlù rẹ','Enter your console'],
-'Quick kick-off':['Schnellspiel','Bẹ̀rẹ̀ eré kíákíá','Start quick match'],
-'The pitch is yours.':['Der Platz gehört dir.','Pápá náà jẹ́ tìrẹ.','Na your pitch be this.'],
-'Under the lights. Beyond the ordinary.':['Unter Flutlicht. Außergewöhnlich.','Lábẹ́ ìmọ́lẹ̀. Ju bí ó ti ṣe máa ń rí lọ.','Under the lights. Pass ordinary.'],
-'Step into your own world of play.':['Entdecke deine eigene Spielwelt.','Wọ inú ayé eré tìrẹ.','Enter your own world of play.'],
-'Play':['Spielen','Ṣeré','Play'],
-'Game library':['Spielbibliothek','Àkójọpọ̀ eré','Game library'],
-'Achievements':['Erfolge','Àwọn àṣeyọrí','Achievements'],
-'Settings':['Einstellungen','Ètò','Settings'],
-'Make it your game.':['Mach es zu deinem Spiel.','Ṣe é ní eré tìrẹ.','Make this game your own.'],
-'Kick off':['Anstoß','Bẹ̀rẹ̀ eré','Start match'],
-'Match setup':['Spieleinstellungen','Ètò ìdíje','Set match'],
-'Your games':['Deine Spiele','Àwọn eré rẹ','Your games'],
-'View library ↗':['Bibliothek öffnen ↗','Wo àkójọpọ̀ ↗','See game library ↗'],
-'Your game library.':['Deine Spielbibliothek.','Àkójọpọ̀ àwọn eré rẹ.','Your game library.'],
-'Find your game':['Spiel suchen','Wá eré rẹ','Find your game'],
-'All':['Alle','Gbogbo','All'],
-'Sport':['Sport','Eré ìdárayá','Sport'],
-'Arcade':['Arcade','Eré kíákíá','Arcade'],
-'Puzzle':['Puzzle','Eré àlọ́','Puzzle'],
-'Racing':['Rennen','Eré ìje','Racing'],
-'Action':['Action','Eré ìjà','Action'],
-'Play now':['Jetzt spielen','Ṣeré nísinsìnyí','Play now'],
-'Challenge':['Schwierigkeit','Ìṣòro eré','Challenge'],
-'Match mode':['Spielmodus','Irú ìdíje','Match mode'],
-'Relaxed':['Entspannt','Rọrùn','Easy'],
-'Balanced':['Ausgewogen','Déédéé','Balanced'],
-'Competitive':['Wettkampf','Ìdíje líle','Hard'],
-'3-minute match':['3-Minuten-Spiel','Ìdíje ìṣẹ́jú mẹ́ta','3-minute match'],
-'Free training':['Freies Training','Ìdánilẹ́kọ̀ọ́ ọ̀fẹ́','Free training'],
-'Your achievements.':['Deine Erfolge.','Àwọn àṣeyọrí rẹ.','Your achievements.'],
-'Match history':['Spielverlauf','Ìtàn àwọn ìdíje','Match history'],
-'Console settings.':['Konsoleneinstellungen.','Ètò kónsóòlù.','Console settings.'],
-'Your player profile.':['Dein Spielerprofil.','Àkọsílẹ̀ eléré rẹ.','Your player profile.'],
-'Player & preferences':['Spieler & Einstellungen','Eléré àti ètò','Player and settings'],
-'Player name':['Spielername','Orúkọ eléré','Player name'],
-'Audio volume':['Lautstärke','Ìró ohùn','Sound volume'],
-'Graphics':['Grafik','Àwòrán','Graphics'],
-'Controller vibration':['Controller-Vibration','Ìwárìrì kọntrólà','Controller vibration'],
-'Your save data':['Deine Speicherdaten','Dátà tí o fi pamọ́','Your save data'],
-'Export save':['Spielstand exportieren','Gbé dátà jáde','Export save'],
-'Import save':['Spielstand importieren','Gbé dátà wọlé','Import save'],
-'Reset local progress':['Lokalen Fortschritt löschen','Pa ìlọsíwájú agbègbè rẹ́','Clear local progress'],
-'Controls & guide ↗':['Steuerung & Hilfe ↗','Ìdarí àti ìtọ́sọ́nà ↗','Controls and guide ↗'],
-'Controls & game guide ↗':['Steuerung & Spielhilfe ↗','Ìdarí àti ìtọ́sọ́nà eré ↗','Controls and game guide ↗'],
-'One console. Your controls.':['Eine Konsole. Deine Steuerung.','Kónsóòlù kan. Ìdarí rẹ.','One console. Your controls.'],
-'3D football':['3D-Fußball','Bọ́ọ̀lù ẹlẹ́sẹ̀ 3D','3D football'],
-"Let's play ↗":['Los geht’s ↗','Jẹ́ ká ṣeré ↗','Make we play ↗'],
-'Resume match ↗':['Spiel fortsetzen ↗','Tẹ̀síwájú ìdíje ↗','Continue match ↗'],
-'Restart match':['Spiel neu starten','Tún ìdíje bẹ̀rẹ̀','Restart match'],
-'Return to console':['Zurück zur Konsole','Padà sí kónsóòlù','Go back to console'],
-'Take a breath.':['Zeit zum Durchatmen.','Sinmi díẹ̀.','Rest small.'],
-'Player search':['Spieler suchen','Wá eléré','Find player'],
-'Choose a home player to control.':['Wähle einen Heimspieler.','Yan eléré ilé láti darí.','Choose home player wey you go control.'],
-'Language':['Sprache','Èdè','Language'],
-'Appearance':['Darstellung','Ìrísí','Appearance'],
-'Night':['Nacht','Òru','Night'],
-'Daylight':['Tageslicht','Ọ̀sán','Daylight'],
-'Account':['Konto','Àkọọ́lẹ̀','Account'],
-'Local player profile. Online accounts are not connected.':['Lokales Spielerprofil. Online-Konten sind nicht verbunden.','Àkọsílẹ̀ eléré lórí ẹ̀rọ yìí. Àkọọ́lẹ̀ orí ayélujára kò tíì sopọ̀.','Na local player profile. Online account never connect.'],
-'Football controls':['Fußballsteuerung','Ìdarí bọ́ọ̀lù','Football controls'],
-'Move · Sprint · Pass · Shoot':['Bewegen · Sprinten · Passen · Schießen','Rìn · Sáré · Fúnni · Ta bọ́ọ̀lù','Move · Run · Pass · Shoot'],
-'Specialist game descriptions and original specification documents remain in English.':['Spezielle Spielbeschreibungen und Originaldokumente bleiben auf Englisch.','Àlàyé pàtó nípa eré àti ìwé ìlànà àkọ́kọ́ ṣì wà ní Gẹ̀ẹ́sì.','Detailed game descriptions and original documents still dey English.']
+export const languages = {
+  en: "English",
+  de: "Deutsch",
+  yo: "Yorùbá",
+  pcm: "Nigerian Pidgin",
 };
-export function translate(text,lang='en'){return lang==='en'?text:words[text]?.[{de:0,yo:1,pcm:2}[lang]]??text;}
-export function getPreferences(){try{const p=JSON.parse(localStorage.getItem('adigunfifa2027:preferences')||'{}');return {language:Object.keys(languages).includes(p.language)?p.language:'en',theme:p.theme==='light'?'light':'dark'};}catch{return {language:'en',theme:'dark'};}}
-export function setPreferences(value){try{localStorage.setItem('adigunfifa2027:preferences',JSON.stringify(value));}catch{}document.documentElement.lang=value.language;document.documentElement.dataset.theme=value.theme;}
+const words = {
+  "Enter your console": [
+    "Konsole öffnen",
+    "Wọ inú kónsóòlù rẹ",
+    "Enter your console",
+  ],
+  "Quick kick-off": ["Schnellspiel", "Bẹ̀rẹ̀ eré kíákíá", "Start quick match"],
+  "The pitch is yours.": [
+    "Der Platz gehört dir.",
+    "Pápá náà jẹ́ tìrẹ.",
+    "Na your pitch be this.",
+  ],
+  "Under the lights. Beyond the ordinary.": [
+    "Unter Flutlicht. Außergewöhnlich.",
+    "Lábẹ́ ìmọ́lẹ̀. Ju bí ó ti ṣe máa ń rí lọ.",
+    "Under the lights. Pass ordinary.",
+  ],
+  "Step into your own world of play.": [
+    "Entdecke deine eigene Spielwelt.",
+    "Wọ inú ayé eré tìrẹ.",
+    "Enter your own world of play.",
+  ],
+  Play: ["Spielen", "Ṣeré", "Play"],
+  "Game library": ["Spielbibliothek", "Àkójọpọ̀ eré", "Game library"],
+  Achievements: ["Erfolge", "Àwọn àṣeyọrí", "Achievements"],
+  Settings: ["Einstellungen", "Ètò", "Settings"],
+  "Make it your game.": [
+    "Mach es zu deinem Spiel.",
+    "Ṣe é ní eré tìrẹ.",
+    "Make this game your own.",
+  ],
+  "Kick off": ["Anstoß", "Bẹ̀rẹ̀ eré", "Start match"],
+  "Match setup": ["Spieleinstellungen", "Ètò ìdíje", "Set match"],
+  "Your games": ["Deine Spiele", "Àwọn eré rẹ", "Your games"],
+  "View library ↗": [
+    "Bibliothek öffnen ↗",
+    "Wo àkójọpọ̀ ↗",
+    "See game library ↗",
+  ],
+  "Your game library.": [
+    "Deine Spielbibliothek.",
+    "Àkójọpọ̀ àwọn eré rẹ.",
+    "Your game library.",
+  ],
+  "Find your game": ["Spiel suchen", "Wá eré rẹ", "Find your game"],
+  All: ["Alle", "Gbogbo", "All"],
+  Sport: ["Sport", "Eré ìdárayá", "Sport"],
+  Arcade: ["Arcade", "Eré kíákíá", "Arcade"],
+  Puzzle: ["Puzzle", "Eré àlọ́", "Puzzle"],
+  Racing: ["Rennen", "Eré ìje", "Racing"],
+  Action: ["Action", "Eré ìjà", "Action"],
+  "Play now": ["Jetzt spielen", "Ṣeré nísinsìnyí", "Play now"],
+  Challenge: ["Schwierigkeit", "Ìṣòro eré", "Challenge"],
+  "Match mode": ["Spielmodus", "Irú ìdíje", "Match mode"],
+  Relaxed: ["Entspannt", "Rọrùn", "Easy"],
+  Balanced: ["Ausgewogen", "Déédéé", "Balanced"],
+  Competitive: ["Wettkampf", "Ìdíje líle", "Hard"],
+  "3-minute match": ["3-Minuten-Spiel", "Ìdíje ìṣẹ́jú mẹ́ta", "3-minute match"],
+  "Free training": ["Freies Training", "Ìdánilẹ́kọ̀ọ́ ọ̀fẹ́", "Free training"],
+  "Your achievements.": [
+    "Deine Erfolge.",
+    "Àwọn àṣeyọrí rẹ.",
+    "Your achievements.",
+  ],
+  "Match history": ["Spielverlauf", "Ìtàn àwọn ìdíje", "Match history"],
+  "Console settings.": [
+    "Konsoleneinstellungen.",
+    "Ètò kónsóòlù.",
+    "Console settings.",
+  ],
+  "Your player profile.": [
+    "Dein Spielerprofil.",
+    "Àkọsílẹ̀ eléré rẹ.",
+    "Your player profile.",
+  ],
+  "Player & preferences": [
+    "Spieler & Einstellungen",
+    "Eléré àti ètò",
+    "Player and settings",
+  ],
+  "Player name": ["Spielername", "Orúkọ eléré", "Player name"],
+  "Audio volume": ["Lautstärke", "Ìró ohùn", "Sound volume"],
+  Graphics: ["Grafik", "Àwòrán", "Graphics"],
+  "Controller vibration": [
+    "Controller-Vibration",
+    "Ìwárìrì kọntrólà",
+    "Controller vibration",
+  ],
+  "Your save data": [
+    "Deine Speicherdaten",
+    "Dátà tí o fi pamọ́",
+    "Your save data",
+  ],
+  "Export save": ["Spielstand exportieren", "Gbé dátà jáde", "Export save"],
+  "Import save": ["Spielstand importieren", "Gbé dátà wọlé", "Import save"],
+  "Reset local progress": [
+    "Lokalen Fortschritt löschen",
+    "Pa ìlọsíwájú agbègbè rẹ́",
+    "Clear local progress",
+  ],
+  "Controls & guide ↗": [
+    "Steuerung & Hilfe ↗",
+    "Ìdarí àti ìtọ́sọ́nà ↗",
+    "Controls and guide ↗",
+  ],
+  "Controls & game guide ↗": [
+    "Steuerung & Spielhilfe ↗",
+    "Ìdarí àti ìtọ́sọ́nà eré ↗",
+    "Controls and game guide ↗",
+  ],
+  "One console. Your controls.": [
+    "Eine Konsole. Deine Steuerung.",
+    "Kónsóòlù kan. Ìdarí rẹ.",
+    "One console. Your controls.",
+  ],
+  "3D football": ["3D-Fußball", "Bọ́ọ̀lù ẹlẹ́sẹ̀ 3D", "3D football"],
+  "Let's play ↗": ["Los geht’s ↗", "Jẹ́ ká ṣeré ↗", "Make we play ↗"],
+  "Resume match ↗": [
+    "Spiel fortsetzen ↗",
+    "Tẹ̀síwájú ìdíje ↗",
+    "Continue match ↗",
+  ],
+  "Restart match": ["Spiel neu starten", "Tún ìdíje bẹ̀rẹ̀", "Restart match"],
+  "Return to console": [
+    "Zurück zur Konsole",
+    "Padà sí kónsóòlù",
+    "Go back to console",
+  ],
+  "Take a breath.": ["Zeit zum Durchatmen.", "Sinmi díẹ̀.", "Rest small."],
+  "Player search": ["Spieler suchen", "Wá eléré", "Find player"],
+  "Choose a home player to control.": [
+    "Wähle einen Heimspieler.",
+    "Yan eléré ilé láti darí.",
+    "Choose home player wey you go control.",
+  ],
+  Language: ["Sprache", "Èdè", "Language"],
+  Appearance: ["Darstellung", "Ìrísí", "Appearance"],
+  Night: ["Nacht", "Òru", "Night"],
+  Daylight: ["Tageslicht", "Ọ̀sán", "Daylight"],
+  Account: ["Konto", "Àkọọ́lẹ̀", "Account"],
+  "Local player profile. Online accounts are not connected.": [
+    "Lokales Spielerprofil. Online-Konten sind nicht verbunden.",
+    "Àkọsílẹ̀ eléré lórí ẹ̀rọ yìí. Àkọọ́lẹ̀ orí ayélujára kò tíì sopọ̀.",
+    "Na local player profile. Online account never connect.",
+  ],
+  "Football controls": ["Fußballsteuerung", "Ìdarí bọ́ọ̀lù", "Football controls"],
+  "Move · Sprint · Pass · Shoot": [
+    "Bewegen · Sprinten · Passen · Schießen",
+    "Rìn · Sáré · Fúnni · Ta bọ́ọ̀lù",
+    "Move · Run · Pass · Shoot",
+  ],
+  "Specialist game descriptions and original specification documents remain in English.":
+    [
+      "Spezielle Spielbeschreibungen und Originaldokumente bleiben auf Englisch.",
+      "Àlàyé pàtó nípa eré àti ìwé ìlànà àkọ́kọ́ ṣì wà ní Gẹ̀ẹ́sì.",
+      "Detailed game descriptions and original documents still dey English.",
+    ],
+};
+export function translate(text, lang = "en") {
+  return lang === "en"
+    ? text
+    : (words[text]?.[{ de: 0, yo: 1, pcm: 2 }[lang]] ?? text);
+}
+export function getPreferences() {
+  try {
+    const p = JSON.parse(
+      localStorage.getItem("adigunfifa2027:preferences") || "{}",
+    );
+    return {
+      language: Object.keys(languages).includes(p.language) ? p.language : "en",
+      theme: p.theme === "light" ? "light" : "dark",
+    };
+  } catch {
+    return { language: "en", theme: "dark" };
+  }
+}
+export function setPreferences(value) {
+  try {
+    localStorage.setItem("adigunfifa2027:preferences", JSON.stringify(value));
+  } catch {}
+  document.documentElement.lang = value.language;
+  document.documentElement.dataset.theme = value.theme;
+}
