@@ -59,3 +59,29 @@ jobs:
       - name: Publish reviewed runtime
         id: publication
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e
+  live:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: deploy
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Verify the exact canonical HTTPS release and every runtime hash
+        run: node scripts/check-live.mjs
+      - run: npx playwright install --with-deps chromium
+      - name: Exercise the public production console and match
+        env:
+          TEST_BASE_URL: https://adigunfifa2027.hephzibahbehulah.com
+        run: npm run test:browser
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: live-browser-evidence
+          path: test-results/
+          if-no-files-found: ignore
