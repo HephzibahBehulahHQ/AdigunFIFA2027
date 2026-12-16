@@ -134,10 +134,10 @@ const words = {
   ],
   "Take a breath.": ["Zeit zum Durchatmen.", "Sinmi díẹ̀.", "Rest small."],
   "Player search": ["Spieler suchen", "Wá eléré", "Find player"],
-  "Choose a home player to control.": [
-    "Wähle einen Heimspieler.",
-    "Yan eléré ilé láti darí.",
-    "Choose home player wey you go control.",
+  "Choose a player from your squad.": [
+    "Wähle einen Spieler deiner Mannschaft.",
+    "Yan eléré nínú ẹgbẹ́ rẹ.",
+    "Choose player from your team wey you go control.",
   ],
   Language: ["Sprache", "Èdè", "Language"],
   Appearance: ["Darstellung", "Ìrísí", "Appearance"],

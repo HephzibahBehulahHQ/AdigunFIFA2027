@@ -500,6 +500,22 @@ export function createTie(homeId, awayId, round, index = 0) {
   };
 }
 export function resolveTie(tie) {
+  if (
+    !Array.isArray(tie.legs) ||
+    tie.legs.length !== (tie.round === "final" ? 1 : 2)
+  )
+    throw Error("Invalid leg count");
+  for (let i = 0; i < tie.legs.length; i++) {
+    const leg = tie.legs[i],
+      home = i === 0 ? tie.homeId : tie.awayId,
+      away = i === 0 ? tie.awayId : tie.homeId;
+    if (leg.homeId !== home || leg.awayId !== away)
+      throw Error("Invalid leg participants or order");
+    if ((leg.homeGoals === null) !== (leg.awayGoals === null))
+      throw Error("Incomplete leg score");
+    if (i > 0 && leg.homeGoals !== null && tie.legs[i - 1].homeGoals === null)
+      throw Error("Earlier knockout leg must be completed first");
+  }
   let home = 0,
     away = 0;
   for (const leg of tie.legs) {
@@ -810,7 +826,11 @@ export function recordKnockoutLeg(
     tie = next.rounds[next.phase].find((t) => t.id === tieId);
   if (
     !tie ||
+    !Number.isInteger(legIndex) ||
     !tie.legs[legIndex] ||
+    tie.legs
+      .slice(0, legIndex)
+      .some((leg) => leg.homeGoals === null || leg.awayGoals === null) ||
     tie.legs[legIndex].homeGoals !== null ||
     !score(result.homeGoals) ||
     !score(result.awayGoals) ||

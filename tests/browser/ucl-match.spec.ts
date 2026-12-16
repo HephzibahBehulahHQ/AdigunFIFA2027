@@ -116,3 +116,45 @@ test("actual native full time records the resumed UEFA fixture and advances the 
     )
     .toBe(2);
 });
+test("native away-club controls and player search stay within the selected away squad", async ({
+  page,
+}) => {
+  await page.addInitScript(
+    (selection) =>
+      sessionStorage.setItem(
+        "adigunfifa2027:real-match",
+        JSON.stringify(selection),
+      ),
+    { ...realSelection, controlledTeam: 1 },
+  );
+  await page.goto("/football/?selection=real");
+  await expect
+    .poll(async () =>
+      page.evaluate(
+        () => (window as any).adigunMatch?.snapshot().players.length,
+      ),
+    )
+    .toBe(22);
+  expect(
+    await page.evaluate(
+      () => (window as any).adigunMatch.snapshot().controlled,
+    ),
+  ).toBeGreaterThanOrEqual(11);
+  await page.keyboard.press("q");
+  expect(
+    await page.evaluate(
+      () => (window as any).adigunMatch.snapshot().controlled,
+    ),
+  ).toBeGreaterThanOrEqual(11);
+  await page.getByLabel("Pause match").click();
+  await page
+    .getByLabel("Player search", { exact: true })
+    .fill(realSelection.away.lineup[1].name);
+  await expect(page.locator("#search-results button")).toHaveCount(1);
+  await page.locator("#search-results button").click();
+  expect(
+    await page.evaluate(
+      () => (window as any).adigunMatch.snapshot().controlled,
+    ),
+  ).toBe(12);
+});

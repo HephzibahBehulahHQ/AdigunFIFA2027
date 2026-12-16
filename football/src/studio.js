@@ -637,7 +637,7 @@ $("player-search").oninput = () => {
   if (!q) return;
   for (const p of match.players.filter(
     (p) =>
-      p.team === 0 &&
+      p.team === match.userTeam &&
       (p.name.toLowerCase().includes(q) || String(p.number) === q),
   )) {
     const b = document.createElement("button");

@@ -55,6 +55,7 @@ export class Match {
   } = {}) {
     if (selection) validateSelection(selection);
     this.selection = selection;
+    this.userTeam = selection?.controlledTeam === 1 ? 1 : 0;
     this.teams = selection ? [selection.home, selection.away] : null;
     this.duration = duration;
     this.difficulty = difficulty;
@@ -107,7 +108,7 @@ export class Match {
         }
       }
     }
-    this.controlled = 9;
+    this.controlled = this.userTeam * 11 + 9;
     this.lastOwner = 9;
     this.score = [0, 0];
     this.time = 0;
@@ -154,7 +155,7 @@ export class Match {
       last: team,
     };
     this.lastOwner = id;
-    if (!team) this.controlled = id;
+    if (team === this.userTeam) this.controlled = id;
   }
   kick(p, power, target, loft = 0, curve = 0) {
     const dx = target.x - this.ball.x,
@@ -177,7 +178,9 @@ export class Match {
       b = this.ball;
     if (kind === "switch") {
       this.controlled = this.players
-        .filter((x) => x.team === 0 && !x.gk && x.id !== this.controlled)
+        .filter(
+          (x) => x.team === this.userTeam && !x.gk && x.id !== this.controlled,
+        )
         .sort(
           (a, c) =>
             Math.hypot(a.x - b.x, a.z - b.z) - Math.hypot(c.x - b.x, c.z - b.z),
@@ -196,10 +199,13 @@ export class Match {
           this.phase = "restart";
           this.wait = 1.8;
           this.restart = {
-            team: 1,
+            team: carrier.team,
             x: p.x,
             z: p.z,
-            label: "FREE KICK · CYBER ATHLETIC",
+            label:
+              "FREE KICK · " +
+              (this.teams?.[carrier.team].name ||
+                (carrier.team ? "Away" : "Home")),
           };
           this.events.push({ type: "foul" });
         } else {
@@ -215,14 +221,14 @@ export class Match {
       this.kick(
         p,
         15 + clamp(power, 0, 1) * 24,
-        { x: 54, z: clamp(p.z * 0.7, -3.3, 3.3) },
+        { x: this.userTeam ? -54 : 54, z: clamp(p.z * 0.7, -3.3, 3.3) },
         power * 6,
         curve ? 5 : 0,
       );
     } else if (kind === "pass" || kind === "through" || kind === "lob") {
       const forward = { x: Math.sin(p.angle), z: Math.cos(p.angle) };
       const mates = this.players
-        .filter((x) => x.team === 0 && x.id !== p.id && !x.gk)
+        .filter((x) => x.team === this.userTeam && x.id !== p.id && !x.gk)
         .sort((a, c) => {
           const rank = (q) =>
             ((q.x - p.x) * forward.x + (q.z - p.z) * forward.z) * 1.6 -
@@ -233,7 +239,10 @@ export class Match {
       this.kick(
         p,
         kind === "through" ? 25 : 18,
-        { x: q.x + (kind === "through" ? 7 : 0), z: q.z },
+        {
+          x: q.x + (kind === "through" ? (this.userTeam ? -7 : 7) : 0),
+          z: q.z,
+        },
         kind === "lob" ? 7 : 0,
       );
       this.stats.passes++;
@@ -268,7 +277,7 @@ export class Match {
             vz: 0,
             vy: 0,
           });
-          if (!r.team) this.controlled = p.id;
+          if (r.team === this.userTeam) this.controlled = p.id;
         }
         this.phase = "playing";
       }
@@ -285,7 +294,7 @@ export class Match {
     const user = this.players[this.controlled];
     if (
       b.owner !== null &&
-      this.players[b.owner].team === 0 &&
+      this.players[b.owner].team === this.userTeam &&
       b.owner !== this.lastOwner
     )
       this.controlled = b.owner;
@@ -307,7 +316,7 @@ export class Match {
       0,
       1,
     );
-    if (b.owner !== null && this.players[b.owner].team === 0)
+    if (b.owner !== null && this.players[b.owner].team === this.userTeam)
       this.stats.possession += dt;
     for (const team of [0, 1]) {
       const nearest = this.players
@@ -351,12 +360,15 @@ export class Match {
           p.z += (dz / d) * Math.min(d, aiSpeed * dt);
           p.angle = Math.atan2(dx, dz);
         }
-        if (b.owner === p.id && team === 1) {
-          if (p.x < -24 || p.gk)
+        if (b.owner === p.id && team !== this.userTeam) {
+          if ((team ? p.x < -24 : p.x > 24) || p.gk)
             this.kick(
               p,
               p.gk ? 24 : 29,
-              { x: p.gk ? 5 : -54, z: p.gk ? 0 : Math.sin(this.time) * 2 },
+              {
+                x: p.gk ? (team ? 5 : -5) : team ? -54 : 54,
+                z: p.gk ? 0 : Math.sin(this.time) * 2,
+              },
               p.gk ? 5 : 2,
             );
         }
@@ -368,7 +380,10 @@ export class Match {
       b.z = p.z + Math.cos(p.angle) * 0.85;
       b.y = 0.22;
       b.vx = b.vz = b.vy = 0;
-      if (p.team === 1 && Math.hypot(cp.x - p.x, cp.z - p.z) < 0.9) {
+      if (
+        p.team !== this.userTeam &&
+        Math.hypot(cp.x - p.x, cp.z - p.z) < 0.9
+      ) {
         b.owner = cp.id;
         this.stats.tackles++;
       }

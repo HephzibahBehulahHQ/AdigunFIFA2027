@@ -193,6 +193,11 @@ export function chooseLineup(roster, formation = "4-3-3") {
 }
 export function validateSelection(value) {
   if (
+    value?.controlledTeam !== undefined &&
+    ![0, 1].includes(value.controlledTeam)
+  )
+    throw Error("Invalid selected control team");
+  if (
     value?.version !== 1 ||
     !value.competition?.id ||
     !value.competition.name ||

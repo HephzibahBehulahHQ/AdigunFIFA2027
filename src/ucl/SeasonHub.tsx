@@ -7,8 +7,12 @@ import {
   exportSeason,
   importSeason,
 } from "./store.js";
-import { simulateMatchday } from "./core.js";
-import { pendingPlayerFixture, prepareSeasonMatch } from "./match-bridge.js";
+import { simulateMatchday, progressSeason, resolveTie } from "./core.js";
+import {
+  pendingPlayerFixture,
+  prepareSeasonMatch,
+  simulateOtherKnockoutTies,
+} from "./match-bridge.js";
 import { footballData } from "../real-world/WorldFootball";
 export default function SeasonHub({
   onLaunch,
@@ -160,8 +164,68 @@ export default function SeasonHub({
                 })
               }
             >
-              Play your next league fixture
+              Play your next fixture
             </button>
+          )}
+          {active.phase !== "league" && active.phase !== "complete" && (
+            <div className="ucl-actions">
+              <button
+                data-nav
+                disabled={
+                  busy ||
+                  !active.rounds[active.phase].some(
+                    (tie: any) =>
+                      ![tie.homeId, tie.awayId].includes(active.userTeamId) &&
+                      !resolveTie(tie).complete,
+                  )
+                }
+                onClick={() =>
+                  void run(async () => {
+                    const next = simulateOtherKnockoutTies(active);
+                    await saveSeason(next, {
+                      expectedRevision: active.revision,
+                    });
+                    setActive(next);
+                    await refresh();
+                  })
+                }
+              >
+                Simulate other knockout ties
+              </button>
+              <button
+                data-nav
+                disabled={
+                  busy ||
+                  !active.rounds[active.phase].length ||
+                  active.rounds[active.phase].some(
+                    (tie: any) => !resolveTie(tie).complete,
+                  )
+                }
+                onClick={() =>
+                  void run(async () => {
+                    const next = progressSeason(active);
+                    await saveSeason(next, {
+                      expectedRevision: active.revision,
+                    });
+                    setActive(next);
+                    await refresh();
+                  })
+                }
+              >
+                Advance completed round
+              </button>
+              {!pendingPlayerFixture(active) &&
+                active.rounds[active.phase].some(
+                  (tie: any) =>
+                    [tie.homeId, tie.awayId].includes(active.userTeamId) &&
+                    resolveTie(tie).needs,
+                ) && (
+                  <p role="status">
+                    Your aggregate is tied. Playable extra time and shootouts
+                    are still being integrated; no winner has been invented.
+                  </p>
+                )}
+            </div>
           )}
           <div role="tablist" aria-label="Season views">
             {["table", "fixtures", "bracket"].map((v) => (
@@ -287,8 +351,8 @@ export default function SeasonHub({
                       <p key={tie.id}>
                         {active.teams[tie.homeId].name} —{" "}
                         {active.teams[tie.awayId].name}
-                        {tie.winnerId
-                          ? ` · Winner: ${active.teams[tie.winnerId].name}`
+                        {resolveTie(tie).winnerId
+                          ? ` · Winner: ${active.teams[resolveTie(tie).winnerId!].name}`
                           : " · Unresolved"}
                       </p>
                     ))

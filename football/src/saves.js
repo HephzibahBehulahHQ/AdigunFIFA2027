@@ -45,8 +45,8 @@ export function validateMatchSave(s) {
     !finite(s.ball.cooldown, 0, 60) ||
     ![0, 1].includes(s.ball.last) ||
     !Number.isInteger(s.controlled) ||
-    s.controlled < 0 ||
-    s.controlled > 10
+    s.controlled < (s.selection.controlledTeam === 1 ? 11 : 0) ||
+    s.controlled > (s.selection.controlledTeam === 1 ? 21 : 10)
   )
     throw Error("Invalid saved control state");
   if (

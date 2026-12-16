@@ -80,3 +80,50 @@ test("UEFA hub rejects foreign imports without creating a season", async ({
   );
   await expect(page.locator(".ucl-save-list button")).toHaveCount(0);
 });
+test("knockout hub simulates other ties while preserving the player's two legs and blocking premature advancement", async ({
+  page,
+}) => {
+  await installFootballFixture(page);
+  await page.goto("/");
+  await openHub(page);
+  let season: any = createSeason(
+    Array.from({ length: 36 }, (_, i) => ({
+      id: String(i + 1),
+      name: `Synthetic knockout test club ${i + 1}`,
+      country: `Test association ${i % 9}`,
+      pot: Math.floor(i / 9) + 1,
+    })),
+    { userTeamId: "1", season: "Knockout browser test", venue: "Test venue" },
+  );
+  const { simulateMatchday } = await import("../../src/ucl/core.js");
+  for (let i = 0; i < 8; i++)
+    season = simulateMatchday(season, { includeUser: true });
+  season.userTeamId = season.rounds.playoff[0].homeId;
+  await page.getByLabel("Import UEFA season").setInputFiles({
+    name: "knockout.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(exportSeason(season)),
+  });
+  await expect(
+    page.getByRole("button", { name: "Play your next fixture" }),
+  ).toBeEnabled();
+  await expect(
+    page.getByRole("button", { name: "Advance completed round" }),
+  ).toBeDisabled();
+  await page
+    .getByRole("button", { name: "Simulate other knockout ties" })
+    .click();
+  await expect(
+    page.getByRole("button", { name: "Simulate other knockout ties" }),
+  ).toBeDisabled();
+  await expect(
+    page.getByRole("button", { name: "Play your next fixture" }),
+  ).toBeEnabled();
+  await expect(
+    page.getByRole("button", { name: "Advance completed round" }),
+  ).toBeDisabled();
+  await page.getByRole("tab", { name: "bracket", exact: true }).click();
+  await expect(
+    page.locator(".ucl-hub p").filter({ hasText: "Winner:" }),
+  ).toHaveCount(7);
+});

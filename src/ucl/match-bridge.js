@@ -1,11 +1,33 @@
-import { validateSeason, recordLeagueResult } from "./core.js";
+import {
+  validateSeason,
+  recordLeagueResult,
+  recordKnockoutLeg,
+  simulateTie,
+  seededRandom,
+  resolveTie,
+} from "./core.js";
 import {
   chooseLineup,
   validateSelection,
 } from "../../server/football-provider.mjs";
 export function pendingPlayerFixture(state) {
   validateSeason(state);
-  if (state.phase !== "league") return null;
+  if (state.phase === "complete") return null;
+  if (state.phase !== "league") {
+    const tie = state.rounds[state.phase].find((t) =>
+      [t.homeId, t.awayId].includes(state.userTeamId),
+    );
+    if (!tie) return null;
+    const legIndex = tie.legs.findIndex((leg) => leg.homeGoals === null);
+    if (legIndex < 0) return null;
+    return {
+      ...tie.legs[legIndex],
+      id: tie.id + "-leg-" + legIndex,
+      round: state.phase,
+      tieId: tie.id,
+      legIndex,
+    };
+  }
   return (
     state.fixtures.find(
       (f) =>
@@ -17,7 +39,7 @@ export function pendingPlayerFixture(state) {
 }
 export async function prepareSeasonMatch(state, readData) {
   const fixture = pendingPlayerFixture(state);
-  if (!fixture) throw Error("No player league fixture is open.");
+  if (!fixture) throw Error("No player fixture is open.");
   const league = "uefa.champions";
   const catalogue = await readData("teams", { league });
   const home = catalogue.data.find((t) => t.id === fixture.homeId),
@@ -43,6 +65,7 @@ export async function prepareSeasonMatch(state, readData) {
     home: { ...home, lineup: chooseLineup(h.data, "4-3-3") },
     away: { ...away, lineup: chooseLineup(a.data, "4-3-3") },
     formation: "4-3-3",
+    controlledTeam: state.userTeamId === fixture.awayId ? 1 : 0,
     retrievedAt: catalogue.retrievedAt,
     source: catalogue.source,
     seasons: [h.data.season, a.data.season],
@@ -52,6 +75,13 @@ export async function prepareSeasonMatch(state, readData) {
       fixtureId: fixture.id,
       homeId: fixture.homeId,
       awayId: fixture.awayId,
+      ...(fixture.tieId
+        ? {
+            round: fixture.round,
+            tieId: fixture.tieId,
+            legIndex: fixture.legIndex,
+          }
+        : {}),
     },
   };
   validateSelection(selection);
@@ -67,10 +97,22 @@ export function applySeasonMatch(state, ticket, result) {
     !fixture ||
     fixture.id !== ticket.fixtureId ||
     fixture.homeId !== ticket.homeId ||
-    fixture.awayId !== ticket.awayId
+    fixture.awayId !== ticket.awayId ||
+    (fixture.tieId &&
+      (ticket.round !== fixture.round ||
+        ticket.tieId !== fixture.tieId ||
+        ticket.legIndex !== fixture.legIndex))
   )
     throw Error(
       "The saved season changed or this fixture was already completed. Its result was not overwritten.",
+    );
+  if (fixture.tieId)
+    return recordKnockoutLeg(
+      state,
+      fixture.tieId,
+      fixture.legIndex,
+      { homeGoals: result.home, awayGoals: result.away, source: "gameplay" },
+      { revision: ticket.revision },
     );
   return recordLeagueResult(
     state,
@@ -78,4 +120,20 @@ export function applySeasonMatch(state, ticket, result) {
     { homeGoals: result.home, awayGoals: result.away, source: "gameplay" },
     { revision: ticket.revision },
   );
+}
+
+export function simulateOtherKnockoutTies(state) {
+  validateSeason(state);
+  if (state.phase === "league" || state.phase === "complete")
+    throw Error("No knockout round is open");
+  const next = structuredClone(state),
+    rng = seededRandom(state.seed + state.revision * 53);
+  next.rounds[next.phase] = next.rounds[next.phase].map((tie) =>
+    [tie.homeId, tie.awayId].includes(state.userTeamId) ||
+    resolveTie(tie).complete
+      ? tie
+      : simulateTie(tie, next.teams, rng),
+  );
+  next.revision++;
+  return next;
 }

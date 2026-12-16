@@ -459,7 +459,7 @@ export default function App() {
             if (!current) throw Error("The UEFA season save is missing.");
             const next = applySeasonMatch(current, r.ucl, r);
             await saveSeason(next, { expectedRevision: current.revision });
-            notify("UEFA league result saved to your season.");
+            notify("UEFA match result saved to your season.");
           } catch (error: any) {
             notify(error.message);
           }

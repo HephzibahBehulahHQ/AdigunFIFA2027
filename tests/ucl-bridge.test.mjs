@@ -1,11 +1,18 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { createSeason, simulateMatchday } from "../src/ucl/core.js";
+import {
+  createSeason,
+  simulateMatchday,
+  resolveTie,
+  recordKnockoutLeg,
+  progressSeason,
+} from "../src/ucl/core.js";
 import {
   pendingPlayerFixture,
   prepareSeasonMatch,
   applySeasonMatch,
+  simulateOtherKnockoutTies,
 } from "../src/ucl/match-bridge.js";
 const read = (name) =>
   JSON.parse(
@@ -117,4 +124,121 @@ test("launch rejects a roster returned for a different competition", async () =>
       ? { data: [{ id: f.homeId }, { id: f.awayId }] }
       : { data: { teamId: f.homeId, league: "eng.1" } };
   await assert.rejects(prepareSeasonMatch(s, data), /roster does not match/);
+});
+
+function playoffs() {
+  let s = season();
+  for (let i = 0; i < 8; i++) s = simulateMatchday(s, { includeUser: true });
+  s.userTeamId = s.rounds.playoff[0].homeId;
+  return s;
+}
+test("knockout fixture bridge plays the two legs in opposite home/away order", () => {
+  const s = playoffs(),
+    first = pendingPlayerFixture(s);
+  const t = {
+    ...ticket(s),
+    round: first.round,
+    tieId: first.tieId,
+    legIndex: first.legIndex,
+  };
+  const n = applySeasonMatch(s, t, { home: 3, away: 0 });
+  const second = pendingPlayerFixture(n);
+  assert.equal(second.homeId, first.awayId);
+  assert.equal(second.awayId, first.homeId);
+  assert.equal(second.legIndex, 1);
+  const next = applySeasonMatch(
+    n,
+    {
+      ...ticket(n),
+      round: second.round,
+      tieId: second.tieId,
+      legIndex: second.legIndex,
+    },
+    { home: 1, away: 0 },
+  );
+  assert.equal(pendingPlayerFixture(next), null);
+  assert.equal(resolveTie(next.rounds.playoff[0]).winnerId, first.homeId);
+});
+test("other knockout simulations never simulate or overwrite the selected club's tie", () => {
+  const s = playoffs(),
+    own = s.rounds.playoff[0],
+    n = simulateOtherKnockoutTies(s);
+  assert.deepEqual(n.rounds.playoff[0], own);
+  assert.equal(
+    n.rounds.playoff.filter((t) => resolveTie(t).complete).length,
+    7,
+  );
+  assert.equal(pendingPlayerFixture(n).legIndex, 0);
+  assert.throws(() => progressSeason(n), /Resolve every leg/);
+});
+test("tied player aggregate stays unresolved until actual extra time/shootout exists", () => {
+  let s = playoffs();
+  for (let i = 0; i < 2; i++) {
+    const f = pendingPlayerFixture(s);
+    s = applySeasonMatch(
+      s,
+      { ...ticket(s), round: f.round, tieId: f.tieId, legIndex: f.legIndex },
+      { home: 0, away: 0 },
+    );
+  }
+  assert.equal(pendingPlayerFixture(s), null);
+  assert.equal(resolveTie(s.rounds.playoff[0]).needs, "extra-time");
+  assert.equal(s.rounds.playoff[0].winnerId, null);
+});
+test("second legs and corrupt leg orientation are rejected before recording or recovery", () => {
+  const s = playoffs(),
+    own = s.rounds.playoff[0];
+  assert.throws(
+    () =>
+      recordKnockoutLeg(s, own.id, 1, {
+        homeGoals: 1,
+        awayGoals: 0,
+        source: "gameplay",
+      }),
+    /Invalid/,
+  );
+  const bad = structuredClone(own);
+  bad.legs[1].awayId = "unknown";
+  assert.throws(() => resolveTie(bad), /participants/);
+});
+test("away-club control switches only within the selected squad and shoots toward its attacking goal", async () => {
+  const { Match } = await import("../football/src/match.js");
+  const selection = { ...read("real-match.json"), controlledTeam: 1 };
+  const m = new Match({ selection });
+  assert.equal(m.userTeam, 1);
+  assert.ok(m.controlled >= 11);
+  m.action("switch");
+  assert.ok(m.controlled >= 11);
+  m.ball.owner = m.controlled;
+  m.ball.x = m.players[m.controlled].x;
+  m.action("shoot");
+  assert.ok(m.ball.vx < 0);
+  assert.equal(m.ball.last, 1);
+});
+test("away-club continuation preserves controlled player identity and rejects home-team substitution", async () => {
+  const { Match } = await import("../football/src/match.js");
+  const { captureMatch, restoreMatch, validateMatchSave } =
+    await import("../football/src/saves.js");
+  const selection = { ...read("real-match.json"), controlledTeam: 1 },
+    m = new Match({ selection });
+  m.controlled = 21;
+  const data = captureMatch(m);
+  assert.equal(restoreMatch(new Match({ selection }), data).controlled, 21);
+  data.controlled = 9;
+  assert.throws(() => validateMatchSave(data), /control state/);
+});
+test("home opponents still attack and shoot when the user controls the away club", async () => {
+  const { Match } = await import("../football/src/match.js");
+  const m = new Match({
+    selection: { ...read("real-match.json"), controlledTeam: 1 },
+  });
+  const home = m.players.find((p) => p.team === 0 && !p.gk);
+  home.x = 30;
+  home.z = 0;
+  m.ball.owner = home.id;
+  m.ball.x = 30;
+  m.ball.z = 0;
+  m.tick(0.01, {});
+  assert.equal(m.ball.last, 0);
+  assert.ok(m.ball.vx > 0);
 });
