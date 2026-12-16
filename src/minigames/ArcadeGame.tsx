@@ -35,7 +35,8 @@ export default function ArcadeGame({
       jumps = 0,
       x = mode === "runner" ? 70 : W / 2,
       jumpWas = false,
-      fireCooldown = 0;
+      fireCooldown = 0,
+      optionsWas = false;
     let items: { x: number; y: number; w: number; h: number }[] = [],
       bullets: { x: number; y: number }[] = [];
     const down = (e: KeyboardEvent) => {
@@ -61,6 +62,13 @@ export default function ArcadeGame({
       try {
         pad = [...navigator.getGamepads()].find(Boolean);
       } catch {}
+      if (pad?.buttons[1]?.pressed) {
+        onExit();
+        return;
+      }
+      const options = !!pad?.buttons[9]?.pressed;
+      if (options && !optionsWas) setPaused((p) => !p);
+      optionsWas = options;
       const left =
           keys.current.has("a") ||
           keys.current.has("ArrowLeft") ||

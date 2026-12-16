@@ -1,5 +1,5 @@
 import { shuffledPuzzle } from "../state.js";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { MiniGameProps } from "./registry";
 
 // Real 15-puzzle
@@ -44,6 +44,38 @@ export default function PuzzleGame({ onTrophy, onExit }: MiniGameProps) {
     return () => window.removeEventListener("keydown", onKey);
   });
 
+  const moveRef = useRef(move),
+    gridRef = useRef(grid);
+  moveRef.current = move;
+  gridRef.current = grid;
+  useEffect(() => {
+    const previous: Record<number, boolean> = {};
+    const timer = setInterval(() => {
+      let pad;
+      try {
+        pad = [...navigator.getGamepads()].find(Boolean);
+      } catch {}
+      if (!pad) return;
+      const blank = gridRef.current.indexOf(0),
+        row = Math.floor(blank / 4),
+        col = blank % 4;
+      for (const n of [1, 12, 13, 14, 15]) {
+        const pressed = !!pad.buttons[n]?.pressed;
+        if (pressed && !previous[n]) {
+          if (n === 1) {
+            onExit();
+            return;
+          }
+          if (n === 12 && row < 3) moveRef.current(blank + 4);
+          if (n === 13 && row > 0) moveRef.current(blank - 4);
+          if (n === 14 && col < 3) moveRef.current(blank + 1);
+          if (n === 15 && col > 0) moveRef.current(blank - 1);
+        }
+        previous[n] = pressed;
+      }
+    }, 80);
+    return () => clearInterval(timer);
+  }, [onExit]);
   return (
     <div className="flex flex-col items-center justify-center gap-4 p-5">
       <div className="grid grid-cols-4 gap-2 puzzle-grid">

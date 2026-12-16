@@ -211,3 +211,40 @@ for (const viewport of [
       ),
     ).toBe(true);
   });
+test("simulated Gamepad API input connects and exits an actual arcade session", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    (window as any).__buttons = Array(17).fill(false);
+    Object.defineProperty(navigator, "getGamepads", {
+      value: () => [
+        {
+          id: "Test standard controller",
+          index: 0,
+          connected: true,
+          mapping: "standard",
+          axes: [0, 0],
+          buttons: (window as any).__buttons.map((pressed: boolean) => ({
+            pressed,
+            touched: pressed,
+            value: pressed ? 1 : 0,
+          })),
+        },
+      ],
+    });
+  });
+  await enter(page);
+  await page.getByRole("button", { name: "Settings", exact: true }).click();
+  await expect(
+    page.getByText("Controller connected", { exact: false }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Play", exact: true }).click();
+  await page
+    .getByRole("button", { name: "NIGHT RUN", exact: false })
+    .first()
+    .click();
+  await page.getByRole("button", { name: "Play now" }).click();
+  await expect(page.getByLabel("runner game canvas")).toBeVisible();
+  await page.evaluate(() => ((window as any).__buttons[1] = true));
+  await expect(page.locator(".game-launcher")).toHaveCount(0);
+});
