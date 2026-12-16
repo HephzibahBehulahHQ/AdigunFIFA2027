@@ -144,3 +144,20 @@ test("native search, four-language preferences and profile entry work", async ({
     page.getByRole("heading", { name: "Your player profile." }),
   ).toBeVisible();
 });
+test("native match preferences survive return to the already mounted console", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Enter your console" }).click();
+  await page.getByRole("button", { name: "Kick off", exact: false }).click();
+  const match = page.frameLocator(".match-frame");
+  await match.getByLabel("Pause match").click();
+  await match.getByLabel("Language", { exact: true }).selectOption("yo");
+  await match.getByLabel("Switch theme").click();
+  await match.getByRole("button", { name: "Àkọọ́lẹ̀", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "Àkọsílẹ̀ eléré rẹ." }),
+  ).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(page.getByLabel("Language", { exact: true })).toHaveValue("yo");
+});

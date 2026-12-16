@@ -162,6 +162,14 @@ export default function App() {
   const [prefs, setPrefs] = useState(getPreferences);
   const t = (text: string) => translate(text, prefs.language);
   useEffect(() => setPreferences(prefs), [prefs]);
+  useEffect(() => {
+    const sync = (event: StorageEvent) => {
+      if (event.key === "adigunfifa2027:preferences")
+        setPrefs(getPreferences());
+    };
+    window.addEventListener("storage", sync);
+    return () => window.removeEventListener("storage", sync);
+  }, []);
   const preferences = (
     <div className="preferences">
       <select
