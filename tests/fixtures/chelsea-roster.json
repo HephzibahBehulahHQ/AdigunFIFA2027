@@ -1,0 +1,283 @@
+{
+  "source": "ESPN public football data",
+  "retrievedAt": "2026-12-16T22:39:27.851Z",
+  "providerUpdatedAt": "2026-12-16T22:39:27Z",
+  "data": {
+    "teamId": "363",
+    "league": "eng.1",
+    "season": "2026-27 English Premier League",
+    "providerUpdatedAt": "2026-12-16T22:39:27Z",
+    "players": [
+      {
+        "id": "158626",
+        "name": "Emiliano Martínez",
+        "number": 1,
+        "role": "GK",
+        "nationality": "Argentina",
+        "position": "Goalkeeper",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/158626/emiliano-martinez"
+      },
+      {
+        "id": "286774",
+        "name": "Gaga Slonina",
+        "number": 44,
+        "role": "GK",
+        "nationality": "USA",
+        "position": "Goalkeeper",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/286774/gaga-slonina"
+      },
+      {
+        "id": "300049",
+        "name": "Teddy Sharman-Lowe",
+        "number": 28,
+        "role": "GK",
+        "nationality": "England",
+        "position": "Goalkeeper",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/300049/teddy-sharman-lowe"
+      },
+      {
+        "id": "332343",
+        "name": "Mike Penders",
+        "number": 39,
+        "role": "GK",
+        "nationality": "Belgium",
+        "position": "Goalkeeper",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/332343/mike-penders"
+      },
+      {
+        "id": "189007",
+        "name": "Reece James",
+        "number": 24,
+        "role": "DEF",
+        "nationality": "England",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/189007/reece-james"
+      },
+      {
+        "id": "265918",
+        "name": "Maxence Lacroix",
+        "number": 5,
+        "role": "DEF",
+        "nationality": "France",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/265918/maxence-lacroix"
+      },
+      {
+        "id": "270190",
+        "name": "Wesley Fofana",
+        "number": 3,
+        "role": "DEF",
+        "nationality": "France",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/270190/wesley-fofana"
+      },
+      {
+        "id": "296410",
+        "name": "Levi Colwill",
+        "number": 6,
+        "role": "DEF",
+        "nationality": "England",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/296410/levi-colwill"
+      },
+      {
+        "id": "300331",
+        "name": "Pep Chavarría",
+        "number": 29,
+        "role": "DEF",
+        "nationality": "Spain",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/300331/pep-chavarria"
+      },
+      {
+        "id": "308947",
+        "name": "Malo Gusto",
+        "number": 27,
+        "role": "DEF",
+        "nationality": "France",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/308947/malo-gusto"
+      },
+      {
+        "id": "353951",
+        "name": "Jorrel Hato",
+        "number": 21,
+        "role": "DEF",
+        "nationality": "Netherlands",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/353951/jorrel-hato"
+      },
+      {
+        "id": "362486",
+        "name": "Marco Palestra",
+        "number": 2,
+        "role": "DEF",
+        "nationality": "Italy",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/362486/marco-palestra"
+      },
+      {
+        "id": "363218",
+        "name": "Aaron Anselmino",
+        "number": 30,
+        "role": "DEF",
+        "nationality": "Argentina",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/363218/aaron-anselmino"
+      },
+      {
+        "id": "368317",
+        "name": "Josh Acheampong",
+        "number": 34,
+        "role": "DEF",
+        "nationality": "England",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/368317/josh-acheampong"
+      },
+      {
+        "id": "408508",
+        "name": "Olutayo Subuloye",
+        "number": 37,
+        "role": "DEF",
+        "nationality": "England",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/408508/olutayo-subuloye"
+      },
+      {
+        "id": "127262",
+        "name": "Jordan Henderson",
+        "number": 14,
+        "role": "MID",
+        "nationality": "England",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/127262/jordan-henderson"
+      },
+      {
+        "id": "265653",
+        "name": "Morgan Rogers",
+        "number": 17,
+        "role": "MID",
+        "nationality": "England",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/265653/morgan-rogers"
+      },
+      {
+        "id": "289877",
+        "name": "Moisés Caicedo",
+        "number": 25,
+        "role": "MID",
+        "nationality": "Ecuador",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/289877/moises-caicedo"
+      },
+      {
+        "id": "296395",
+        "name": "Cole Palmer",
+        "number": 10,
+        "role": "MID",
+        "nationality": "England",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/296395/cole-palmer"
+      },
+      {
+        "id": "308217",
+        "name": "Romeo Lavia",
+        "number": 45,
+        "role": "MID",
+        "nationality": "Belgium",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/308217/romeo-lavia"
+      },
+      {
+        "id": "320760",
+        "name": "Valentín Barco",
+        "number": 4,
+        "role": "MID",
+        "nationality": "Argentina",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/320760/valentin-barco"
+      },
+      {
+        "id": "376274",
+        "name": "Geovany Quenda",
+        "number": 23,
+        "role": "MID",
+        "nationality": "Portugal",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/376274/geovany-quenda"
+      },
+      {
+        "id": "399562",
+        "name": "Mahdi Nicoll-Jazuli",
+        "number": 32,
+        "role": "MID",
+        "nationality": "England",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/399562/mahdi-nicoll-jazuli"
+      },
+      {
+        "id": "399564",
+        "name": "Reggie Watson",
+        "number": 31,
+        "role": "MID",
+        "nationality": "England",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/399564/reggie-watson"
+      },
+      {
+        "id": "115271",
+        "name": "Danny Welbeck",
+        "number": 18,
+        "role": "FWD",
+        "nationality": "England",
+        "position": "Forward",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/115271/danny-welbeck"
+      },
+      {
+        "id": "256115",
+        "name": "Pedro Neto",
+        "number": 7,
+        "role": "FWD",
+        "nationality": "Portugal",
+        "position": "Forward",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/256115/pedro-neto"
+      },
+      {
+        "id": "284960",
+        "name": "João Pedro",
+        "number": 9,
+        "role": "FWD",
+        "nationality": "Brazil",
+        "position": "Forward",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/284960/joao-pedro"
+      },
+      {
+        "id": "304871",
+        "name": "Emmanuel Emegha",
+        "number": 22,
+        "role": "FWD",
+        "nationality": "Netherlands",
+        "position": "Forward",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/304871/emmanuel-emegha"
+      },
+      {
+        "id": "339879",
+        "name": "Jamie Gittens",
+        "number": 11,
+        "role": "FWD",
+        "nationality": "England",
+        "position": "Forward",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/339879/jamie-gittens"
+      },
+      {
+        "id": "376481",
+        "name": "Estêvão",
+        "number": 41,
+        "role": "FWD",
+        "nationality": "Brazil",
+        "position": "Forward",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/376481/estevao"
+      }
+    ]
+  }
+}

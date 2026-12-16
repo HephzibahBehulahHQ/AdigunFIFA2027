@@ -1,3 +1,4 @@
+import { validateSelection } from "../../server/football-provider.mjs";
 export const FIELD = { length: 105, width: 68, goal: 7.32 };
 export const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
 const formation = [
@@ -26,12 +27,35 @@ const names = [
   "Isa",
   "Tobi",
 ];
+export function lineupPositions(lineup) {
+  const used = { GK: 0, DEF: 0, MID: 0, FWD: 0 };
+  const count = (role) => lineup.filter((p) => p.role === role).length;
+  return lineup.map((p) => {
+    const index = used[p.role]++,
+      n = count(p.role),
+      span = p.role === "DEF" ? 48 : p.role === "MID" ? 42 : 44;
+    return [
+      p.role === "GK"
+        ? -49
+        : p.role === "DEF"
+          ? -34
+          : p.role === "MID"
+            ? -18
+            : 4,
+      n === 1 ? 0 : -span / 2 + (span * index) / (n - 1),
+    ];
+  });
+}
 export class Match {
   constructor({
     duration = 180,
     difficulty = "normal",
     training = false,
+    selection = null,
   } = {}) {
+    if (selection) validateSelection(selection);
+    this.selection = selection;
+    this.teams = selection ? [selection.home, selection.away] : null;
     this.duration = duration;
     this.difficulty = difficulty;
     this.training = training;
@@ -40,8 +64,24 @@ export class Match {
         [0, 1].map((team) => ({
           id: team * 11 + i,
           team,
-          name: names[i],
-          number: i + 1,
+          role: selection
+            ? [selection.home, selection.away][team].lineup[i].role
+            : i === 0
+              ? "GK"
+              : i < 5
+                ? "DEF"
+                : i < 8
+                  ? "MID"
+                  : "FWD",
+          name: selection
+            ? [selection.home, selection.away][team].lineup[i].name
+            : names[i],
+          externalId: selection
+            ? [selection.home, selection.away][team].lineup[i].id
+            : null,
+          number: selection
+            ? [selection.home, selection.away][team].lineup[i].number
+            : i + 1,
           x: team ? -x : x,
           z: team ? -z : z,
           homeX: team ? -x : x,
@@ -53,6 +93,20 @@ export class Match {
         })),
       )
       .sort((a, b) => a.id - b.id);
+    if (selection) {
+      for (const team of [0, 1]) {
+        const slots = lineupPositions(
+          [selection.home, selection.away][team].lineup,
+        );
+        for (let i = 0; i < 11; i++) {
+          const p = this.players[team * 11 + i],
+            [x, z] = slots[i];
+          p.x = p.homeX = team ? -x : x;
+          p.z = p.homeZ = team ? -z : z;
+          p.gk = p.role === "GK";
+        }
+      }
+    }
     this.controlled = 9;
     this.lastOwner = 9;
     this.score = [0, 0];
@@ -81,7 +135,11 @@ export class Match {
       p.x = p.homeX;
       p.z = p.homeZ;
     }
-    const id = team * 11 + 9;
+    const id =
+      this.players
+        .filter((p) => p.team === team && p.role === "FWD")
+        .sort((a, b) => Math.abs(a.homeZ) - Math.abs(b.homeZ))[0]?.id ??
+      team * 11 + 9;
     this.players[id].x = team ? 1 : -1;
     this.players[id].z = 0;
     this.ball = {

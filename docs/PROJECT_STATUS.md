@@ -1,11 +1,21 @@
-# ADIGUNFIFA2027 delivery
+# ADIGUNFIFA2027 — active real-world revision
 
-Active implementation branch: `codex/adigunfifa2027-console`; review PR #1.
+The owner rejected the earlier stylized fictional-team preview as the final target. PR #1 is draft again. The active full scope is [GOALS.md](GOALS.md); all seven supplied specifications plus the opening-menu instruction are retained with hashes in `source-specifications/manifest.json`. The attached photorealistic reference is a target, not a current game capture.
 
-The original branded browser console, 11v11 football Studio and four arcade games are implemented. The exact complete Brand-Rules banner replaces the outdated shared logo. Current-logo captures are in `docs/previews/`, with actual recorded gameplay at `public/media/gameplay.webm`. The capture records 22 native players, an actual pass and zero script errors. These are software-rendered browser captures, not a physical-controller or frame-rate certification.
+## Current increment
 
-Verification: 29 domain/state/identity tests, formatting and production build pass locally. Both runtime-only and full dependency audits report zero vulnerabilities after removing unused packages and updating Vite to the patched 6.4.6 release. The initial browser run passed 14 cases; its synthetic-pointer test was replaced by actual pointer interaction, which passes along with native search, all four common languages, theme and account/profile navigation. The final complete 16-case built-runtime suite and hosted Actions gate are pending; exact deployment/live receipts belong in PR #1.
+- Floating branded opening menu over the same moving native stadium, staggered entrance, scale/glow, keyboard/mouse/touch/controller navigation and interaction-unlocked synthesized focus/selection/back sounds.
+- Real competition/team/squad selection backed by a product-owned read-only data service. Verified provider responses include 221 competition identifiers, 20 Premier League teams, 20 Nigerian NPFL teams, 24 AFCON teams and 61 CAF Champions League catalogue entries. These are provider catalogue counts, not a claim that every entry is a confirmed participant for one season.
+- Real selected squads/names/shirt numbers drive the 22 match entities, scoreboard and game records. Missing data is reported; the incorrect supplied NPFL roster entries are not used as fallback.
+- Formation placement follows selected roles. Validated unfinished-match save/restore retains clock, score, ball, players and control state. Continue is disabled without a valid actual match. Saves/preferences controls are functional.
+- Current opening, settings, sourced-squad and development-match captures are in `previews/opening/`.
 
-The first hosted run was blocked by Playwright's unsupported ubuntu-latest image; the workflow now pins ubuntu-24.04. A regression test caught and verified correction of manual player selection being overwritten every frame. Portrait camera orientation and movement are adapted together, with a dedicated domain regression.
+## Verification
 
-The complete original native/full-stack/AAA proposal is not finished. Connected authenticated accounts, cloud sync, multiplayer and advanced/native-platform acceptance remain open as described in REQUIREMENTS.md. The profile/account UI states its actual local-only status. No reference repository has been modified. No synthetic installer or invented completed acceptance is shipped.
+53 domain/API/state/identity tests pass. Six new browser cases pass for keyboard opening, the exact persistent iframe across submenus, actual source-to-match launch and continuation, interaction-unlocked sound/mute, and reachable controls on phone, landscape and laptop. Earlier 29-domain/18-browser receipts belong only to the superseded candidate; the revised broader suite must pass before any new release.
+
+## Remaining acceptance
+
+Photorealistic rigged player/stadium assets, authentic kit textures, full refereeing/animation/advanced match rules, comprehensive sourced worldwide coverage and the entire new UCL module remain open. The supplied text contains code but no human/stadium GLB/GLTF files. The current development geometry is not the final visual target. WebXR hardware acceptance and any required connected online services remain open.
+
+The new football API is a real Node service, served with `npm run server` on port 3002; it serves the built runtime and same-origin `/api/football`. GitHub Pages alone cannot run that server. A genuine public backend/routing configuration is required for the revised live-data scope. Existing Pages settings also still rejected source changes with HTTP 403 through the GitHub connection and Actions identity; the previous owner handoff remains unresolved. No claim of main integration, live deployment or full completion is made.

@@ -1,8 +1,10 @@
+import { installFootballFixture } from "./real-data-fixture";
 import { test, expect } from "@playwright/test";
 const enter = async (page: any) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Enter your console" }).click();
+  await page.getByRole("button", { name: "Open Studio ↗" }).click();
 };
+test.beforeEach(async ({ page }) => installFootballFixture(page));
 test("current official logo, landing and native stadium load without script errors", async ({
   page,
 }) => {
@@ -48,7 +50,7 @@ test("all four common languages and theme change and persist", async ({
   await page.reload();
   await expect(language).toHaveValue("de");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  await page.getByRole("button", { name: "Konsole öffnen" }).click();
+  await page.getByRole("button", { name: "Studio öffnen ↗" }).click();
   await expect(
     page.getByRole("button", { name: "Spielbibliothek", exact: true }),
   ).toBeVisible();
@@ -78,7 +80,7 @@ test("settings persist and invalid imported save preserves current progress", as
   await page.getByLabel("Player name").fill("Adigun Test");
   await page.getByLabel("Graphics", { exact: true }).selectOption("high");
   await page.reload();
-  await page.getByRole("button", { name: "Enter your console" }).click();
+  await page.getByRole("button", { name: "Open Studio ↗" }).click();
   await page.getByRole("button", { name: "Settings", exact: true }).click();
   await expect(page.getByLabel("Player name")).toHaveValue("Adigun Test");
   await expect(page.getByLabel("Graphics", { exact: true })).toHaveValue(
@@ -185,7 +187,7 @@ for (const viewport of [
       await expect(page.getByLabel(label)).toBeVisible();
     }
     const enterButton = page.getByRole("button", {
-      name: "Enter your console",
+      name: "Open Studio ↗",
     });
     await expect(enterButton).toBeInViewport();
     const box = await enterButton.boundingBox();
@@ -194,7 +196,7 @@ for (const viewport of [
         document.elementFromPoint(x, y)?.closest("button")?.textContent,
       { x: box!.x + box!.width / 2, y: box!.y + box!.height / 2 },
     );
-    expect(hit).toContain("Enter your console");
+    expect(hit).toContain("Open Studio");
     await enterButton.click();
     await page
       .locator(".dashboard main")

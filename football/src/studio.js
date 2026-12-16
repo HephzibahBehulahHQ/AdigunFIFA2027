@@ -1,3 +1,10 @@
+import {
+  ACTIVE_MATCH_KEY,
+  captureMatch,
+  restoreMatch,
+  readActiveMatch,
+} from "./saves.js";
+import { validateSelection } from "../../server/football-provider.mjs";
 import { translate, getPreferences, setPreferences } from "../../src/locale.js";
 import * as THREE from "three";
 import { Match, clamp, screenMovement } from "./match.js";
@@ -35,7 +42,30 @@ $("studio-account").onclick = () => {
     parent.postMessage({ type: "adigun-open-profile" }, location.origin);
   else location.href = "/#profile";
 };
+let selection = null;
+if (!attract) {
+  try {
+    selection = validateSelection(
+      JSON.parse(sessionStorage.getItem("adigunfifa2027:real-match") || "null"),
+    );
+  } catch {
+    const error = $("error");
+    error.hidden = false;
+    error.replaceChildren(
+      document.createTextNode(
+        "Choose a competition and two real squads before entering the match. ",
+      ),
+    );
+    const link = document.createElement("a");
+    link.href = "/#competitions";
+    link.textContent = "Open real-world team selection";
+    error.appendChild(link);
+    $("hud").hidden = true;
+    throw Error("A sourced match selection is required");
+  }
+}
 let match = new Match({
+    selection,
     difficulty: params.get("difficulty") || "normal",
     training: params.has("training"),
   }),
@@ -60,6 +90,44 @@ const config = () => {
     return {};
   }
 };
+if (params.has("resume")) {
+  const saved = readActiveMatch(localStorage);
+  if (
+    saved &&
+    saved.selection.home.id === selection?.home.id &&
+    saved.selection.away.id === selection?.away.id
+  ) {
+    match = new Match({
+      selection: saved.selection,
+      duration: saved.duration,
+      difficulty: saved.difficulty,
+      training: saved.training,
+    });
+    restoreMatch(match, saved);
+  }
+}
+function persistMatch() {
+  if (attract) return;
+  try {
+    const data = captureMatch(match);
+    if (data) localStorage.setItem(ACTIVE_MATCH_KEY, JSON.stringify(data));
+    else localStorage.removeItem(ACTIVE_MATCH_KEY);
+  } catch {}
+}
+persistMatch();
+window.addEventListener("message", (e) => {
+  if (
+    e.origin === location.origin &&
+    e.source === parent &&
+    e.data?.type === "adigun-save-before-exit"
+  ) {
+    persistMatch();
+    parent.postMessage({ type: "adigun-exit-ready" }, location.origin);
+  }
+});
+window.addEventListener("pagehide", persistMatch);
+window.addEventListener("blur", persistMatch);
+setInterval(persistMatch, 2000);
 let renderer;
 try {
   renderer = new THREE.WebGLRenderer({
@@ -249,7 +317,13 @@ for (const s of [-1, 1]) {
 }
 function playerMesh(p) {
   const g = new THREE.Group(),
-    kit = mat(p.gk ? "#b764df" : p.team ? "#f59e0b" : "#22d3ee"),
+    kit = mat(
+      p.gk
+        ? "#b764df"
+        : p.team
+          ? selection?.away.color || "#f59e0b"
+          : selection?.home.color || "#22d3ee",
+    ),
     skin = mat(["#744a36", "#b9825a", "#5a382c"][p.id % 3]),
     shorts = mat("#102337"),
     boots = mat("#edf4e9");
@@ -316,6 +390,15 @@ function playerMesh(p) {
   return { g, limbs };
 }
 const models = match.players.map(playerMesh);
+if (attract) models.forEach((model) => (model.g.visible = false));
+if (selection) {
+  $("hud").querySelector(".team.home").textContent =
+    selection.home.short || selection.home.name;
+  $("hud").querySelector(".team.away").textContent =
+    selection.away.short || selection.away.name;
+  $("match-summary").textContent =
+    selection.home.name + " vs " + selection.away.name;
+}
 const ballMesh = new THREE.Mesh(
   new THREE.IcosahedronGeometry(0.23, 2),
   mat("#f8fafc"),
@@ -423,6 +506,7 @@ $("pause").addEventListener("cancel", (e) => {
 });
 function restart() {
   match = new Match({
+    selection,
     difficulty: params.get("difficulty") || "normal",
     training: params.has("training"),
   });
@@ -435,7 +519,9 @@ function restart() {
   $("pause").close();
   $("resume").textContent = "Resume match ↗";
   $("match-summary").textContent =
-    "3-minute match · ADIGUN FC vs CYBER ATHLETIC";
+    (selection?.home.name || "Home") +
+    " vs " +
+    (selection?.away.name || "Away");
   announce("KICK OFF");
 }
 $("restart").onclick = restart;
@@ -521,10 +607,16 @@ function gamepad() {
 function recordResult() {
   if (saved || attract || match.training) return;
   saved = true;
+  try {
+    localStorage.removeItem(ACTIVE_MATCH_KEY);
+  } catch {}
   const record = {
     home: match.score[0],
     away: match.score[1],
     date: new Date().toISOString(),
+    homeName: selection?.home.name,
+    awayName: selection?.away.name,
+    competition: selection?.competition.name,
   };
   parent.postMessage({ type: "adigun-match-result", record }, location.origin);
   if (parent === window) {
@@ -571,7 +663,11 @@ function drawRadar() {
   radar.stroke();
   for (const p of match.players) {
     radar.fillStyle =
-      p.id === match.controlled ? "#fff" : p.team ? "#f59e0b" : "#22d3ee";
+      p.id === match.controlled
+        ? "#fff"
+        : p.team
+          ? selection?.away.color || "#f59e0b"
+          : selection?.home.color || "#22d3ee";
     radar.beginPath();
     radar.arc(
       105 + p.x * 1.9,
@@ -598,7 +694,14 @@ window.adigunMatch = {
     score: [...match.score],
     phase: match.phase,
     time: match.time,
-    players: match.players.map((p) => ({ id: p.id, x: p.x, z: p.z })),
+    players: match.players.map((p) => ({
+      id: p.id,
+      externalId: p.externalId,
+      name: p.name,
+      number: p.number,
+      x: p.x,
+      z: p.z,
+    })),
     controlled: match.controlled,
     ball: { ...match.ball },
     stats: { ...match.stats },
@@ -636,7 +739,10 @@ function loop(now) {
     });
     for (const e of match.events) {
       if (e.type === "goal") {
-        announce(e.team ? "GOAL · CYBER ATHLETIC" : "GOAL · ADIGUN FC", 3);
+        announce(
+          "GOAL · " + (e.team ? selection?.away.name : selection?.home.name),
+          3,
+        );
         sound(660, 0.6);
         const p = [...(navigator.getGamepads?.() || [])].find(Boolean);
         if (config().vibration)
@@ -654,7 +760,7 @@ function loop(now) {
         recordResult();
         paused = true;
         $("match-summary").textContent =
-          `FULL TIME · ADIGUN FC ${match.score[0]} — ${match.score[1]} CYBER ATHLETIC`;
+          `FULL TIME · ${selection?.home.name} ${match.score[0]} — ${match.score[1]} ${selection?.away.name}`;
         $("resume").textContent = "Play again ↗";
         $("pause").showModal();
       }

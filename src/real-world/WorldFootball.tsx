@@ -1,0 +1,408 @@
+import { useEffect, useState } from "react";
+import {
+  chooseLineup,
+  validateSelection,
+} from "../../server/football-provider.mjs";
+export async function footballData(
+  action: string,
+  params: Record<string, string> = {},
+  signal?: AbortSignal,
+) {
+  const query = new URLSearchParams({ action, ...params });
+  const response = await fetch("/api/football?" + query, { signal });
+  let result;
+  try {
+    result = await response.json();
+  } catch {
+    throw Error(
+      "The football data service is not connected to this deployment.",
+    );
+  }
+  if (
+    !response.ok ||
+    !result?.source ||
+    !result?.retrievedAt ||
+    !("data" in result)
+  )
+    throw Error(result?.error || "Football data unavailable");
+  return result;
+}
+export default function WorldFootball({
+  onLaunch,
+  initialQuery = "",
+}: {
+  onLaunch: (selection: any) => void;
+  initialQuery?: string;
+}) {
+  const [competitions, setCompetitions] = useState<any[]>([]),
+    [league, setLeague] = useState("eng.1"),
+    [teams, setTeams] = useState<any[]>([]),
+    [home, setHome] = useState(""),
+    [away, setAway] = useState(""),
+    [homeRoster, setHomeRoster] = useState<any>(null),
+    [awayRoster, setAwayRoster] = useState<any>(null),
+    [query, setQuery] = useState(initialQuery),
+    [error, setError] = useState(""),
+    [busy, setBusy] = useState(""),
+    [stamp, setStamp] = useState(""),
+    [formation, setFormation] = useState("4-3-3"),
+    [fixtures, setFixtures] = useState<any[]>([]),
+    [tab, setTab] = useState("teams"),
+    [refresh, setRefresh] = useState(0);
+  useEffect(() => {
+    const abort = new AbortController();
+    footballData("competitions", {}, abort.signal)
+      .then((r) => {
+        setCompetitions(r.data);
+        if (initialQuery) {
+          const match = r.data.find((c: any) =>
+            c.name.toLowerCase().includes(initialQuery.toLowerCase()),
+          );
+          if (match) setLeague(match.id);
+        }
+      })
+      .catch((e) => {
+        if (e.name !== "AbortError") setError(e.message);
+      });
+    return () => abort.abort();
+  }, []);
+  useEffect(() => {
+    const abort = new AbortController();
+    setBusy("Loading real teams…");
+    setError("");
+    setTeams([]);
+    setHomeRoster(null);
+    setAwayRoster(null);
+    setFixtures([]);
+    footballData("teams", { league }, abort.signal)
+      .then((r) => {
+        setTeams(r.data);
+        setStamp(r.retrievedAt);
+        setHome((previous) =>
+          r.data.some((team: any) => team.id === previous)
+            ? previous
+            : r.data[0]?.id || "",
+        );
+        setAway((previous) =>
+          r.data.some((team: any) => team.id === previous)
+            ? previous
+            : r.data[1]?.id || "",
+        );
+      })
+      .catch((e) => {
+        if (e.name !== "AbortError") setError(e.message);
+      })
+      .finally(() => {
+        if (!abort.signal.aborted) setBusy("");
+      });
+    return () => abort.abort();
+  }, [league, refresh]);
+  useEffect(() => {
+    if (!home || !away || !teams.length) return;
+    const abort = new AbortController();
+    setHomeRoster(null);
+    setAwayRoster(null);
+    setBusy("Loading sourced player squads…");
+    setError("");
+    Promise.all([
+      footballData("roster", { league, team: home }, abort.signal),
+      footballData("roster", { league, team: away }, abort.signal),
+    ])
+      .then(([h, a]) => {
+        setHomeRoster(h.data);
+        setAwayRoster(a.data);
+        setStamp(h.retrievedAt);
+      })
+      .catch((e) => {
+        if (e.name !== "AbortError") setError(e.message);
+      })
+      .finally(() => {
+        if (!abort.signal.aborted) setBusy("");
+      });
+    return () => abort.abort();
+  }, [home, away, league, teams]);
+  async function scores() {
+    setTab("scores");
+    setBusy("Loading published match results…");
+    setError("");
+    try {
+      const r = await footballData("scoreboard", { league });
+      setFixtures(r.data);
+      setStamp(r.retrievedAt);
+    } catch (e: any) {
+      setError(e.message);
+    } finally {
+      setBusy("");
+    }
+  }
+  function start() {
+    try {
+      const h = teams.find((t) => t.id === home),
+        a = teams.find((t) => t.id === away);
+      const selection = {
+        version: 1,
+        competition: competitions.find((c) => c.id === league) || {
+          id: league,
+          name: league,
+        },
+        home: { ...h, lineup: chooseLineup(homeRoster, formation) },
+        away: { ...a, lineup: chooseLineup(awayRoster, formation) },
+        formation,
+        retrievedAt: stamp,
+        source: "ESPN public football data",
+        seasons: [homeRoster?.season, awayRoster?.season],
+      };
+      validateSelection(selection);
+      onLaunch(selection);
+    } catch (e: any) {
+      setError(e.message);
+    }
+  }
+  const active = competitions.find((c) => c.id === league);
+  return (
+    <section className="world-football">
+      <div className="section-heading">
+        <div>
+          <p className="eyebrow">REAL-WORLD FOOTBALL / SOURCED DATA</p>
+          <h1>Clubs. Countries. Competitions.</h1>
+        </div>
+        <button
+          data-nav
+          className="outline"
+          onClick={() => setRefresh((n) => n + 1)}
+        >
+          Refresh teams
+        </button>
+      </div>
+      <div className="world-search">
+        <label>
+          Find a competition
+          <input
+            aria-label="Find a competition"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Premier League, Nigeria, AFCON, World Cup…"
+          />
+        </label>
+        <label>
+          Competition
+          <select
+            aria-label="Competition"
+            value={league}
+            onChange={(e) => setLeague(e.target.value)}
+          >
+            {competitions
+              .filter(
+                (c) =>
+                  c.id === league ||
+                  (c.name + " " + (c.region || "") + " " + c.id)
+                    .toLowerCase()
+                    .includes(query.toLowerCase()),
+              )
+              .map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.name}
+                </option>
+              ))}
+          </select>
+          <div className="world-cycle">
+            <button
+              data-nav
+              aria-label="Previous competition"
+              onClick={() => {
+                const i = competitions.findIndex((c) => c.id === league);
+                if (competitions.length)
+                  setLeague(
+                    competitions[
+                      (i - 1 + competitions.length) % competitions.length
+                    ].id,
+                  );
+              }}
+            >
+              ←
+            </button>
+            <button
+              data-nav
+              aria-label="Next competition"
+              onClick={() => {
+                const i = competitions.findIndex((c) => c.id === league);
+                if (competitions.length)
+                  setLeague(competitions[(i + 1) % competitions.length].id);
+              }}
+            >
+              →
+            </button>
+          </div>
+        </label>
+      </div>
+      <div className="world-source">
+        <span>{competitions.length} provider competitions</span>
+        <span>
+          {teams.length} teams returned for {active?.name || league}
+        </span>
+        <span>
+          ESPN · {stamp ? new Date(stamp).toLocaleString() : "Fetching source"}
+        </span>
+      </div>
+      <div className="filters">
+        <button
+          data-nav
+          className={tab === "teams" ? "active" : ""}
+          onClick={() => setTab("teams")}
+        >
+          Team selection
+        </button>
+        <button
+          data-nav
+          className={tab === "scores" ? "active" : ""}
+          onClick={scores}
+        >
+          Published scores & fixtures
+        </button>
+      </div>
+      {busy && <p role="status">{busy}</p>}
+      {error && (
+        <div role="alert" className="world-error">
+          {error}
+          <button onClick={() => setRefresh((n) => n + 1)}>Retry</button>
+        </div>
+      )}
+      {tab === "teams" && (
+        <>
+          <div className="world-team-pickers">
+            {[
+              ["Home team", home, setHome, homeRoster],
+              ["Away team", away, setAway, awayRoster],
+            ].map(([label, id, setter, roster]: any) => (
+              <article className="settings-card" key={label}>
+                <label>
+                  {label}
+                  <select
+                    aria-label={label}
+                    value={id}
+                    onChange={(e) => setter(e.target.value)}
+                  >
+                    {teams.map((team) => (
+                      <option key={team.id} value={team.id}>
+                        {team.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <div className="world-cycle">
+                  <button
+                    data-nav
+                    aria-label={"Previous " + label.toLowerCase()}
+                    onClick={() => {
+                      const i = teams.findIndex((t) => t.id === id);
+                      if (teams.length)
+                        setter(teams[(i - 1 + teams.length) % teams.length].id);
+                    }}
+                  >
+                    ←
+                  </button>
+                  <button
+                    data-nav
+                    aria-label={"Next " + label.toLowerCase()}
+                    onClick={() => {
+                      const i = teams.findIndex((t) => t.id === id);
+                      if (teams.length)
+                        setter(teams[(i + 1) % teams.length].id);
+                    }}
+                  >
+                    →
+                  </button>
+                </div>
+                <div className="world-club-identity">
+                  {teams.find((t) => t.id === id)?.crest && (
+                    <img
+                      src={teams.find((t) => t.id === id).crest}
+                      alt=""
+                      referrerPolicy="no-referrer"
+                      onError={(e) => (e.currentTarget.style.display = "none")}
+                    />
+                  )}
+                  <strong>{teams.find((t) => t.id === id)?.name}</strong>
+                </div>
+                {roster && (
+                  <>
+                    <p>
+                      {roster.season} · {roster.players.length} sourced players
+                    </p>
+                    <div className="world-roster">
+                      {roster.players.map((p: any) => (
+                        <div key={p.id}>
+                          <b>{p.number ?? "—"}</b>
+                          <span>
+                            {p.name}
+                            <small>{p.nationality}</small>
+                          </span>
+                          <i>{p.position || "Position not supplied"}</i>
+                        </div>
+                      ))}
+                    </div>
+                  </>
+                )}
+              </article>
+            ))}
+          </div>
+          <div className="world-launch">
+            <label>
+              Match formation
+              <select
+                aria-label="Match formation"
+                value={formation}
+                onChange={(e) => setFormation(e.target.value)}
+              >
+                <option>4-3-3</option>
+                <option>4-4-2</option>
+                <option>3-5-2</option>
+              </select>
+            </label>
+            <button
+              data-nav
+              className="primary"
+              disabled={!!busy || !homeRoster || !awayRoster || home === away}
+              onClick={start}
+            >
+              Play selected real teams ↗
+            </button>
+          </div>
+          <p className="muted">
+            The starting XI is a game selection from the retrieved squad, not an
+            official match-day lineup. Player ratings are not invented. Current
+            rendering uses development geometry; photorealistic likenesses and
+            official kit textures require model assets.
+          </p>
+        </>
+      )}
+      {tab === "scores" && (
+        <div className="world-fixtures">
+          {!busy && !fixtures.length && (
+            <p>
+              No published matches were returned for this competition’s current
+              scoreboard window.
+            </p>
+          )}
+          {fixtures.map((f) => (
+            <article key={f.id}>
+              <time>{new Date(f.date).toLocaleString()}</time>
+              <strong>{f.name}</strong>
+              <span>
+                {f.teams.map((t: any) => t.name + " " + t.score).join(" — ")}
+              </span>
+              <small>
+                {f.status} {f.clock}
+              </small>
+            </article>
+          ))}
+        </div>
+      )}
+      <p className="muted">
+        Coverage is the data provider’s actual response. Missing competitions or
+        squads are reported, never filled with generic clubs or fabricated
+        player assignments.
+      </p>
+    </section>
+  );
+}

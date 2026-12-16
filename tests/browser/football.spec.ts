@@ -1,4 +1,10 @@
+import {
+  installFootballFixture,
+  realSelection,
+  launchSelectedTeams,
+} from "./real-data-fixture";
 import { test, expect } from "@playwright/test";
+test.beforeEach(async ({ page }) => installFootballFixture(page));
 async function snapshot(page: any) {
   return page.evaluate(() => (window as any).adigunMatch.snapshot());
 }
@@ -69,6 +75,7 @@ test("touch controls move actual player and release a charged shot", async ({
     baseURL: process.env.TEST_BASE_URL || "http://127.0.0.1:3000",
   });
   const page = await context.newPage();
+  await installFootballFixture(page);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   try {
@@ -123,7 +130,9 @@ test("native search, four-language preferences and profile entry work", async ({
     })
     .toBe(22);
   await page.getByLabel("Pause match").click();
-  await page.getByLabel("Player search", { exact: true }).fill("Tayo");
+  await page
+    .getByLabel("Player search", { exact: true })
+    .fill(realSelection.home.lineup[1].name);
   await expect(page.locator("#search-results button")).toHaveCount(1);
   await page.locator("#search-results button").click();
   expect((await snapshot(page)).controlled).toBe(1);
@@ -148,8 +157,9 @@ test("native match preferences survive return to the already mounted console", a
   page,
 }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Enter your console" }).click();
+  await page.getByRole("button", { name: "Open Studio ↗" }).click();
   await page.getByRole("button", { name: "Kick off", exact: false }).click();
+  await launchSelectedTeams(page);
   const match = page.frameLocator(".match-frame");
   await match.getByLabel("Pause match").click();
   await match.getByLabel("Language", { exact: true }).selectOption("yo");

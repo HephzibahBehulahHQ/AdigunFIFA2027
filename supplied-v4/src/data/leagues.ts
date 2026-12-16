@@ -1,0 +1,170 @@
+import { Competition } from "../football/types";
+import { CLUBS } from "./clubs";
+import { NATIONS } from "./nations";
+
+export const COMPETITIONS: Competition[] = [
+  {
+    id: "worldcup",
+    name: "FIFA World Cup 2026",
+    type: "worldcup",
+    region: "International",
+    teamIds: Object.keys(NATIONS),
+    logo: "🌍",
+  },
+  {
+    id: "ucl",
+    name: "UEFA Champions League",
+    type: "cup",
+    region: "Europe",
+    teamIds: [
+      "real",
+      "barcelona",
+      "atletico",
+      "mancity",
+      "arsenal",
+      "liverpool",
+      "bayern",
+      "dortmund",
+      "leverkusen",
+      "psg",
+      "inter",
+      "milan",
+    ],
+    logo: "🏆",
+  },
+  {
+    id: "premier",
+    name: "Premier League",
+    type: "league",
+    region: "England",
+    teamIds: [
+      "arsenal",
+      "mancity",
+      "liverpool",
+      "chelsea",
+      "manutd",
+      "tottenham",
+      "newcastle",
+      "astonvilla",
+      "brighton",
+      "westham",
+      "everton",
+    ],
+    logo: "🦁",
+  },
+  {
+    id: "laliga",
+    name: "LaLiga",
+    type: "league",
+    region: "Spain",
+    teamIds: [
+      "real",
+      "barcelona",
+      "atletico",
+      "sevilla",
+      "realbetis",
+      "valencia",
+      "girona",
+      "athletic",
+      "realsociedad",
+    ],
+    logo: "🇪🇸",
+  },
+  {
+    id: "bundesliga",
+    name: "Bundesliga",
+    type: "league",
+    region: "Germany",
+    teamIds: [
+      "bayern",
+      "dortmund",
+      "leverkusen",
+      "leipzig",
+      "stuttgart",
+      "frankfurt",
+      "wolfsburg",
+      "freiburg",
+    ],
+    logo: "🇩🇪",
+  },
+  {
+    id: "seriea",
+    name: "Serie A",
+    type: "league",
+    region: "Italy",
+    teamIds: [
+      "inter",
+      "milan",
+      "juventus",
+      "napoli",
+      "roma",
+      "atalanta",
+      "lazio",
+      "fiorentina",
+    ],
+    logo: "🇮🇹",
+  },
+  {
+    id: "ligue1",
+    name: "Ligue 1",
+    type: "league",
+    region: "France",
+    teamIds: [
+      "psg",
+      "marseille",
+      "monaco",
+      "lyon",
+      "lille",
+      "nice",
+      "rennes",
+      "lens",
+    ],
+    logo: "🇫🇷",
+  },
+  {
+    id: "npfl",
+    name: "Nigeria Premier Football League",
+    type: "league",
+    region: "Nigeria",
+    teamIds: [
+      "enyimba",
+      "kano",
+      "rangers",
+      "rivers",
+      "plateau",
+      "shooting",
+      "remo",
+      "kwara",
+      "sunshinestars",
+      "abia",
+    ],
+    logo: "🇳🇬",
+  },
+  {
+    id: "fedcup",
+    name: "Federation Cup",
+    type: "cup",
+    region: "Nigeria",
+    teamIds: [
+      "enyimba",
+      "kano",
+      "rangers",
+      "rivers",
+      "plateau",
+      "shooting",
+      "remo",
+      "kwara",
+    ],
+    logo: "🏅",
+  },
+];
+
+export function teamFor(id: string) {
+  return CLUBS[id] || NATIONS[id];
+}
+
+export function teamsForCompetition(compId: string) {
+  const comp = COMPETITIONS.find((c) => c.id === compId);
+  if (!comp) return [];
+  return comp.teamIds.map((id) => teamFor(id)).filter(Boolean);
+}

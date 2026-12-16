@@ -6,10 +6,18 @@ An original **Hephzibah Behulah browser console** with a full-viewport landing, 
 
 [Actual landing](docs/previews/landing.png) · [Console](docs/previews/console.png) · [3D match](docs/previews/match.png) · [Mobile match](docs/previews/mobile-match.png)
 
+## Active owner goal
+
+The final target is the real-world football console in [docs/GOALS.md](docs/GOALS.md), including the newly supplied full UEFA module, realistic humans/official kit assets, worldwide clubs/countries/squads and actual replay/VR. The earlier fictional-team/stylized preview is **not the accepted final product**. All additions remain tracked and the existing PR is draft while this revision is built.
+
+[Current opening](docs/previews/opening/desktop.png) · [Phone](docs/previews/opening/phone.png) · [Real squad selection](docs/previews/opening/real-squads.png)
+
 ## Run
 
 ```sh
 npm ci
+npm run server # API + built runtime on port 3002
+# In another terminal for hot reload:
 npm run dev
 npm test
 npm run build
@@ -17,7 +25,7 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-The development server uses port 3000 for browser tests. `CHROMIUM_PATH` optionally selects an existing browser. `TEST_BASE_URL` points the same browser suite at a built or live deployment. No credentials or external account backend are needed for local play.
+The development server uses port 3000 for browser tests. `CHROMIUM_PATH` optionally selects an existing browser. `TEST_BASE_URL` points the same browser suite at a built or live deployment. The real-world data service requires Node 24 and public football-provider access. Vite proxies /api/football to the local service. No account credentials are needed for the read-only public data calls. Production needs the actual server/routing; static Pages does not run Node.
 
 ## Actual game
 

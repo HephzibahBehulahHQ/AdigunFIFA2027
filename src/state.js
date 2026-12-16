@@ -56,7 +56,12 @@ export function validateSave(value) {
         m.away < 0 ||
         m.home > 200 ||
         m.away > 200 ||
-        typeof m.date !== "string",
+        typeof m.date !== "string" ||
+        ["homeName", "awayName", "competition"].some(
+          (k) =>
+            m[k] !== undefined &&
+            (typeof m[k] !== "string" || m[k].length > 120),
+        ),
     )
   )
     throw Error("Invalid match record");

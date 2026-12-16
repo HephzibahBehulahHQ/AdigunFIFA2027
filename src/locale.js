@@ -161,6 +161,52 @@ const words = {
       "Àlàyé pàtó nípa eré àti ìwé ìlànà àkọ́kọ́ ṣì wà ní Gẹ̀ẹ́sì.",
       "Detailed game descriptions and original documents still dey English.",
     ],
+  "Continue match": ["Spiel fortsetzen", "Tẹ̀síwájú ìdíje", "Continue match"],
+  "No unfinished match saved": [
+    "Kein laufendes Spiel gespeichert",
+    "Kò sí ìdíje tí kò tíì parí tí a fi pamọ́",
+    "No unfinished match save yet",
+  ],
+  "Return to your unfinished match": [
+    "Zum laufenden Spiel zurück",
+    "Padà sí ìdíje tí o kò tíì parí",
+    "Return to your unfinished match",
+  ],
+  "Play / select club or country": [
+    "Spielen / Verein oder Land wählen",
+    "Ṣeré / yan ẹgbẹ́ tàbí orílẹ̀-èdè",
+    "Play / choose club or country",
+  ],
+  "Real leagues, clubs and national squads": [
+    "Echte Ligen, Vereine und Nationalteams",
+    "Àwọn líìgì, ẹgbẹ́ àti ẹgbẹ́ orílẹ̀-èdè gidi",
+    "Real leagues, clubs and national teams",
+  ],
+  "Match library": ["Spielbibliothek", "Àkójọpọ̀ ìdíje", "Match library"],
+  "Club football, international play and training": [
+    "Vereine, Länderspiele und Training",
+    "Bọ́ọ̀lù ẹgbẹ́, ìdíje àgbáyé àti ìdánilẹ́kọ̀ọ́",
+    "Club football, international match and training",
+  ],
+  Training: ["Training", "Ìdánilẹ́kọ̀ọ́", "Training"],
+  "Untimed practice with your selected real squads": [
+    "Zeitfreies Training mit gewählten Teams",
+    "Ìdánilẹ́kọ̀ọ́ láìsí àkókò pẹ̀lú ẹgbẹ́ tí o yàn",
+    "Practise with your teams, no time limit",
+  ],
+  "Game saves": ["Spielstände", "Àwọn eré tí a fi pamọ́", "Game saves"],
+  "Your local progress, export and restore": [
+    "Lokaler Fortschritt, Export und Import",
+    "Ìlọsíwájú rẹ, gbé jáde àti mú padà",
+    "Your local progress, export and restore",
+  ],
+  "Language, sound and controller preferences": [
+    "Sprache, Klang und Controller",
+    "Ètò èdè, ohùn àti kọntrólà",
+    "Language, sound and controller settings",
+  ],
+  Back: ["Zurück", "Padà", "Go back"],
+  "Open Studio ↗": ["Studio öffnen ↗", "Ṣí Studio ↗", "Open Studio ↗"],
 };
 export function translate(text, lang = "en") {
   return lang === "en"

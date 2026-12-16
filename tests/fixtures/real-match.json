@@ -1,0 +1,232 @@
+{
+  "version": 1,
+  "competition": {
+    "id": "eng.1",
+    "name": "English Premier League"
+  },
+  "home": {
+    "id": "359",
+    "league": "eng.1",
+    "name": "Arsenal",
+    "short": "ARS",
+    "color": "#e20520",
+    "alternateColor": "#003399",
+    "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
+    "sourceUrl": "https://www.espn.com/soccer/club/_/id/359/arsenal",
+    "lineup": [
+      {
+        "id": "196176",
+        "name": "David Raya",
+        "number": 1,
+        "role": "GK",
+        "nationality": "Spain",
+        "position": "Goalkeeper",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/196176/david-raya"
+      },
+      {
+        "id": "231859",
+        "name": "Ezri Konsa",
+        "number": 15,
+        "role": "DEF",
+        "nationality": "England",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/231859/ezri-konsa"
+      },
+      {
+        "id": "236322",
+        "name": "Gabriel Magalhães",
+        "number": 6,
+        "role": "DEF",
+        "nationality": "Brazil",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/236322/gabriel-magalhaes"
+      },
+      {
+        "id": "241077",
+        "name": "Ben White",
+        "number": 4,
+        "role": "DEF",
+        "nationality": "England",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/241077/ben-white"
+      },
+      {
+        "id": "277385",
+        "name": "William Saliba",
+        "number": 2,
+        "role": "DEF",
+        "nationality": "France",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/277385/william-saliba"
+      },
+      {
+        "id": "203669",
+        "name": "Martin Ødegaard",
+        "number": 8,
+        "role": "MID",
+        "nationality": "Norway",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/203669/martin-%C3%B8degaard"
+      },
+      {
+        "id": "209581",
+        "name": "Mikel Merino",
+        "number": 23,
+        "role": "MID",
+        "nationality": "Spain",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/209581/mikel-merino"
+      },
+      {
+        "id": "218522",
+        "name": "Bruno Guimarães",
+        "number": 39,
+        "role": "MID",
+        "nationality": "Brazil",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/218522/bruno-guimaraes"
+      },
+      {
+        "id": "231182",
+        "name": "Kai Havertz",
+        "number": 29,
+        "role": "FWD",
+        "nationality": "Germany",
+        "position": "Forward",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/231182/kai-havertz"
+      },
+      {
+        "id": "258906",
+        "name": "Viktor Gyökeres",
+        "number": 14,
+        "role": "FWD",
+        "nationality": "Sweden",
+        "position": "Forward",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/258906/viktor-gyokeres"
+      },
+      {
+        "id": "280555",
+        "name": "Bukayo Saka",
+        "number": 7,
+        "role": "FWD",
+        "nationality": "England",
+        "position": "Forward",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/280555/bukayo-saka"
+      }
+    ]
+  },
+  "away": {
+    "id": "363",
+    "league": "eng.1",
+    "name": "Chelsea",
+    "short": "CHE",
+    "color": "#144992",
+    "alternateColor": "#FFFFFF",
+    "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
+    "sourceUrl": "https://www.espn.com/soccer/club/_/id/363/chelsea",
+    "lineup": [
+      {
+        "id": "158626",
+        "name": "Emiliano Martínez",
+        "number": 1,
+        "role": "GK",
+        "nationality": "Argentina",
+        "position": "Goalkeeper",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/158626/emiliano-martinez"
+      },
+      {
+        "id": "189007",
+        "name": "Reece James",
+        "number": 24,
+        "role": "DEF",
+        "nationality": "England",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/189007/reece-james"
+      },
+      {
+        "id": "265918",
+        "name": "Maxence Lacroix",
+        "number": 5,
+        "role": "DEF",
+        "nationality": "France",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/265918/maxence-lacroix"
+      },
+      {
+        "id": "270190",
+        "name": "Wesley Fofana",
+        "number": 3,
+        "role": "DEF",
+        "nationality": "France",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/270190/wesley-fofana"
+      },
+      {
+        "id": "296410",
+        "name": "Levi Colwill",
+        "number": 6,
+        "role": "DEF",
+        "nationality": "England",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/296410/levi-colwill"
+      },
+      {
+        "id": "127262",
+        "name": "Jordan Henderson",
+        "number": 14,
+        "role": "MID",
+        "nationality": "England",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/127262/jordan-henderson"
+      },
+      {
+        "id": "265653",
+        "name": "Morgan Rogers",
+        "number": 17,
+        "role": "MID",
+        "nationality": "England",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/265653/morgan-rogers"
+      },
+      {
+        "id": "289877",
+        "name": "Moisés Caicedo",
+        "number": 25,
+        "role": "MID",
+        "nationality": "Ecuador",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/289877/moises-caicedo"
+      },
+      {
+        "id": "115271",
+        "name": "Danny Welbeck",
+        "number": 18,
+        "role": "FWD",
+        "nationality": "England",
+        "position": "Forward",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/115271/danny-welbeck"
+      },
+      {
+        "id": "256115",
+        "name": "Pedro Neto",
+        "number": 7,
+        "role": "FWD",
+        "nationality": "Portugal",
+        "position": "Forward",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/256115/pedro-neto"
+      },
+      {
+        "id": "284960",
+        "name": "João Pedro",
+        "number": 9,
+        "role": "FWD",
+        "nationality": "Brazil",
+        "position": "Forward",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/284960/joao-pedro"
+      }
+    ]
+  },
+  "retrievedAt": "2026-12-16T22:39:26.699Z",
+  "source": "ESPN public football data",
+  "formation": "4-3-3"
+}

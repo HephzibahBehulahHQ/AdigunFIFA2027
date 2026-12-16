@@ -1,3 +1,12 @@
+import OpeningMenu from "./real-world/OpeningMenu";
+import { useMenuAudio } from "./real-world/useMenuAudio";
+import {
+  ACTIVE_MATCH_KEY,
+  readActiveMatch,
+  validateMatchSave,
+} from "../football/src/saves.js";
+import WorldFootball from "./real-world/WorldFootball";
+import { validateSelection } from "../server/football-provider.mjs";
 import {
   languages,
   translate,
@@ -147,7 +156,11 @@ export default function App() {
     [notice, setNotice] = useState(initial.error || ""),
     [screen, setScreen] = useState(location.hash ? "console" : "landing"),
     [page, setPage] = useState(
-      location.hash === "#profile" ? "profile" : "home",
+      location.hash === "#profile"
+        ? "profile"
+        : location.hash === "#competitions"
+          ? "competitions"
+          : "home",
     ),
     [selected, setSelected] = useState("football"),
     [playing, setPlaying] = useState<string | null>(null),
@@ -160,6 +173,20 @@ export default function App() {
     [training, setTraining] = useState(false),
     [launchToken, setLaunchToken] = useState(0);
   const [prefs, setPrefs] = useState(getPreferences);
+  const [activeMatch, setActiveMatch] = useState(() =>
+    readActiveMatch(localStorage),
+  );
+  const [resumeMatch, setResumeMatch] = useState(false);
+  const pendingExit = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const menuSound = useMenuAudio(save.volume);
+  useEffect(() => {
+    const update = (e: StorageEvent) => {
+      if (e.key === ACTIVE_MATCH_KEY)
+        setActiveMatch(readActiveMatch(localStorage));
+    };
+    window.addEventListener("storage", update);
+    return () => window.removeEventListener("storage", update);
+  }, []);
   const t = (text: string) => translate(text, prefs.language);
   useEffect(() => setPreferences(prefs), [prefs]);
   useEffect(() => {
@@ -227,11 +254,24 @@ export default function App() {
       minutes: { ...s.minutes, [id]: (s.minutes[id] || 0) + seconds / 60 },
     }));
   }, []);
-  const exit = useCallback(() => {
+  const finishExit = useCallback(() => {
+    if (pendingExit.current) clearTimeout(pendingExit.current);
+    pendingExit.current = null;
     finishTime();
     setPlaying(null);
     started.current = 0;
+    setActiveMatch(readActiveMatch(localStorage));
   }, [finishTime]);
+  const exit = useCallback(() => {
+    const frame = document.querySelector<HTMLIFrameElement>(".match-frame");
+    if (activeRef.current === "football" && frame?.contentWindow) {
+      frame.contentWindow.postMessage(
+        { type: "adigun-save-before-exit" },
+        location.origin,
+      );
+      pendingExit.current = setTimeout(finishExit, 700);
+    } else finishExit();
+  }, [finishExit]);
   const award = useCallback(
     (id: string) => {
       setSave((s: any) =>
@@ -242,10 +282,34 @@ export default function App() {
     [notify],
   );
   const launch = useCallback((id: string) => {
+    if (id === "football") {
+      setScreen("console");
+      setPage("competitions");
+      return;
+    }
     started.current = Date.now();
     setPlaying(id);
     setLaunchToken((n) => n + 1);
   }, []);
+  const launchRealMatch = useCallback(
+    (selection: any) => {
+      try {
+        validateSelection(selection);
+        sessionStorage.setItem(
+          "adigunfifa2027:real-match",
+          JSON.stringify(selection),
+        );
+        setResumeMatch(false);
+        setTraining(!!selection.training);
+        started.current = Date.now();
+        setPlaying("football");
+        setLaunchToken((n) => n + 1);
+      } catch (e: any) {
+        notify(e.message);
+      }
+    },
+    [notify],
+  );
   useEffect(() => {
     const on = () => setOnline(navigator.onLine);
     addEventListener("online", on);
@@ -266,7 +330,11 @@ export default function App() {
       setPad(p ? "Controller connected" : "");
       if (!p || playing) return;
       const links = Array.from(
-        document.querySelectorAll<HTMLButtonElement>("button[data-nav]"),
+        document.querySelectorAll<HTMLButtonElement>(
+          screen === "landing"
+            ? ".opening-menu button[data-nav]:not(:disabled), .opening-submenu button[data-nav]:not(:disabled)"
+            : "button[data-nav]:not(:disabled)",
+        ),
       );
       let idx = links.indexOf(document.activeElement as HTMLButtonElement);
       for (const n of [12, 13, 14, 15, 0, 1, 9]) {
@@ -280,12 +348,28 @@ export default function App() {
             idx = (idx + 1) % links.length;
             links[idx]?.focus();
           }
-          if (n === 0) (document.activeElement as HTMLElement)?.click();
+          if (n === 0) {
+            const active = document.activeElement as HTMLElement;
+            if (screen === "landing" && active === document.body)
+              document
+                .querySelector<HTMLButtonElement>(
+                  ".opening-option.selected:not(:disabled)",
+                )
+                ?.click();
+            else active?.click();
+          }
           if (n === 1) {
-            if (screen === "landing") return;
+            if (screen === "landing") {
+              window.dispatchEvent(new Event("adigun-menu-back"));
+              return;
+            }
             setPage("home");
           }
-          if (n === 9) setPage("settings");
+          if (n === 9) {
+            if (screen === "landing")
+              window.dispatchEvent(new Event("adigun-menu-settings"));
+            else setPage("settings");
+          }
         }
         lastPad.current[n] = !!pressed;
       }
@@ -299,6 +383,20 @@ export default function App() {
         else if (page !== "home") setPage("home");
       }
       if (
+        screen === "landing" &&
+        !playing &&
+        ev.key === "Enter" &&
+        (document.activeElement === document.body ||
+          document.activeElement === document.documentElement)
+      ) {
+        document
+          .querySelector<HTMLButtonElement>(
+            ".opening-option.selected:not(:disabled)",
+          )
+          ?.click();
+        return;
+      }
+      if (
         playing ||
         ["INPUT", "SELECT"].includes((ev.target as HTMLElement)?.tagName)
       )
@@ -307,7 +405,11 @@ export default function App() {
         ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(ev.key)
       ) {
         const els = [
-          ...document.querySelectorAll<HTMLButtonElement>("button[data-nav]"),
+          ...document.querySelectorAll<HTMLButtonElement>(
+            screen === "landing"
+              ? ".opening-menu button[data-nav]:not(:disabled), .opening-submenu button[data-nav]:not(:disabled)"
+              : "button[data-nav]:not(:disabled)",
+          ),
         ];
         const index = els.indexOf(document.activeElement as HTMLButtonElement);
         const next =
@@ -321,7 +423,7 @@ export default function App() {
     };
     addEventListener("keydown", e);
     return () => removeEventListener("keydown", e);
-  }, [playing, page, exit]);
+  }, [playing, page, exit, screen]);
   useEffect(() => {
     const handle = (e: MessageEvent) => {
       if (
@@ -331,6 +433,10 @@ export default function App() {
             ?.contentWindow
       )
         return;
+      if (e.data?.type === "adigun-exit-ready") {
+        if (pendingExit.current) finishExit();
+        return;
+      }
       if (e.data?.type === "adigun-open-profile") {
         exit();
         setScreen("console");
@@ -357,12 +463,21 @@ export default function App() {
       removeEventListener("pagehide", flush);
       clearInterval(t);
     };
-  }, [award, finishTime, notify, exit]);
+  }, [award, finishTime, notify, exit, finishExit]);
   function exportSave() {
     finishTime();
-    const blob = new Blob([JSON.stringify(saveRef.current, null, 2)], {
-        type: "application/json",
-      }),
+    const blob = new Blob(
+        [
+          JSON.stringify(
+            { ...saveRef.current, activeMatch: readActiveMatch(localStorage) },
+            null,
+            2,
+          ),
+        ],
+        {
+          type: "application/json",
+        },
+      ),
       url = URL.createObjectURL(blob),
       a = document.createElement("a");
     a.href = url;
@@ -375,7 +490,15 @@ export default function App() {
     if (!f) return;
     try {
       if (f.size > 1000000) throw Error();
-      const valid = validateSave(JSON.parse(await f.text()));
+      const parsed = JSON.parse(await f.text());
+      const valid = validateSave(parsed);
+      if (parsed.activeMatch) validateMatchSave(parsed.activeMatch);
+      if (parsed.activeMatch)
+        localStorage.setItem(
+          ACTIVE_MATCH_KEY,
+          JSON.stringify(parsed.activeMatch),
+        );
+      setActiveMatch(readActiveMatch(localStorage));
       setSave(valid);
       notify("Save restored successfully.");
     } catch {
@@ -383,6 +506,23 @@ export default function App() {
     }
     if (file.current) file.current.value = "";
   }
+  const continueMatch = () => {
+    const saved = readActiveMatch(localStorage);
+    if (!saved) {
+      notify("No valid unfinished match is available.");
+      return;
+    }
+    sessionStorage.setItem(
+      "adigunfifa2027:real-match",
+      JSON.stringify(saved.selection),
+    );
+    setTraining(saved.training);
+    setDifficulty(saved.difficulty);
+    setResumeMatch(true);
+    started.current = Date.now();
+    setPlaying("football");
+    setLaunchToken((n) => n + 1);
+  };
   const arcadeAward = useCallback(() => {
     if (activeRef.current) award(activeRef.current);
   }, [award]);
@@ -411,21 +551,7 @@ export default function App() {
         <section className="landing" aria-label="Welcome to ADIGUNFIFA2027">
           <header>
             <Brand />
-            <CompanyLinks />
             {preferences}
-            <span className="edition">
-              <i /> ADIGUN GAMES / VOL. 01
-            </span>
-            <button
-              data-nav
-              className="subtle"
-              onClick={() => {
-                setScreen("console");
-                setPage("settings");
-              }}
-            >
-              <Settings size={16} /> {t("Settings")}
-            </button>
           </header>
           <div className="hero">
             <div className="eyebrow">
@@ -444,28 +570,12 @@ export default function App() {
               <br />
               {t("Step into your own world of play.")}
             </p>
-            <div className="hero-actions">
-              <button
-                data-nav
-                className="primary"
-                onClick={() => setScreen("console")}
-              >
-                {t("Enter your console")} <ArrowUpRight size={20} />
-              </button>
-              <button
-                data-nav
-                className="outline"
-                onClick={() => launch("football")}
-              >
-                <Play size={16} /> {t("Quick kick-off")}
-              </button>
-            </div>
             <div className="hero-meta">
               <span>
                 <b>11v11</b> ORIGINAL FOOTBALL
               </span>
               <span>
-                <b>05</b> PLAYABLE GAMES
+                <b>CLUB / COUNTRY</b> YOUR CHOICE
               </span>
               <span>
                 <Gamepad2 size={21} />
@@ -477,18 +587,128 @@ export default function App() {
               </span>
             </div>
           </div>
-          <div className="pitch-label">
-            <span className="crosshair">+</span>
-            <small>
-              ADIGUN ARENA
-              <br />
-              <b>MATCHDAY / UNDER THE LIGHTS</b>
-            </small>
-            <div className="live-dot">
-              <i /> LIVE 3D
-            </div>
-          </div>
+          <OpeningMenu
+            language={prefs.language}
+            volume={save.volume}
+            setVolume={(volume) =>
+              setSave((state: any) => ({ ...state, volume }))
+            }
+            sound={menuSound}
+            onLaunch={launchRealMatch}
+            canContinue={!!activeMatch}
+            onContinue={continueMatch}
+            settingsContent={
+              <section className="opening-settings">
+                <p className="eyebrow">YOUR CONSOLE. YOUR PREFERENCES.</p>
+                <h2>{t("Console settings.")}</h2>
+                <label>
+                  {t("Player name")}
+                  <input
+                    aria-label="Player name"
+                    value={save.name}
+                    maxLength={28}
+                    onChange={(e) =>
+                      setSave((state: any) => ({
+                        ...state,
+                        name: e.target.value,
+                      }))
+                    }
+                  />
+                </label>
+                <label>
+                  {t("Audio volume")} · {Math.round(save.volume * 100)}%
+                  <input
+                    aria-label="Audio volume"
+                    type="range"
+                    min="0"
+                    max="1"
+                    step="0.05"
+                    value={save.volume}
+                    onChange={(e) =>
+                      setSave((state: any) => ({
+                        ...state,
+                        volume: Number(e.target.value),
+                      }))
+                    }
+                  />
+                </label>
+                <label>
+                  {t("Graphics")}
+                  <select
+                    aria-label="Graphics"
+                    value={save.quality}
+                    onChange={(e) =>
+                      setSave((state: any) => ({
+                        ...state,
+                        quality: e.target.value,
+                      }))
+                    }
+                  >
+                    <option value="balanced">Balanced</option>
+                    <option value="high">High</option>
+                  </select>
+                </label>
+                <label>
+                  {t("Controller vibration")}
+                  <input
+                    aria-label="Controller vibration"
+                    type="checkbox"
+                    checked={save.vibration}
+                    onChange={(e) =>
+                      setSave((state: any) => ({
+                        ...state,
+                        vibration: e.target.checked,
+                      }))
+                    }
+                  />
+                </label>
+                <p>
+                  Language and appearance stay available in the opening header.
+                  Sound begins after your first click, touch or keypress.
+                </p>
+              </section>
+            }
+            savesContent={
+              <section className="opening-settings">
+                <p className="eyebrow">YOUR MATCHDAYS, KEPT WITH YOU.</p>
+                <h2>{t("Your save data")}</h2>
+                <p>
+                  {activeMatch
+                    ? `${activeMatch.selection.home.name} vs ${activeMatch.selection.away.name} · unfinished match saved`
+                    : "No unfinished match is saved yet."}
+                </p>
+                <p>
+                  {save.career.length} completed matches ·{" "}
+                  {save.trophies.length} earned achievements
+                </p>
+                <div className="hero-actions">
+                  <button data-nav className="primary" onClick={exportSave}>
+                    {t("Export save")}
+                  </button>
+                  <button
+                    data-nav
+                    className="outline"
+                    onClick={() => file.current?.click()}
+                  >
+                    {t("Import save")}
+                  </button>
+                </div>
+                <input
+                  hidden
+                  ref={file}
+                  type="file"
+                  accept=".json,application/json"
+                  onChange={(e) => importSave(e.target.files?.[0])}
+                />
+                <p>
+                  Actual local saves only. No account or cloud sync is
+                  connected.
+                </p>
+              </section>
+            }
+          />
           <footer>
+            <CompanyLinks />
             <span>
               HEPHZIBAH BEHULAH <b>/</b> ADIGUN GAMES
             </span>
@@ -497,10 +717,10 @@ export default function App() {
               data-nav
               onClick={() => {
                 setScreen("console");
-                setPage("guide");
+                setPage("home");
               }}
             >
-              {t("Controls & game guide ↗")}
+              {t("Open Studio ↗")}
             </button>
           </footer>
         </section>
@@ -538,6 +758,7 @@ export default function App() {
             {[
               ["home", Play, "Play"],
               ["library", Grid2X2, "Game library"],
+              ["competitions", Flag, "Competitions"],
               ["trophies", Trophy, "Achievements"],
               ["settings", Settings, "Settings"],
             ].map(([id, Icon, label]) => {
@@ -563,6 +784,9 @@ export default function App() {
             </button>
           </nav>
           <main>
+            {page === "competitions" && (
+              <WorldFootball onLaunch={launchRealMatch} />
+            )}
             {page === "home" && (
               <>
                 <div className="section-heading">
@@ -850,7 +1074,8 @@ export default function App() {
                         <div key={i}>
                           <span>{new Date(r.date).toLocaleDateString()}</span>
                           <strong>
-                            ADG {r.home} — {r.away} CYB
+                            {r.homeName || "ADG"} {r.home} — {r.away}{" "}
+                            {r.awayName || "CYB"}
                           </strong>
                           <span>
                             {r.home > r.away
@@ -1094,7 +1319,7 @@ export default function App() {
               <iframe
                 key={launchToken}
                 className="match-frame"
-                src={`/football/?difficulty=${difficulty}${training ? "&training=1" : ""}`}
+                src={`/football/?selection=real&difficulty=${difficulty}${training ? "&training=1" : ""}${resumeMatch ? "&resume=1" : ""}`}
                 title="ADIGUNFIFA2027 match"
                 allow="gamepad; fullscreen; autoplay"
               />
