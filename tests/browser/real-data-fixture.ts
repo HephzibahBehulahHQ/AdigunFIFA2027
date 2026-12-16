@@ -7,14 +7,13 @@ const envelope = (name: string) =>
     readFileSync(new URL("../fixtures/" + name, import.meta.url), "utf8"),
   );
 export async function installFootballFixture(page: any) {
-  await page.addInitScript(
-    (selection) =>
-      sessionStorage.setItem(
-        "adigunfifa2027:real-match",
-        JSON.stringify(selection),
-      ),
-    realSelection,
-  );
+  await page.addInitScript((selection) => {
+    if (window !== window.top) return;
+    sessionStorage.setItem(
+      "adigunfifa2027:real-match",
+      JSON.stringify(selection),
+    );
+  }, realSelection);
   await page.route("**/api/football?**", async (route: any) => {
     const u = new URL(route.request().url()),
       action = u.searchParams.get("action");

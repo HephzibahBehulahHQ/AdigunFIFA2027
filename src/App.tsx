@@ -1,3 +1,5 @@
+import { loadSeason, saveSeason } from "./ucl/store.js";
+import { applySeasonMatch } from "./ucl/match-bridge.js";
 import OpeningMenu from "./real-world/OpeningMenu";
 import { useMenuAudio } from "./real-world/useMenuAudio";
 import {
@@ -449,6 +451,19 @@ export default function App() {
         validateSave({ ...saveRef.current, career: [r] });
       } catch {
         return;
+      }
+      if (r.ucl) {
+        void (async () => {
+          try {
+            const current = await loadSeason(r.ucl.seasonId);
+            if (!current) throw Error("The UEFA season save is missing.");
+            const next = applySeasonMatch(current, r.ucl, r);
+            await saveSeason(next, { expectedRevision: current.revision });
+            notify("UEFA league result saved to your season.");
+          } catch (error: any) {
+            notify(error.message);
+          }
+        })();
       }
       setSave((s: any) => ({ ...s, career: [...s.career.slice(-199), r] }));
       if (r.home > r.away) award("football");

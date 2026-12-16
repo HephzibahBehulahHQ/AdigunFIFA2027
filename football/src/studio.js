@@ -104,6 +104,7 @@ if (params.has("resume")) {
       training: saved.training,
     });
     restoreMatch(match, saved);
+    selection = saved.selection;
   }
 }
 function persistMatch() {
@@ -617,6 +618,7 @@ function recordResult() {
     homeName: selection?.home.name,
     awayName: selection?.away.name,
     competition: selection?.competition.name,
+    ucl: selection?.ucl,
   };
   parent.postMessage({ type: "adigun-match-result", record }, location.origin);
   if (parent === window) {

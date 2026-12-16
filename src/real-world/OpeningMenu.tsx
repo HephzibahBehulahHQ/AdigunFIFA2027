@@ -233,7 +233,7 @@ export default function OpeningMenu({
             ) : view === "saves" ? (
               savesContent
             ) : view === "ucl" ? (
-              <SeasonHub />
+              <SeasonHub onLaunch={onLaunch} />
             ) : view === "scenarios" ? (
               <>
                 <p className="eyebrow">CHOOSE HOW YOU PLAY</p>

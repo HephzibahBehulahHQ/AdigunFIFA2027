@@ -8,7 +8,13 @@ import {
   importSeason,
 } from "./store.js";
 import { simulateMatchday } from "./core.js";
-export default function SeasonHub() {
+import { pendingPlayerFixture, prepareSeasonMatch } from "./match-bridge.js";
+import { footballData } from "../real-world/WorldFootball";
+export default function SeasonHub({
+  onLaunch,
+}: {
+  onLaunch: (selection: any) => void;
+}) {
   const [seasons, setSeasons] = useState<any[]>([]),
     [active, setActive] = useState<any>(null),
     [error, setError] = useState(""),
@@ -137,6 +143,26 @@ export default function SeasonHub() {
               Delete this season
             </button>
           </div>
+          {pendingPlayerFixture(active) && (
+            <button
+              data-nav
+              disabled={busy}
+              onClick={() =>
+                void run(async () => {
+                  const current = await loadSeason(active.id);
+                  if (!current)
+                    throw Error("Season was deleted in another tab.");
+                  const selection = await prepareSeasonMatch(
+                    current,
+                    footballData,
+                  );
+                  onLaunch(selection);
+                })
+              }
+            >
+              Play your next league fixture
+            </button>
+          )}
           <div role="tablist" aria-label="Season views">
             {["table", "fixtures", "bracket"].map((v) => (
               <button
