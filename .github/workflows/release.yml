@@ -26,6 +26,8 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npx playwright install --with-deps chromium
+      - name: Verify actual season IndexedDB recovery and concurrent saves
+        run: node scripts/check-ucl-storage.mjs
       - name: Test the actual built runtime
         run: |
           npm run preview -- --port 3000 --strictPort > preview.log 2>&1 &
