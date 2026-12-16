@@ -1,0 +1,20 @@
+name: Configure existing ADIGUNFIFA2027 Pages source
+on:
+  push:
+    branches: [codex/pages-actions-setup]
+    paths: [.github/workflows/pages-settings.yml]
+  workflow_dispatch:
+permissions:
+  pages: write
+jobs:
+  configure:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Preserve the approved domain and select the Actions publisher
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          domain=$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq '.cname')
+          test "$domain" = 'adigunfifa2027.hephzibahbehulah.com'
+          gh api --method PUT "repos/${GITHUB_REPOSITORY}/pages" -f build_type=workflow -F https_enforced=true
+          gh api "repos/${GITHUB_REPOSITORY}/pages" --jq '{build_type,cname,https_enforced}'
