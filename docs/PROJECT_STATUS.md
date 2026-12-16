@@ -19,3 +19,9 @@ The owner rejected the earlier stylized fictional-team preview as the final targ
 Photorealistic rigged player/stadium assets, authentic kit textures, full refereeing/animation/advanced match rules, comprehensive sourced worldwide coverage and the entire new UCL module remain open. The supplied text contains code but no human/stadium GLB/GLTF files. The current development geometry is not the final visual target. WebXR hardware acceptance and any required connected online services remain open.
 
 The new football API is a real Node service, served with `npm run server` on port 3002; it serves the built runtime and same-origin `/api/football`. GitHub Pages alone cannot run that server. A genuine public backend/routing configuration is required for the revised live-data scope. Existing Pages settings also still rejected source changes with HTTP 403 through the GitHub connection and Actions identity; the previous owner handoff remains unresolved. No claim of main integration, live deployment or full completion is made.
+
+## UEFA core checkpoint
+
+The full uploaded UEFA requirements remain preserved in the source specifications and goal register. The new `src/ucl/core.js` implements a validated 36-team, 144-fixture draw, league table, seeded playoffs, knockout aggregates, extra time, penalties and season progression. Its 34 domain tests include complete season progression and rejection of stale results and corrupted tables. The complete domain suite now passes 87 tests; the production build passes.
+
+This is a core implementation checkpoint, not a completed UEFA game mode. Official season pots/coefficient provenance, the interactive hub, IndexedDB persistence and native match integration remain open. Synthetic clubs exist only in automated test fixtures and are not presented as real clubs in the application. The existing console checkpoint passed 24 browser tests before this isolated core addition. Deployment remains unpublished.
