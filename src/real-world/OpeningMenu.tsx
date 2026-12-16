@@ -12,6 +12,7 @@ import {
   VolumeX,
 } from "lucide-react";
 import WorldFootball from "./WorldFootball";
+import SeasonHub from "../ucl/SeasonHub";
 import { translate } from "../locale.js";
 export default function OpeningMenu({
   language,
@@ -88,7 +89,7 @@ export default function OpeningMenu({
       if (canContinue) onContinue();
       return;
     }
-    if (id === "settings" || id === "saves") {
+    if (id === "settings" || id === "saves" || id === "ucl") {
       setView(id);
       return;
     }
@@ -197,13 +198,15 @@ export default function OpeningMenu({
         <section
           className="opening-submenu"
           aria-label={
-            view === "scenarios"
-              ? "Match library"
-              : view === "settings"
-                ? "Opening settings"
-                : view === "saves"
-                  ? "Game saves"
-                  : "Real team selection"
+            view === "ucl"
+              ? "UEFA campaign panel"
+              : view === "scenarios"
+                ? "Match library"
+                : view === "settings"
+                  ? "Opening settings"
+                  : view === "saves"
+                    ? "Game saves"
+                    : "Real team selection"
           }
         >
           <header>
@@ -212,11 +215,13 @@ export default function OpeningMenu({
             </button>
             <span>
               ADIGUNFIFA2027 /{" "}
-              {view === "scenarios"
-                ? "MATCH LIBRARY"
-                : training
-                  ? "TRAINING"
-                  : "REAL-WORLD FOOTBALL"}
+              {view === "ucl"
+                ? "EUROPEAN CAMPAIGN"
+                : view === "scenarios"
+                  ? "MATCH LIBRARY"
+                  : training
+                    ? "TRAINING"
+                    : "REAL-WORLD FOOTBALL"}
             </span>
             <button data-nav aria-label="Close submenu" onClick={back}>
               ×
@@ -227,10 +232,21 @@ export default function OpeningMenu({
               settingsContent
             ) : view === "saves" ? (
               savesContent
+            ) : view === "ucl" ? (
+              <SeasonHub />
             ) : view === "scenarios" ? (
               <>
                 <p className="eyebrow">CHOOSE HOW YOU PLAY</p>
                 <h2>A world of matchdays.</h2>
+                <button
+                  data-nav
+                  onClick={() => {
+                    sound("confirm");
+                    setView("ucl");
+                  }}
+                >
+                  UEFA season hub · saved campaigns
+                </button>
                 <div className="opening-scenarios">
                   {[
                     {

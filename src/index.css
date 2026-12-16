@@ -3012,3 +3012,55 @@ html[data-theme="light"] .opening-settings > p:not(.eyebrow) {
   font-size: 17px;
   font-weight: 600;
 }
+
+.ucl-hub {
+  max-width: 100%;
+  padding: 12px;
+}
+.ucl-hub button,
+.ucl-import {
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--border, #58747b);
+  border-radius: 8px;
+  margin: 4px;
+}
+.ucl-import {
+  display: block;
+}
+.ucl-import input {
+  display: block;
+  max-width: 100%;
+  margin-top: 8px;
+}
+.ucl-save-list,
+.ucl-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ucl-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  margin-top: 12px;
+}
+.ucl-hub table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.ucl-hub td,
+.ucl-hub th {
+  padding: 8px;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid #58747b66;
+}
+.ucl-user {
+  background: #24b8c226;
+}
+.ucl-hub [aria-selected="true"] {
+  box-shadow: inset 0 -2px #28c3d3;
+}
+.ucl-hub li {
+  padding: 8px 0;
+}

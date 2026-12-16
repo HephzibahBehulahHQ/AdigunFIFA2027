@@ -29,3 +29,9 @@ This is a core implementation checkpoint, not a completed UEFA game mode. Offici
 ### Season storage checkpoint
 
 `src/ucl/store.js` now persists validated seasons in IndexedDB, with atomic revision checks against concurrent tabs, guarded deletion, validated import/export and explicit failures when storage is unavailable. Actual Chromium verification passed create/load, competing concurrent writes (exactly one succeeds), list, page reload recovery and stale-delete rejection. The Actions verification job now runs this browser storage check. The complete domain suite passes 89 tests and the production build passes. This storage module still needs the interactive UEFA hub; it does not make the complete UEFA mode or deployment finished.
+
+### Interactive campaign hub
+
+The opening Match library now opens the UEFA season hub over the same persistent stadium scene. It supports validated JSON import, actual IndexedDB season selection, the 36-club table, current matchday fixtures, saved knockout brackets, export and revision-guarded deletion. “Simulate other fixtures” records only the other 17 game results and leaves the selected club's match open; results are explicitly labelled game simulations. No fictional season is preloaded. Empty states disclose that official season setup and native-match integration remain unfinished. Full-time notifications now show the selected source-backed club names.
+
+Both added hub browser tests passed: import → table → simulate the other 17 fixtures → export → page reload → recover → delete; foreign JSON import rejected without creating a saved season. The 89 domain tests, formatting and production build also passed for this checkpoint.

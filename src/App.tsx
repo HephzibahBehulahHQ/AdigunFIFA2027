@@ -452,7 +452,9 @@ export default function App() {
       }
       setSave((s: any) => ({ ...s, career: [...s.career.slice(-199), r] }));
       if (r.home > r.away) award("football");
-      notify(`Full time · ADG ${r.home} — ${r.away} CYB · Match saved`);
+      notify(
+        `Full time · ${r.homeName || "Home"} ${r.home} — ${r.away} ${r.awayName || "Away"} · Match saved`,
+      );
     };
     addEventListener("message", handle);
     const t = setInterval(finishTime, 15000);
