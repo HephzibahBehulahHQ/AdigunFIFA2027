@@ -1,7 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { verifyFootballLive } from "../scripts/check-football-live.mjs";
+import {
+  verifyFootballLive,
+  waitForFootballLive,
+} from "../scripts/check-football-live.mjs";
 import { normalizeStandings } from "../server/football-provider.mjs";
 const read = (name) =>
   JSON.parse(readFileSync(new URL("./fixtures/" + name, import.meta.url)));
@@ -105,4 +108,62 @@ test("production verifier requires an exact source commit before making requests
     }),
     /exact API source/,
   );
+});
+
+test("readiness retries old edge versions then exercises the complete exact-source gate", async () => {
+  let clock = 0,
+    requests = 0;
+  const stale = mock({ marker: "c".repeat(40) }),
+    current = mock();
+  const result = await waitForFootballLive({
+    expected,
+    timeoutMs: 12000,
+    intervalMs: 5000,
+    now: () => clock,
+    delay: async (ms) => {
+      clock += ms;
+    },
+    fetcher: (...args) => (++requests <= 2 ? stale : current).fetcher(...args),
+  });
+  assert.equal(clock, 10000);
+  assert.equal(stale.calls.length, 2);
+  assert.equal(current.calls.length, 7);
+  assert.equal(result.sourceCommit, expected);
+  assert.equal(result.playableSquads, 2);
+});
+test("readiness fails at its retry budget and never accepts stale provenance", async () => {
+  let clock = 0;
+  const stale = mock({ stale: true });
+  await assert.rejects(
+    waitForFootballLive({
+      expected,
+      timeoutMs: 12000,
+      intervalMs: 5000,
+      now: () => clock,
+      delay: async (ms) => {
+        clock += ms;
+      },
+      fetcher: stale.fetcher,
+    }),
+    /current source provenance/,
+  );
+  assert.equal(clock, 12000);
+  assert.equal(stale.calls.length, 6);
+});
+test("readiness rejects invalid source or retry budget without making network calls", async () => {
+  for (const options of [
+    { expected: "main" },
+    { expected, timeoutMs: Infinity },
+    { expected, intervalMs: 0 },
+  ]) {
+    await assert.rejects(
+      waitForFootballLive({
+        ...options,
+        fetcher: () => {
+          throw Error("must not request");
+        },
+      }),
+      /exact API source|readiness budget/,
+    );
+  }
 });

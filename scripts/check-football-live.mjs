@@ -78,22 +78,46 @@ export async function verifyFootballLive({ expected, fetcher = fetch } = {}) {
     season: table.season,
   };
 }
+// Allow edge propagation while retaining every exact-source and data check.
+export async function waitForFootballLive({
+  expected,
+  fetcher = fetch,
+  timeoutMs = 180000,
+  intervalMs = 5000,
+  now = () => performance.now(),
+  delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+} = {}) {
+  if (!/^[a-f0-9]{40}$/.test(expected || ""))
+    throw Error("An exact API source commit is required");
+  if (
+    !Number.isFinite(timeoutMs) ||
+    timeoutMs <= 0 ||
+    timeoutMs > 180000 ||
+    !Number.isFinite(intervalMs) ||
+    intervalMs <= 0 ||
+    intervalMs > timeoutMs
+  )
+    throw Error("Invalid API readiness budget");
+  const deadline = now() + timeoutMs;
+  let failure;
+  do {
+    try {
+      return await verifyFootballLive({ expected, fetcher });
+    } catch (error) {
+      failure = error;
+    }
+    const remaining = deadline - now();
+    if (remaining <= 0) break;
+    await delay(Math.min(intervalMs, remaining));
+  } while (now() < deadline);
+  throw failure;
+}
 if (
   process.argv[1] &&
   resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 ) {
-  let result, failure;
-  for (let attempt = 0; attempt < 15; attempt++) {
-    try {
-      result = await verifyFootballLive({
-        expected: process.env.GITHUB_SHA || process.argv[2],
-      });
-      break;
-    } catch (error) {
-      failure = error;
-      if (attempt < 14) await new Promise((r) => setTimeout(r, 2000));
-    }
-  }
-  if (!result) throw failure;
+  const result = await waitForFootballLive({
+    expected: process.env.GITHUB_SHA || process.argv[2],
+  });
   console.log("Canonical football API verified:", JSON.stringify(result));
 }
