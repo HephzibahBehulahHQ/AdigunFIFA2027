@@ -20,12 +20,24 @@ const shuffled = (items, rng) => {
   return a;
 };
 const pair = (a, b) => [a, b].sort().join("|");
+const validCoefficient = (value) =>
+  value === undefined ||
+  value === null ||
+  (typeof value === "number" && Number.isFinite(value) && value >= 0);
+const disciplinaryPoints = (value) => {
+  const points = value ?? 0;
+  if (!Number.isSafeInteger(points) || points < 0)
+    throw Error("Invalid disciplinary points");
+  return points;
+};
 export function validatePool(teams, { associationLimits = true } = {}) {
   if (!Array.isArray(teams) || teams.length !== 36)
     throw Error("The league phase requires exactly 36 real club records");
   const ids = new Set(),
     counts = new Map();
   for (const t of teams) {
+    if (!validCoefficient(t.coefficient))
+      throw Error("Invalid club coefficient");
     if (
       typeof t.id !== "string" ||
       !/^[a-zA-Z0-9._-]{1,60}$/.test(t.id) ||
@@ -372,6 +384,8 @@ export function generateLeagueDraw(
 }
 const score = (n) => Number.isInteger(n) && n >= 0 && n <= 100;
 export function computeLeagueTable(teams, fixtures) {
+  if (teams.some((t) => !validCoefficient(t.coefficient)))
+    throw Error("Invalid club coefficient");
   const rows = new Map(
     teams.map((t) => [
       t.id,
@@ -402,6 +416,8 @@ export function computeLeagueTable(teams, fixtures) {
       throw Error("Unknown fixture club");
     opponents.get(f.homeId).add(f.awayId);
     opponents.get(f.awayId).add(f.homeId);
+    const homeDisciplinary = disciplinaryPoints(f.homeDisciplinary);
+    const awayDisciplinary = disciplinaryPoints(f.awayDisciplinary);
     if (!f.played) continue;
     if (!score(f.homeGoals) || !score(f.awayGoals) || seen.has(f.id))
       throw Error("Invalid or duplicate fixture result");
@@ -415,8 +431,13 @@ export function computeLeagueTable(teams, fixtures) {
     a.gf += f.awayGoals;
     a.ga += f.homeGoals;
     a.awayGoals += f.awayGoals;
-    h.disciplinary += f.homeDisciplinary ?? 0;
-    a.disciplinary += f.awayDisciplinary ?? 0;
+    h.disciplinary += homeDisciplinary;
+    a.disciplinary += awayDisciplinary;
+    if (
+      !Number.isSafeInteger(h.disciplinary) ||
+      !Number.isSafeInteger(a.disciplinary)
+    )
+      throw Error("Unsafe disciplinary total");
     if (f.homeGoals > f.awayGoals) {
       h.points += 3;
       h.won++;

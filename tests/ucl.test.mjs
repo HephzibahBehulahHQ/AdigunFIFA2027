@@ -345,3 +345,61 @@ test("recovery rejects tampered table totals and premature knockout phases", () 
   state.phase = "playoff";
   assert.throws(() => validateSeason(state), /every league fixture/);
 });
+
+test("league tiebreaks reject malformed disciplinary points and unsafe totals", () => {
+  const teams = [{ id: "a" }, { id: "b" }];
+  const result = {
+    id: "one",
+    homeId: "a",
+    awayId: "b",
+    played: true,
+    homeGoals: 0,
+    awayGoals: 0,
+  };
+  for (const value of [
+    -1,
+    0.5,
+    "0",
+    Infinity,
+    NaN,
+    Number.MAX_SAFE_INTEGER + 1,
+  ])
+    assert.throws(
+      () => computeLeagueTable(teams, [{ ...result, homeDisciplinary: value }]),
+      /disciplinary/i,
+    );
+  assert.throws(
+    () =>
+      computeLeagueTable(teams, [
+        { ...result, homeDisciplinary: Number.MAX_SAFE_INTEGER },
+        { ...result, id: "two", homeDisciplinary: 1 },
+      ]),
+    /disciplinary/i,
+  );
+});
+test("unknown coefficients stay unknown while invalid numeric values cannot rank clubs", () => {
+  for (const coefficient of [-1, "100", Infinity, NaN]) {
+    const teams = pool();
+    teams[0].coefficient = coefficient;
+    assert.throws(() => validatePool(teams), /coefficient/i);
+    assert.throws(() => computeLeagueTable(teams, []), /coefficient/i);
+  }
+  const teams = pool();
+  teams[0].coefficient = null;
+  delete teams[1].coefficient;
+  assert.ok(validatePool(teams));
+  assert.ok(
+    computeLeagueTable(teams, []).filter((r) => r.coefficient === null)
+      .length === 2,
+  );
+});
+test("import validation rejects invalid pending discipline even when the saved table is unchanged", () => {
+  const season = createSeason(pool(), {
+    userTeamId: "1",
+    season: "Test season",
+    venue: "Test venue",
+    seed: 2,
+  });
+  season.fixtures[0].homeDisciplinary = -1;
+  assert.throws(() => validateSeason(season), /disciplinary/i);
+});
