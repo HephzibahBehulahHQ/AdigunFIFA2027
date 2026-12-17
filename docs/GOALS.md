@@ -92,3 +92,7 @@ Valid provider measurements now scale each selected player's rig to the publishe
 ## Domestic history coverage checkpoint
 
 An additional 25,712 scored domestic match records are sourced from pinned CC0 OpenFootball data: England and Germany from 2010–11, Spain from 2012–13, Italy from 2013–14 and France from 2014–15. All extend into the available partial 2026–27 snapshot, whose latest result is 20 September 2026. Competition/calendar-year filters, club/season search and separate World Cup recovery are implemented. This is historical results coverage, not current live fixtures, video footage, historical playable squads, or full domestic/global coverage. Nigerian and other African archives remain open.
+
+## Pitch material checkpoint
+
+A reviewed ambientCG Grass005 CC0 colour/normal/roughness surface is implemented locally, with original-byte hashes, low-geometry mowing bands, weather adaptation and safe missing-asset recovery. This improves the playing surface; it does not establish a scanned real stadium, authentic supporters or final visual acceptance. WORLD-01 remains open.

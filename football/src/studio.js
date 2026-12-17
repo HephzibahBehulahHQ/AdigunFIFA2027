@@ -1,3 +1,4 @@
+import { createPitchSurface } from "./pitch-surface.js";
 import { createRecordedCrowd } from "./crowd.js";
 import { createWeatherScene } from "./weather-scene.js";
 import { matchWeather } from "./weather.js";
@@ -32,7 +33,8 @@ let match = null;
 let substitutionsPanel = null;
 let commentator = null;
 let crowdAudio = null;
-let weatherEffects = null;
+let weatherEffects = null,
+  pitchSurface = null;
 let immersive = null,
   xrShotHeld = false;
 let prefs = getPreferences();
@@ -49,6 +51,7 @@ function localize() {
   updatePeriodUI();
   immersive?.labels();
   weatherEffects?.apply(match?.weather || "summer", prefs.theme);
+  pitchSurface?.apply(match?.weather || "summer");
   $("restart").textContent = t("Restart match");
   $("pause").querySelector("a").textContent = t("Return to console");
 }
@@ -255,12 +258,14 @@ for (let i = 0; i < 14; i++)
       i % 2 ? "#236f3e" : "#1c6638",
     ).material,
   );
+pitchSurface = createPitchSurface(scene, renderer, match.weather);
 weatherEffects = createWeatherScene(scene, sun, pitchMaterials);
 weatherEffects.apply(match.weather, prefs.theme);
 $("studio-weather").value = match.weather;
 $("studio-weather").onchange = (event) => {
   match.weather = matchWeather(event.target.value);
   weatherEffects.apply(match.weather, prefs.theme);
+  pitchSurface.apply(match.weather);
   try {
     localStorage.setItem("adigunfifa2027:weather", match.weather);
   } catch {}
@@ -468,6 +473,7 @@ window.addEventListener(
       commentator?.dispose();
       crowdAudio?.dispose();
       weatherEffects?.dispose();
+      pitchSurface?.dispose();
       characters?.dispose();
       immersive?.dispose();
       renderer.setAnimationLoop(null);
@@ -998,6 +1004,7 @@ window.adigunMatch = {
     substitutions: structuredClone(match.substitutions),
     vr: immersive?.diagnostics() || null,
     weather: weatherEffects?.diagnostics() || null,
+    pitchSurface: pitchSurface?.diagnostics() || null,
     commentary: commentator?.diagnostics() || null,
     crowd: crowdAudio?.diagnostics() || null,
     attackDirections: [match.attackDirection(0), match.attackDirection(1)],
@@ -1070,6 +1077,7 @@ function loop(now) {
       innerHeight,
       characters?.state.status,
       characters?.state.loaded,
+      pitchSurface?.diagnostics().status,
       replaying,
     ]);
     if (key === lastPausedKey) return;
