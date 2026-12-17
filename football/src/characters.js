@@ -1,3 +1,4 @@
+import { playerHeight, fitPlayerHeight } from "./player-height.js";
 import { matchKitPalettes } from "./kit-palettes.js";
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
@@ -218,7 +219,16 @@ export function createFootballCharacters(
           clothes[o.material.name] = o.material;
       });
       const bounds = new THREE.Box3().setFromObject(root);
-      root.position.y -= bounds.min.y;
+      const base = {
+        height: bounds.max.y - bounds.min.y,
+        bottom: bounds.min.y - root.position.y,
+        scale: root.scale.clone(),
+      };
+      const sourcedHeight = playerHeight(selection, player);
+      fitPlayerHeight(root, base, sourcedHeight);
+      const neutralHeight = new THREE.Box3()
+        .setFromObject(root)
+        .getSize(new THREE.Vector3()).y;
       const actorBounds = new THREE.Box3()
         .setFromObject(root)
         .expandByScalar(0.8);
@@ -242,6 +252,9 @@ export function createFootballCharacters(
         actions,
         current: null,
         clothes,
+        base,
+        sourcedHeight,
+        neutralHeight,
         identity: JSON.stringify([
           player.externalId,
           player.name,
@@ -270,6 +283,9 @@ export function createFootballCharacters(
         identity &&
         JSON.stringify([identity.externalId, identity.name, identity.number]);
       if (key && key !== r.identity) {
+        r.sourcedHeight = playerHeight(selection, identity);
+        const factor = fitPlayerHeight(r.root, r.base, r.sourcedHeight);
+        r.neutralHeight = r.base.height * factor;
         r.root.traverse((o) => {
           if (!o.isMesh || o.material.name !== "Football_Jersey") return;
           const old = o.material.map;
@@ -341,6 +357,11 @@ export function createFootballCharacters(
         visibleActors: mixers.filter(
           (r) => r.root.visible && r.root.parent?.visible,
         ).length,
+        playerHeights: mixers.map((r) => ({
+          sourceMetres: r.sourcedHeight,
+          neutralMetres: r.neutralHeight,
+          scale: r.root.scale.y / r.base.scale.y,
+        })),
         jerseyIdentities: mixers.map((r) => r.identity),
         facing: mixers.map((r) => {
           r.root.updateWorldMatrix(true, false);

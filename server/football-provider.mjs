@@ -145,6 +145,14 @@ export function normalizeRoster(raw, id, league) {
       name: text(p.displayName),
       number: Number.isInteger(n) && n > 0 && n < 100 ? n : null,
       role,
+      heightCm:
+        typeof p.height === "number" &&
+        p.height >= 52 &&
+        p.height <= 90 &&
+        typeof p.displayHeight === "string" &&
+        p.displayHeight.includes("'")
+          ? Math.round(p.height * 2.54 * 10) / 10
+          : null,
       nationality: text(p.citizenship),
       position: text(p.position?.displayName),
       sourceUrl: safeLink(

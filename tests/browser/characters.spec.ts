@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { installFootballFixture } from "./real-data-fixture";
+import { installFootballFixture, realSelection } from "./real-data-fixture";
 for (const viewport of [
   { width: 1280, height: 720 },
   { width: 390, height: 844 },
@@ -24,6 +24,16 @@ for (const viewport of [
       () => (window as any).adigunMatch.snapshot().characters,
     );
     expect(a.loaded).toBe(22);
+    for (let i = 0; i < 11; i++) {
+      const metres = realSelection.home.lineup[i].heightCm / 100;
+      expect(a.playerHeights[i].sourceMetres).toBeCloseTo(metres, 5);
+      expect(a.playerHeights[i].neutralMetres).toBeCloseTo(metres, 4);
+    }
+    expect(
+      new Set(a.playerHeights.slice(0, 11).map((p: any) => p.sourceMetres))
+        .size,
+    ).toBeGreaterThan(3);
+    expect(a.playerHeights[11].sourceMetres).toBeNull();
     expect(a.independentSkeletons).toBe(22);
     expect(a.bones).toBeGreaterThanOrEqual(22 * 60);
     expect(a.skinnedMeshes).toBeGreaterThanOrEqual(22);

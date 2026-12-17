@@ -135,6 +135,9 @@ test("phone halftime changes update actual source identity, shirt, saved bench a
   await expect
     .poll(async () => (await snapshot()).characters.jerseyIdentities)
     .toContain(JSON.stringify([incoming.id, incoming.name, incoming.number]));
+  const changedHeight = (await snapshot()).characters.playerHeights[1];
+  expect(changedHeight.sourceMetres).toBeNull();
+  expect(changedHeight.scale).toBeCloseTo(1, 6);
   expect((await snapshot()).paused).toBe(true);
   expect((await snapshot()).phase).toBe("halftime");
   const widths = await frame.locator("#pause").evaluate((e) => ({

@@ -58,7 +58,7 @@ Original uploaded documents remain unchanged. Extracted/formatted source is main
 | VR-01      | Real supported WebXR session, stadium/pro-player viewpoints and usable headset controls                                     | Real session adapter, stadium/follow views and XR input implemented; unsupported/denied paths and input mapping tested. Actual headset session, comfort and performance acceptance remain open                                                                                                        |
 | SAVE-01    | Validated saves, unfinished-match continuation, import/export, preferences, match history and earned trophies               | Match continuation tested; UCL IndexedDB recovery/concurrency tested, hub integration remains open                                                                                                                                                                                                    |
 | ONLINE-01  | Genuine backend/data service; real accounts/cloud/multiplayer where required by the retained scope                          | Shared Node/edge API, native rate limiting and API-first Actions gate tested locally; Worker route publication and production upstream-data checks pass; accounts/cloud/multiplayer are not connected                                                                                                 |
-| RELEASE-01 | CI, main integration, Actions deployment, exact public source/assets and live browser verification                          | 232 local domain tests and targeted browser checks pass; main integration exists. Initial main release passed 214 domain/46 browser checks, canonical hashes and two live browser checks; newer changes require their own Actions acceptance                                                          |
+| RELEASE-01 | CI, main integration, Actions deployment, exact public source/assets and live browser verification                          | Canonical release 40a089a passed 55 browser checks, 29 runtime hashes and two real live gameplay checks. Integrated updates pass 251 local domain tests; each newer main release still requires full Actions and canonical acceptance                                                                 |
 
 ## Corrections that preserve the requested real-world goal
 
@@ -84,6 +84,10 @@ Keep the existing opening-menu arrangement. The backdrop must show continuous vi
 ## Kit source coverage checkpoint
 
 A season-matched palette/pattern snapshot is implemented for 19 Premier League clubs and 48 available home/away/third colour sets, using pinned 2026–27 page revisions and 231 individually licensed PNG snapshots. Rendering uses sourced outfield shorts/socks colours and front diagrams, with actual club crests instead of HB shirt branding. Source gaps, including Leeds' blank base-colour fields, remain explicit. This is not completion of worldwide official-kit coverage: back details, sponsors, fabric construction, goalkeeper kits and other clubs/seasons remain open. Individual athlete likenesses and reference-quality stadium geometry also remain open.
+
+## Sourced height checkpoint
+
+Valid provider measurements now scale each selected player's rig to the published height, with source-ID lookup on substitutions and unchanged model size when a measurement is unavailable. This is a physique improvement to the stock foundation, not authentic face/body-scan delivery; HUMAN-01 remains open.
 
 ## Domestic history coverage checkpoint
 
