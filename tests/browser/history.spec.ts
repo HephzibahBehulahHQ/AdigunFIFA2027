@@ -17,7 +17,7 @@ for (const viewport of [
       .click();
     await page
       .getByRole("button", {
-        name: "Historical World Cup matches",
+        name: "Historical results",
         exact: false,
       })
       .click();
