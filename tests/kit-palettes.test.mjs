@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { kitPalette } from "../football/src/kit-palettes.js";
+import { kitPalette, matchKitPalettes } from "../football/src/kit-palettes.js";
 const selection = JSON.parse(
   readFileSync(new URL("./fixtures/real-match.json", import.meta.url), "utf8"),
 );
@@ -62,4 +62,29 @@ test("licensed pattern snapshots preserve actual PNG bytes and source hashes", (
     }
   assert.ok(count > 100);
   assert.equal(catalogue.coverage.teamsWithPalettes, 19);
+});
+
+test("matching red base shirts select a sourced change strip without recolouring", () => {
+  const match = structuredClone(selection);
+  match.away.id = "364";
+  const [home, away] = matchKitPalettes(match);
+  assert.equal(home.variant, "home");
+  assert.equal(away.variant, "away");
+  assert.equal(away.shirt, "#FFFFFF");
+  assert.deepEqual(away, kitPalette(match, 1, "away"));
+});
+test("distinct default shirts stay home and missing source records stay absent", () => {
+  assert.deepEqual(
+    matchKitPalettes(selection).map((k) => k.variant),
+    ["home", "home"],
+  );
+  const missing = structuredClone(selection);
+  missing.seasons = ["2025-26", "2025-26"];
+  assert.deepEqual(matchKitPalettes(missing), [null, null]);
+});
+test("a sourced away strip can replace an unavailable home record", () => {
+  const match = structuredClone(selection);
+  match.away.id = "373";
+  assert.equal(kitPalette(match, 1), null);
+  assert.equal(matchKitPalettes(match)[1].variant, "away");
 });
