@@ -1,0 +1,104 @@
+import { test, expect } from "@playwright/test";
+import { installFootballFixture } from "./real-data-fixture";
+for (const viewport of [
+  { width: 1280, height: 720 },
+  { width: 390, height: 844 },
+])
+  test(`actual football GLB rigs load with independent skeletons at ${viewport.width}x${viewport.height}`, async ({
+    page,
+  }) => {
+    test.setTimeout(150000);
+    await page.setViewportSize(viewport);
+    await installFootballFixture(page);
+    await page.goto("/football/?selection=real");
+    await expect
+      .poll(
+        () =>
+          page.evaluate(
+            () => (window as any).adigunMatch?.snapshot().characters?.status,
+          ),
+        { timeout: 60000 },
+      )
+      .toBe("ready");
+    const a = await page.evaluate(
+      () => (window as any).adigunMatch.snapshot().characters,
+    );
+    expect(a.loaded).toBe(22);
+    expect(a.independentSkeletons).toBe(22);
+    expect(a.bones).toBeGreaterThanOrEqual(22 * 60);
+    expect(a.skinnedMeshes).toBeGreaterThanOrEqual(22);
+    expect(a.model).toBe(
+      viewport.width < 700
+        ? "football-player-mobile.glb"
+        : "football-player.glb",
+    );
+    await page.keyboard.down("ArrowRight");
+    await page.waitForTimeout(500);
+    await page.keyboard.up("ArrowRight");
+    const b = await page.evaluate(
+      () => (window as any).adigunMatch.snapshot().characters,
+    );
+    expect(b.animationTime).toBeGreaterThan(a.animationTime);
+    if (viewport.width > 700) {
+      await page.keyboard.press("c");
+      await page.keyboard.press("c");
+      await expect
+        .poll(() =>
+          page.evaluate(
+            () => (window as any).adigunMatch.snapshot().camera.mode,
+          ),
+        )
+        .toBe(2);
+      await expect
+        .poll(
+          () =>
+            page.evaluate(
+              () => (window as any).adigunMatch.snapshot().camera.position[1],
+            ),
+          { timeout: 20000 },
+        )
+        .toBeLessThan(3.5);
+    }
+    await page.screenshot({
+      path: `test-results/football-rigs-${viewport.width}.png`,
+    });
+    await page.getByLabel("Pause match").click();
+    const paused = await page.evaluate(
+      () => (window as any).adigunMatch.snapshot().characters.animationTime,
+    );
+    await page.waitForTimeout(300);
+    expect(
+      await page.evaluate(
+        () => (window as any).adigunMatch.snapshot().characters.animationTime,
+      ),
+    ).toBe(paused);
+  });
+test("a corrupt character asset fails integrity checks and reports actual loading failure", async ({
+  page,
+}) => {
+  await installFootballFixture(page);
+  await page.route("**/football/characters/manifest.json", async (route) => {
+    const response = await route.fetch(),
+      data = await response.json();
+    for (const m of data.models) m.sha256 = "0".repeat(64);
+    await route.fulfill({ json: data });
+  });
+  await page.goto("/football/?selection=real");
+  await expect
+    .poll(
+      () =>
+        page.evaluate(
+          () => (window as any).adigunMatch?.snapshot().characters?.status,
+        ),
+      { timeout: 60000 },
+    )
+    .toBe("error");
+  expect(
+    await page.evaluate(
+      () => (window as any).adigunMatch.snapshot().characters.loaded,
+    ),
+  ).toBe(0);
+  await expect(page.locator("#model-status")).toContainText(
+    "Player models failed to load",
+  );
+});

@@ -1,3 +1,4 @@
+import { createFootballCharacters } from "./characters.js";
 import { PenaltyMatch } from "./penalties.js";
 import { periodSettings, periodClock } from "./period.js";
 import {
@@ -9,7 +10,7 @@ import {
 import { validateSelection } from "../../server/football-provider.mjs";
 import { translate, getPreferences, setPreferences } from "../../src/locale.js";
 import * as THREE from "three";
-import { Match, clamp, screenMovement } from "./match.js";
+import { Match, clamp, screenMovement, BALL_RADIUS } from "./match.js";
 const params = new URLSearchParams(location.search),
   attract = params.has("attract");
 if (attract) document.body.classList.add("attract");
@@ -398,6 +399,19 @@ function playerMesh(p) {
   return { g, limbs };
 }
 const models = match.players.map(playerMesh);
+const characters =
+  !attract && selection
+    ? createFootballCharacters(models, match.players, selection)
+    : null;
+window.addEventListener(
+  "pagehide",
+  (event) => {
+    if (!event.persisted) characters?.dispose();
+  },
+  {
+    once: true,
+  },
+);
 if (attract) models.forEach((model) => (model.g.visible = false));
 if (selection) {
   $("hud").querySelector(".team.home").textContent =
@@ -408,7 +422,7 @@ if (selection) {
     selection.home.name + " vs " + selection.away.name;
 }
 const ballMesh = new THREE.Mesh(
-  new THREE.IcosahedronGeometry(0.23, 2),
+  new THREE.IcosahedronGeometry(BALL_RADIUS, 2),
   mat("#f8fafc"),
 );
 ballMesh.castShadow = true;
@@ -709,6 +723,7 @@ resize();
 window.adigunMatch = {
   snapshot: () => ({
     score: [...match.score],
+    characters: characters?.diagnostics() || null,
     ...(match.shootout ? { shootout: structuredClone(match.shootout) } : {}),
     phase: match.phase,
     time: match.time,
@@ -725,13 +740,15 @@ window.adigunMatch = {
     stats: { ...match.stats },
     paused,
     frames: match.frames.length,
+    camera: { mode: cameraMode, position: camera.position.toArray() },
     renderer: {
       width: renderer.domElement.width,
       height: renderer.domElement.height,
     },
   }),
 };
-let lastAttract = 0;
+let lastAttract = 0,
+  lastViewTime = performance.now();
 function loop(now) {
   requestAnimationFrame(loop);
   if (attract && now - lastAttract < 100) return;
@@ -801,10 +818,13 @@ function loop(now) {
   for (let i = 0; i < models.length; i++) {
     const p = replayFrame?.players[i] || match.players[i],
       { g, limbs } = models[i];
-    const moved = g.position.distanceTo(new THREE.Vector3(p.x, 0, p.z)) > 0.004;
+    const distance = g.position.distanceTo(new THREE.Vector3(p.x, 0, p.z));
+    const moved = distance > 0.004;
     g.position.set(p.x, 0, p.z);
     g.rotation.y = p.angle;
-    if (!paused && moved) {
+    if (models[i].rig)
+      characters?.update(models[i], dt > 0 ? distance / dt : 0, dt, paused);
+    else if (!paused && moved) {
       limbs.forEach(
         (l, n) =>
           (l.rotation.x = Math.sin(now * 0.012 + (n % 2) * Math.PI) * 0.45),
@@ -824,7 +844,9 @@ function loop(now) {
         0,
         cameraMode === 0 ? 0 : b.z * 0.35,
       )
-    : new THREE.Vector3(b.x * 0.55, 0, b.z * 0.4);
+    : cameraMode === 2
+      ? new THREE.Vector3(cp.x, 1, cp.z)
+      : new THREE.Vector3(b.x * 0.55, 0, b.z * 0.4);
   const cam = attract
     ? new THREE.Vector3(35 + Math.sin(now * 0.000035) * 8, 26, 52)
     : portrait
@@ -836,14 +858,25 @@ function loop(now) {
       : cameraMode === 1
         ? new THREE.Vector3(target.x, 80, 4)
         : cameraMode === 2
-          ? new THREE.Vector3(cp.x - 15, 12, cp.z + 18)
+          ? new THREE.Vector3(cp.x - (match.userTeam ? -6 : 6), 2.7, cp.z + 6)
           : new THREE.Vector3(target.x, 51, target.z + 53);
   camera.up.set(portrait ? 1 : 0, portrait ? 0 : 1, 0);
-  camera.position.lerp(cam, 1 - Math.exp(-dt * 2));
+  camera.position.lerp(
+    cam,
+    1 -
+      Math.exp(-Math.min(0.25, Math.max(dt, (now - lastViewTime) / 1000)) * 2),
+  );
+  lastViewTime = now;
   camera.lookAt(attract ? new THREE.Vector3(0, 0, 0) : target);
   renderer.render(scene, camera);
   if (!attract) {
     $("score").textContent = `${match.score[0]} : ${match.score[1]}`;
+    $("model-status").hidden =
+      !characters || characters.state.status === "ready";
+    $("model-status").textContent =
+      characters?.state.status === "error"
+        ? "Player models failed to load. Reload to retry."
+        : "Loading player models…";
     $("clock").textContent = match.shootout
       ? "PENALTIES"
       : periodClock(match.time, selection);

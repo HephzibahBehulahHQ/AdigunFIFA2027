@@ -5,8 +5,16 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 const dataURL = (text) =>
   "data:text/javascript;base64," + Buffer.from(text).toString("base64");
+const rules = dataURL(
+  await readFile(
+    new URL("../football/src/shootout-rules.js", import.meta.url),
+    "utf8",
+  ),
+);
 const core = dataURL(
-  await readFile(new URL("../src/ucl/core.js", import.meta.url), "utf8"),
+  (
+    await readFile(new URL("../src/ucl/core.js", import.meta.url), "utf8")
+  ).replace('"../../football/src/shootout-rules.js"', JSON.stringify(rules)),
 );
 const store = dataURL(
   (

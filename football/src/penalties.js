@@ -1,4 +1,4 @@
-import { Match, clamp } from "./match.js";
+import { Match, clamp, BALL_RADIUS } from "./match.js";
 import { shootoutResult } from "./shootout-rules.js";
 const randomFor = (attempt, index) => {
   let n = Math.imul(attempt + 1, 1664525) + Math.imul(index + 1, 1013904223);
@@ -53,7 +53,7 @@ export class PenaltyMatch extends Match {
     Object.assign(this.ball, {
       x: 41.5,
       z: 0,
-      y: 0.22,
+      y: BALL_RADIUS,
       vx: 0,
       vz: 0,
       vy: 0,
@@ -86,7 +86,7 @@ export class PenaltyMatch extends Match {
       owner: null,
       vx: speed,
       vz: s.aimZ / t,
-      vy: (s.aimHeight - 0.22 + 4.905 * t * t) / t,
+      vy: (s.aimHeight - BALL_RADIUS + 4.905 * t * t) / t,
       last: s.turn,
     });
     s.status = "flight";

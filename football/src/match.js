@@ -46,6 +46,26 @@ export function lineupPositions(lineup) {
     ];
   });
 }
+export const BALL_RADIUS = 0.11;
+export function separatePlayers(players, spacing = 0.65) {
+  for (let pass = 0; pass < 2; pass++)
+    for (let i = 0; i < players.length; i++)
+      for (let j = i + 1; j < players.length; j++) {
+        const a = players[i],
+          b = players[j],
+          dx = b.x - a.x,
+          dz = b.z - a.z,
+          d = Math.hypot(dx, dz);
+        if (d >= spacing) continue;
+        const nx = d > 1e-6 ? dx / d : 1,
+          nz = d > 1e-6 ? dz / d : 0,
+          push = (spacing - d) / 2;
+        a.x = clamp(a.x - nx * push, -52, 52);
+        a.z = clamp(a.z - nz * push, -33, 33);
+        b.x = clamp(b.x + nx * push, -52, 52);
+        b.z = clamp(b.z + nz * push, -33, 33);
+      }
+}
 export class Match {
   constructor({
     duration = 180,
@@ -117,7 +137,7 @@ export class Match {
     this.ball = {
       x: 0,
       z: 0,
-      y: 0.22,
+      y: BALL_RADIUS,
       vx: 0,
       vz: 0,
       vy: 0,
@@ -146,7 +166,7 @@ export class Match {
     this.ball = {
       x: 0,
       z: 0,
-      y: 0.22,
+      y: BALL_RADIUS,
       vx: 0,
       vz: 0,
       vy: 0,
@@ -271,7 +291,7 @@ export class Match {
           Object.assign(this.ball, {
             x: r.x,
             z: r.z,
-            y: 0.22,
+            y: BALL_RADIUS,
             owner: p.id,
             vx: 0,
             vz: 0,
@@ -374,11 +394,12 @@ export class Match {
         }
       }
     }
+    separatePlayers(this.players);
     if (b.owner !== null) {
       const p = this.players[b.owner];
       b.x = p.x + Math.sin(p.angle) * 0.85;
       b.z = p.z + Math.cos(p.angle) * 0.85;
-      b.y = 0.22;
+      b.y = BALL_RADIUS;
       b.vx = b.vz = b.vy = 0;
       if (
         p.team !== this.userTeam &&
@@ -394,12 +415,12 @@ export class Match {
       b.z += b.vz * dt;
       b.y += b.vy * dt;
       b.vy -= 9.81 * dt;
-      if (b.y < 0.22) {
-        b.y = 0.22;
+      if (b.y < BALL_RADIUS) {
+        b.y = BALL_RADIUS;
         b.vy = Math.abs(b.vy) * 0.45;
         if (b.vy < 0.4) b.vy = 0;
       }
-      const friction = Math.exp(-dt * (b.y < 0.24 ? 0.7 : 0.06));
+      const friction = Math.exp(-dt * (b.y < BALL_RADIUS + 0.02 ? 0.7 : 0.06));
       b.vx *= friction;
       b.vz *= friction;
       if (!b.cooldown) {

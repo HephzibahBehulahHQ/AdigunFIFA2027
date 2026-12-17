@@ -14,6 +14,10 @@ for (const name of deps) {
     readFileSync(root + path, "utf8") +
     "\n";
 }
+text +=
+  "\n===== Quaternius CC0 football character foundation =====\n" +
+  readFileSync("public/licenses/quaternius-characters.txt", "utf8") +
+  "\nModified football garments and retargeted CC0 locomotion; stock bases are not individual athlete likenesses. See /licenses/football-characters.md.\n";
 mkdirSync("public", { recursive: true });
 writeFileSync("public/THIRD_PARTY_NOTICES.txt", text);
 console.log("Runtime notices:", deps.length);

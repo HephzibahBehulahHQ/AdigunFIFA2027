@@ -1,16 +1,22 @@
 # ADIGUNFIFA2027
 
-An original **Hephzibah Behulah browser console** with a full-viewport landing, native 3D football Studio and four playable arcade games. Built from the owner's three supplied specifications, repaired and adapted to the current corporate identity.
+An original **Hephzibah Behulah browser console** with a full-viewport landing, native 3D football Studio and four playable arcade games. Built against all preserved owner specifications and additions in docs/GOALS.md, using the current corporate identity. The full target remains in development.
 
-**Play:** https://adigunfifa2027.hephzibahbehulah.com/
+**Deployment target:** https://adigunfifa2027.hephzibahbehulah.com/ — the current checkpoint is not published.
 
-[Actual landing](docs/previews/landing.png) · [Console](docs/previews/console.png) · [3D match](docs/previews/match.png) · [Mobile match](docs/previews/mobile-match.png)
+Earlier development captures remain under `docs/previews`; they are not evidence that the final visual target has been met.
 
 ## Active owner goal
 
 The final target is the real-world football console in [docs/GOALS.md](docs/GOALS.md), including the newly supplied full UEFA module, realistic humans/official kit assets, worldwide clubs/countries/squads and actual replay/VR. The earlier fictional-team/stylized preview is **not the accepted final product**. All additions remain tracked and the existing PR is draft while this revision is built.
 
 [Current opening](docs/previews/opening/desktop.png) · [Phone](docs/previews/opening/phone.png) · [Real squad selection](docs/previews/opening/real-squads.png)
+
+[Actual human foundation preview](docs/previews/rigged/desktop.png) · [Phone](docs/previews/rigged/phone.png)
+
+## Open human football foundation
+
+The native game now uses locally bundled CC0 skinned human models with original football clothing, independent skeletons and idle/walk/jog motion. Selected source-backed player names and shirt numbers are drawn on the jerseys. Desktop and compact phone variants are hash-verified before loading. See [asset sources and limitations](public/licenses/football-characters.md) and [rebuild instructions](scripts/asset-source/README.md). These stock bodies and development kits are not individual athlete likenesses or verified official current kits.
 
 ## Run
 
