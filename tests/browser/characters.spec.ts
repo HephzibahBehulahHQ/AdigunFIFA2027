@@ -49,7 +49,14 @@ for (const viewport of [
         distance = Math.hypot(dx, dz),
         front = after.characters.facing[id];
       expect(distance).toBeGreaterThan(0.05);
-      expect((front.x * dx + front.z * dz) / distance).toBeGreaterThan(0.9);
+      // Camera-relative steering and contact separation can curve the sampled
+      // path. Verify the rendered anatomical front against the instantaneous
+      // simulation heading, rather than treating a half-second chord as heading.
+      const heading = after.players[id].angle;
+      expect(
+        front.x * Math.sin(heading) + front.z * Math.cos(heading),
+      ).toBeGreaterThan(0.999);
+      expect((front.x * dx + front.z * dz) / distance).toBeGreaterThan(0);
     }
     const b = await page.evaluate(
       () => (window as any).adigunMatch.snapshot().characters,

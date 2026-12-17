@@ -1007,6 +1007,7 @@ window.adigunMatch = {
       externalId: p.externalId,
       name: p.name,
       number: p.number,
+      angle: p.angle,
       x: p.x,
       z: p.z,
     })),
