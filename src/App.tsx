@@ -180,6 +180,7 @@ export default function App() {
   );
   const [resumeMatch, setResumeMatch] = useState(false);
   const pendingExit = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const exitDestination = useRef<"profile" | null>(null);
   const menuSound = useMenuAudio(save.volume);
   useEffect(() => {
     const update = (e: StorageEvent) => {
@@ -259,21 +260,32 @@ export default function App() {
   const finishExit = useCallback(() => {
     if (pendingExit.current) clearTimeout(pendingExit.current);
     pendingExit.current = null;
+    const destination = exitDestination.current;
+    exitDestination.current = null;
     finishTime();
     setPlaying(null);
     started.current = 0;
     setActiveMatch(readActiveMatch(localStorage));
+    if (destination === "profile") {
+      setScreen("console");
+      setPage("profile");
+    }
   }, [finishTime]);
-  const exit = useCallback(() => {
-    const frame = document.querySelector<HTMLIFrameElement>(".match-frame");
-    if (activeRef.current === "football" && frame?.contentWindow) {
-      frame.contentWindow.postMessage(
-        { type: "adigun-save-before-exit" },
-        location.origin,
-      );
-      pendingExit.current = setTimeout(finishExit, 700);
-    } else finishExit();
-  }, [finishExit]);
+  const exit = useCallback(
+    (destination: unknown = null) => {
+      exitDestination.current = destination === "profile" ? "profile" : null;
+      if (pendingExit.current) clearTimeout(pendingExit.current);
+      const frame = document.querySelector<HTMLIFrameElement>(".match-frame");
+      if (activeRef.current === "football" && frame?.contentWindow) {
+        frame.contentWindow.postMessage(
+          { type: "adigun-save-before-exit" },
+          location.origin,
+        );
+        pendingExit.current = setTimeout(finishExit, 700);
+      } else finishExit();
+    },
+    [finishExit],
+  );
   const award = useCallback(
     (id: string) => {
       setSave((s: any) =>
@@ -444,9 +456,7 @@ export default function App() {
         return;
       }
       if (e.data?.type === "adigun-open-profile") {
-        exit();
-        setScreen("console");
-        setPage("profile");
+        exit("profile");
         return;
       }
       if (e.data?.type !== "adigun-match-result") return;

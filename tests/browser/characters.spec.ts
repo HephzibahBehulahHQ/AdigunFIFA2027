@@ -66,7 +66,18 @@ for (const viewport of [
     const paused = await page.evaluate(
       () => (window as any).adigunMatch.snapshot().characters.animationTime,
     );
-    await page.waitForTimeout(300);
+    const paintBefore = await page.evaluate(() => ({
+      draws: (window as any).adigunMatch.snapshot().renderedFrames,
+      at: performance.now(),
+    }));
+    await page.waitForTimeout(1000);
+    const paintAfter = await page.evaluate(() => ({
+      draws: (window as any).adigunMatch.snapshot().renderedFrames,
+      at: performance.now(),
+    }));
+    expect(paintAfter.draws - paintBefore.draws).toBeLessThanOrEqual(
+      Math.ceil((paintAfter.at - paintBefore.at) / 200) + 1,
+    );
     expect(
       await page.evaluate(
         () => (window as any).adigunMatch.snapshot().characters.animationTime,
