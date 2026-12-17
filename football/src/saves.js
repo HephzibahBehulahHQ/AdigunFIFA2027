@@ -1,3 +1,4 @@
+import { substitutionState, restoreSubstitutions } from "./substitutions.js";
 import { validateOffsideState } from "./offside.js";
 import { validatePenaltySnapshot } from "./shootout-rules.js";
 import { validateSelection } from "../../server/football-provider.mjs";
@@ -5,6 +6,11 @@ export const ACTIVE_MATCH_KEY = "adigunfifa2027:active-match:v1";
 export function validateMatchSave(s) {
   if (s?.version !== 1 || !s.selection) throw Error("Missing real match save");
   validateSelection(s.selection);
+  substitutionState(s.selection, s.substitutions, {
+    time: s.time,
+    duration: s.duration,
+    half: s.half ?? 1,
+  });
   if (s.half !== undefined && ![1, 2].includes(s.half))
     throw Error("Invalid saved match half");
   if (s.firstKickoff !== undefined && ![0, 1].includes(s.firstKickoff))
@@ -159,6 +165,7 @@ export function captureMatch(match) {
     nextKickExemptTeam: match.nextKickExemptTeam ?? null,
     offsides: [...(match.offsides || [0, 0])],
     selection: match.selection,
+    substitutions: structuredClone(match.substitutions || []),
     duration: match.duration,
     half: match.half,
     firstKickoff: match.firstKickoff,
@@ -194,6 +201,7 @@ export function restoreMatch(match, snapshot) {
   match.firstKickoff = s.firstKickoff ?? 0;
   match.time = s.time;
   match.phase = s.phase;
+  restoreSubstitutions(match, s.substitutions);
   match.score = [...s.score];
   match.wait = s.wait;
   match.kickoff = s.kickoff;

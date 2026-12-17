@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import {
-  chooseLineup,
+  chooseMatchSquad,
   validateSelection,
 } from "../../server/football-provider.mjs";
 export async function footballData(
@@ -162,8 +162,8 @@ export default function WorldFootball({
           id: league,
           name: league,
         },
-        home: { ...h, lineup: chooseLineup(homeRoster, formation) },
-        away: { ...a, lineup: chooseLineup(awayRoster, formation) },
+        home: { ...h, ...chooseMatchSquad(homeRoster, formation) },
+        away: { ...a, ...chooseMatchSquad(awayRoster, formation) },
         formation,
         retrievedAt: stamp,
         source: "ESPN public football data",
@@ -393,10 +393,11 @@ export default function WorldFootball({
             </button>
           </div>
           <p className="muted">
-            The starting XI is a game selection from the retrieved squad, not an
-            official match-day lineup. Player ratings are not invented. Current
-            rendering uses development geometry; photorealistic likenesses and
-            official kit textures require model assets.
+            The starting XI and eligible bench are game selections from the
+            retrieved squad, not an official match-day lineup. Player ratings
+            are not invented. Current rendering uses development geometry;
+            photorealistic likenesses and official kit textures require model
+            assets.
           </p>
         </>
       )}

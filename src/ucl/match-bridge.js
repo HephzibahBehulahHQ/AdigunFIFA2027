@@ -9,7 +9,7 @@ import {
   resolveTie,
 } from "./core.js";
 import {
-  chooseLineup,
+  chooseMatchSquad,
   validateSelection,
 } from "../../server/football-provider.mjs";
 export function pendingPlayerFixture(state) {
@@ -76,8 +76,8 @@ export async function prepareSeasonMatch(state, readData) {
   const selection = {
     version: 1,
     competition: { id: league, name: "UEFA Champions League" },
-    home: { ...home, lineup: chooseLineup(h.data, "4-3-3") },
-    away: { ...away, lineup: chooseLineup(a.data, "4-3-3") },
+    home: { ...home, ...chooseMatchSquad(h.data, "4-3-3") },
+    away: { ...away, ...chooseMatchSquad(a.data, "4-3-3") },
     formation: "4-3-3",
     controlledTeam: state.userTeamId === fixture.awayId ? 1 : 0,
     retrievedAt: catalogue.retrievedAt,

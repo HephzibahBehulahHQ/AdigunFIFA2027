@@ -236,6 +236,28 @@ export function chooseLineup(roster, formation = "4-3-3") {
     );
   return result;
 }
+export function chooseMatchSquad(roster, formation = "4-3-3") {
+  const lineup = chooseLineup(roster, formation);
+  const ids = new Set(lineup.map((p) => p.id)),
+    numbers = new Set(lineup.map((p) => p.number));
+  const bench = [];
+  for (const p of roster.players) {
+    if (bench.length === 15) break;
+    if (
+      ids.has(p.id) ||
+      numbers.has(p.number) ||
+      !Number.isInteger(p.number) ||
+      p.number < 1 ||
+      p.number > 99 ||
+      !["GK", "DEF", "MID", "FWD"].includes(p.role)
+    )
+      continue;
+    bench.push({ ...p });
+    ids.add(p.id);
+    numbers.add(p.number);
+  }
+  return { lineup, bench };
+}
 export function validateSelection(value) {
   if (
     value?.controlledTeam !== undefined &&
@@ -263,13 +285,19 @@ export function validateSelection(value) {
     )
       throw Error("Each team needs eleven sourced players");
     if (
-      new Set(team.lineup.map((p) => p.id)).size !== 11 ||
-      new Set(team.lineup.map((p) => p.number)).size !== 11
+      team.bench !== undefined &&
+      (!Array.isArray(team.bench) || team.bench.length > 15)
+    )
+      throw Error("Invalid sourced substitute bench");
+    const squad = [...team.lineup, ...(team.bench || [])];
+    if (
+      new Set(squad.map((p) => p.id)).size !== squad.length ||
+      new Set(squad.map((p) => p.number)).size !== squad.length
     )
       throw Error("Duplicate player or shirt number");
     if (team.lineup.filter((p) => p.role === "GK").length !== 1)
       throw Error("Each team needs one goalkeeper");
-    for (const p of team.lineup) {
+    for (const p of squad) {
       teamId(p.id);
       if (
         typeof p.name !== "string" ||

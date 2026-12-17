@@ -47,7 +47,8 @@ export function createFootballCharacters(models, players, selection) {
     likeness:
       "CC0 stock human foundation; individual athlete likenesses are not supplied",
   };
-  let disposed = false;
+  let disposed = false,
+    badgeImage = null;
   const mixers = [];
   const abort = new AbortController();
   const resources = {
@@ -122,6 +123,7 @@ export function createFootballCharacters(models, players, selection) {
     const badge = new Image();
     badge.src = "/brand/hephzibah-behulah-banner.jpg";
     await badge.decode().catch(() => {});
+    badgeImage = badge;
     if (disposed) return;
     for (let i = 0; i < players.length; i++) {
       const player = players[i],
@@ -168,7 +170,17 @@ export function createFootballCharacters(models, players, selection) {
       for (const child of model.g.children)
         if (!child.isSprite) child.visible = false;
       model.g.add(root);
-      model.rig = { root, mixer, actions, current: null };
+      model.rig = {
+        root,
+        mixer,
+        actions,
+        current: null,
+        identity: JSON.stringify([
+          player.externalId,
+          player.name,
+          player.number,
+        ]),
+      };
       mixers.push(model.rig);
       remember(root);
       state.loaded++;
@@ -184,9 +196,27 @@ export function createFootballCharacters(models, players, selection) {
   });
   return {
     state,
-    update(model, speed, dt, paused) {
+    update(model, speed, dt, paused, identity) {
       const r = model.rig;
       if (!r) return;
+      const key =
+        identity &&
+        JSON.stringify([identity.externalId, identity.name, identity.number]);
+      if (key && key !== r.identity) {
+        r.root.traverse((o) => {
+          if (!o.isMesh || o.material.name !== "Football_Jersey") return;
+          const old = o.material.map;
+          resources.texture.delete(old);
+          old.dispose();
+          o.material.map = jerseyTexture(
+            identity,
+            [selection.home, selection.away][identity.team],
+            badgeImage,
+          );
+          resources.texture.add(o.material.map);
+        });
+        r.identity = key;
+      }
       const name =
           speed > 0.1
             ? speed > 3
@@ -222,6 +252,7 @@ export function createFootballCharacters(models, players, selection) {
         bones,
         skinnedMeshes,
         independentSkeletons: new Set(roots).size,
+        jerseyIdentities: mixers.map((r) => r.identity),
         animationTime: mixers[0]?.mixer.time || 0,
         thigh: thigh?.quaternion.toArray() || null,
       };

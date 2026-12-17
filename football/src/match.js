@@ -1,3 +1,4 @@
+import { applySubstitutions } from "./substitutions.js";
 import { offsideAtKick, offsideOnTouch } from "./offside.js";
 import { validateSelection } from "../../server/football-provider.mjs";
 export const FIELD = { length: 105, width: 68, goal: 7.32 };
@@ -77,6 +78,7 @@ export class Match {
   } = {}) {
     if (selection) validateSelection(selection);
     this.selection = selection;
+    this.substitutions = [];
     this.userTeam = selection?.controlledTeam === 1 ? 1 : 0;
     this.teams = selection ? [selection.home, selection.away] : null;
     this.duration = duration;
@@ -159,6 +161,9 @@ export class Match {
     this.frames = [];
     this.replay = [];
     this.reset(this.firstKickoff);
+  }
+  substitute(changes, team = this.userTeam) {
+    return applySubstitutions(this, changes, team);
   }
   attackDirection(team) {
     return (team === 0 ? 1 : -1) * (this.half === 2 ? -1 : 1);
@@ -662,7 +667,16 @@ export class Match {
     this.frames.push({
       time: this.time,
       ball: { x: b.x, y: b.y, z: b.z },
-      players: this.players.map((p) => ({ x: p.x, z: p.z, angle: p.angle })),
+      players: this.players.map((p) => ({
+        x: p.x,
+        z: p.z,
+        angle: p.angle,
+        externalId: p.externalId,
+        name: p.name,
+        number: p.number,
+        team: p.team,
+        gk: p.gk,
+      })),
     });
     if (this.frames.length > 360) this.frames.shift();
   }

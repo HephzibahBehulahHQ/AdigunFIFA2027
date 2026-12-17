@@ -503,3 +503,26 @@ html[data-theme="light"] dialog .primary {
   text-align: center;
   font-size: 12px;
 }
+
+.substitutions {
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid #bba56580;
+  border-radius: 0.75rem;
+}
+.substitutions h2 {
+  font-size: 1.1rem;
+}
+.substitutions label {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.7rem 0;
+}
+.substitutions select {
+  max-width: 100%;
+  width: 100%;
+}
+.substitutions p {
+  font-size: 0.8rem;
+  line-height: 1.5;
+}

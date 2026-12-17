@@ -5,6 +5,40 @@ export const languages = {
   pcm: "Nigerian Pidgin",
 };
 const words = {
+  Substitutions: ["Auswechslungen", "Àyípadà eléré", "Player changes"],
+  "Player off": [
+    "Spieler auswechseln",
+    "Eléré tó ń jáde",
+    "Player wey dey comot",
+  ],
+  "Player on": ["Einwechselspieler", "Eléré tó ń wọlé", "Player wey dey enter"],
+  "Make substitution": [
+    "Auswechseln",
+    "Ṣe àyípadà eléré",
+    "Make player change",
+  ],
+  Changes: ["Wechsel", "Àyípadà", "Changes"],
+  Windows: ["Wechselfenster", "Àǹfààní àyípadà", "Change windows"],
+  "Halftime does not use a substitution window.": [
+    "Die Halbzeit verbraucht kein Wechselfenster.",
+    "Àyípadà ní àárín eré kò ka sí àǹfààní àyípadà.",
+    "Half-time changes no use change window.",
+  ],
+  "No eligible sourced substitutes are available.": [
+    "Keine geeigneten Ersatzspieler aus der Quelle verfügbar.",
+    "Kò sí eléré àfidípò tó yẹ láti inú àkọsílẹ̀.",
+    "No eligible sourced substitute dey available.",
+  ],
+  "Changes require a stoppage and an available allowance.": [
+    "Wechsel erfordern eine Spielunterbrechung und ein verfügbares Kontingent.",
+    "Àyípadà nílò ìdádúró eré àti àǹfààní tó ṣì kù.",
+    "Change need stoppage and allowance wey remain.",
+  ],
+  "Regulation lineup continuity is required before changes in this period": [
+    "Für Wechsel in diesem Abschnitt muss die Aufstellung aus der regulären Spielzeit übernommen werden.",
+    "A gbọ́dọ̀ pa àkọsílẹ̀ eléré àkókò déédéé mọ́ kí a tó yí eléré padà ní àkókò yìí.",
+    "We need carry regulation lineup enter this period before more changes.",
+  ],
   "Half time": ["Halbzeit", "Ìsinmi àárín eré", "Half-time break"],
   "Start second half": [
     "Zweite Halbzeit starten",

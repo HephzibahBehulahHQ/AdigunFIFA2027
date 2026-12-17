@@ -1,3 +1,4 @@
+import { createSubstitutionPanel } from "./substitution-panel.js";
 import { createFootballCharacters } from "./characters.js";
 import { PenaltyMatch } from "./penalties.js";
 import { periodSettings, periodClock } from "./period.js";
@@ -17,6 +18,7 @@ if (attract) document.body.classList.add("attract");
 const $ = (id) => document.getElementById(id),
   keys = new Set();
 let match = null;
+let substitutionsPanel = null;
 let prefs = getPreferences();
 const t = (text) => translate(text, prefs.language);
 function localize() {
@@ -398,7 +400,7 @@ function playerMesh(p) {
   sprite.position.set(0, 2.6, 0);
   g.add(sprite);
   scene.add(g);
-  return { g, limbs };
+  return { g, limbs, labelCanvas, label: sprite, displayedNumber: p.number };
 }
 const models = match.players.map(playerMesh);
 const characters =
@@ -515,6 +517,7 @@ function onKey(e, down) {
 addEventListener("keydown", (e) => onKey(e, true));
 addEventListener("keyup", (e) => onKey(e, false));
 function updatePeriodUI() {
+  substitutionsPanel?.refresh();
   const interval = match?.phase === "halftime",
     extra = match?.selection?.ucl?.stage === "extra-time";
   $("pause").querySelector("h1").textContent = t(
@@ -781,6 +784,14 @@ function resize() {
 }
 addEventListener("resize", resize);
 resize();
+substitutionsPanel = createSubstitutionPanel(
+  () => match,
+  () => {
+    persistMatch();
+    $("player-search").dispatchEvent(new Event("input"));
+  },
+  t,
+);
 // Bounded diagnostics expose real state for verification, without a gameplay mutation API.
 window.adigunMatch = {
   snapshot: () => ({
@@ -789,6 +800,7 @@ window.adigunMatch = {
     ...(match.shootout ? { shootout: structuredClone(match.shootout) } : {}),
     phase: match.phase,
     half: match.half,
+    substitutions: structuredClone(match.substitutions),
     attackDirections: [match.attackDirection(0), match.attackDirection(1)],
     time: match.time,
     players: match.players.map((p) => ({
@@ -907,8 +919,22 @@ function loop(now) {
     const moved = distance > 0.004;
     g.position.set(p.x, 0, p.z);
     g.rotation.y = p.angle;
+    const identity = { ...match.players[i], ...p };
+    if (models[i].displayedNumber !== identity.number) {
+      const context = models[i].labelCanvas.getContext("2d");
+      context.clearRect(0, 0, 64, 64);
+      context.fillText(String(identity.number), 32, 48);
+      models[i].label.material.map.needsUpdate = true;
+      models[i].displayedNumber = identity.number;
+    }
     if (models[i].rig)
-      characters?.update(models[i], dt > 0 ? distance / dt : 0, dt, paused);
+      characters?.update(
+        models[i],
+        dt > 0 ? distance / dt : 0,
+        dt,
+        paused,
+        identity,
+      );
     else if (!paused && moved) {
       limbs.forEach(
         (l, n) =>
