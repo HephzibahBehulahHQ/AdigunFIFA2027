@@ -2,6 +2,18 @@ import { test, expect } from "@playwright/test";
 // These checks use the deployed data service; no API routes or squads are mocked.
 async function launchRealMatch(page: any, mobile: boolean) {
   await page.goto("/");
+  const background = page.locator("video.stadium-backdrop");
+  await expect
+    .poll(() => background.evaluate((v: HTMLVideoElement) => v.readyState))
+    .toBeGreaterThanOrEqual(2);
+  await expect
+    .poll(() => background.evaluate((v: HTMLVideoElement) => v.currentTime))
+    .toBeGreaterThan(0.1);
+  expect(
+    await background.evaluate(
+      (v: HTMLVideoElement) => v.muted && v.loop && v.playsInline,
+    ),
+  ).toBe(true);
   await page
     .getByRole("navigation", { name: "Football opening menu" })
     .getByRole("button", {

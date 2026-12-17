@@ -2,6 +2,7 @@ import { test, expect } from "@playwright/test";
 test("an unavailable first-visit source shows an honest error instead of fictional backdrop teams", async ({
   page,
 }) => {
+  await page.route("**/football/footage/*.mp4", (route) => route.abort());
   await page.route("**/api/football?**", (route) =>
     route.fulfill({
       status: 503,
@@ -10,7 +11,7 @@ test("an unavailable first-visit source shows an honest error instead of fiction
     }),
   );
   await page.goto("/");
-  const frame = page.frameLocator(".stadium-backdrop");
+  const frame = page.frameLocator("iframe.stadium-backdrop");
   await expect(frame.locator("#error")).toContainText(
     "sourced football backdrop is unavailable",
   );
