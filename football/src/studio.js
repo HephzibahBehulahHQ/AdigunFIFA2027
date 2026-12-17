@@ -1,3 +1,4 @@
+import { createMatchCommentator } from "./commentary.js";
 import { createImmersiveFootball } from "./immersive.js";
 import { menuGamepad } from "./menu-gamepad.js";
 import { createSubstitutionPanel } from "./substitution-panel.js";
@@ -21,6 +22,7 @@ const $ = (id) => document.getElementById(id),
   keys = new Set();
 let match = null;
 let substitutionsPanel = null;
+let commentator = null;
 let immersive = null,
   xrShotHeld = false;
 let prefs = getPreferences();
@@ -425,6 +427,7 @@ window.addEventListener(
   "pagehide",
   (event) => {
     if (!event.persisted) {
+      commentator?.dispose();
       characters?.dispose();
       immersive?.dispose();
       renderer.setAnimationLoop(null);
@@ -565,7 +568,10 @@ function showHalftime() {
   persistMatch();
 }
 function resumePlaying() {
-  if (match.phase === "halftime") match.startSecondHalf();
+  if (match.phase === "halftime") {
+    match.startSecondHalf();
+    commentator?.narrate({ type: "secondhalf" }, match, selection);
+  }
   paused = false;
   $("pause").close();
   updatePeriodUI();
@@ -578,6 +584,7 @@ function togglePause() {
   }
   if (attract || match.phase === "finished") return;
   paused = !paused;
+  if (paused) commentator?.stop();
   keys.clear();
   shot = false;
   charge = 0;
@@ -883,6 +890,12 @@ substitutionsPanel = createSubstitutionPanel(
   t,
 );
 if (!attract)
+  commentator = createMatchCommentator({
+    button: $("commentary-toggle"),
+    status: $("commentary-status"),
+    volume: () => config().volume,
+  });
+if (!attract)
   immersive = createImmersiveFootball({
     renderer,
     scene,
@@ -933,6 +946,7 @@ window.adigunMatch = {
     half: match.half,
     substitutions: structuredClone(match.substitutions),
     vr: immersive?.diagnostics() || null,
+    commentary: commentator?.diagnostics() || null,
     attackDirections: [match.attackDirection(0), match.attackDirection(1)],
     time: match.time,
     players: match.players.map((p) => ({
@@ -1010,6 +1024,7 @@ function loop(now) {
       sprint: keys.has("Shift") || pad.sprint,
     });
     for (const e of match.events) {
+      commentator?.narrate(e, match, selection);
       if (e.type === "goal") {
         announce(
           "GOAL · " + (e.team ? selection?.away.name : selection?.home.name),
