@@ -1,3 +1,4 @@
+import { createImmersiveFootball } from "./immersive.js";
 import { menuGamepad } from "./menu-gamepad.js";
 import { createSubstitutionPanel } from "./substitution-panel.js";
 import { createFootballCharacters } from "./characters.js";
@@ -20,6 +21,8 @@ const $ = (id) => document.getElementById(id),
   keys = new Set();
 let match = null;
 let substitutionsPanel = null;
+let immersive = null,
+  xrShotHeld = false;
 let prefs = getPreferences();
 const t = (text) => translate(text, prefs.language);
 function localize() {
@@ -32,6 +35,7 @@ function localize() {
   );
   $("pause").querySelector("h1").textContent = t("Take a breath.");
   updatePeriodUI();
+  immersive?.labels();
   $("restart").textContent = t("Restart match");
   $("pause").querySelector("a").textContent = t("Return to console");
 }
@@ -419,7 +423,11 @@ const characters =
 window.addEventListener(
   "pagehide",
   (event) => {
-    if (!event.persisted) characters?.dispose();
+    if (!event.persisted) {
+      characters?.dispose();
+      immersive?.dispose();
+      renderer.setAnimationLoop(null);
+    }
   },
   {
     once: true,
@@ -629,13 +637,19 @@ addEventListener("blur", () => {
   keys.clear();
   shot = false;
   charge = 0;
-  if (!attract && !paused && match.phase !== "finished") togglePause();
+  if (
+    !attract &&
+    !paused &&
+    !immersive?.presenting &&
+    match.phase !== "finished"
+  )
+    togglePause();
 });
 document.addEventListener("visibilitychange", () => {
   visible = !document.hidden;
   if (!visible) {
     keys.clear();
-    if (!attract && !paused) togglePause();
+    if (!attract && !paused && !immersive?.presenting) togglePause();
   }
 });
 for (const b of document.querySelectorAll("[data-key]")) {
@@ -845,6 +859,7 @@ function drawRadar() {
   radar.fillRect(103 + match.ball.x * 1.9, 66 + match.ball.z * 1.87, 4, 4);
 }
 function resize() {
+  if (immersive?.presenting) return;
   camera.aspect = innerWidth / innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(innerWidth, innerHeight);
@@ -866,7 +881,48 @@ substitutionsPanel = createSubstitutionPanel(
   },
   t,
 );
+if (!attract)
+  immersive = createImmersiveFootball({
+    renderer,
+    scene,
+    camera,
+    button: $("vr-enter"),
+    status: $("vr-status"),
+    view: $("vr-view"),
+    getMatch: () => match,
+    isPaused: () => paused,
+    t,
+    clock: () =>
+      match.training ? t("Training") : periodClock(match.time, selection),
+    onPause: () => {
+      if (!paused && match.phase !== "finished") togglePause();
+    },
+    onLeave: () => {
+      shot = false;
+      charge = 0;
+      xrShotHeld = false;
+      if (!paused && match.phase !== "finished") togglePause();
+      resize();
+    },
+  });
+function immersiveInput() {
+  const input = immersive.input(),
+    wasPaused = paused;
+  for (const action of input.actions) {
+    if (action === "exit") immersive.end().catch(() => {});
+    else if (action === "pause") togglePause();
+    else perform(action);
+  }
+  if (input.shooting && !xrShotHeld && !wasPaused && !paused) shot = true;
+  if (!input.shooting && xrShotHeld && shot) {
+    if (!paused) perform("shoot");
+    shot = false;
+  }
+  xrShotHeld = input.shooting;
+  return input;
+}
 // Bounded diagnostics expose real state for verification, without a gameplay mutation API.
+$("menu").disabled = false;
 window.adigunMatch = {
   snapshot: () => ({
     score: [...match.score],
@@ -875,6 +931,7 @@ window.adigunMatch = {
     phase: match.phase,
     half: match.half,
     substitutions: structuredClone(match.substitutions),
+    vr: immersive?.diagnostics() || null,
     attackDirections: [match.attackDirection(0), match.attackDirection(1)],
     time: match.time,
     players: match.players.map((p) => ({
@@ -909,14 +966,17 @@ window.adigunMatch = {
 let lastAttract = 0,
   lastViewTime = performance.now();
 function loop(now) {
-  requestAnimationFrame(loop);
   if (attract && now - lastAttract < 100) return;
   if (attract) lastAttract = now;
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
-  if (!visible) return;
+  if (!visible && !immersive?.presenting) return;
   frame++;
-  const pad = attract ? { x: 0, z: 0 } : gamepad();
+  const pad = attract
+    ? { x: 0, z: 0 }
+    : immersive?.presenting
+      ? immersiveInput()
+      : gamepad();
   if (!paused && !attract && !replaying) {
     if (shot) charge = Math.min(1, charge + dt / 0.95);
     const rawX =
@@ -1049,14 +1109,19 @@ function loop(now) {
               cp.z + 6,
             )
           : new THREE.Vector3(target.x, 51, target.z + 53);
-  camera.up.set(portrait ? 1 : 0, portrait ? 0 : 1, 0);
-  camera.position.lerp(
-    cam,
-    1 -
-      Math.exp(-Math.min(0.25, Math.max(dt, (now - lastViewTime) / 1000)) * 2),
-  );
-  lastViewTime = now;
-  camera.lookAt(attract ? new THREE.Vector3(0, 0, 0) : target);
+  if (immersive?.presenting) immersive.update();
+  else {
+    camera.up.set(portrait ? 1 : 0, portrait ? 0 : 1, 0);
+    camera.position.lerp(
+      cam,
+      1 -
+        Math.exp(
+          -Math.min(0.25, Math.max(dt, (now - lastViewTime) / 1000)) * 2,
+        ),
+    );
+    lastViewTime = now;
+    camera.lookAt(attract ? new THREE.Vector3(0, 0, 0) : target);
+  }
   renderer.render(scene, camera);
   if (!attract) {
     $("score").textContent = `${match.score[0]} : ${match.score[1]}`;
@@ -1091,4 +1156,4 @@ function loop(now) {
     if (frame % 3 === 0) drawRadar();
   }
 }
-requestAnimationFrame(loop);
+renderer.setAnimationLoop(loop);

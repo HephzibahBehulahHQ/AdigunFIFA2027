@@ -24,7 +24,7 @@
           <span class="team home">ADG</span><strong id="score">0 : 0</strong
           ><span class="team away">CYB</span><time id="clock">00:00</time>
         </div>
-        <button id="menu" aria-label="Pause match">
+        <button id="menu" disabled aria-label="Pause match">
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
             <rect x="3" y="2" width="3" height="12" fill="currentColor" />
             <rect x="10" y="2" width="3" height="12" fill="currentColor" />
@@ -120,6 +120,20 @@
         <button id="sub-apply" data-i18n="Make substitution">
           Make substitution
         </button>
+      </section>
+      <section class="immersive-controls" aria-labelledby="vr-title">
+        <h2 id="vr-title" data-i18n="Immersive VR">Immersive VR</h2>
+        <label
+          ><span data-i18n="VR camera">VR camera</span
+          ><select id="vr-view">
+            <option value="seat" data-i18n="Stadium seat">Stadium seat</option>
+            <option value="follow" data-i18n="Player follow">
+              Player follow
+            </option>
+          </select></label
+        >
+        <button id="vr-enter" disabled>Enter VR</button>
+        <p id="vr-status" role="status">Checking immersive VR support…</p>
       </section>
       <button id="studio-account" data-i18n="Account">Account</button>
       <p
