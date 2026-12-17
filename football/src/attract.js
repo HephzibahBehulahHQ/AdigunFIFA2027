@@ -69,6 +69,27 @@ export function createAttractDirector() {
   };
 }
 
+export function createBackdropBudget(maximum = 1) {
+  let ratio = maximum,
+    slow = 0,
+    healthy = 0;
+  return {
+    sample(interval) {
+      if (!Number.isFinite(interval) || interval <= 0) return ratio;
+      slow = interval > 85 ? slow + 1 : 0;
+      healthy = interval < 60 ? healthy + 1 : 0;
+      if (slow >= 4) {
+        ratio = Math.max(maximum * 0.6, ratio * 0.8);
+        slow = 0;
+      } else if (healthy >= 120) {
+        ratio = Math.min(maximum, ratio + maximum * 0.1);
+        healthy = 0;
+      }
+      return ratio;
+    },
+  };
+}
+
 export let openingSelection = null;
 export async function prepareOpeningSelection(storage) {
   openingSelection = await attractSelection(storage);

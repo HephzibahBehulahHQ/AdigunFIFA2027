@@ -1,6 +1,10 @@
 import { createWeatherScene } from "./weather-scene.js";
 import { matchWeather } from "./weather.js";
-import { openingSelection, createAttractDirector } from "./attract.js";
+import {
+  openingSelection,
+  createAttractDirector,
+  createBackdropBudget,
+} from "./attract.js";
 import { createMatchCommentator } from "./commentary.js";
 import { createImmersiveFootball } from "./immersive.js";
 import { menuGamepad } from "./menu-gamepad.js";
@@ -113,7 +117,7 @@ let paused = false,
   replaying = false,
   announcement = 2,
   gamepadWas = {},
-  lastPausedPaint = -Infinity,
+  lastPausedKey = null,
   menuNavigation = {},
   saved = false,
   visible = true;
@@ -192,6 +196,7 @@ renderer.setPixelRatio(
     ? Math.min(devicePixelRatio, 1)
     : Math.min(devicePixelRatio, config().quality === "high" ? 2 : 1.5),
 );
+const backdropBudget = createBackdropBudget(Math.min(devicePixelRatio, 1));
 renderer.shadowMap.enabled = !attract;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -1016,8 +1021,14 @@ window.adigunMatch = {
 let lastAttract = 0,
   lastViewTime = performance.now();
 function loop(now) {
-  if (attract && now - lastAttract < 66) return;
-  if (attract) lastAttract = now;
+  if (attract && now - lastAttract < 1000 / 24) return;
+  if (attract) {
+    const ratio = backdropBudget.sample(
+      lastAttract ? now - lastAttract : 1000 / 24,
+    );
+    if (ratio !== renderer.getPixelRatio()) renderer.setPixelRatio(ratio);
+    lastAttract = now;
+  }
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
   if (!visible && !immersive?.presenting) return;
@@ -1027,9 +1038,27 @@ function loop(now) {
     : immersive?.presenting
       ? immersiveInput()
       : gamepad();
-  // Poll controls every frame; leave paint time for menus over a paused scene.
-  if (paused && !renderer.xr.isPresenting && now - lastPausedPaint < 200)
-    return;
+  // Poll controls every frame, but redraw a paused flat scene only when it changes.
+  if (paused && !renderer.xr.isPresenting) {
+    const key = JSON.stringify([
+      match.phase,
+      match.half,
+      match.score,
+      match.controlled,
+      cameraMode,
+      match.weather,
+      match.substitutions.length,
+      prefs.language,
+      prefs.theme,
+      innerWidth,
+      innerHeight,
+      characters?.state.status,
+      characters?.state.loaded,
+      replaying,
+    ]);
+    if (key === lastPausedKey) return;
+    lastPausedKey = key;
+  } else lastPausedKey = null;
   if (attract) {
     if (match.phase === "halftime") match.startSecondHalf();
     if (match.phase === "finished")
@@ -1192,7 +1221,6 @@ function loop(now) {
   }
   if (!paused) weatherEffects?.update(dt);
   renderer.render(scene, camera);
-  lastPausedPaint = performance.now();
   if (!attract) {
     $("score").textContent = `${match.score[0]} : ${match.score[1]}`;
     $("model-status").hidden =
