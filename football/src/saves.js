@@ -5,6 +5,18 @@ export const ACTIVE_MATCH_KEY = "adigunfifa2027:active-match:v1";
 export function validateMatchSave(s) {
   if (s?.version !== 1 || !s.selection) throw Error("Missing real match save");
   validateSelection(s.selection);
+  if (s.half !== undefined && ![1, 2].includes(s.half))
+    throw Error("Invalid saved match half");
+  if (s.firstKickoff !== undefined && ![0, 1].includes(s.firstKickoff))
+    throw Error("Invalid saved first kickoff");
+  if (
+    s.phase === "halftime" &&
+    (s.half !== 1 ||
+      s.time !== s.duration / 2 ||
+      s.training ||
+      s.selection.ucl?.stage === "penalties")
+  )
+    throw Error("Invalid saved halftime interval");
   const finite = (n, min, max) =>
     typeof n === "number" && Number.isFinite(n) && n >= min && n <= max;
   if (
@@ -12,7 +24,7 @@ export function validateMatchSave(s) {
     !finite(s.duration, 1, 10000) ||
     !["easy", "normal", "hard"].includes(s.difficulty) ||
     typeof s.training !== "boolean" ||
-    !["playing", "goal", "restart"].includes(s.phase) ||
+    !["playing", "goal", "restart", "halftime"].includes(s.phase) ||
     !Array.isArray(s.score) ||
     s.score.length !== 2 ||
     s.score.some((n) => !Number.isInteger(n) || n < 0 || n > 200)
@@ -148,6 +160,8 @@ export function captureMatch(match) {
     offsides: [...(match.offsides || [0, 0])],
     selection: match.selection,
     duration: match.duration,
+    half: match.half,
+    firstKickoff: match.firstKickoff,
     difficulty: match.difficulty,
     training: match.training,
     time: match.time,
@@ -176,6 +190,8 @@ export function restoreMatch(match, snapshot) {
   match.offside = structuredClone(s.offside ?? null);
   match.nextKickExemptTeam = s.nextKickExemptTeam ?? null;
   match.offsides = [...(s.offsides || [0, 0])];
+  match.setHalf(s.half ?? 1);
+  match.firstKickoff = s.firstKickoff ?? 0;
   match.time = s.time;
   match.phase = s.phase;
   match.score = [...s.score];

@@ -5,6 +5,23 @@ export const languages = {
   pcm: "Nigerian Pidgin",
 };
 const words = {
+  "Half time": ["Halbzeit", "Ìsinmi àárín eré", "Half-time break"],
+  "Start second half": [
+    "Zweite Halbzeit starten",
+    "Bẹ̀rẹ̀ ìdajì kejì",
+    "Start second half",
+  ],
+  "Extra-time interval": [
+    "Pause in der Verlängerung",
+    "Ìsinmi àsìkò àfikún",
+    "Extra-time break",
+  ],
+  "Start second extra-time half": [
+    "Zweite Hälfte der Verlängerung starten",
+    "Bẹ̀rẹ̀ ìdajì kejì àsìkò àfikún",
+    "Start second extra-time half",
+  ],
+  "Play again ↗": ["Erneut spielen ↗", "Tún ṣeré ↗", "Play again ↗"],
   "Enter your console": [
     "Konsole öffnen",
     "Wọ inú kónsóòlù rẹ",

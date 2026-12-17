@@ -38,10 +38,11 @@ for (const type of ["pass", "through", "lob", "shoot"])
     const m = new Match();
     m.action(type, 0.9, true);
     assert.equal(m.ball.owner, null);
-    assert.ok(m.ball.vx > 0);
-    const x = m.ball.x;
+    if (type === "shoot" || type === "through") assert.ok(m.ball.vx > 0);
+    assert.ok(Math.hypot(m.ball.vx, m.ball.vz) > 0);
+    const start = { x: m.ball.x, z: m.ball.z };
     m.tick(0.05, {});
-    assert.ok(m.ball.x > x);
+    assert.ok(Math.hypot(m.ball.x - start.x, m.ball.z - start.z) > 0);
     assert.equal(m.stats[type === "shoot" ? "shots" : "passes"], 1);
   });
 test("goals count once and restart for conceding side", () => {
@@ -126,6 +127,8 @@ test("manual player switch selects another actual home player", () => {
 test("full time emits once and freezes progression", () => {
   const m = new Match({ duration: 0.1 });
   m.tick(0.05);
+  assert.equal(m.phase, "halftime");
+  m.startSecondHalf();
   m.tick(0.05);
   assert.equal(m.phase, "finished");
   assert.equal(m.events[0].type, "fulltime");

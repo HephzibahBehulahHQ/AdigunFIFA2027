@@ -70,6 +70,7 @@ export function separatePlayers(players, spacing = 0.65) {
 export class Match {
   constructor({
     duration = 180,
+    kickoffTeam = 0,
     difficulty = "normal",
     training = false,
     selection = null,
@@ -79,6 +80,9 @@ export class Match {
     this.userTeam = selection?.controlledTeam === 1 ? 1 : 0;
     this.teams = selection ? [selection.home, selection.away] : null;
     this.duration = duration;
+    this.half = 1;
+    if (![0, 1].includes(kickoffTeam)) throw Error("Invalid kickoff team");
+    this.firstKickoff = kickoffTeam;
     this.difficulty = difficulty;
     this.training = training;
     this.players = formation
@@ -154,22 +158,50 @@ export class Match {
     this.stats = { passes: 0, shots: 0, tackles: 0, possession: 0 };
     this.frames = [];
     this.replay = [];
-    this.reset(0);
+    this.reset(this.firstKickoff);
+  }
+  attackDirection(team) {
+    return (team === 0 ? 1 : -1) * (this.half === 2 ? -1 : 1);
+  }
+  setHalf(half) {
+    if (![1, 2].includes(half)) throw Error("Invalid match half");
+    if (this.half !== half)
+      for (const p of this.players) {
+        p.homeX = -p.homeX;
+        p.homeZ = -p.homeZ;
+      }
+    this.half = half;
+  }
+  startSecondHalf() {
+    if (this.phase !== "halftime")
+      throw Error("The halftime interval is not open");
+    this.setHalf(2);
+    this.phase = "playing";
+    this.wait = 0;
+    this.reset(1 - this.firstKickoff);
+    this.events = [{ type: "secondhalf" }];
   }
   reset(team) {
     this.indirect = null;
     this.offside = null;
     this.nextKickExemptTeam = null;
     for (const p of this.players) {
-      p.x = p.homeX;
+      const direction = this.attackDirection(p.team);
+      p.x = direction * Math.min(-1, p.homeX * direction);
       p.z = p.homeZ;
+      p.angle = Math.atan2(direction, 0);
+      if (p.team !== team && Math.hypot(p.x, p.z) < 9.15) {
+        const length = Math.hypot(p.x, p.z) || 1;
+        p.x = (p.x / length) * 9.15;
+        p.z = (p.z / length) * 9.15;
+      }
     }
     const id =
       this.players
         .filter((p) => p.team === team && p.role === "FWD")
         .sort((a, b) => Math.abs(a.homeZ) - Math.abs(b.homeZ))[0]?.id ??
       team * 11 + 9;
-    this.players[id].x = team ? 1 : -1;
+    this.players[id].x = -this.attackDirection(team);
     this.players[id].z = 0;
     this.ball = {
       x: 0,
@@ -192,6 +224,7 @@ export class Match {
       this.ball,
       p.id,
       this.nextKickExemptTeam === p.team,
+      this.attackDirection(p.team),
     );
     this.nextKickExemptTeam = null;
     if (this.indirect) {
@@ -261,7 +294,10 @@ export class Match {
       this.kick(
         p,
         15 + clamp(power, 0, 1) * 24,
-        { x: this.userTeam ? -54 : 54, z: clamp(p.z * 0.7, -3.3, 3.3) },
+        {
+          x: this.attackDirection(this.userTeam) * 54,
+          z: clamp(p.z * 0.7, -3.3, 3.3),
+        },
         power * 6,
         curve ? 5 : 0,
       );
@@ -280,7 +316,9 @@ export class Match {
         p,
         kind === "through" ? 25 : 18,
         {
-          x: q.x + (kind === "through" ? (this.userTeam ? -7 : 7) : 0),
+          x:
+            q.x +
+            (kind === "through" ? this.attackDirection(this.userTeam) * 7 : 0),
           z: q.z,
         },
         kind === "lob" ? 7 : 0,
@@ -298,7 +336,7 @@ export class Match {
   tick(dt, input = {}) {
     dt = clamp(dt, 0, 0.05);
     this.events = [];
-    if (this.phase === "finished") return;
+    if (this.phase === "finished" || this.phase === "halftime") return;
     if (this.phase === "goal" || this.phase === "restart") {
       this.wait -= dt;
       if (this.wait <= 0) {
@@ -324,11 +362,11 @@ export class Match {
             ? { team: r.team, takerId: p.id, kicked: false }
             : null;
           p.x = r.indirect
-            ? clamp(r.x - (r.team === 0 ? 0.8 : -0.8), -52, 52)
+            ? clamp(r.x - this.attackDirection(r.team) * 0.8, -52, 52)
             : r.x;
           p.z = r.z;
           if (r.indirect) {
-            p.angle = r.team === 0 ? Math.PI / 2 : -Math.PI / 2;
+            p.angle = (this.attackDirection(r.team) * Math.PI) / 2;
             for (const opponent of this.players.filter(
               (o) => o.team !== r.team,
             )) {
@@ -336,7 +374,8 @@ export class Match {
                 dz = opponent.z - r.z,
                 d = Math.hypot(dx, dz);
               if (d >= 9.15) continue;
-              const nx = d > 1e-6 ? dx / d : opponent.team === 0 ? -1 : 1,
+              const nx =
+                  d > 1e-6 ? dx / d : -this.attackDirection(opponent.team),
                 nz = d > 1e-6 ? dz / d : 0;
               opponent.x = clamp(r.x + nx * 9.15, -52, 52);
               opponent.z = clamp(r.z + nz * 9.15, -33, 33);
@@ -362,10 +401,22 @@ export class Match {
       }
       return;
     }
+    const beforeTime = this.time;
     this.time += dt;
     if (!this.training && this.time >= this.duration) {
       this.phase = "finished";
       this.events.push({ type: "fulltime", score: [...this.score] });
+      return;
+    }
+    if (
+      !this.training &&
+      this.half === 1 &&
+      beforeTime < this.duration / 2 &&
+      this.time >= this.duration / 2
+    ) {
+      this.time = this.duration / 2;
+      this.phase = "halftime";
+      this.events.push({ type: "halftime" });
       return;
     }
     const b = this.ball;
@@ -431,10 +482,10 @@ export class Match {
         let tx = p.homeX + clamp(b.x * 0.32, -14, 14),
           tz = p.homeZ + b.z * 0.16;
         if (p.gk) {
-          tx = team ? 49 : -49;
+          tx = -this.attackDirection(team) * 49;
           tz = clamp(b.z * 0.7, -3.6, 3.6);
         } else if (b.owner === p.id) {
-          tx = team ? -54 : 54;
+          tx = this.attackDirection(team) * 54;
           tz = clamp(p.z * 0.7, -10, 10);
         } else if (
           nearest.includes(p.id) &&
@@ -458,12 +509,14 @@ export class Match {
           p.angle = Math.atan2(dx, dz);
         }
         if (b.owner === p.id && team !== this.userTeam) {
-          if ((team ? p.x < -24 : p.x > 24) || p.gk)
+          if (p.x * this.attackDirection(team) > 24 || p.gk)
             this.kick(
               p,
               p.gk ? 24 : 29,
               {
-                x: p.gk ? (team ? 5 : -5) : team ? -54 : 54,
+                x: p.gk
+                  ? -this.attackDirection(team) * 5
+                  : this.attackDirection(team) * 54,
                 z: p.gk ? 0 : Math.sin(this.time) * 2,
               },
               p.gk ? 5 : 2,
@@ -572,7 +625,7 @@ export class Match {
     }
     if (Math.abs(b.x) > 52.5) {
       if (Math.abs(b.z) < 3.66 && b.y < 2.44 && !this.indirect) {
-        const team = b.x > 0 ? 0 : 1;
+        const team = this.attackDirection(0) === Math.sign(b.x) ? 0 : 1;
         this.score[team]++;
         this.phase = "goal";
         this.wait = 3;
@@ -580,7 +633,7 @@ export class Match {
         this.replay = this.frames.slice();
         this.events.push({ type: "goal", team });
       } else {
-        const defending = b.x > 0 ? 1 : 0;
+        const defending = this.attackDirection(0) === Math.sign(b.x) ? 1 : 0;
         const corner = b.last === defending;
         this.phase = "restart";
         this.wait = 2;
@@ -617,4 +670,14 @@ export class Match {
 
 export function screenMovement(x, z, portrait = false) {
   return portrait ? { x: -z, z: x } : { x, z };
+}
+// Project screen-right/up onto the pitch so controls remain aligned across camera/ends changes.
+export function cameraMovement(x, z, right, up) {
+  const r = Math.hypot(right.x, right.z) || 1;
+  const rx = right.x / r,
+    rz = right.z / r,
+    u = Math.hypot(up.x, up.z);
+  const ux = u > 1e-6 ? up.x / u : rz,
+    uz = u > 1e-6 ? up.z / u : -rx;
+  return { x: x * rx - z * ux, z: x * rz - z * uz };
 }

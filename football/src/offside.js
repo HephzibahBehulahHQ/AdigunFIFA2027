@@ -1,7 +1,14 @@
 // Position is judged at a teammate's touch; being in that position alone is not an offence.
-export function offsideAtKick(players, team, ball, kickerId, exempt = false) {
+export function offsideAtKick(
+  players,
+  team,
+  ball,
+  kickerId,
+  exempt = false,
+  direction = team === 0 ? 1 : -1,
+) {
   if (exempt) return null;
-  const direction = team === 0 ? 1 : -1;
+  if (![1, -1].includes(direction)) throw Error("Invalid attacking direction");
   const opponents = players
     .filter((p) => p.team !== team)
     .map((p) => p.x * direction)

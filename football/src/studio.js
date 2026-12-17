@@ -10,12 +10,13 @@ import {
 import { validateSelection } from "../../server/football-provider.mjs";
 import { translate, getPreferences, setPreferences } from "../../src/locale.js";
 import * as THREE from "three";
-import { Match, clamp, screenMovement, BALL_RADIUS } from "./match.js";
+import { Match, clamp, cameraMovement, BALL_RADIUS } from "./match.js";
 const params = new URLSearchParams(location.search),
   attract = params.has("attract");
 if (attract) document.body.classList.add("attract");
 const $ = (id) => document.getElementById(id),
   keys = new Set();
+let match = null;
 let prefs = getPreferences();
 const t = (text) => translate(text, prefs.language);
 function localize() {
@@ -27,7 +28,7 @@ function localize() {
     prefs.theme === "dark" ? "Daylight" : "Night",
   );
   $("pause").querySelector("h1").textContent = t("Take a breath.");
-  $("resume").textContent = t("Resume match ↗");
+  updatePeriodUI();
   $("restart").textContent = t("Restart match");
   $("pause").querySelector("a").textContent = t("Return to console");
 }
@@ -71,13 +72,13 @@ const createMatch = (options) =>
   new (options.selection?.ucl?.stage === "penalties" ? PenaltyMatch : Match)(
     options,
   );
-let match = createMatch({
-    selection,
-    duration: periodSettings(selection).duration,
-    difficulty: params.get("difficulty") || "normal",
-    training: params.has("training"),
-  }),
-  paused = false,
+match = createMatch({
+  selection,
+  duration: periodSettings(selection).duration,
+  difficulty: params.get("difficulty") || "normal",
+  training: params.has("training"),
+});
+let paused = false,
   charge = 0,
   shot = false,
   frame = 0,
@@ -115,6 +116,7 @@ if (params.has("resume")) {
     selection = saved.selection;
   }
 }
+if (match.phase === "halftime") showHalftime();
 function persistMatch() {
   if (attract) return;
   try {
@@ -481,7 +483,13 @@ const keyActions = {
   f: "skill",
 };
 function onKey(e, down) {
-  if (attract || e.target instanceof HTMLInputElement) return;
+  if (
+    attract ||
+    e.target instanceof HTMLInputElement ||
+    e.target instanceof HTMLSelectElement ||
+    (paused && e.target instanceof HTMLButtonElement)
+  )
+    return;
   if ([" ", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key))
     e.preventDefault();
   const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
@@ -506,12 +514,53 @@ function onKey(e, down) {
 }
 addEventListener("keydown", (e) => onKey(e, true));
 addEventListener("keyup", (e) => onKey(e, false));
+function updatePeriodUI() {
+  const interval = match?.phase === "halftime",
+    extra = match?.selection?.ucl?.stage === "extra-time";
+  $("pause").querySelector("h1").textContent = t(
+    interval ? (extra ? "Extra-time interval" : "Half time") : "Take a breath.",
+  );
+  $("resume").textContent = t(
+    interval
+      ? extra
+        ? "Start second extra-time half"
+        : "Start second half"
+      : match?.phase === "finished"
+        ? "Play again ↗"
+        : "Resume match ↗",
+  );
+  if (interval)
+    $("match-summary").textContent =
+      `${match.selection.home.name} ${match.score[0]} — ${match.score[1]} ${match.selection.away.name}`;
+}
+function showHalftime() {
+  paused = true;
+  shot = false;
+  charge = 0;
+  keys.clear();
+  updatePeriodUI();
+  if (!$("pause").open) $("pause").showModal();
+  $("resume").focus();
+  persistMatch();
+}
+function resumePlaying() {
+  if (match.phase === "halftime") match.startSecondHalf();
+  paused = false;
+  $("pause").close();
+  updatePeriodUI();
+  persistMatch();
+}
 function togglePause() {
+  if (match.phase === "halftime") {
+    resumePlaying();
+    return;
+  }
   if (attract || match.phase === "finished") return;
   paused = !paused;
   keys.clear();
   shot = false;
   charge = 0;
+  updatePeriodUI();
   if (paused && !$("pause").open) $("pause").showModal();
   else if (!paused) $("pause").close();
 }
@@ -520,8 +569,7 @@ $("resume").onclick = () => {
   if (match.phase === "finished") {
     restart();
   } else {
-    paused = false;
-    $("pause").close();
+    resumePlaying();
   }
 };
 $("pause").addEventListener("cancel", (e) => {
@@ -542,7 +590,7 @@ function restart() {
   keys.clear();
   replaying = false;
   $("pause").close();
-  $("resume").textContent = "Resume match ↗";
+  $("resume").textContent = t("Resume match ↗");
   $("match-summary").textContent =
     (selection?.home.name || "Home") +
     " vs " +
@@ -552,6 +600,7 @@ function restart() {
 $("restart").onclick = restart;
 $("camera").onclick = () => (cameraMode = (cameraMode + 1) % 3);
 function startReplay() {
+  if (match.phase === "halftime") return;
   if (!match.frames.length && !match.replay.length) return;
   replaying = !replaying;
   replayTime = 0;
@@ -673,6 +722,12 @@ $("player-search").oninput = () => {
     b.textContent = p.name + " · " + p.number;
     b.onclick = () => {
       match.controlled = p.id;
+      if (match.phase === "halftime") {
+        updatePeriodUI();
+        $("resume").focus();
+        persistMatch();
+        return;
+      }
       paused = false;
       $("pause").close();
     };
@@ -716,6 +771,13 @@ function resize() {
   camera.aspect = innerWidth / innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(innerWidth, innerHeight);
+  if (frame === 0) {
+    const portrait = camera.aspect < 0.75;
+    camera.up.set(portrait ? 1 : 0, portrait ? 0 : 1, 0);
+    camera.position.set(0, portrait ? 170 : 51, portrait ? 0.01 : 53);
+    camera.lookAt(0, 0, 0);
+    camera.updateMatrixWorld();
+  }
 }
 addEventListener("resize", resize);
 resize();
@@ -726,6 +788,8 @@ window.adigunMatch = {
     characters: characters?.diagnostics() || null,
     ...(match.shootout ? { shootout: structuredClone(match.shootout) } : {}),
     phase: match.phase,
+    half: match.half,
+    attackDirections: [match.attackDirection(0), match.attackDirection(1)],
     time: match.time,
     players: match.players.map((p) => ({
       id: p.id,
@@ -744,7 +808,12 @@ window.adigunMatch = {
     },
     paused,
     frames: match.frames.length,
-    camera: { mode: cameraMode, position: camera.position.toArray() },
+    camera: {
+      mode: cameraMode,
+      position: camera.position.toArray(),
+      right: [camera.matrixWorld.elements[0], camera.matrixWorld.elements[2]],
+      up: [camera.matrixWorld.elements[4], camera.matrixWorld.elements[6]],
+    },
     renderer: {
       width: renderer.domElement.width,
       height: renderer.domElement.height,
@@ -775,7 +844,18 @@ function loop(now) {
     match.tick(dt, {
       ...(match.shootout
         ? { x: rawX, z: rawZ }
-        : screenMovement(rawX, rawZ, camera.aspect < 0.75)),
+        : cameraMovement(
+            rawX,
+            rawZ,
+            {
+              x: camera.matrixWorld.elements[0],
+              z: camera.matrixWorld.elements[2],
+            },
+            {
+              x: camera.matrixWorld.elements[4],
+              z: camera.matrixWorld.elements[6],
+            },
+          )),
       sprint: keys.has("Shift") || pad.sprint,
     });
     for (const e of match.events) {
@@ -798,12 +878,13 @@ function loop(now) {
       if (e.type === "penalty") announce(e.label);
       if (e.type === "restart") announce(e.label);
       if (e.type === "foul") announce("FOUL · FREE KICK");
+      if (e.type === "halftime") showHalftime();
       if (e.type === "fulltime") {
         recordResult();
         paused = true;
         $("match-summary").textContent =
           `${periodSettings(selection).label} · ${selection?.home.name} ${match.score[0]} — ${match.score[1]} ${selection?.away.name}`;
-        $("resume").textContent = "Play again ↗";
+        $("resume").textContent = t("Play again ↗");
         $("pause").showModal();
       }
     }
@@ -860,9 +941,13 @@ function loop(now) {
           target.z + 0.01,
         )
       : cameraMode === 1
-        ? new THREE.Vector3(target.x, 80, 4)
+        ? new THREE.Vector3(target.x, 80, target.z + 0.01)
         : cameraMode === 2
-          ? new THREE.Vector3(cp.x - (match.userTeam ? -6 : 6), 2.7, cp.z + 6)
+          ? new THREE.Vector3(
+              cp.x - match.attackDirection(match.userTeam) * 6,
+              2.7,
+              cp.z + 6,
+            )
           : new THREE.Vector3(target.x, 51, target.z + 53);
   camera.up.set(portrait ? 1 : 0, portrait ? 0 : 1, 0);
   camera.position.lerp(
@@ -883,7 +968,9 @@ function loop(now) {
         : "Loading player models…";
     $("clock").textContent = match.shootout
       ? "PENALTIES"
-      : periodClock(match.time, selection);
+      : match.training
+        ? t("Training")
+        : periodClock(match.time, selection);
     $("penalty-help").hidden = !match.shootout;
     $("penalty-targets").hidden =
       !match.shootout ||
