@@ -88,3 +88,16 @@ test("a sourced away strip can replace an unavailable home record", () => {
   assert.equal(kitPalette(match, 1), null);
   assert.equal(matchKitPalettes(match)[1].variant, "away");
 });
+
+test("the same sourced club-season palette remains available in Champions League games", () => {
+  const european = structuredClone(selection);
+  european.competition.id = "uefa.champions";
+  european.seasons = [
+    "2026-27 UEFA Champions League",
+    "2026-27 UEFA Champions League",
+  ];
+  const arsenal = kitPalette(european, 0);
+  assert.equal(arsenal.shorts, "#FFFFFF");
+  assert.equal(arsenal.sourceCompetition, "eng.1");
+  assert.equal(arsenal.source.url, kitPalette(selection, 0).source.url);
+});

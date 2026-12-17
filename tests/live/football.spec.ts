@@ -95,3 +95,51 @@ test.describe("phone production", () => {
     ).toBe(true);
   });
 });
+
+test("published source-backed UEFA campaign launches actual current squads", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page
+    .getByRole("button", { name: "Match library", exact: false })
+    .click();
+  await page
+    .getByRole("button", { name: "UEFA season hub · saved campaigns" })
+    .click();
+  await expect(
+    page.getByLabel("Campaign club", { exact: true }).locator("option"),
+  ).toHaveCount(36);
+  await page
+    .getByRole("button", { name: "Create 2026–27 game campaign" })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "2026–27 · Arsenal", exact: true }),
+  ).toBeVisible();
+  await page
+    .getByRole("button", { name: "Play your next fixture", exact: true })
+    .click();
+  const frame = page.frameLocator(".match-frame");
+  await expect
+    .poll(() =>
+      frame
+        .locator("body")
+        .evaluate(
+          () => (window as any).adigunMatch?.snapshot().characters?.loaded,
+        ),
+    )
+    .toBe(22);
+  const selection = await page.evaluate(() =>
+    JSON.parse(sessionStorage.getItem("adigunfifa2027:real-match")!),
+  );
+  expect(selection.source).toBe("ESPN public football data");
+  expect(Date.now() - Date.parse(selection.retrievedAt)).toBeLessThan(600000);
+  expect([selection.home.id, selection.away.id]).toEqual(["114", "359"]);
+  expect(selection.controlledTeam).toBe(1);
+  const state = await frame
+    .locator("body")
+    .evaluate(() => (window as any).adigunMatch.snapshot());
+  expect(state.controlled).toBeGreaterThanOrEqual(11);
+  expect(state.players.map((p: any) => p.externalId)).toEqual(
+    [...selection.home.lineup, ...selection.away.lineup].map((p: any) => p.id),
+  );
+});

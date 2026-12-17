@@ -1,0 +1,366 @@
+{
+  "source": "ESPN public football data",
+  "retrievedAt": "2026-12-17T21:40:40.529Z",
+  "data": [
+    {
+      "id": "887",
+      "league": "uefa.champions",
+      "name": "AEK Athens",
+      "short": "AEK",
+      "color": "#ffff00",
+      "alternateColor": "#000000",
+      "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/887.png",
+      "sourceUrl": "https://www.espn.com/soccer/club/_/id/887/aek-athens"
+    },
+    {
+      "id": "104",
+      "league": "uefa.champions",
+      "name": "AS Roma",
+      "short": "ROMA",
+      "color": "#990a2c",
+      "alternateColor": "#F5F3E5",
+      "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/104.png",
+      "sourceUrl": "https://www.espn.com/soccer/club/_/id/104/as-roma"
+    },
+    {
+      "id": "359",
+      "league": "uefa.champions",
+      "name": "Arsenal",
+      "short": "ARS",
+      "color": "#e20520",
+      "alternateColor": "#003399",
+      "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
+      "sourceUrl": "https://www.espn.com/soccer/club/_/id/359/arsenal"
+    },
+    {
+      "id": "362",
+      "league": "uefa.champions",
+      "name": "Aston Villa",
+      "short": "AVL",
+      "color": "#660e36",
+      "alternateColor": "#000000",
+      "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
+      "sourceUrl": "https://www.espn.com/soccer/club/_/id/362/aston-villa"
+    },
+    {
+      "id": "1068",
+      "league": "uefa.champions",
+      "name": "Atlético Madrid",
+      "short": "ATM",
+      "color": "#ca3624",
+      "alternateColor": "#000000",
+      "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png",
+      "sourceUrl": "https://www.espn.com/soccer/club/_/id/1068/atletico-madrid"
+    },
+    {
+      "id": "83",
+      "league": "uefa.champions",
+      "name": "Barcelona",
+      "short": "BAR",
+      "color": "#990000",
+      "alternateColor": "#FCE38A",
+      "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
+      "sourceUrl": "https://www.espn.com/soccer/club/_/id/83/barcelona"
+    },
+    {
+      "id": "132",
+      "league": "uefa.champions",
+      "name": "Bayern Munich",
+      "short": "MUN",
+      "color": "#dc052d",
+      "alternateColor": "#1a1a1a",
+      "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png",
+      "sourceUrl": "https://www.espn.com/soccer/club/_/id/132/bayern-munich"
+    },
+    {
+      "id": "2980",
+      "league": "uefa.champions",
+      "name": "Bodo/Glimt",
+      "short": "BODO",
+      "color": "#FCEE33",
+      "alternateColor": "#ffffff",
+      "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/2980.png",
+      "sourceUrl": "https://www.espn.com/soccer/club/_/id/2980/bodoglimt"
+    },
+    {
+      "id": "124",
+      "league": "uefa.champions",
+      "name": "Borussia Dortmund",
+      "short": "DOR",
+      "color": "#ffee00",
+      "alternateColor": "#272726",
+      "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/124.png",
+      "sourceUrl": "https://www.espn.com/soccer/club/_/id/124/borussia-dortmund"
+    },
+    {
+      "id": "570",
+      "league": "uefa.champions",
+      "name": "Club Brugge",
+      "short": "BRU",
+      "color": "#0081ff",
+      "alternateColor": "#ffffff",
+      "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/570.png",
+      "sourceUrl": "https://www.espn.com/soccer/club/_/id/570/club-brugge"
+    },
+    {
+      "id": "2572",
+      "league": "uefa.champions",
+      "name": "Como",
+      "short": "COMO",
+      "color": "#4169E1",
+      "alternateColor": "#FFFFFF",
+      "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/2572.png",
+      "sourceUrl": "https://www.espn.com/soccer/club/_/id/2572/como"
+    },
+    {
+      "id": "437",
+      "league": "uefa.champions",
+      "name": "FC Porto",
+      "short": "FCP",
+      "color": "#0000dd",
+      "alternateColor": "#ffa000",
+      "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/437.png",
+      "sourceUrl": "https://www.espn.com/soccer/club/_/id/437/fc-porto"
+    },
+    {
+      "id": "436",
+      "league": "uefa.champions",
+      "name": "Fenerbahce",
+      "short": "FEN",
+      "color": "#ffff00",
+      "alternateColor": "#ffffff",
+      "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/436.png",
+      "sourceUrl": "https://www.espn.com/soccer/club/_/id/436/fenerbahce"
+    },
+    {
+      "id": "142",
+      "league": "uefa.champions",
+      "name": "Feyenoord Rotterdam",
+      "short": "FEY",
+      "color": "#ef2f24",
+      "alternateColor": "#000000",
+      "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/142.png",
+      "sourceUrl": "https://www.espn.com/soccer/club/_/id/142/feyenoord-rotterdam"
+    },
+    {
+      "id": "432",
+      "league": "uefa.champions",
+      "name": "Galatasaray",
+      "short": "GAL",
+      "color": "#aa0031",
+      "alternateColor": "#ffffff",
+      "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/432.png",
+      "sourceUrl": "https://www.espn.com/soccer/club/_/id/432/galatasaray"
+    },
+    {
+      "id": "110",
+      "league": "uefa.champions",
+      "name": "Internazionale",
+      "short": "INT",
+      "color": "#00239c",
+      "alternateColor": "#ffffff",
+      "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png",
+      "sourceUrl": "https://www.espn.com/soccer/club/_/id/110/internazionale"
+    },
+    {
+      "id": "4411",
+      "league": "uefa.champions",
+      "name": "LASK Linz",
+      "short": "LAS",
+      "color": "#ffffff",
+      "alternateColor": "#000000",
+      "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/4411.png",
+      "sourceUrl": "https://www.espn.com/soccer/club/_/id/4411/lask-linz"
+    },
+    {
+      "id": "175",
+      "league": "uefa.champions",
+      "name": "Lens",
+      "short": "RCL",
+      "color": "#E91514",
+      "alternateColor": "#004c37",
+      "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/175.png",
+      "sourceUrl": "https://www.espn.com/soccer/club/_/id/175/lens"
+    },
+    {
+      "id": "166",
+      "league": "uefa.champions",
+      "name": "Lille",
+      "short": "LILL",
+      "color": "#c2051b",
+      "alternateColor": "#e2d3d7",
+      "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/166.png",
+      "sourceUrl": "https://www.espn.com/soccer/club/_/id/166/lille"
+    },
+    {
+      "id": "364",
+      "league": "uefa.champions",
+      "name": "Liverpool",
+      "short": "LIV",
+      "color": "#d11317",
+      "alternateColor": "#FFFFFF",
+      "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+      "sourceUrl": "https://www.espn.com/soccer/club/_/id/364/liverpool"
+    },
+    {
+      "id": "382",
+      "league": "uefa.champions",
+      "name": "Manchester City",
+      "short": "MNC",
+      "color": "#99c5ea",
+      "alternateColor": "#000000",
+      "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
+      "sourceUrl": "https://www.espn.com/soccer/club/_/id/382/manchester-city"
+    },
+    {
+      "id": "360",
+      "league": "uefa.champions",
+      "name": "Manchester United",
+      "short": "MAN",
+      "color": "#da020e",
+      "alternateColor": "#4169E1",
+      "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
+      "sourceUrl": "https://www.espn.com/soccer/club/_/id/360/manchester-united"
+    },
+    {
+      "id": "114",
+      "league": "uefa.champions",
+      "name": "Napoli",
+      "short": "NAP",
+      "color": "#0677d2",
+      "alternateColor": "#ffffff",
+      "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/114.png",
+      "sourceUrl": "https://www.espn.com/soccer/club/_/id/114/napoli"
+    },
+    {
+      "id": "148",
+      "league": "uefa.champions",
+      "name": "PSV Eindhoven",
+      "short": "PSV",
+      "color": "#ef2f24",
+      "alternateColor": "#000000",
+      "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/148.png",
+      "sourceUrl": "https://www.espn.com/soccer/club/_/id/148/psv-eindhoven"
+    },
+    {
+      "id": "160",
+      "league": "uefa.champions",
+      "name": "Paris Saint-Germain",
+      "short": "PSG",
+      "color": "#011F68",
+      "alternateColor": "#ffffff",
+      "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/160.png",
+      "sourceUrl": "https://www.espn.com/soccer/club/_/id/160/paris-saint-germain"
+    },
+    {
+      "id": "11420",
+      "league": "uefa.champions",
+      "name": "RB Leipzig",
+      "short": "RBL",
+      "color": "#ffffff",
+      "alternateColor": "#740c14",
+      "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/11420.png",
+      "sourceUrl": "https://www.espn.com/soccer/club/_/id/11420/rb-leipzig"
+    },
+    {
+      "id": "244",
+      "league": "uefa.champions",
+      "name": "Real Betis",
+      "short": "BET",
+      "color": "#288A00",
+      "alternateColor": "#0A422D",
+      "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png",
+      "sourceUrl": "https://www.espn.com/soccer/club/_/id/244/real-betis"
+    },
+    {
+      "id": "86",
+      "league": "uefa.champions",
+      "name": "Real Madrid",
+      "short": "RMA",
+      "color": "#ffffff",
+      "alternateColor": "#1B4D3E",
+      "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+      "sourceUrl": "https://www.espn.com/soccer/club/_/id/86/real-madrid"
+    },
+    {
+      "id": "21922",
+      "league": "uefa.champions",
+      "name": "Sabah FK",
+      "short": "SAB",
+      "color": "#000000",
+      "alternateColor": "#FF1493",
+      "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/21922.png",
+      "sourceUrl": "https://www.espn.com/soccer/club/_/id/21922/sabah-fk"
+    },
+    {
+      "id": "493",
+      "league": "uefa.champions",
+      "name": "Shakhtar Donetsk",
+      "short": "SHK",
+      "color": "#ff5900",
+      "alternateColor": "#1a1a1a",
+      "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/493.png",
+      "sourceUrl": "https://www.espn.com/soccer/club/_/id/493/shakhtar-donetsk"
+    },
+    {
+      "id": "494",
+      "league": "uefa.champions",
+      "name": "Slavia Prague",
+      "short": "SLP",
+      "color": "#dc1f26",
+      "alternateColor": "#81c0ff",
+      "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/494.png",
+      "sourceUrl": "https://www.espn.com/soccer/club/_/id/494/slavia-prague"
+    },
+    {
+      "id": "521",
+      "league": "uefa.champions",
+      "name": "Slovan Bratislava",
+      "short": "SLB",
+      "color": "#81c0ff",
+      "alternateColor": "#1a1a1a",
+      "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/521.png",
+      "sourceUrl": "https://www.espn.com/soccer/club/_/id/521/slovan-bratislava"
+    },
+    {
+      "id": "2250",
+      "league": "uefa.champions",
+      "name": "Sporting CP",
+      "short": "SCP",
+      "color": "#008127",
+      "alternateColor": "#ffffff",
+      "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
+      "sourceUrl": "https://www.espn.com/soccer/club/_/id/2250/sporting-cp"
+    },
+    {
+      "id": "134",
+      "league": "uefa.champions",
+      "name": "VfB Stuttgart",
+      "short": "VFB",
+      "color": "#ffffff",
+      "alternateColor": "#DA0308",
+      "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/134.png",
+      "sourceUrl": "https://www.espn.com/soccer/club/_/id/134/vfb-stuttgart"
+    },
+    {
+      "id": "510",
+      "league": "uefa.champions",
+      "name": "Viking FK",
+      "short": "VFK",
+      "color": "#000080",
+      "alternateColor": "#ffffff",
+      "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/510.png",
+      "sourceUrl": "https://www.espn.com/soccer/club/_/id/510/viking-fk"
+    },
+    {
+      "id": "102",
+      "league": "uefa.champions",
+      "name": "Villarreal",
+      "short": "VIL",
+      "color": "#ffff00",
+      "alternateColor": "#6cace4",
+      "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png",
+      "sourceUrl": "https://www.espn.com/soccer/club/_/id/102/villarreal"
+    }
+  ]
+}

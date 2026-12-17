@@ -1,3 +1,4 @@
+import { validateSourcePool, createSourceSeason } from "./source-season.js";
 import { useEffect, useState } from "react";
 import {
   listSeasons,
@@ -19,7 +20,11 @@ export default function SeasonHub({
 }: {
   onLaunch: (selection: any) => void;
 }) {
-  const [seasons, setSeasons] = useState<any[]>([]),
+  const [pool, setPool] = useState<any>(null),
+    [clubId, setClubId] = useState("359"),
+    [poolError, setPoolError] = useState(""),
+    [poolRetry, setPoolRetry] = useState(0),
+    [seasons, setSeasons] = useState<any[]>([]),
     [active, setActive] = useState<any>(null),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false),
@@ -31,6 +36,36 @@ export default function SeasonHub({
   useEffect(() => {
     refresh().catch((e) => setError(e.message));
   }, []);
+  useEffect(() => {
+    const abort = new AbortController();
+    setPoolError("");
+    fetch("/football/ucl/2026-27.json", { signal: abort.signal })
+      .then(async (r) => {
+        if (!r.ok) throw Error("Competition source pool could not load.");
+        return validateSourcePool(await r.json());
+      })
+      .then(setPool)
+      .catch((e) => {
+        if (e.name !== "AbortError") setPoolError(e.message);
+      });
+    return () => abort.abort();
+  }, [poolRetry]);
+  function stepClub(direction: number) {
+    if (!pool || busy) return;
+    const clubs = [...pool.teams].sort((a, b) => a.name.localeCompare(b.name));
+    const index = clubs.findIndex((t) => t.id === clubId);
+    setClubId(clubs[(index + direction + clubs.length) % clubs.length].id);
+  }
+  async function startCampaign() {
+    await run(async () => {
+      const seed = crypto.getRandomValues(new Uint32Array(1))[0];
+      const season = createSourceSeason(pool, clubId, seed);
+      await saveSeason(season);
+      setActive(season);
+      setTab("table");
+      await refresh();
+    });
+  }
   async function run(action: () => Promise<void>) {
     setBusy(true);
     setError("");
@@ -83,6 +118,82 @@ export default function SeasonHub({
         your progress. Imported game seasons are not verified official
         current-season qualifications, pots or coefficients.
       </p>
+      <section aria-label="Start sourced UEFA campaign">
+        <h3>Start the 2026–27 campaign.</h3>
+        <p>
+          36 source-verified clubs · four pots · 144 published league fixtures.
+          Results come from your matches and game simulations.
+        </p>
+        <p>
+          Final venue metadata: Estadio Metropolitano, Madrid. Venue
+          reconstruction and individual player likenesses remain in progress.
+        </p>
+        {poolError ? (
+          <p role="alert">
+            {poolError}{" "}
+            <button data-nav onClick={() => setPoolRetry((n) => n + 1)}>
+              Retry competition pool
+            </button>
+          </p>
+        ) : !pool ? (
+          <p aria-live="polite">Loading verified competition pool…</p>
+        ) : (
+          <>
+            <div className="ucl-club-picker">
+              <button
+                data-nav
+                aria-label="Previous campaign club"
+                disabled={busy}
+                onClick={() => stepClub(-1)}
+              >
+                ‹
+              </button>
+              <label>
+                Your club
+                <select
+                  data-nav
+                  aria-label="Campaign club"
+                  value={clubId}
+                  disabled={busy}
+                  onChange={(e) => setClubId(e.target.value)}
+                >
+                  {[...pool.teams]
+                    .sort((a, b) => a.name.localeCompare(b.name))
+                    .map((team: any) => (
+                      <option key={team.id} value={team.id}>
+                        {team.name} · {team.country} · Pot {team.pot}
+                      </option>
+                    ))}
+                </select>
+              </label>
+              <button
+                data-nav
+                aria-label="Next campaign club"
+                disabled={busy}
+                onClick={() => stepClub(1)}
+              >
+                ›
+              </button>
+            </div>
+            <button
+              data-nav
+              disabled={busy}
+              onClick={() => void startCampaign()}
+            >
+              Create 2026–27 game campaign
+            </button>
+            <p className="hint">
+              <a
+                href="/licenses/ucl-season-data.md"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Club, draw and venue sources
+              </a>
+            </p>
+          </>
+        )}
+      </section>
       <label className="ucl-import">
         Import season JSON
         <input

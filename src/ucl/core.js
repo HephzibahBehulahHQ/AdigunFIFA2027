@@ -734,6 +734,7 @@ export function createSeason(
     venue,
     associationLimits = true,
     maxMilliseconds = 2500,
+    fixtures: suppliedFixtures = null,
   } = {},
 ) {
   validatePool(teams, { associationLimits });
@@ -745,11 +746,24 @@ export function createSeason(
     !venue.trim()
   )
     throw Error("Choose a club, season and sourced final venue");
-  const fixtures = generateLeagueDraw(teams, {
-    seed,
-    associationLimits,
-    maxMilliseconds,
-  });
+  const fixtures =
+    suppliedFixtures === null
+      ? generateLeagueDraw(teams, {
+          seed,
+          associationLimits,
+          maxMilliseconds,
+        })
+      : structuredClone(suppliedFixtures);
+  if (suppliedFixtures !== null) {
+    validateDraw(teams, fixtures, { associationLimits });
+    if (
+      fixtures.some(
+        (f) =>
+          f.played !== false || f.homeGoals !== null || f.awayGoals !== null,
+      )
+    )
+      throw Error("A new game campaign must start with unplayed fixtures");
+  }
   return {
     version: 1,
     id: `ucl-${String(seed)}-${userTeamId}`,

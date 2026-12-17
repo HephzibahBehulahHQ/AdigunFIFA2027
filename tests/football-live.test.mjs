@@ -11,7 +11,12 @@ const read = (name) =>
 const match = read("real-match.json"),
   table = read("epl-standings.json");
 const expected = "b".repeat(40);
-function mock({ marker = expected, stale = false, wrongRoster = false } = {}) {
+function mock({
+  marker = expected,
+  stale = false,
+  wrongRoster = false,
+  wrongUefaRoster = false,
+} = {}) {
   const calls = [];
   return {
     calls,
@@ -34,9 +39,19 @@ function mock({ marker = expected, stale = false, wrongRoster = false } = {}) {
             data = [match.competition];
             break;
           case "teams":
-            data = [match.home, match.away];
+            data =
+              u.searchParams.get("league") === "uefa.champions"
+                ? read("ucl-teams.json").data
+                : [match.home, match.away];
             break;
           case "roster":
+            if (u.searchParams.get("league") === "uefa.champions") {
+              data = read(
+                "ucl-roster-" + u.searchParams.get("team") + ".json",
+              ).data;
+              if (wrongUefaRoster) data.teamId = "1";
+              break;
+            }
             data = structuredClone(
               read(
                 u.searchParams.get("team") === "359"
@@ -166,4 +181,31 @@ test("readiness rejects invalid source or retry budget without making network ca
       /exact API source|readiness budget/,
     );
   }
+});
+
+test("release gate verifies all 36 campaign clubs and both actual opening squads", async () => {
+  const pool = JSON.parse(
+    readFileSync(
+      new URL("../public/football/ucl/2026-27.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  const m = mock();
+  const result = await verifyFootballLive({
+    expected,
+    fetcher: m.fetcher,
+    campaignPool: pool,
+  });
+  assert.equal(result.uefaClubs, 36);
+  assert.equal(result.uefaPlayableSquads, 2);
+  assert.equal(m.calls.length, 10);
+  const wrong = mock({ wrongUefaRoster: true });
+  await assert.rejects(
+    verifyFootballLive({
+      expected,
+      fetcher: wrong.fetcher,
+      campaignPool: pool,
+    }),
+    /campaign roster belongs/,
+  );
 });

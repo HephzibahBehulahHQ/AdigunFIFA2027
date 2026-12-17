@@ -96,3 +96,7 @@ An additional 25,712 scored domestic match records are sourced from pinned CC0 O
 ## Pitch material checkpoint
 
 A reviewed ambientCG Grass005 CC0 colour/normal/roughness surface is implemented locally, with original-byte hashes, low-geometry mowing bands, weather adaptation and safe missing-asset recovery. This improves the playing surface; it does not establish a scanned real stadium, authentic supporters or final visual acceptance. WORLD-01 remains open.
+
+## Source-backed UEFA campaign checkpoint
+
+The 2026–27 pool now contains 36 officially identified clubs, four published pots and all 144 source fixtures with dates. A new campaign starts unplayed, preserves the actual schedule, uses current source squads and recovers via IndexedDB. The 2027 final host is verified as Estadio Metropolitano, Madrid. Table-ranking and draw-seeding coefficients are retained separately, including Como's differing source values. Club cycling, desktop/phone reload recovery, actual Napoli–Arsenal squad launch and the canonical club/roster API checks pass locally. Official input evidence and source licences are retained. Full Actions and live acceptance are required for publication; this is not completion of athlete/stadium assets, refereeing, all achievements or physical VR validation.
