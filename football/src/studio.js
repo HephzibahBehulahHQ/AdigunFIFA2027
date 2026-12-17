@@ -91,6 +91,7 @@ let paused = false,
   replaying = false,
   announcement = 2,
   gamepadWas = {},
+  lastPausedPaint = -Infinity,
   menuNavigation = {},
   saved = false,
   visible = true;
@@ -867,6 +868,7 @@ substitutionsPanel = createSubstitutionPanel(
   t,
 );
 // Bounded diagnostics expose real state for verification, without a gameplay mutation API.
+$("menu").disabled = false;
 window.adigunMatch = {
   snapshot: () => ({
     score: [...match.score],
@@ -894,6 +896,7 @@ window.adigunMatch = {
     },
     paused,
     frames: match.frames.length,
+    renderedFrames: renderer.info.render.frame,
     camera: {
       mode: cameraMode,
       position: camera.position.toArray(),
@@ -917,6 +920,9 @@ function loop(now) {
   if (!visible) return;
   frame++;
   const pad = attract ? { x: 0, z: 0 } : gamepad();
+  // Poll controls every frame; leave paint time for menus over a paused scene.
+  if (paused && !renderer.xr.isPresenting && now - lastPausedPaint < 200)
+    return;
   if (!paused && !attract && !replaying) {
     if (shot) charge = Math.min(1, charge + dt / 0.95);
     const rawX =
@@ -1058,6 +1064,7 @@ function loop(now) {
   lastViewTime = now;
   camera.lookAt(attract ? new THREE.Vector3(0, 0, 0) : target);
   renderer.render(scene, camera);
+  lastPausedPaint = performance.now();
   if (!attract) {
     $("score").textContent = `${match.score[0]} : ${match.score[1]}`;
     $("model-status").hidden =
