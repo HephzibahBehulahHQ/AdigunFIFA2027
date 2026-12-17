@@ -624,7 +624,10 @@ export class Match {
           this.indirect = null;
           b.owner = catcher.id;
           b.last = catcher.team;
-          this.events.push({ type: catcher.gk ? "save" : "receive" });
+          this.events.push({
+            type: catcher.gk ? "save" : "receive",
+            player: catcher.id,
+          });
         }
       }
     }

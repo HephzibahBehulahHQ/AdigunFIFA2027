@@ -68,7 +68,7 @@ The v4 visual document itself says its renderer is 2.5D sprites, and the supplie
 
 ## Additional owner requirements — match presentation and archive
 
-- Event-driven voiced commentary with actual selected players and match incidents; interaction-unlocked sound and usable audio controls.
+- Event-driven voiced commentary with actual selected players and match incidents; interaction-unlocked sound and usable audio controls. English browser-speech integration and capability reporting implemented; audible output, additional languages and full broadcast presentation remain open.
 - Visible supporters/audience and crowd audio responding to actual match events.
 - Summer/winter settings, rain and weather presentation with tested gameplay behavior.
 - Sourced historical matches covering roughly the previous twenty years through the present; preserve published dates, teams, results and provenance.
