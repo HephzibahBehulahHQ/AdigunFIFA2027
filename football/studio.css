@@ -408,6 +408,7 @@ header > a img {
   flex: 1;
 }
 .studio-preferences select,
+.player-search select,
 .player-search input {
   border: 1px solid #ffffff30;
   background: #071119;
