@@ -1,3 +1,4 @@
+import { matchWeather, MATCH_WEATHER } from "./weather.js";
 import { applySubstitutions } from "./substitutions.js";
 import { offsideAtKick, offsideOnTouch } from "./offside.js";
 import { validateSelection } from "../../server/football-provider.mjs";
@@ -74,10 +75,12 @@ export class Match {
     kickoffTeam = 0,
     difficulty = "normal",
     training = false,
+    weather = "summer",
     selection = null,
   } = {}) {
     if (selection) validateSelection(selection);
     this.selection = selection;
+    this.weather = matchWeather(weather);
     this.substitutions = [];
     this.userTeam = selection?.controlledTeam === 1 ? 1 : 0;
     this.teams = selection ? [selection.home, selection.away] : null;
@@ -561,7 +564,12 @@ export class Match {
         b.vy = Math.abs(b.vy) * 0.45;
         if (b.vy < 0.4) b.vy = 0;
       }
-      const friction = Math.exp(-dt * (b.y < BALL_RADIUS + 0.02 ? 0.7 : 0.06));
+      const friction = Math.exp(
+        -dt *
+          (b.y < BALL_RADIUS + 0.02
+            ? MATCH_WEATHER[this.weather].groundDrag
+            : 0.06),
+      );
       b.vx *= friction;
       b.vz *= friction;
       if (!b.cooldown) {
