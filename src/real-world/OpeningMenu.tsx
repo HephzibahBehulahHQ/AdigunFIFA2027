@@ -1,4 +1,5 @@
 import HistoricalMatches from "./HistoricalMatches";
+import HighlightLibrary from "./HighlightLibrary";
 import { useState, useRef, useEffect, type ReactNode } from "react";
 import {
   Play,
@@ -199,17 +200,19 @@ export default function OpeningMenu({
         <section
           className="opening-submenu"
           aria-label={
-            view === "history"
-              ? "Historical match archive"
-              : view === "ucl"
-                ? "UEFA campaign panel"
-                : view === "scenarios"
-                  ? "Match library"
-                  : view === "settings"
-                    ? "Opening settings"
-                    : view === "saves"
-                      ? "Game saves"
-                      : "Real team selection"
+            view === "highlights"
+              ? "Real football highlights"
+              : view === "history"
+                ? "Historical match archive"
+                : view === "ucl"
+                  ? "UEFA campaign panel"
+                  : view === "scenarios"
+                    ? "Match library"
+                    : view === "settings"
+                      ? "Opening settings"
+                      : view === "saves"
+                        ? "Game saves"
+                        : "Real team selection"
           }
         >
           <header>
@@ -218,22 +221,26 @@ export default function OpeningMenu({
             </button>
             <span>
               ADIGUNFIFA2027 /{" "}
-              {view === "history"
-                ? "HISTORICAL MATCH ARCHIVE"
-                : view === "ucl"
-                  ? "EUROPEAN CAMPAIGN"
-                  : view === "scenarios"
-                    ? "MATCH LIBRARY"
-                    : training
-                      ? "TRAINING"
-                      : "REAL-WORLD FOOTBALL"}
+              {view === "highlights"
+                ? "LICENSED MATCH HIGHLIGHTS"
+                : view === "history"
+                  ? "HISTORICAL MATCH ARCHIVE"
+                  : view === "ucl"
+                    ? "EUROPEAN CAMPAIGN"
+                    : view === "scenarios"
+                      ? "MATCH LIBRARY"
+                      : training
+                        ? "TRAINING"
+                        : "REAL-WORLD FOOTBALL"}
             </span>
             <button data-nav aria-label="Close submenu" onClick={back}>
               ×
             </button>
           </header>
           <div className="opening-submenu-body">
-            {view === "history" ? (
+            {view === "highlights" ? (
+              <HighlightLibrary />
+            ) : view === "history" ? (
               <HistoricalMatches />
             ) : view === "settings" ? (
               settingsContent
@@ -245,6 +252,15 @@ export default function OpeningMenu({
               <>
                 <p className="eyebrow">CHOOSE HOW YOU PLAY</p>
                 <h2>A world of matchdays.</h2>
+                <button
+                  data-nav
+                  onClick={() => {
+                    sound("confirm");
+                    setView("highlights");
+                  }}
+                >
+                  Watch real football highlights
+                </button>
                 <button
                   data-nav
                   onClick={() => {

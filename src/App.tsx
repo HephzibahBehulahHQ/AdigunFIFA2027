@@ -413,7 +413,9 @@ export default function App() {
       }
       if (
         playing ||
-        ["INPUT", "SELECT"].includes((ev.target as HTMLElement)?.tagName)
+        ["INPUT", "SELECT", "VIDEO"].includes(
+          (ev.target as HTMLElement)?.tagName,
+        )
       )
         return;
       if (

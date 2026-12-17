@@ -73,9 +73,14 @@ The v4 visual document itself says its renderer is 2.5D sprites, and the supplie
 - Summer/winter settings, rain and weather presentation with tested gameplay behavior. Selectable summer/rain/snow, scene precipitation/lighting, condition-specific ball drag and backward-compatible save recovery are implemented and tested locally; reference-quality presentation and representative hardware validation remain open.
 - Sourced historical matches covering roughly the previous twenty years through the present; preserve published dates, teams, results and provenance. A 424-record, six-edition World Cup results archive (2006–2026) is implemented and tested locally; broader club/domestic coverage, playable historical squads and footage remain open.
 - A substantial library of real football highlights using authorized source links/embeds or licensed footage; never substitute generated or unrelated clips.
+
 - Multiple usable camera angles, slow motion, replay and actual supported VR viewpoints. Existing implementations remain subject to visual and hardware acceptance.
 
 These additions are retained requirements, not completed features. Stock characters and invented footage do not satisfy them.
+
+### Licensed highlights checkpoint
+
+The match library now includes ten actual creator-licensed fan recordings of Samsunspor fixtures from 2022–2026, including a European fixture. Search, archive-year selection, controller-focusable year cycling, actual video playback, replay, seeking and half-speed playback are implemented. Each recording retains the creator, source page, pinned own-work/licence declaration, source hash and adapted file hashes under CC BY-SA 4.0. Files are hosted locally and load on selection; provider/recording errors have explicit retry paths. This is a specific archive, not completion of worldwide or full twenty-year footage coverage, historical squads, authentic athlete likenesses or stadium reconstructions. See `docs/verification/football-highlights.md`; full Actions release remains required.
 
 ## Owner clarification — continuous opening footage
 

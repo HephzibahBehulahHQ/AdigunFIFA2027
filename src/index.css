@@ -80,6 +80,91 @@ button:active {
   font-size: 8px;
   letter-spacing: 1px;
 }
+.highlight-library {
+  max-width: 100%;
+  color: #d0d7e3;
+}
+.highlight-library h2,
+.highlight-library h3 {
+  color: #f8fafc;
+}
+.highlight-library a {
+  color: var(--cyan);
+  overflow-wrap: anywhere;
+}
+.highlight-filters,
+.highlight-playback {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.highlight-filters label {
+  display: grid;
+  flex: 1;
+  gap: 8px;
+  min-width: 150px;
+}
+.highlight-filters input,
+.highlight-filters select {
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px;
+  color: #f8fafc;
+  background: #0a1422;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+.highlight-library button {
+  min-height: 44px;
+  padding: 10px 14px;
+  color: #f8fafc;
+  background: #0a1422;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+.highlight-player {
+  margin: 20px 0;
+  padding: 16px;
+  background: #070a12b8;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.highlight-player video {
+  display: block;
+  width: 100%;
+  max-height: 48vh;
+  background: #000;
+  margin-bottom: 14px;
+}
+.highlight-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+.highlight-card {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  text-align: left;
+  min-width: 0;
+}
+.highlight-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 4px;
+}
+.highlight-card[aria-pressed="true"] {
+  border-color: var(--cyan);
+}
+.highlight-credit,
+.highlight-card span {
+  font-size: 12px;
+  line-height: 1.6;
+}
 .brand {
   display: block;
   width: 190px;
