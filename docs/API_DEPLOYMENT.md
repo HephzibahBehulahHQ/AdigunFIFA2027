@@ -14,4 +14,10 @@ The deployment sets `SOURCE_COMMIT` to the Actions commit. The Worker refuses tr
 
 Run `npm test`, `npm run build`, `npm run build:api`, then `node scripts/check-football-worker.mjs`. In restricted cloud workspaces, set `XDG_CONFIG_HOME` to a writable temporary directory and `WRANGLER_SEND_METRICS=false`. The edge test executes the actual bundle in workerd with a recorded source table and the native limiter; it does not contact production or claim public deployment. The live verifier runs only after a real Actions deployment.
 
-Production credentials have not been verified from this workspace. The API is prepared and locally tested, not deployed. Remaining product acceptance criteria are retained in `GOALS.md`.
+Actions run `49959616321` passed verification but failed API publication because both credential values were absent. The API is prepared and tested, not deployed. Remaining product acceptance criteria are retained in `GOALS.md`.
+
+## Token and secret setup
+
+Create a custom token at https://dash.cloudflare.com/profile/api-tokens with Account → Workers Scripts → Edit, Zone → Workers Routes → Edit and Zone → Zone → Read. Restrict it to the owner account and `hephzibahbehulah.com` zone. Leave client-IP filtering blank for GitHub-hosted runners. Copy the token directly into the `CLOUDFLARE_API_TOKEN` environment secret; do not put it into source files or chat.
+
+In the product repository, open Settings → Environments → football-production → Add environment secret. Also add `CLOUDFLARE_ACCOUNT_ID` using the account owning the zone. The branding repository lists public account identifier `4ba25f0c9e0b7bf55d54d129acd63251`; confirm it against the Cloudflare dashboard. Once saved, rerun the latest failed deployment jobs. If the Pages artifact has expired, rerun the full release to regenerate it.

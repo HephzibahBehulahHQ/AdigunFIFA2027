@@ -1,0 +1,154 @@
+{
+  "source": "ESPN public football data",
+  "samplesOnly": true,
+  "results": [
+    {
+      "league": "eng.1",
+      "checkedAt": "2026-12-17T02:33:02.166Z",
+      "teams": 20,
+      "squads": [
+        {
+          "id": "349",
+          "name": "AFC Bournemouth",
+          "season": "2026-27 English Premier League",
+          "players": 32,
+          "lineup": 11,
+          "bench": 15,
+          "retrievedAt": "2026-12-17T02:33:04.767Z"
+        },
+        {
+          "id": "359",
+          "name": "Arsenal",
+          "season": "2026-27 English Premier League",
+          "players": 33,
+          "lineup": 11,
+          "bench": 15,
+          "retrievedAt": "2026-12-17T02:33:05.929Z"
+        }
+      ],
+      "retrievedAt": "2026-12-17T02:33:03.515Z"
+    },
+    {
+      "league": "ger.1",
+      "checkedAt": "2026-12-17T02:33:05.929Z",
+      "teams": 18,
+      "squads": [
+        {
+          "id": "598",
+          "name": "1. FC Union Berlin",
+          "season": "2026-27 German Bundesliga",
+          "players": 30,
+          "lineup": 11,
+          "bench": 15,
+          "retrievedAt": "2026-12-17T02:33:07.243Z"
+        },
+        {
+          "id": "131",
+          "name": "Bayer Leverkusen",
+          "season": "2026-27 German Bundesliga",
+          "players": 31,
+          "lineup": 11,
+          "bench": 15,
+          "retrievedAt": "2026-12-17T02:33:08.279Z"
+        }
+      ],
+      "retrievedAt": "2026-12-17T02:33:06.793Z"
+    },
+    {
+      "league": "esp.1",
+      "checkedAt": "2026-12-17T02:33:08.279Z",
+      "teams": 20,
+      "squads": [
+        {
+          "id": "96",
+          "name": "Alavés",
+          "season": "2026-27 Spanish LALIGA",
+          "players": 30,
+          "lineup": 11,
+          "bench": 15,
+          "retrievedAt": "2026-12-17T02:33:09.314Z"
+        },
+        {
+          "id": "93",
+          "name": "Athletic Club",
+          "season": "2026-27 Spanish LALIGA",
+          "players": 32,
+          "lineup": 11,
+          "bench": 15,
+          "retrievedAt": "2026-12-17T02:33:09.950Z"
+        }
+      ],
+      "retrievedAt": "2026-12-17T02:33:08.680Z"
+    },
+    {
+      "league": "nga.1",
+      "checkedAt": "2026-12-17T02:33:09.951Z",
+      "teams": 20,
+      "squads": [
+        {
+          "id": "17792",
+          "name": "Abia Warriors",
+          "error": "Squad lacks 1 numbered GK players for 4-3-3"
+        },
+        {
+          "id": "131353",
+          "name": "Barau",
+          "error": "Squad lacks 1 numbered GK players for 4-3-3"
+        }
+      ],
+      "retrievedAt": "2026-12-17T02:33:10.840Z"
+    },
+    {
+      "league": "caf.nations",
+      "checkedAt": "2026-12-17T02:33:11.799Z",
+      "teams": 24,
+      "squads": [
+        {
+          "id": "624",
+          "name": "Algeria",
+          "season": "2025 Africa Cup of Nations",
+          "players": 28,
+          "lineup": 11,
+          "bench": 15,
+          "retrievedAt": "2026-12-17T02:33:12.661Z"
+        },
+        {
+          "id": "653",
+          "name": "Angola",
+          "season": "2025 Africa Cup of Nations",
+          "players": 28,
+          "lineup": 11,
+          "bench": 15,
+          "retrievedAt": "2026-12-17T02:33:13.060Z"
+        }
+      ],
+      "retrievedAt": "2026-12-17T02:33:12.269Z"
+    },
+    {
+      "league": "fifa.world",
+      "checkedAt": "2026-12-17T02:33:13.061Z",
+      "teams": 48,
+      "squads": [
+        {
+          "id": "624",
+          "name": "Algeria",
+          "season": "2026 FIFA World Cup",
+          "players": 26,
+          "lineup": 11,
+          "bench": 15,
+          "retrievedAt": "2026-12-17T02:33:14.700Z"
+        },
+        {
+          "id": "202",
+          "name": "Argentina",
+          "season": "2026 FIFA World Cup",
+          "players": 26,
+          "lineup": 11,
+          "bench": 15,
+          "retrievedAt": "2026-12-17T02:33:15.106Z"
+        }
+      ],
+      "retrievedAt": "2026-12-17T02:33:14.232Z"
+    }
+  ]
+}

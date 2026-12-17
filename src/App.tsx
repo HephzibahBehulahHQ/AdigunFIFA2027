@@ -435,6 +435,10 @@ export default function App() {
             ?.contentWindow
       )
         return;
+      if (e.data?.type === "adigun-request-exit") {
+        exit();
+        return;
+      }
       if (e.data?.type === "adigun-exit-ready") {
         if (pendingExit.current) finishExit();
         return;
