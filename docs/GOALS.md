@@ -2,7 +2,7 @@
 
 **State: active. The earlier stylized browser preview is not the final product or visual acceptance.**
 
-Deliver the owner's real-world football console, with the current official HB identity, a floating cinematic opening menu over the same moving native football scene, real clubs/countries/players and current sourced squads, domestic and international football, the full Champions League module, realistic human/kit/stadium assets, actual match gameplay, replay and WebXR/VR. Keep every accepted addition; never substitute invented data or a generic scene and declare completion.
+Deliver the owner's real-world football console, with the current official HB identity, a floating cinematic opening menu over the same moving football backdrop, real clubs/countries/players and current sourced squads, domestic and international football, the full Champions League module, realistic human/kit/stadium assets, actual match gameplay, replay and WebXR/VR. The owner's latest opening direction calls for real match footage; retain the native exhibition as a fallback. Keep every accepted addition; never substitute invented data or a generic scene and declare completion.
 
 ## Retained source documents
 
@@ -80,6 +80,10 @@ These additions are retained requirements, not completed features. Stock charact
 ## Owner clarification — continuous opening footage
 
 Keep the existing opening-menu arrangement. The backdrop must show continuous visible football action across submenus, with a wide pitch and cinematic camera movement, following AdigunGTA2027's moving-world presentation rather than an empty/static-looking stadium. Removing the hidden-player/frozen-match attract-mode behavior is required. Native simulated footage does not establish licensed historical highlight coverage or authentic athlete likenesses; those requirements remain open.
+
+### Recorded opening checkpoint
+
+One licensed real-match recording now supplies the opening movie: Samsunspor–Bandırmaspor, 13 March 2023, a full-length 23.6-second wide-pitch penalty and celebration. Source, creator, pinned own-work declaration, CC BY-SA 4.0 adaptation terms and file hashes are published with visible credits. The existing native exhibition remains the playback-failure fallback. The menu arrangement is preserved. This addresses the owner's request for actual moving match footage; one clip does not complete the substantial historical highlight library or authentic rendered player/stadium requirements. See `docs/verification/recorded-opening.md`; this change still requires its own Actions release.
 
 ## Kit source coverage checkpoint
 

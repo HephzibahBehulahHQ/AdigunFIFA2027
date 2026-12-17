@@ -6,8 +6,9 @@ test("opening backdrop shows an advancing 22-human football match behind unchang
 }) => {
   test.setTimeout(180000);
   await installFootballFixture(page);
+  await page.route("**/football/footage/*.mp4", (route) => route.abort());
   await page.goto("/");
-  const frame = page.frameLocator(".stadium-backdrop");
+  const frame = page.frameLocator("iframe.stadium-backdrop");
   await expect
     .poll(
       () =>

@@ -4,7 +4,7 @@ import {
   launchSelectedTeams,
 } from "./real-data-fixture";
 test.beforeEach(async ({ page }) => installFootballFixture(page));
-test("opening menu staggers, selects with keyboard and retains its exact native background across panels", async ({
+test("opening menu staggers, selects with keyboard and retains its exact moving background across panels", async ({
   page,
 }) => {
   await page.goto("/");

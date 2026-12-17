@@ -1,0 +1,28 @@
+{
+  "title": "Samsunspor vs Bandırmaspor — penalty and celebration",
+  "date": "2023-03-13",
+  "description": "Fan-recorded wide-pitch footage of the first goal. Recorded archive footage; not ADIGUN gameplay or a live broadcast.",
+  "author": "𐰇𐱅𐰚𐰤",
+  "authorUrl": "https://commons.wikimedia.org/wiki/User:𐰇𐱅𐰚𐰤",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Samsunspor-Bandırmaspor_maçı_(13.3.23)_penaltı_golü.webm",
+  "sourceRevision": 1008190321,
+  "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/4/47/Samsunspor-Band%C4%B1rmaspor_ma%C3%A7%C4%B1_%2813.3.23%29_penalt%C4%B1_gol%C3%BC.webm",
+  "sourceBytes": 13163962,
+  "sourceSha256": "cba86a3ba53b395b361a72704607d74c8e16d1fc9fba3d91d1f599b518d10ca3",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "durationSeconds": 23.615,
+  "width": 1280,
+  "height": 720,
+  "changes": "Full-length H.264 MP4 transcode, audio removed; JPEG poster extracted at one second. No synthesized action or added match outcome.",
+  "files": {
+    "samsunspor-bandirmaspor-2023.jpg": {
+      "bytes": 155881,
+      "sha256": "22772d12623f1036dae77be2e8d6423ef02a630f92201a7778f79994b929723a"
+    },
+    "samsunspor-bandirmaspor-2023.mp4": {
+      "bytes": 5609482,
+      "sha256": "f5f29d219d6c7be87d7fd2021994dbb0ec6b31ddc54ac5271ad425685b0ab777"
+    }
+  }
+}

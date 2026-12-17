@@ -1,6 +1,7 @@
 import { loadSeason, saveSeason } from "./ucl/store.js";
 import { applySeasonMatch } from "./ucl/match-bridge.js";
 import OpeningMenu from "./real-world/OpeningMenu";
+import MatchBackdrop from "./real-world/MatchBackdrop";
 import { useMenuAudio } from "./real-world/useMenuAudio";
 import {
   ACTIVE_MATCH_KEY,
@@ -570,15 +571,7 @@ export default function App() {
   ) as number;
   return (
     <div className={"console " + (screen === "landing" ? "on-landing" : "")}>
-      {!playing && (
-        <iframe
-          className="stadium-backdrop"
-          src="/football/?attract=1"
-          title="Live 3D ADIGUN stadium"
-          tabIndex={-1}
-          aria-hidden="true"
-        />
-      )}
+      {!playing && <MatchBackdrop />}
       {screen === "landing" && !playing ? (
         <section className="landing" aria-label="Welcome to ADIGUNFIFA2027">
           <header>
@@ -744,7 +737,14 @@ export default function App() {
             <span>
               HEPHZIBAH BEHULAH <b>/</b> ADIGUN GAMES
             </span>
-            <span>ORIGINAL BROWSER CONSOLE</span>
+            <a
+              className="match-footage-credit"
+              href="/licenses/match-footage.html"
+              target="_blank"
+              rel="noreferrer"
+            >
+              REAL MATCH FOOTAGE · CREDITS
+            </a>
             <button
               data-nav
               onClick={() => {

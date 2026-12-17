@@ -5,7 +5,7 @@ const enter = async (page: any) => {
   await page.getByRole("button", { name: "Open Studio ↗" }).click();
 };
 test.beforeEach(async ({ page }) => installFootballFixture(page));
-test("current official logo, landing and native stadium load without script errors", async ({
+test("current official logo, landing and real match footage load without script errors", async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -20,14 +20,12 @@ test("current official logo, landing and native stadium load without script erro
   await expect(
     page.getByRole("heading", { name: "The pitch is yours." }),
   ).toBeVisible();
-  const frame = page.frameLocator(".stadium-backdrop");
+  const video = page.locator("video.stadium-backdrop");
   await expect
     .poll(() =>
-      frame
-        .locator("body")
-        .evaluate(() => (window as any).adigunMatch?.snapshot().players.length),
+      video.evaluate((element: HTMLVideoElement) => element.readyState),
     )
-    .toBe(22);
+    .toBeGreaterThanOrEqual(2);
   expect(errors).toEqual([]);
 });
 test("all four common languages and theme change and persist", async ({
