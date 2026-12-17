@@ -1,3 +1,4 @@
+import HistoricalMatches from "./HistoricalMatches";
 import { useState, useRef, useEffect, type ReactNode } from "react";
 import {
   Play,
@@ -198,15 +199,17 @@ export default function OpeningMenu({
         <section
           className="opening-submenu"
           aria-label={
-            view === "ucl"
-              ? "UEFA campaign panel"
-              : view === "scenarios"
-                ? "Match library"
-                : view === "settings"
-                  ? "Opening settings"
-                  : view === "saves"
-                    ? "Game saves"
-                    : "Real team selection"
+            view === "history"
+              ? "Historical match archive"
+              : view === "ucl"
+                ? "UEFA campaign panel"
+                : view === "scenarios"
+                  ? "Match library"
+                  : view === "settings"
+                    ? "Opening settings"
+                    : view === "saves"
+                      ? "Game saves"
+                      : "Real team selection"
           }
         >
           <header>
@@ -215,20 +218,24 @@ export default function OpeningMenu({
             </button>
             <span>
               ADIGUNFIFA2027 /{" "}
-              {view === "ucl"
-                ? "EUROPEAN CAMPAIGN"
-                : view === "scenarios"
-                  ? "MATCH LIBRARY"
-                  : training
-                    ? "TRAINING"
-                    : "REAL-WORLD FOOTBALL"}
+              {view === "history"
+                ? "HISTORICAL MATCH ARCHIVE"
+                : view === "ucl"
+                  ? "EUROPEAN CAMPAIGN"
+                  : view === "scenarios"
+                    ? "MATCH LIBRARY"
+                    : training
+                      ? "TRAINING"
+                      : "REAL-WORLD FOOTBALL"}
             </span>
             <button data-nav aria-label="Close submenu" onClick={back}>
               ×
             </button>
           </header>
           <div className="opening-submenu-body">
-            {view === "settings" ? (
+            {view === "history" ? (
+              <HistoricalMatches />
+            ) : view === "settings" ? (
               settingsContent
             ) : view === "saves" ? (
               savesContent
@@ -246,6 +253,15 @@ export default function OpeningMenu({
                   }}
                 >
                   UEFA season hub · saved campaigns
+                </button>
+                <button
+                  data-nav
+                  onClick={() => {
+                    sound("confirm");
+                    setView("history");
+                  }}
+                >
+                  Historical World Cup matches · 2006–2026
                 </button>
                 <div className="opening-scenarios">
                   {[

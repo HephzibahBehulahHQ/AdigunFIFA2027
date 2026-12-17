@@ -3102,3 +3102,72 @@ html[data-theme="light"] .opening-settings > p:not(.eyebrow) {
   font-weight: 400;
   font-size: 0.7rem;
 }
+
+.history-browser {
+  color: #edf2f7;
+}
+.history-browser > p {
+  line-height: 1.6;
+  max-width: 760px;
+}
+.history-filters {
+  display: flex;
+  gap: 20px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+.history-filters label {
+  display: grid;
+  gap: 8px;
+  flex: 1;
+  min-width: 180px;
+}
+.history-filters select,
+.history-filters input {
+  padding: 12px;
+  color: inherit;
+  background: #0b1828;
+  border: 1px solid #879bab66;
+  border-radius: 6px;
+  width: 100%;
+}
+.history-table {
+  overflow: auto;
+  max-width: 100%;
+  border: 1px solid #879bab44;
+}
+.history-table table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+.history-table caption {
+  text-align: left;
+  padding: 14px;
+  color: #a7b8ca;
+}
+.history-table th,
+.history-table td {
+  padding: 14px;
+  border-bottom: 1px solid #879bab33;
+}
+.history-table th {
+  color: #22d3ee;
+}
+.history-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+}
+.history-source {
+  color: #a7b8ca;
+  font-size: 12px;
+}
+.history-source a {
+  text-decoration: underline;
+}
