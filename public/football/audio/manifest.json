@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "source": {
+    "title": "Free Crowd Cheering Sounds",
+    "author": "Gregor Quendel",
+    "license": "CC-BY-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "url": "https://opengameart.org/content/free-crowd-cheering-sounds",
+    "archiveSha256": "4438762aceadab7bf8c89acaa5009611eefbfcdb2adda78e9c1ee0b2eaffc874",
+    "modifications": "Files renamed only; audio bytes unchanged."
+  },
+  "files": [
+    {
+      "file": "stadium-ambience.mp3",
+      "originalFile": "Gregor Quendel - Crowd Cheering Sounds - 10 - Ambience.mp3",
+      "bytes": 1362240,
+      "sha256": "1eea7277ed831fd38059f5b118c15b77a54ebd305dd3a8e797f9c67289a61ae9"
+    },
+    {
+      "file": "stadium-cheer.mp3",
+      "originalFile": "Gregor Quendel - Crowd Cheering Sounds - 04 - Strong cheering - II - Short.mp3",
+      "bytes": 562560,
+      "sha256": "10878a490dd3f1af7877a23c33baca143a3f86f91112c5dfb59dcf83cc94e975"
+    }
+  ]
+}

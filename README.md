@@ -66,3 +66,7 @@ References are read-only design notes. The product builds independently, with al
 This is a working original browser game, **not Sony hardware, FIFA/EA software, a native PS5 binary or an AAA football engine**. There is no connected account server, cloud sync, online multiplayer, licensed player likeness, motion-captured animation, downloadable console binaries or server-side economy. Those requirements must not be inferred from the three pasted proposals. See [requirements](docs/REQUIREMENTS.md) and [release evidence](docs/PROJECT_STATUS.md).
 
 GitHub Actions builds, tests and publishes the same reviewed artifact to the existing custom domain after a merge to main. `release.json` records the source commit and hashes of every runtime file. The runtime includes dependency notices. Source specifications are retained in [docs/source-specifications](docs/source-specifications), and are not part of the public runtime.
+
+## Stadium audio credits
+
+Native matches offer opt-in [Gregor Quendel stadium field recordings](public/licenses/crowd-audio.md), licensed CC BY 4.0. Ambience follows play/pause and a separate cheer responds to actual goals. English commentary uses available installed browser voices; voice availability and errors are reported. This audio work does not establish final athlete likenesses, official kits, stadium geometry or licensed match footage.

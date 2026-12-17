@@ -1,3 +1,4 @@
+import { createRecordedCrowd } from "./crowd.js";
 import { createWeatherScene } from "./weather-scene.js";
 import { matchWeather } from "./weather.js";
 import {
@@ -30,6 +31,7 @@ const $ = (id) => document.getElementById(id),
 let match = null;
 let substitutionsPanel = null;
 let commentator = null;
+let crowdAudio = null;
 let weatherEffects = null;
 let immersive = null,
   xrShotHeld = false;
@@ -464,6 +466,7 @@ window.addEventListener(
   (event) => {
     if (!event.persisted) {
       commentator?.dispose();
+      crowdAudio?.dispose();
       weatherEffects?.dispose();
       characters?.dispose();
       immersive?.dispose();
@@ -596,6 +599,7 @@ function updatePeriodUI() {
 }
 function showHalftime() {
   paused = true;
+  crowdAudio?.sync(true);
   shot = false;
   charge = 0;
   keys.clear();
@@ -610,6 +614,7 @@ function resumePlaying() {
     commentator?.narrate({ type: "secondhalf" }, match, selection);
   }
   paused = false;
+  crowdAudio?.sync(true);
   $("pause").close();
   updatePeriodUI();
   persistMatch();
@@ -621,6 +626,7 @@ function togglePause() {
   }
   if (attract || match.phase === "finished") return;
   paused = !paused;
+  crowdAudio?.sync(true);
   if (paused) commentator?.stop();
   keys.clear();
   shot = false;
@@ -928,10 +934,17 @@ substitutionsPanel = createSubstitutionPanel(
   t,
 );
 if (!attract)
+  crowdAudio = createRecordedCrowd({
+    button: $("crowd-toggle"),
+    status: $("crowd-status"),
+    volume: () => config().volume ?? 0.6,
+    isPaused: () => paused,
+  });
+if (!attract)
   commentator = createMatchCommentator({
     button: $("commentary-toggle"),
     status: $("commentary-status"),
-    volume: () => config().volume,
+    volume: () => config().volume ?? 0.6,
   });
 if (!attract)
   immersive = createImmersiveFootball({
@@ -986,6 +999,7 @@ window.adigunMatch = {
     vr: immersive?.diagnostics() || null,
     weather: weatherEffects?.diagnostics() || null,
     commentary: commentator?.diagnostics() || null,
+    crowd: crowdAudio?.diagnostics() || null,
     attackDirections: [match.attackDirection(0), match.attackDirection(1)],
     time: match.time,
     players: match.players.map((p) => ({
@@ -1038,6 +1052,7 @@ function loop(now) {
     : immersive?.presenting
       ? immersiveInput()
       : gamepad();
+  crowdAudio?.sync();
   // Poll controls every frame, but redraw a paused flat scene only when it changes.
   if (paused && !renderer.xr.isPresenting) {
     const key = JSON.stringify([
@@ -1099,6 +1114,7 @@ function loop(now) {
     for (const e of match.events) {
       commentator?.narrate(e, match, selection);
       if (e.type === "goal") {
+        crowdAudio?.goal();
         announce(
           "GOAL · " + (e.team ? selection?.away.name : selection?.home.name),
           3,
@@ -1121,6 +1137,7 @@ function loop(now) {
       if (e.type === "fulltime") {
         recordResult();
         paused = true;
+        crowdAudio?.sync(true);
         $("match-summary").textContent =
           `${periodSettings(selection).label} · ${selection?.home.name} ${match.score[0]} — ${match.score[1]} ${selection?.away.name}`;
         $("resume").textContent = t("Play again ↗");
