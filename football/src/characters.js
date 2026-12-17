@@ -130,7 +130,8 @@ export function createFootballCharacters(models, players, selection) {
         model = models[i],
         root = clone(gltf.scene),
         team = [selection.home, selection.away][player.team];
-      root.rotation.y = Math.PI;
+      // The exported human faces +Z, matching match heading atan2(dx, dz).
+      root.rotation.y = 0;
       root.traverse((o) => {
         if (!o.isMesh) return;
         o.frustumCulled = true;
@@ -253,6 +254,13 @@ export function createFootballCharacters(models, players, selection) {
         skinnedMeshes,
         independentSkeletons: new Set(roots).size,
         jerseyIdentities: mixers.map((r) => r.identity),
+        facing: mixers.map((r) => {
+          r.root.updateWorldMatrix(true, false);
+          const forward = new THREE.Vector3(0, 0, 1).transformDirection(
+            r.root.matrixWorld,
+          );
+          return { x: forward.x, z: forward.z };
+        }),
         animationTime: mixers[0]?.mixer.time || 0,
         thigh: thigh?.quaternion.toArray() || null,
       };

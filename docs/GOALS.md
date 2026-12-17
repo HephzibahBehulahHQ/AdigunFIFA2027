@@ -65,3 +65,14 @@ Original uploaded documents remain unchanged. Extracted/formatted source is main
 The supplied UCL prose conflicts with itself. Current-format implementation must use **four pots of nine**, not nine pots. Away goals are not a knockout tiebreaker. Eliminated league-phase/playoff clubs do not automatically drop to the Europa League under the post-2024 format. The final venue and club coefficients are season-specific. The complete authoritative tiebreak order, draw constraints and qualifying pool must be sourced before the competition is called authentic.
 
 The v4 visual document itself says its renderer is 2.5D sprites, and the supplied data includes false player/club assignments. Formatting that code cannot establish photorealism, official squads, live updates or VR. Each requires actual implementation and evidence. No requirement above is dropped because it needs more work, assets, data or deployment access.
+
+## Additional owner requirements — match presentation and archive
+
+- Event-driven voiced commentary with actual selected players and match incidents; interaction-unlocked sound and usable audio controls.
+- Visible supporters/audience and crowd audio responding to actual match events.
+- Summer/winter settings, rain and weather presentation with tested gameplay behavior.
+- Sourced historical matches covering roughly the previous twenty years through the present; preserve published dates, teams, results and provenance.
+- A substantial library of real football highlights using authorized source links/embeds or licensed footage; never substitute generated or unrelated clips.
+- Multiple usable camera angles, slow motion, replay and actual supported VR viewpoints. Existing implementations remain subject to visual and hardware acceptance.
+
+These additions are retained requirements, not completed features. Stock characters and invented footage do not satisfy them.

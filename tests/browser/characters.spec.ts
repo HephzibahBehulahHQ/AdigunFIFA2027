@@ -32,9 +32,25 @@ for (const viewport of [
         ? "football-player-mobile.glb"
         : "football-player.glb",
     );
-    await page.keyboard.down("ArrowRight");
-    await page.waitForTimeout(500);
-    await page.keyboard.up("ArrowRight");
+    for (const key of ["ArrowRight", "ArrowLeft", "ArrowUp", "ArrowDown"]) {
+      const before = await page.evaluate(() =>
+        (window as any).adigunMatch.snapshot(),
+      );
+      await page.keyboard.down(key);
+      await page.waitForTimeout(500);
+      const after = await page.evaluate(() =>
+        (window as any).adigunMatch.snapshot(),
+      );
+      await page.keyboard.up(key);
+      expect(after.controlled).toBe(before.controlled);
+      const id = after.controlled,
+        dx = after.players[id].x - before.players[id].x,
+        dz = after.players[id].z - before.players[id].z,
+        distance = Math.hypot(dx, dz),
+        front = after.characters.facing[id];
+      expect(distance).toBeGreaterThan(0.05);
+      expect((front.x * dx + front.z * dz) / distance).toBeGreaterThan(0.9);
+    }
     const b = await page.evaluate(
       () => (window as any).adigunMatch.snapshot().characters,
     );
