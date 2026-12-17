@@ -1,0 +1,7 @@
+# Recorded stadium atmosphere
+
+The game bundles two unchanged recordings from **Gregor Quendel — Free Crowd Cheering Sounds**, published on OpenGameArt on 20 June 2022 under CC BY 4.0: “10 — Ambience” and “04 — Strong cheering — II — Short”. The original archive SHA256 and each original recording filename, byte count and hash are retained in `public/football/audio/manifest.json`. Attribution, source and licence links are in the native pause menu and `public/licenses/crowd-audio.md`.
+
+Players explicitly enable the crowd channel. Ambience loops during actual play; actual goal events trigger the separate cheer recording. Pausing, half-time, full-time, muting or disposing the scene stops playback. Browser errors are reported without claiming successful playback. Background attract scenes remain silent. The recordings are authentic stadium field audio, not a claim that the audience was present at the simulated game or supported a selected club.
+
+Local validation: 236 domain tests, build and formatting passed. The browser check decoded the actual bundled MP3, observed readyState/currentTime advancing after enable/resume, verified silence before opt-in and pause/disable behavior. Unit checks cover original byte integrity, attribution, event-driven cheers, mute and cleanup. The browser result establishes media decoding/playback state, not physical speaker/headset calibration or complete broadcast audio realism.
