@@ -1,5 +1,37 @@
 import { test, expect } from "@playwright/test";
 // These checks use the deployed data service; no API routes or squads are mocked.
+test("licensed archive opens and plays from the canonical deployment", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page
+    .getByRole("navigation", { name: "Football opening menu" })
+    .getByRole("button", { name: "Match library", exact: false })
+    .click();
+  await page
+    .getByRole("button", { name: "Watch real football highlights" })
+    .click();
+  const cards = page.locator(".highlight-card");
+  await expect(cards).toHaveCount(10);
+  await cards.filter({ hasText: "Shkëndija" }).click();
+  const player = page.getByRole("article", { name: "Selected highlight" });
+  const video = player.locator("video");
+  await expect
+    .poll(() => video.evaluate((v: HTMLVideoElement) => v.readyState))
+    .toBeGreaterThanOrEqual(2);
+  await expect
+    .poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime))
+    .toBeGreaterThan(0.1);
+  expect(
+    await video.evaluate((v: HTMLVideoElement) => [
+      v.videoWidth,
+      v.videoHeight,
+    ]),
+  ).toEqual([1280, 720]);
+  await expect(
+    player.getByRole("link", { name: "CC BY-SA 4.0", exact: true }),
+  ).toHaveAttribute("href", "https://creativecommons.org/licenses/by-sa/4.0/");
+});
 async function launchRealMatch(page: any, mobile: boolean) {
   await page.goto("/");
   const background = page.locator("video.stadium-backdrop");

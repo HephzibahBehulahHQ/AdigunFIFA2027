@@ -1,0 +1,355 @@
+{
+  "schemaVersion": 1,
+  "scope": "Ten creator-licensed fan recordings, Samsunspor fixtures, 2022–2026. This is not worldwide highlight coverage.",
+  "clips": [
+    {
+      "id": "archive-08",
+      "title": "Penalty and celebration",
+      "home": "Samsunspor",
+      "away": "Shkëndija",
+      "date": "2026-02-26",
+      "year": 2026,
+      "video": "/football/highlights/archive-08.mp4",
+      "poster": "/football/highlights/archive-08.jpg",
+      "durationSeconds": 25.266667,
+      "width": 1280,
+      "height": 720,
+      "silent": true,
+      "author": "𐰇𐱅𐰚𐰤",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:𐰇𐱅𐰚𐰤",
+      "sourceTitle": "File:Samsunspor-Shkëndija maçı (26.2.26) penaltı golü.webm",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Samsunspor-Shkëndija_maçı_(26.2.26)_penaltı_golü.webm",
+      "sourceRevision": 1224412744,
+      "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/fa/Samsunspor-Shk%C3%ABndija_ma%C3%A7%C4%B1_%2826.2.26%29_penalt%C4%B1_gol%C3%BC.webm/Samsunspor-Shk%C3%ABndija_ma%C3%A7%C4%B1_%2826.2.26%29_penalt%C4%B1_gol%C3%BC.webm.1080p.vp9.webm",
+      "sourceBytes": 12915104,
+      "sourceSha256": "316c13c26d5d61e8c3652d1e704ab9e220b9707a28d4874e2146c8d4f548af33",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Full-length silent H.264 transcode at up to 1280 by 720, 30 fps; JPEG poster at one second.",
+      "files": {
+        "archive-08.mp4": {
+          "bytes": 6331440,
+          "sha256": "5d54fa96ce11f7f8f0f1d0e87cbdccc8434cc53d615fa2f05c6d17d67f11cb6d"
+        },
+        "archive-08.jpg": {
+          "bytes": 150443,
+          "sha256": "b9a18f3412b42e57dc88c0ac2dc27817c8fcbee486d43af4a1e527d0a6c9eef5"
+        }
+      }
+    },
+    {
+      "id": "archive-05",
+      "title": "Penalty and celebration",
+      "home": "Samsunspor",
+      "away": "Gençlerbirliği",
+      "date": "2025-08-09",
+      "year": 2025,
+      "video": "/football/highlights/archive-05.mp4",
+      "poster": "/football/highlights/archive-05.jpg",
+      "durationSeconds": 25.033333,
+      "width": 1280,
+      "height": 720,
+      "silent": true,
+      "author": "𐰇𐱅𐰚𐰤",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:𐰇𐱅𐰚𐰤",
+      "sourceTitle": "File:Samsunspor-Gençlerbirliği maçı (9.8.25) penaltı golü.webm",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Samsunspor-Gençlerbirliği_maçı_(9.8.25)_penaltı_golü.webm",
+      "sourceRevision": 1143002159,
+      "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/4c/Samsunspor-Gen%C3%A7lerbirli%C4%9Fi_ma%C3%A7%C4%B1_%289.8.25%29_penalt%C4%B1_gol%C3%BC.webm/Samsunspor-Gen%C3%A7lerbirli%C4%9Fi_ma%C3%A7%C4%B1_%289.8.25%29_penalt%C4%B1_gol%C3%BC.webm.1080p.vp9.webm",
+      "sourceBytes": 12736651,
+      "sourceSha256": "eabac2dc7a6c0871b07148b6676cf97700c629a2e753c5f550e35026389cf805",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Full-length silent H.264 transcode at up to 1280 by 720, 30 fps; JPEG poster at one second.",
+      "files": {
+        "archive-05.mp4": {
+          "bytes": 10352782,
+          "sha256": "8234409818fc88f21a251aa7268c253f3ec6cb03773e9b4cbdf19ac845ce8531"
+        },
+        "archive-05.jpg": {
+          "bytes": 187421,
+          "sha256": "a0888187400266b2cab8a6b39b675d424c6d7cd67c76022bc1863f8599039311"
+        }
+      }
+    },
+    {
+      "id": "archive-09",
+      "title": "Goal and celebration",
+      "home": "Samsunspor",
+      "away": "Trabzonspor",
+      "date": "2025-01-04",
+      "year": 2025,
+      "video": "/football/highlights/archive-09.mp4",
+      "poster": "/football/highlights/archive-09.jpg",
+      "durationSeconds": 15.333333,
+      "width": 1280,
+      "height": 720,
+      "silent": true,
+      "author": "𐰇𐱅𐰚𐰤",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:𐰇𐱅𐰚𐰤",
+      "sourceTitle": "File:Samsunspor-Trabzonspor maçı (4.1.25) ikinci gol.webm",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Samsunspor-Trabzonspor_maçı_(4.1.25)_ikinci_gol.webm",
+      "sourceRevision": 1143001954,
+      "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/46/Samsunspor-Trabzonspor_ma%C3%A7%C4%B1_%284.1.25%29_ikinci_gol.webm/Samsunspor-Trabzonspor_ma%C3%A7%C4%B1_%284.1.25%29_ikinci_gol.webm.1080p.vp9.webm",
+      "sourceBytes": 7799889,
+      "sourceSha256": "e2c96376b8192edcaf61c20de0522053650b7c69d21fef6eb9f21c0af1401bd3",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Full-length silent H.264 transcode at up to 1280 by 720, 30 fps; JPEG poster at one second.",
+      "files": {
+        "archive-09.mp4": {
+          "bytes": 7808261,
+          "sha256": "a62d099b18e3a45480a3b78e18a8beabf9eb40dab88b3bbf7407bfcf8bde9dc4"
+        },
+        "archive-09.jpg": {
+          "bytes": 207710,
+          "sha256": "eb3f9095e637043e0609708bce0ffdef3403dc78ccc8ae36fc049215447f2fbd"
+        }
+      }
+    },
+    {
+      "id": "archive-10",
+      "title": "Goal and celebration",
+      "home": "Samsunspor",
+      "away": "Çaykur Rizespor",
+      "date": "2024-02-23",
+      "year": 2024,
+      "video": "/football/highlights/archive-10.mp4",
+      "poster": "/football/highlights/archive-10.jpg",
+      "durationSeconds": 34.5,
+      "width": 1280,
+      "height": 720,
+      "silent": true,
+      "author": "𐰇𐱅𐰚𐰤",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:𐰇𐱅𐰚𐰤",
+      "sourceTitle": "File:Samsunspor-Çaykur Rizespor maçı (23.2.24) üçüncü gol.webm",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Samsunspor-Çaykur_Rizespor_maçı_(23.2.24)_üçüncü_gol.webm",
+      "sourceRevision": 1040572442,
+      "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/62/Samsunspor-%C3%87aykur_Rizespor_ma%C3%A7%C4%B1_%2823.2.24%29_%C3%BC%C3%A7%C3%BCnc%C3%BC_gol.webm/Samsunspor-%C3%87aykur_Rizespor_ma%C3%A7%C4%B1_%2823.2.24%29_%C3%BC%C3%A7%C3%BCnc%C3%BC_gol.webm.1080p.vp9.webm",
+      "sourceBytes": 17499629,
+      "sourceSha256": "02c1018d05986b864ed7e66a247bfd8cc0b221fe4e2844d43ac8f350052fdc56",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Full-length silent H.264 transcode at up to 1280 by 720, 30 fps; JPEG poster at one second.",
+      "files": {
+        "archive-10.mp4": {
+          "bytes": 15916424,
+          "sha256": "e9d7da7a33cf8cc560f3f8160eaa97e87ae1def0fad2e09f830442885f98ca71"
+        },
+        "archive-10.jpg": {
+          "bytes": 207965,
+          "sha256": "3125f7efee705d6133fd32156f8a43587f8dd8c97d43e4a2cadb8c8a2a25d7a7"
+        }
+      }
+    },
+    {
+      "id": "archive-06",
+      "title": "Goal and celebration",
+      "home": "Samsunspor",
+      "away": "Kayserispor",
+      "date": "2024-01-25",
+      "year": 2024,
+      "video": "/football/highlights/archive-06.mp4",
+      "poster": "/football/highlights/archive-06.jpg",
+      "durationSeconds": 32.9,
+      "width": 1280,
+      "height": 720,
+      "silent": true,
+      "author": "𐰇𐱅𐰚𐰤",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:𐰇𐱅𐰚𐰤",
+      "sourceTitle": "File:Samsunspor-Kayserispor maçı (25.1.24) ikinci gol.webm",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Samsunspor-Kayserispor_maçı_(25.1.24)_ikinci_gol.webm",
+      "sourceRevision": 978259290,
+      "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d0/Samsunspor-Kayserispor_ma%C3%A7%C4%B1_%2825.1.24%29_ikinci_gol.webm/Samsunspor-Kayserispor_ma%C3%A7%C4%B1_%2825.1.24%29_ikinci_gol.webm.1080p.vp9.webm",
+      "sourceBytes": 12859379,
+      "sourceSha256": "01c38100461e6a2c96555ad4b4344028a78ed89f7cd6326866412b98ca0e79d0",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Full-length silent H.264 transcode at up to 1280 by 720, 30 fps; JPEG poster at one second.",
+      "files": {
+        "archive-06.mp4": {
+          "bytes": 10769417,
+          "sha256": "9d556a269823069f433f8fee08134acad0e772ae063fdd92a2c3510dbe8777a7"
+        },
+        "archive-06.jpg": {
+          "bytes": 180512,
+          "sha256": "6b9500e4d680c830c0df9e5b74bd5a303ec0fbabf28a9df080e37219d82cd95c"
+        }
+      }
+    },
+    {
+      "id": "archive-02",
+      "title": "Goal and celebration",
+      "home": "Samsunspor",
+      "away": "Ankara Keçiörengücü",
+      "date": "2023-04-23",
+      "year": 2023,
+      "video": "/football/highlights/archive-02.mp4",
+      "poster": "/football/highlights/archive-02.jpg",
+      "durationSeconds": 67.5,
+      "width": 1280,
+      "height": 720,
+      "silent": true,
+      "author": "𐰇𐱅𐰚𐰤",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:𐰇𐱅𐰚𐰤",
+      "sourceTitle": "File:Samsunspor-Ankara Keçiörengücü maçı (23.4.23) balina tezahüratı ve 2. gol.webm",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Samsunspor-Ankara_Keçiörengücü_maçı_(23.4.23)_balina_tezahüratı_ve_2._gol.webm",
+      "sourceRevision": 1280309490,
+      "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/8/88/Samsunspor-Ankara_Ke%C3%A7i%C3%B6reng%C3%BCc%C3%BC_ma%C3%A7%C4%B1_%2823.4.23%29_balina_tezah%C3%BCrat%C4%B1_ve_2._gol.webm",
+      "sourceBytes": 86215366,
+      "sourceSha256": "1fdc7812e1aaaa63b26d047f3efd491b962e0a122e39d26aa824a382d5c97125",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Full-length silent H.264 transcode at up to 1280 by 720, 30 fps; JPEG poster at one second.",
+      "files": {
+        "archive-02.mp4": {
+          "bytes": 15382805,
+          "sha256": "8aa5cbe1173956409ef86f7e9a3e579e708bbfcab361c9fce4521154cf90cede"
+        },
+        "archive-02.jpg": {
+          "bytes": 139082,
+          "sha256": "544f796e9f76d6eb1c9f6005cc9448bc7da4a7d5dae01ebe8be84169e0710c3f"
+        }
+      }
+    },
+    {
+      "id": "archive-07",
+      "title": "Penalty and celebration",
+      "home": "Samsunspor",
+      "away": "Pendikspor",
+      "date": "2023-04-01",
+      "year": 2023,
+      "video": "/football/highlights/archive-07.mp4",
+      "poster": "/football/highlights/archive-07.jpg",
+      "durationSeconds": 9.7,
+      "width": 1280,
+      "height": 720,
+      "silent": true,
+      "author": "𐰇𐱅𐰚𐰤",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:𐰇𐱅𐰚𐰤",
+      "sourceTitle": "File:Samsunspor-Pendikspor maçı (1.4.23) Adrien Regattin penaltı golü.webm",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Samsunspor-Pendikspor_maçı_(1.4.23)_Adrien_Regattin_penaltı_golü.webm",
+      "sourceRevision": 1089804562,
+      "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f8/Samsunspor-Pendikspor_ma%C3%A7%C4%B1_%281.4.23%29_Adrien_Regattin_penalt%C4%B1_gol%C3%BC.webm/Samsunspor-Pendikspor_ma%C3%A7%C4%B1_%281.4.23%29_Adrien_Regattin_penalt%C4%B1_gol%C3%BC.webm.1080p.vp9.webm",
+      "sourceBytes": 6267882,
+      "sourceSha256": "a6964323c72ded03905c7b51894743610f6eefab9f7d9d4a26dc76599990a0eb",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Full-length silent H.264 transcode at up to 1280 by 720, 30 fps; JPEG poster at one second.",
+      "files": {
+        "archive-07.mp4": {
+          "bytes": 2468757,
+          "sha256": "4bf366afca372de1bae561e686a99f1710e62542516a556da0fd52e314456f0f"
+        },
+        "archive-07.jpg": {
+          "bytes": 174461,
+          "sha256": "62de9fe0d5c8e76af4fa8ba0d2fdc5d5bdc24e8d0f517439aac744a65b7900d8"
+        }
+      }
+    },
+    {
+      "id": "archive-01",
+      "title": "Penalty and celebration",
+      "home": "Samsunspor",
+      "away": "Altınordu",
+      "date": "2023-03-24",
+      "year": 2023,
+      "video": "/football/highlights/archive-01.mp4",
+      "poster": "/football/highlights/archive-01.jpg",
+      "durationSeconds": 61.566667,
+      "width": 1280,
+      "height": 720,
+      "silent": true,
+      "author": "𐰇𐱅𐰚𐰤",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:𐰇𐱅𐰚𐰤",
+      "sourceTitle": "File:Samsunspor-Altınordu maçı (24.3.23) penaltı golü.webm",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Samsunspor-Altınordu_maçı_(24.3.23)_penaltı_golü.webm",
+      "sourceRevision": 962678092,
+      "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/53/Samsunspor-Alt%C4%B1nordu_ma%C3%A7%C4%B1_%2824.3.23%29_penalt%C4%B1_gol%C3%BC.webm/Samsunspor-Alt%C4%B1nordu_ma%C3%A7%C4%B1_%2824.3.23%29_penalt%C4%B1_gol%C3%BC.webm.1080p.vp9.webm",
+      "sourceBytes": 40017567,
+      "sourceSha256": "d0c6459669e654c894ac106ecc3eb5ef3a6dc2faa0fd162d08a77c8ae0395566",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Full-length silent H.264 transcode at up to 1280 by 720, 30 fps; JPEG poster at one second.",
+      "files": {
+        "archive-01.mp4": {
+          "bytes": 13389461,
+          "sha256": "7e1912d0b30047054dd220c8094d04902dc376c5108fb5175057472a1d4fc018"
+        },
+        "archive-01.jpg": {
+          "bytes": 122678,
+          "sha256": "65be2fd8c6bb6a60d5f236ae0f38cb85931517ef931b866e4d79a957236b4ce0"
+        }
+      }
+    },
+    {
+      "id": "opening-2023",
+      "title": "Penalty and celebration",
+      "home": "Samsunspor",
+      "away": "Bandırmaspor",
+      "date": "2023-03-13",
+      "year": 2023,
+      "video": "/football/footage/samsunspor-bandirmaspor-2023.mp4",
+      "poster": "/football/footage/samsunspor-bandirmaspor-2023.jpg",
+      "durationSeconds": 23.6,
+      "width": 1280,
+      "height": 720,
+      "silent": true,
+      "author": "𐰇𐱅𐰚𐰤",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:𐰇𐱅𐰚𐰤",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Samsunspor-Bandırmaspor_maçı_(13.3.23)_penaltı_golü.webm",
+      "sourceRevision": 1008190321,
+      "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/4/47/Samsunspor-Band%C4%B1rmaspor_ma%C3%A7%C4%B1_%2813.3.23%29_penalt%C4%B1_gol%C3%BC.webm",
+      "sourceBytes": 13163962,
+      "sourceSha256": "cba86a3ba53b395b361a72704607d74c8e16d1fc9fba3d91d1f599b518d10ca3",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Full-length H.264 MP4 transcode, audio removed; JPEG poster extracted at one second. No synthesized action or added match outcome.",
+      "files": {
+        "samsunspor-bandirmaspor-2023.jpg": {
+          "bytes": 155881,
+          "sha256": "22772d12623f1036dae77be2e8d6423ef02a630f92201a7778f79994b929723a"
+        },
+        "samsunspor-bandirmaspor-2023.mp4": {
+          "bytes": 5609482,
+          "sha256": "f5f29d219d6c7be87d7fd2021994dbb0ec6b31ddc54ac5271ad425685b0ab777"
+        }
+      }
+    },
+    {
+      "id": "archive-04",
+      "title": "Penalty and celebration",
+      "home": "Samsunspor",
+      "away": "Boluspor",
+      "date": "2022-10-23",
+      "year": 2022,
+      "video": "/football/highlights/archive-04.mp4",
+      "poster": "/football/highlights/archive-04.jpg",
+      "durationSeconds": 11.966667,
+      "width": 1280,
+      "height": 720,
+      "silent": true,
+      "author": "𐰇𐱅𐰚𐰤",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:𐰇𐱅𐰚𐰤",
+      "sourceTitle": "File:Samsunspor-Boluspor maçı (23.10.22) penaltı golü.webm",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Samsunspor-Boluspor_maçı_(23.10.22)_penaltı_golü.webm",
+      "sourceRevision": 1153898154,
+      "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/94/Samsunspor-Boluspor_ma%C3%A7%C4%B1_%2823.10.22%29_penalt%C4%B1_gol%C3%BC.webm/Samsunspor-Boluspor_ma%C3%A7%C4%B1_%2823.10.22%29_penalt%C4%B1_gol%C3%BC.webm.1080p.vp9.webm",
+      "sourceBytes": 7732875,
+      "sourceSha256": "335d32621cd5564433884d84e6df47e26d9e463eed520ac67337e4d520c99c1e",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Full-length silent H.264 transcode at up to 1280 by 720, 30 fps; JPEG poster at one second.",
+      "files": {
+        "archive-04.mp4": {
+          "bytes": 3173778,
+          "sha256": "91dfcdbc45a347c96212fbe9c607ef8285103ced3175a354ac2ce8c9c93175c5"
+        },
+        "archive-04.jpg": {
+          "bytes": 109986,
+          "sha256": "c56314a7429c75b4a50ff92bf474230fc4a747c8779ecde108f583188e54c9c1"
+        }
+      }
+    }
+  ]
+}
