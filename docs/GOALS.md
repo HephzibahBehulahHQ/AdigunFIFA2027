@@ -80,3 +80,7 @@ These additions are retained requirements, not completed features. Stock charact
 ## Owner clarification — continuous opening footage
 
 Keep the existing opening-menu arrangement. The backdrop must show continuous visible football action across submenus, with a wide pitch and cinematic camera movement, following AdigunGTA2027's moving-world presentation rather than an empty/static-looking stadium. Removing the hidden-player/frozen-match attract-mode behavior is required. Native simulated footage does not establish licensed historical highlight coverage or authentic athlete likenesses; those requirements remain open.
+
+## Kit source coverage checkpoint
+
+A season-matched palette/pattern snapshot is implemented for 19 Premier League clubs and 48 available home/away/third colour sets, using pinned 2026–27 page revisions and 231 individually licensed PNG snapshots. Rendering uses sourced outfield shorts/socks colours and front diagrams, with actual club crests instead of HB shirt branding. Source gaps, including Leeds' blank base-colour fields, remain explicit. This is not completion of worldwide official-kit coverage: back details, sponsors, fabric construction, goalkeeper kits and other clubs/seasons remain open. Individual athlete likenesses and reference-quality stadium geometry also remain open.

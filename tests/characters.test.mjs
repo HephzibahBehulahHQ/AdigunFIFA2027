@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
+import { Group, Object3D, Vector3 } from "three";
 const manifest = JSON.parse(
   readFileSync(
     new URL("../public/football/characters/manifest.json", import.meta.url),
@@ -25,6 +26,39 @@ for (const model of manifest.models)
       bytes.toString("utf8", 20, 20 + bytes.readUInt32LE(12)),
     );
     assert.equal(data.skins[0].joints.length, 65);
+    // Measure the actual asset's ankle-to-toe direction, rather than assuming a forward axis.
+    const nodes = data.nodes.map((node) => {
+      const object = new Object3D();
+      object.name = node.name || "";
+      if (node.matrix)
+        object.matrix
+          .fromArray(node.matrix)
+          .decompose(object.position, object.quaternion, object.scale);
+      else {
+        if (node.translation) object.position.fromArray(node.translation);
+        if (node.rotation) object.quaternion.fromArray(node.rotation);
+        if (node.scale) object.scale.fromArray(node.scale);
+      }
+      return object;
+    });
+    data.nodes.forEach((node, i) =>
+      (node.children || []).forEach((child) => nodes[i].add(nodes[child])),
+    );
+    const root = new Group();
+    data.scenes[data.scene || 0].nodes.forEach((i) => root.add(nodes[i]));
+    root.updateMatrixWorld(true);
+    for (const side of ["l", "r"]) {
+      const ankle = root
+        .getObjectByName(`foot_${side}`)
+        .getWorldPosition(new Vector3());
+      const toe = root
+        .getObjectByName(`ball_${side}`)
+        .getWorldPosition(new Vector3());
+      assert.ok(
+        toe.z - ankle.z > 0.1,
+        "Human asset must face +Z to match simulation headings",
+      );
+    }
     assert.deepEqual(
       data.animations.map((a) => a.name),
       ["Idle_Loop", "Walk_Loop", "Jog_Fwd_Loop"],
