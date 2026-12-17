@@ -3171,3 +3171,28 @@ html[data-theme="light"] .opening-settings > p:not(.eyebrow) {
 .history-source a {
   text-decoration: underline;
 }
+.ucl-club-picker {
+  display: flex;
+  align-items: end;
+  gap: 6px;
+  max-width: 100%;
+}
+.ucl-club-picker label {
+  flex: 1;
+  min-width: 0;
+}
+.ucl-club-picker select {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px;
+  border: 1px solid var(--border, #58747b);
+  border-radius: 8px;
+  background: #0c1924;
+  color: #e6f7fa;
+}
+.ucl-club-picker button {
+  flex: 0 0 44px;
+  padding: 8px;
+}

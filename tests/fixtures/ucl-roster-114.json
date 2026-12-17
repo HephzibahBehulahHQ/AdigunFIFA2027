@@ -1,0 +1,342 @@
+{
+  "source": "ESPN public football data",
+  "retrievedAt": "2026-12-17T21:31:52.242Z",
+  "data": {
+    "teamId": "114",
+    "league": "uefa.champions",
+    "season": "2026-27 UEFA Champions League",
+    "providerUpdatedAt": "2026-12-17T21:28:59Z",
+    "players": [
+      {
+        "id": "198082",
+        "name": "Nikita Contini",
+        "number": 14,
+        "role": "GK",
+        "heightCm": 190.5,
+        "nationality": "Italy",
+        "position": "Goalkeeper",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/198082/nikita-contini"
+      },
+      {
+        "id": "209746",
+        "name": "Alex Meret",
+        "number": 1,
+        "role": "GK",
+        "heightCm": 190.5,
+        "nationality": "Italy",
+        "position": "Goalkeeper",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/209746/alex-meret"
+      },
+      {
+        "id": "219531",
+        "name": "Vanja Milinkovic-Savic",
+        "number": 32,
+        "role": "GK",
+        "heightCm": 203.2,
+        "nationality": "Serbia",
+        "position": "Goalkeeper",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/219531/vanja-milinkovic-savic"
+      },
+      {
+        "id": "413630",
+        "name": "David Spinelli",
+        "number": 41,
+        "role": "GK",
+        "heightCm": null,
+        "nationality": "Italy",
+        "position": "Goalkeeper",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/413630/david-spinelli"
+      },
+      {
+        "id": "3138825",
+        "name": "Claudio Pugliese",
+        "number": 12,
+        "role": "GK",
+        "heightCm": null,
+        "nationality": "",
+        "position": "Goalkeeper",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/3138825/claudio-pugliese"
+      },
+      {
+        "id": "148974",
+        "name": "Leonardo Spinazzola",
+        "number": 37,
+        "role": "DEF",
+        "heightCm": 185.4,
+        "nationality": "Italy",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/148974/leonardo-spinazzola"
+      },
+      {
+        "id": "155904",
+        "name": "Giovanni Di Lorenzo",
+        "number": 22,
+        "role": "DEF",
+        "heightCm": 182.9,
+        "nationality": "Italy",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/155904/giovanni-di-lorenzo"
+      },
+      {
+        "id": "205576",
+        "name": "Amir Rrahmani",
+        "number": 13,
+        "role": "DEF",
+        "heightCm": 193,
+        "nationality": "Kosovo",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/205576/amir-rrahmani"
+      },
+      {
+        "id": "234881",
+        "name": "Mathías Olivera",
+        "number": 17,
+        "role": "DEF",
+        "heightCm": 175.3,
+        "nationality": "Uruguay",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/234881/mathias-olivera"
+      },
+      {
+        "id": "252605",
+        "name": "Alessandro Buongiorno",
+        "number": 4,
+        "role": "DEF",
+        "heightCm": 190.5,
+        "nationality": "Italy",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/252605/alessandro-buongiorno"
+      },
+      {
+        "id": "261594",
+        "name": "Sam Beukema",
+        "number": 31,
+        "role": "DEF",
+        "heightCm": 188,
+        "nationality": "Netherlands",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/261594/sam-beukema"
+      },
+      {
+        "id": "282585",
+        "name": "Benoît Badiashile",
+        "number": 5,
+        "role": "DEF",
+        "heightCm": 193,
+        "nationality": "France",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/282585/benoit-badiashile"
+      },
+      {
+        "id": "297360",
+        "name": "Rafa Marín",
+        "number": 16,
+        "role": "DEF",
+        "heightCm": 190.5,
+        "nationality": "Spain",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/297360/rafa-marin"
+      },
+      {
+        "id": "346622",
+        "name": "Costantino Favasuli",
+        "number": 2,
+        "role": "DEF",
+        "heightCm": 177.8,
+        "nationality": "Italy",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/346622/costantino-favasuli"
+      },
+      {
+        "id": "367690",
+        "name": "Luca Marianucci",
+        "number": 35,
+        "role": "DEF",
+        "heightCm": 185.4,
+        "nationality": "Italy",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/367690/luca-marianucci"
+      },
+      {
+        "id": "5327645",
+        "name": "Nikita Melnyk",
+        "number": 39,
+        "role": "DEF",
+        "heightCm": null,
+        "nationality": "",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/5327645/nikita-melnyk"
+      },
+      {
+        "id": "5327646",
+        "name": "Claudio Lieto",
+        "number": 40,
+        "role": "DEF",
+        "heightCm": null,
+        "nationality": "",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/5327646/claudio-lieto"
+      },
+      {
+        "id": "134947",
+        "name": "Kevin De Bruyne",
+        "number": 11,
+        "role": "MID",
+        "heightCm": 180.3,
+        "nationality": "Belgium",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/134947/kevin-de-bruyne"
+      },
+      {
+        "id": "188412",
+        "name": "Stanislav Lobotka",
+        "number": 68,
+        "role": "MID",
+        "heightCm": 167.6,
+        "nationality": "Slovakia",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/188412/stanislav-lobotka"
+      },
+      {
+        "id": "215721",
+        "name": "Frank Anguissa",
+        "number": 99,
+        "role": "MID",
+        "heightCm": 182.9,
+        "nationality": "Cameroon",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/215721/frank-anguissa"
+      },
+      {
+        "id": "255850",
+        "name": "Scott McTominay",
+        "number": 8,
+        "role": "MID",
+        "heightCm": 193,
+        "nationality": "Scotland",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/255850/scott-mctominay"
+      },
+      {
+        "id": "274217",
+        "name": "Billy Gilmour",
+        "number": 6,
+        "role": "MID",
+        "heightCm": 170.2,
+        "nationality": "Scotland",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/274217/billy-gilmour"
+      },
+      {
+        "id": "332411",
+        "name": "Antonio Vergara",
+        "number": 26,
+        "role": "MID",
+        "heightCm": 182.9,
+        "nationality": "Italy",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/332411/antonio-vergara"
+      },
+      {
+        "id": "416154",
+        "name": "Francisco Baridó",
+        "number": 18,
+        "role": "MID",
+        "heightCm": 175.3,
+        "nationality": "Argentina",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/416154/francisco-barido"
+      },
+      {
+        "id": "5327647",
+        "name": "Andrea Chiummariello",
+        "number": 38,
+        "role": "MID",
+        "heightCm": null,
+        "nationality": "",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/5327647/andrea-chiummariello"
+      },
+      {
+        "id": "188306",
+        "name": "Matteo Politano",
+        "number": 21,
+        "role": "FWD",
+        "heightCm": 170.2,
+        "nationality": "Italy",
+        "position": "Forward",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/188306/matteo-politano"
+      },
+      {
+        "id": "245637",
+        "name": "David Neres",
+        "number": 7,
+        "role": "FWD",
+        "heightCm": 175.3,
+        "nationality": "Brazil",
+        "position": "Forward",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/245637/david-neres"
+      },
+      {
+        "id": "255344",
+        "name": "Noa Lang",
+        "number": 70,
+        "role": "FWD",
+        "heightCm": 175.3,
+        "nationality": "Netherlands",
+        "position": "Forward",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/255344/noa-lang"
+      },
+      {
+        "id": "282564",
+        "name": "Lorenzo Lucca",
+        "number": 20,
+        "role": "FWD",
+        "heightCm": 200.7,
+        "nationality": "Italy",
+        "position": "Forward",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/282564/lorenzo-lucca"
+      },
+      {
+        "id": "309273",
+        "name": "Rasmus Højlund",
+        "number": 19,
+        "role": "FWD",
+        "heightCm": 190.5,
+        "nationality": "Denmark",
+        "position": "Forward",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/309273/rasmus-h%C3%B8jlund"
+      },
+      {
+        "id": "319697",
+        "name": "Alisson Santos",
+        "number": 27,
+        "role": "FWD",
+        "heightCm": 177.8,
+        "nationality": "Brazil",
+        "position": "Forward",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/319697/alisson-santos"
+      },
+      {
+        "id": "339953",
+        "name": "Giovane",
+        "number": 23,
+        "role": "FWD",
+        "heightCm": 182.9,
+        "nationality": "Brazil",
+        "position": "Forward",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/339953/giovane"
+      },
+      {
+        "id": "3145436",
+        "name": "Milton Agustín Pereyra",
+        "number": 36,
+        "role": "FWD",
+        "heightCm": null,
+        "nationality": "",
+        "position": "Forward",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/3145436/milton-agustin-pereyra"
+      }
+    ]
+  }
+}

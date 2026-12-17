@@ -340,6 +340,7 @@ export function createFootballCharacters(
             ? {
                 season: palette.season,
                 source: palette.source,
+                sourceCompetition: palette.sourceCompetition,
                 variant: palette.variant,
                 patternsLoaded: Object.values(patternImages[team] || {}).filter(
                   Boolean,

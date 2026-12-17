@@ -14,7 +14,9 @@ export function kitPalette(selection, teamIndex, variant = "home") {
   const record = catalogue.records.find(
     (r) =>
       r.teamId === team?.id &&
-      r.competition === selection.competition?.id &&
+      (r.competition === selection.competition?.id ||
+        (r.competition === "eng.1" &&
+          selection.competition?.id === "uefa.champions")) &&
       r.season === `${match[1]}-${match[2]}`,
   );
   return record?.kits[variant]
@@ -23,6 +25,7 @@ export function kitPalette(selection, teamIndex, variant = "home") {
         season: record.season,
         variant,
         source: record.source,
+        sourceCompetition: record.competition,
       }
     : null;
 }

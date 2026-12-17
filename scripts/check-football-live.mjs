@@ -1,7 +1,13 @@
+import { readFileSync, existsSync } from "node:fs";
+import { validateSourcePool } from "../src/ucl/source-season.js";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chooseLineup } from "../server/football-provider.mjs";
-export async function verifyFootballLive({ expected, fetcher = fetch } = {}) {
+export async function verifyFootballLive({
+  expected,
+  fetcher = fetch,
+  campaignPool,
+} = {}) {
   if (!/^[a-f0-9]{40}$/.test(expected || ""))
     throw Error("An exact API source commit is required");
   const root = "https://adigunfifa2027.hephzibahbehulah.com";
@@ -68,7 +74,36 @@ export async function verifyFootballLive({ expected, fetcher = fetch } = {}) {
     table.groups.some((g) => !Array.isArray(g.rows) || !g.rows.length)
   )
     throw Error("Published standings are unavailable");
+  let uefaClubs;
+  if (campaignPool) {
+    validateSourcePool(campaignPool);
+    const clubs = await data("teams", { league: "uefa.champions" });
+    if (
+      !Array.isArray(clubs) ||
+      campaignPool.teams.some(
+        (t) => !clubs.some((c) => c.id === t.id && c.name === t.name),
+      )
+    )
+      throw Error(
+        "Current Champions League catalogue differs from the source pool",
+      );
+    const fixture = campaignPool.fixtures.find(
+      (f) => f.matchday === 1 && [f.homeId, f.awayId].includes("359"),
+    );
+    if (!fixture) throw Error("Source campaign opening fixture is unavailable");
+    for (const id of [fixture.homeId, fixture.awayId]) {
+      const roster = await data("roster", {
+        league: "uefa.champions",
+        team: id,
+      });
+      if (roster.teamId !== id)
+        throw Error("Published campaign roster belongs to another team");
+      chooseLineup(roster);
+    }
+    uefaClubs = campaignPool.teams.length;
+  }
   return {
+    ...(uefaClubs ? { uefaClubs, uefaPlayableSquads: 2 } : {}),
     sourceCommit: expected,
     competitions: competitions.length,
     teams: teams.length,
@@ -82,6 +117,7 @@ export async function verifyFootballLive({ expected, fetcher = fetch } = {}) {
 export async function waitForFootballLive({
   expected,
   fetcher = fetch,
+  campaignPool,
   timeoutMs = 180000,
   intervalMs = 5000,
   now = () => performance.now(),
@@ -102,7 +138,7 @@ export async function waitForFootballLive({
   let failure;
   do {
     try {
-      return await verifyFootballLive({ expected, fetcher });
+      return await verifyFootballLive({ expected, fetcher, campaignPool });
     } catch (error) {
       failure = error;
     }
@@ -116,8 +152,15 @@ if (
   process.argv[1] &&
   resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 ) {
+  const poolPath = new URL(
+    "../public/football/ucl/2026-27.json",
+    import.meta.url,
+  );
   const result = await waitForFootballLive({
     expected: process.env.GITHUB_SHA || process.argv[2],
+    campaignPool: existsSync(poolPath)
+      ? JSON.parse(readFileSync(poolPath, "utf8"))
+      : undefined,
   });
   console.log("Canonical football API verified:", JSON.stringify(result));
 }
