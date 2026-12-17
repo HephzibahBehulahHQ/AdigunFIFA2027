@@ -1,3 +1,4 @@
+import { menuGamepad } from "./menu-gamepad.js";
 import { createSubstitutionPanel } from "./substitution-panel.js";
 import { createFootballCharacters } from "./characters.js";
 import { PenaltyMatch } from "./penalties.js";
@@ -90,6 +91,7 @@ let paused = false,
   replaying = false,
   announcement = 2,
   gamepadWas = {},
+  menuNavigation = {},
   saved = false,
   visible = true;
 const config = () => {
@@ -138,6 +140,13 @@ window.addEventListener("message", (e) => {
     parent.postMessage({ type: "adigun-exit-ready" }, location.origin);
   }
 });
+for (const link of document.querySelectorAll('a[href="/"]')) {
+  link.addEventListener("click", (event) => {
+    if (parent === window) return;
+    event.preventDefault();
+    parent.postMessage({ type: "adigun-request-exit" }, location.origin);
+  });
+}
 window.addEventListener("pagehide", persistMatch);
 window.addEventListener("blur", persistMatch);
 setInterval(persistMatch, 2000);
@@ -641,18 +650,83 @@ for (const b of document.querySelectorAll("[data-key]")) {
       onKey({ key: k, target: b, preventDefault() {} }, false),
     );
 }
+function navigatePause(command) {
+  if (!$("pause").open) return;
+  if (command === "back") {
+    if (match.phase !== "finished") resumePlaying();
+    return;
+  }
+  const controls = [
+    ...$("pause").querySelectorAll("button, select, input, a[href]"),
+  ].filter((e) => !e.disabled && e.getClientRects().length);
+  if (!controls.length) return;
+  const active = document.activeElement,
+    index = controls.indexOf(active);
+  if (command === "previous" || command === "next") {
+    const delta = command === "next" ? 1 : -1;
+    controls[
+      index < 0
+        ? delta > 0
+          ? 0
+          : controls.length - 1
+        : (index + delta + controls.length) % controls.length
+    ].focus();
+  } else if (
+    (command === "increment" || command === "decrement") &&
+    active instanceof HTMLSelectElement &&
+    active.options.length
+  ) {
+    const delta = command === "increment" ? 1 : -1;
+    active.selectedIndex =
+      (active.selectedIndex + delta + active.options.length) %
+      active.options.length;
+    active.dispatchEvent(new Event("change", { bubbles: true }));
+  } else if (command === "confirm") {
+    if (
+      active instanceof HTMLButtonElement ||
+      active instanceof HTMLAnchorElement
+    )
+      active.click();
+    else controls[index < 0 ? 0 : index].focus();
+  }
+}
 function gamepad() {
   let pad;
   try {
     pad = [...navigator.getGamepads()].find(Boolean);
   } catch {}
   if (!pad) {
+    if (gamepadWas[2]) {
+      shot = false;
+      charge = 0;
+    }
+    gamepadWas = {};
+    menuNavigation = {};
     $("controller").textContent = "KEYBOARD / TOUCH";
     return { x: 0, z: 0, sprint: false };
   }
   $("controller").textContent = pad.id.includes("DualSense")
     ? "DUALSENSE CONNECTED"
     : "GAMEPAD CONNECTED";
+  const pressed = pad.buttons.map((b) => b.pressed);
+  if (pressed[9] && !gamepadWas[9]) {
+    togglePause();
+    gamepadWas = pressed;
+    menuNavigation = {};
+    return { x: 0, z: 0, sprint: false };
+  }
+  if (paused) {
+    const result = menuGamepad(
+      pad,
+      gamepadWas,
+      menuNavigation,
+      performance.now(),
+    );
+    menuNavigation = result.state;
+    gamepadWas = pressed;
+    result.commands.forEach(navigatePause);
+    return { x: 0, z: 0, sprint: false };
+  }
   const actions = {
     0: "pass",
     1: "tackle",
@@ -669,7 +743,7 @@ function gamepad() {
       else if (actions[i]) perform(actions[i]);
       if (i === 2) shot = true;
     }
-    if (!down && was && i === 2) {
+    if (!down && was && i === 2 && shot) {
       perform("shoot");
       shot = false;
     }

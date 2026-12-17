@@ -19,6 +19,51 @@ const selection = {
     ...chooseMatchSquad(read("chelsea-roster.json").data),
   },
 };
+async function setPadButton(frame: any, index: number, pressed: boolean) {
+  await frame.locator("body").evaluate(
+    (_, { index, pressed }: any) => {
+      const w = window as any;
+      if (!w.substitutionTestPad) {
+        w.substitutionTestPad = {
+          id: "Standard API test controller",
+          index: 0,
+          connected: true,
+          mapping: "standard",
+          axes: [0, 0],
+          buttons: Array.from({ length: 17 }, () => ({
+            pressed: false,
+            value: 0,
+            touched: false,
+          })),
+        };
+        Object.defineProperty(navigator, "getGamepads", {
+          configurable: true,
+          value: () => [w.substitutionTestPad],
+        });
+      }
+      w.substitutionTestPad.buttons[index].pressed = pressed;
+      w.substitutionTestPad.buttons[index].value = pressed ? 1 : 0;
+    },
+    { index, pressed },
+  );
+}
+async function pressPad(
+  frame: any,
+  index: number,
+  verify: () => Promise<unknown>,
+) {
+  await setPadButton(frame, index, false);
+  await frame.locator("body").evaluate(async (_, index) => {
+    const pad = (window as any).substitutionTestPad;
+    pad.buttons[index].pressed = true;
+    pad.buttons[index].value = 1;
+    await new Promise(requestAnimationFrame);
+    pad.buttons[index].pressed = false;
+    pad.buttons[index].value = 0;
+    await new Promise(requestAnimationFrame);
+  }, index);
+  await verify();
+}
 test.beforeEach(async ({ page }) => installFootballFixture(page));
 test("phone halftime changes update actual source identity, shirt, saved bench and localized controls", async ({
   page,
@@ -53,7 +98,30 @@ test("phone halftime changes update actual source identity, shirt, saved bench a
   await frame.locator("#sub-off").selectOption("1");
   const incoming = selection.home.bench.find((p: any) => p.role !== "GK")!;
   await frame.locator("#sub-on").selectOption(incoming.id);
-  await frame.locator("#sub-apply").click();
+  await frame.locator("#sub-off").focus();
+  await pressPad(frame, 13, async () =>
+    expect
+      .poll(() =>
+        frame.locator("body").evaluate(() => document.activeElement?.id),
+      )
+      .toBe("sub-on"),
+  );
+  await pressPad(frame, 15, async () =>
+    expect(frame.locator("#sub-on")).not.toHaveValue(incoming.id),
+  );
+  await pressPad(frame, 14, async () =>
+    expect(frame.locator("#sub-on")).toHaveValue(incoming.id),
+  );
+  await pressPad(frame, 13, async () =>
+    expect
+      .poll(() =>
+        frame.locator("body").evaluate(() => document.activeElement?.id),
+      )
+      .toBe("sub-apply"),
+  );
+  await pressPad(frame, 0, async () =>
+    expect(frame.locator("#sub-status")).toContainText("1/5 Changes"),
+  );
   await expect(frame.locator("#sub-status")).toContainText(
     "1/5 Changes · 0/3 Windows",
   );
@@ -97,6 +165,16 @@ test("phone halftime changes update actual source identity, shirt, saved bench a
     frame.locator(`#sub-on option[value="${incoming.id}"]`),
   ).toHaveCount(0);
   await expect(frame.locator("#sub-status")).toContainText("1/5");
+  await page.evaluate(() =>
+    window.postMessage({ type: "adigun-request-exit" }, location.origin),
+  );
+  await expect(page.locator(".match-frame")).toHaveCount(1);
+  await frame.locator('#pause a[href="/"]').focus();
+  await setPadButton(frame, 0, true);
+  await expect(page.locator(".match-frame")).toHaveCount(0);
+  await expect(
+    page.getByRole("navigation", { name: "Football opening menu" }),
+  ).toBeVisible();
 });
 test("fresh source-selected teams include a bench but cannot change players during active play", async ({
   page,
@@ -120,6 +198,13 @@ test("fresh source-selected teams include a bench but cannot change players duri
   await expect(frame.locator("#sub-status")).toContainText(
     "Changes require a stoppage",
   );
+  await pressPad(frame, 1, async () =>
+    expect(frame.locator("#pause")).not.toBeVisible(),
+  );
+  await pressPad(frame, 9, async () =>
+    expect(frame.locator("#pause")).toBeVisible(),
+  );
+  await expect(frame.locator("#pause")).toBeVisible();
   const saved = await page.evaluate(() =>
     JSON.parse(localStorage.getItem("adigunfifa2027:active-match:v1")!),
   );
