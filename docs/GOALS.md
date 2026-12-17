@@ -88,3 +88,7 @@ A season-matched palette/pattern snapshot is implemented for 19 Premier League c
 ## Sourced height checkpoint
 
 Valid provider measurements now scale each selected player's rig to the published height, with source-ID lookup on substitutions and unchanged model size when a measurement is unavailable. This is a physique improvement to the stock foundation, not authentic face/body-scan delivery; HUMAN-01 remains open.
+
+## Domestic history coverage checkpoint
+
+An additional 25,712 scored domestic match records are sourced from pinned CC0 OpenFootball data: England and Germany from 2010–11, Spain from 2012–13, Italy from 2013–14 and France from 2014–15. All extend into the available partial 2026–27 snapshot, whose latest result is 20 September 2026. Competition/calendar-year filters, club/season search and separate World Cup recovery are implemented. This is historical results coverage, not current live fixtures, video footage, historical playable squads, or full domestic/global coverage. Nigerian and other African archives remain open.

@@ -1,7 +1,16 @@
 import { useEffect, useState } from "react";
 import { validateHistory, historyMatches, historyScore } from "./history.js";
+const competitions = [
+  { id: "worldcups", name: "FIFA World Cup" },
+  { id: "en.1", name: "English Premier League" },
+  { id: "de.1", name: "German Bundesliga" },
+  { id: "es.1", name: "Spanish La Liga" },
+  { id: "it.1", name: "Italian Serie A" },
+  { id: "fr.1", name: "French Ligue 1" },
+];
 export default function HistoricalMatches() {
-  const [archive, setArchive] = useState<any>(null),
+  const [competition, setCompetition] = useState("worldcups"),
+    [archive, setArchive] = useState<any>(null),
     [error, setError] = useState(""),
     [year, setYear] = useState(""),
     [search, setSearch] = useState(""),
@@ -10,7 +19,8 @@ export default function HistoricalMatches() {
   useEffect(() => {
     const abort = new AbortController();
     setError("");
-    fetch("/football/history/worldcups.json", { signal: abort.signal })
+    setArchive(null);
+    fetch(`/football/history/${competition}.json`, { signal: abort.signal })
       .then(async (r) => {
         if (!r.ok) throw Error("Historical match archive could not load.");
         return validateHistory(await r.json());
@@ -20,7 +30,7 @@ export default function HistoricalMatches() {
         if (e.name !== "AbortError") setError(e.message);
       });
     return () => abort.abort();
-  }, [retry]);
+  }, [retry, competition]);
   if (error)
     return (
       <div role="alert">
@@ -31,6 +41,8 @@ export default function HistoricalMatches() {
       </div>
     );
   if (!archive) return <p role="status">Loading sourced historical matches…</p>;
+  const worldCup = competition === "worldcups";
+  const competitionName = competitions.find((c) => c.id === competition)!.name;
   const years = [
       ...new Set<number>(archive.matches.map((m: any) => m.year)),
     ].sort((a, b) => b - a),
@@ -39,29 +51,64 @@ export default function HistoricalMatches() {
   return (
     <section
       className="history-browser"
-      aria-label="Historical World Cup matches"
+      aria-label={
+        worldCup
+          ? "Historical World Cup matches"
+          : "Historical domestic league matches"
+      }
     >
       <p className="eyebrow">
-        WORLD CUP ARCHIVE · {archive.matches.length} MATCH RECORDS
+        {competitionName.toUpperCase()} ARCHIVE · {archive.matches.length} MATCH
+        RECORDS
       </p>
-      <h2>Twenty years of World Cups.</h2>
+      <h2>
+        {worldCup ? "Twenty years of World Cups." : "Club football results."}
+      </h2>
       <p>
         Published match results from {years[years.length - 1]} through{" "}
         {years[0]}. These records contain no video footage or reconstructed
         historical squads.
       </p>
+      <p>
+        Latest recorded result:{" "}
+        {archive.matches.reduce(
+          (latest: string, match: any) =>
+            match.date > latest ? match.date : latest,
+          "",
+        )}
+        .
+      </p>
       <div className="history-filters">
         <label>
-          World Cup year
+          Competition
           <select
-            aria-label="World Cup year"
+            aria-label="Archive competition"
+            value={competition}
+            onChange={(e) => {
+              setCompetition(e.target.value);
+              setYear("");
+              setSearch("");
+              setPage(0);
+            }}
+          >
+            {competitions.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          {worldCup ? "World Cup year" : "Match year"}
+          <select
+            aria-label={worldCup ? "World Cup year" : "Match year"}
             value={year}
             onChange={(e) => {
               setYear(e.target.value);
               setPage(0);
             }}
           >
-            <option value="">All editions</option>
+            <option value="">{worldCup ? "All editions" : "All years"}</option>
             {years.map((y) => (
               <option key={y} value={y}>
                 {y}
@@ -70,7 +117,7 @@ export default function HistoricalMatches() {
           </select>
         </label>
         <label>
-          Country, stadium or round
+          Country, club, stadium or round
           <input
             aria-label="Search historical matches"
             value={search}
@@ -90,7 +137,7 @@ export default function HistoricalMatches() {
         aria-label="Scrollable historical results"
       >
         <table>
-          <caption>FIFA World Cup · sourced results</caption>
+          <caption>{competitionName} · sourced results</caption>
           <thead>
             <tr>
               <th>Date</th>
@@ -141,7 +188,15 @@ export default function HistoricalMatches() {
           {archive.source.name}
         </a>{" "}
         · CC0.{" "}
-        <a href="/licenses/worldcup-data.txt" target="_blank" rel="noreferrer">
+        <a
+          href={
+            worldCup
+              ? "/licenses/worldcup-data.txt"
+              : "/licenses/domestic-results.txt"
+          }
+          target="_blank"
+          rel="noreferrer"
+        >
           Data licence
         </a>
       </p>

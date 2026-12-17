@@ -1,5 +1,5 @@
 import { playerHeight, fitPlayerHeight } from "./player-height.js";
-import { kitPalette } from "./kit-palettes.js";
+import { matchKitPalettes } from "./kit-palettes.js";
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { clone } from "three/addons/utils/SkeletonUtils.js";
@@ -52,6 +52,7 @@ export function createFootballCharacters(
   selection,
   options = {},
 ) {
+  const palettes = matchKitPalettes(selection);
   const state = {
     status: "loading",
     loaded: 0,
@@ -165,7 +166,7 @@ export function createFootballCharacters(
       [0, 1].map(async (team) =>
         Object.fromEntries(
           await Promise.all(
-            Object.entries(kitPalette(selection, team)?.patterns || {})
+            Object.entries(palettes[team]?.patterns || {})
               .filter(([name]) =>
                 ["body", "leftSleeve", "rightSleeve"].includes(name),
               )
@@ -183,7 +184,7 @@ export function createFootballCharacters(
         model = models[i],
         root = clone(gltf.scene),
         team = [selection.home, selection.away][player.team],
-        palette = kitPalette(selection, player.team),
+        palette = palettes[player.team],
         clothes = {};
       // The exported human faces +Z, matching match heading atan2(dx, dz).
       root.rotation.y = 0;
@@ -294,7 +295,7 @@ export function createFootballCharacters(
             identity,
             [selection.home, selection.away][identity.team],
             badgeImages[identity.team],
-            kitPalette(selection, identity.team),
+            palettes[identity.team],
             patternImages[identity.team],
           );
           resources.texture.add(o.material.map);
@@ -334,7 +335,7 @@ export function createFootballCharacters(
       return {
         ...state,
         kitPalettes: [0, 1].map((team) => {
-          const palette = kitPalette(selection, team);
+          const palette = palettes[team];
           return palette
             ? {
                 season: palette.season,
