@@ -21,7 +21,8 @@
         "role": "GK",
         "nationality": "Spain",
         "position": "Goalkeeper",
-        "sourceUrl": "https://www.espn.com/soccer/player/_/id/196176/david-raya"
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/196176/david-raya",
+        "heightCm": 182.9
       },
       {
         "id": "231859",
@@ -30,7 +31,8 @@
         "role": "DEF",
         "nationality": "England",
         "position": "Defender",
-        "sourceUrl": "https://www.espn.com/soccer/player/_/id/231859/ezri-konsa"
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/231859/ezri-konsa",
+        "heightCm": 182.9
       },
       {
         "id": "236322",
@@ -39,7 +41,8 @@
         "role": "DEF",
         "nationality": "Brazil",
         "position": "Defender",
-        "sourceUrl": "https://www.espn.com/soccer/player/_/id/236322/gabriel-magalhaes"
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/236322/gabriel-magalhaes",
+        "heightCm": 190.5
       },
       {
         "id": "241077",
@@ -48,7 +51,8 @@
         "role": "DEF",
         "nationality": "England",
         "position": "Defender",
-        "sourceUrl": "https://www.espn.com/soccer/player/_/id/241077/ben-white"
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/241077/ben-white",
+        "heightCm": 185.4
       },
       {
         "id": "277385",
@@ -57,7 +61,8 @@
         "role": "DEF",
         "nationality": "France",
         "position": "Defender",
-        "sourceUrl": "https://www.espn.com/soccer/player/_/id/277385/william-saliba"
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/277385/william-saliba",
+        "heightCm": 193.0
       },
       {
         "id": "203669",
@@ -66,7 +71,8 @@
         "role": "MID",
         "nationality": "Norway",
         "position": "Midfielder",
-        "sourceUrl": "https://www.espn.com/soccer/player/_/id/203669/martin-%C3%B8degaard"
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/203669/martin-%C3%B8degaard",
+        "heightCm": 177.8
       },
       {
         "id": "209581",
@@ -75,7 +81,8 @@
         "role": "MID",
         "nationality": "Spain",
         "position": "Midfielder",
-        "sourceUrl": "https://www.espn.com/soccer/player/_/id/209581/mikel-merino"
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/209581/mikel-merino",
+        "heightCm": 188.0
       },
       {
         "id": "218522",
@@ -84,7 +91,8 @@
         "role": "MID",
         "nationality": "Brazil",
         "position": "Midfielder",
-        "sourceUrl": "https://www.espn.com/soccer/player/_/id/218522/bruno-guimaraes"
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/218522/bruno-guimaraes",
+        "heightCm": 182.9
       },
       {
         "id": "231182",
@@ -93,7 +101,8 @@
         "role": "FWD",
         "nationality": "Germany",
         "position": "Forward",
-        "sourceUrl": "https://www.espn.com/soccer/player/_/id/231182/kai-havertz"
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/231182/kai-havertz",
+        "heightCm": 193.0
       },
       {
         "id": "258906",
@@ -102,7 +111,8 @@
         "role": "FWD",
         "nationality": "Sweden",
         "position": "Forward",
-        "sourceUrl": "https://www.espn.com/soccer/player/_/id/258906/viktor-gyokeres"
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/258906/viktor-gyokeres",
+        "heightCm": 188.0
       },
       {
         "id": "280555",
@@ -111,7 +121,8 @@
         "role": "FWD",
         "nationality": "England",
         "position": "Forward",
-        "sourceUrl": "https://www.espn.com/soccer/player/_/id/280555/bukayo-saka"
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/280555/bukayo-saka",
+        "heightCm": 177.8
       }
     ]
   },
