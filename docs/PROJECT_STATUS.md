@@ -19,7 +19,7 @@ The full owner objective remains active. All seven supplied specifications and t
 
 The final period/input regression passed all four cases: native regular interval/reload/keyboard resume with German labels, native extra-time interval/reload/pointer resume, touch movement/charged shot and second-half pro-camera movement. A subsequent focus regression also passed native four-language search/profile handling, halftime player selection without dismissing the interval, Space-key interval resume and the pro-camera check. Earlier built-runtime browser checks also pass: actual offside call/save/reload recovery without a repeated offence, and native UEFA full-time matchday progression.
 
-Hosted Actions run `49943787924` passed for the preceding rig checkpoint `dd6afd2`, including the repaired storage harness and complete browser suite. The preceding offside changes passed 148 domain tests and both targeted native browser checks locally; the full current Actions run remains required after pushing.
+Hosted Actions run `49943787924` passed for the preceding rig checkpoint `dd6afd2`, including the repaired storage harness and complete browser suite. Hosted Actions run `49947823181` also passed for offside checkpoint `9f88a5b`. The halftime checkpoint `c243645` passes 165 domain tests and the local browser regressions described above; its full hosted Actions suite is required before release.
 
 ## Remaining acceptance
 
