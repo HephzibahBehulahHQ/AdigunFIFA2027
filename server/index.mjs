@@ -3,32 +3,20 @@ import { readFile, stat } from "node:fs/promises";
 import { resolve, extname, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createFootballProvider } from "./football-provider.mjs";
+import { createFootballHandler } from "./football-http.mjs";
 export function createApp({
   provider = createFootballProvider(),
   dist = resolve("dist"),
 } = {}) {
+  const football = createFootballHandler(provider);
   return createServer(async (req, res) => {
     const u = new URL(req.url, "http://localhost");
     if (u.pathname === "/api/football") {
-      res.setHeader("Content-Type", "application/json; charset=utf-8");
-      res.setHeader("X-Content-Type-Options", "nosniff");
-      if (req.method !== "GET") {
-        res.writeHead(405);
-        res.end(JSON.stringify({ error: "GET required" }));
-        return;
-      }
-      try {
-        const value = await provider.read(u.searchParams.get("action"), {
-          league: u.searchParams.get("league"),
-          team: u.searchParams.get("team"),
-        });
-        res.setHeader("Cache-Control", "public, max-age=60");
-        res.end(JSON.stringify(value));
-      } catch (e) {
-        const invalid = /Invalid|Unsupported|Choose/.test(e.message);
-        res.writeHead(invalid ? 400 : 502);
-        res.end(JSON.stringify({ error: e.message }));
-      }
+      const response = await football(
+        new Request(u, { method: req.method === "GET" ? "GET" : "POST" }),
+      );
+      res.writeHead(response.status, Object.fromEntries(response.headers));
+      res.end(Buffer.from(await response.arrayBuffer()));
       return;
     }
     if (!["GET", "HEAD"].includes(req.method)) {

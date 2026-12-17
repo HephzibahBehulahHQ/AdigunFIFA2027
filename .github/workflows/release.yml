@@ -25,6 +25,12 @@ jobs:
       - run: npm run format:check
       - run: npm test
       - run: npm run build
+      - name: Bundle the production football API
+        run: npm run build:api
+        env:
+          WRANGLER_SEND_METRICS: "false"
+      - name: Exercise the bundled API in the native edge runtime
+        run: node scripts/check-football-worker.mjs
       - run: npx playwright install --with-deps chromium
       - name: Verify actual season IndexedDB recovery and concurrent saves
         run: node scripts/check-ucl-storage.mjs
@@ -47,9 +53,34 @@ jobs:
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
           path: dist
-  deploy:
+  api:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    environment: football-production
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Publish the exact-source football API route
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN" || { echo "Missing football-production CLOUDFLARE_API_TOKEN"; exit 1; }
+          test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "Missing football-production CLOUDFLARE_ACCOUNT_ID"; exit 1; }
+          npm exec -- wrangler deploy --var "SOURCE_COMMIT:$GITHUB_SHA"
+      - name: Verify the deployed API and actual upstream data
+        run: node scripts/check-football-live.mjs
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: [verify, api]
     runs-on: ubuntu-24.04
     permissions:
       pages: write
