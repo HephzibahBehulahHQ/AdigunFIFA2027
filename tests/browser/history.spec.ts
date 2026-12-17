@@ -17,7 +17,7 @@ for (const viewport of [
       .click();
     await page
       .getByRole("button", {
-        name: "Historical World Cup matches",
+        name: "Historical results",
         exact: false,
       })
       .click();
@@ -53,6 +53,51 @@ for (const viewport of [
     await expect(
       page.getByText("No published records match these filters."),
     ).toBeVisible();
+    let failDomesticOnce = true;
+    await page.route("**/football/history/en.1.json", async (route) => {
+      if (failDomesticOnce) {
+        failDomesticOnce = false;
+        await route.fulfill({ status: 503, body: "Temporarily unavailable" });
+      } else await route.continue();
+    });
+    await page.getByLabel("Archive competition").selectOption("en.1");
+    await expect(page.getByRole("alert")).toContainText(
+      "Historical match archive could not load.",
+    );
+    await expect(
+      page.getByText("424 MATCH RECORDS", { exact: false }),
+    ).not.toBeVisible();
+    await page.getByRole("button", { name: "Retry archive" }).click();
+    await expect(
+      page.getByRole("region", {
+        name: "Historical domestic league matches",
+        exact: true,
+      }),
+    ).toBeVisible();
+    await expect(
+      page.getByText("6130 MATCH RECORDS", { exact: false }),
+    ).toBeVisible();
+    await expect(
+      page.getByText("Latest recorded result: 2026-09-20."),
+    ).toBeVisible();
+    await page.getByLabel("Match year", { exact: true }).selectOption("2011");
+    await page.getByLabel("Search historical matches").fill("Arsenal");
+    await expect(
+      page
+        .getByRole("row")
+        .filter({ hasText: "Manchester United vs Arsenal FC" }),
+    ).toContainText("8 – 2");
+    await expect(
+      page.getByRole("link", { name: "Data licence" }),
+    ).toHaveAttribute("href", "/licenses/domestic-results.txt");
+    await page.getByLabel("Archive competition").selectOption("worldcups");
+    await expect(
+      page.getByText("424 MATCH RECORDS", { exact: false }),
+    ).toBeVisible();
+    await expect(page.getByLabel("Search historical matches")).toHaveValue("");
+    await expect(
+      page.getByLabel("World Cup year", { exact: true }),
+    ).toHaveValue("");
     const fits = await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,
     );

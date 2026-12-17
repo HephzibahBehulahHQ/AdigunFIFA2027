@@ -261,7 +261,7 @@ export default function OpeningMenu({
                     setView("history");
                   }}
                 >
-                  Historical World Cup matches · 2006–2026
+                  Historical results · clubs &amp; World Cups
                 </button>
                 <div className="opening-scenarios">
                   {[
