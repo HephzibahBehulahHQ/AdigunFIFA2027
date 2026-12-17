@@ -2,7 +2,7 @@
 
 An original **Hephzibah Behulah browser console** with a full-viewport landing, native 3D football Studio and four playable arcade games. Built against all preserved owner specifications and additions in docs/GOALS.md, using the current corporate identity. The full target remains in development.
 
-**Deployment target:** https://adigunfifa2027.hephzibahbehulah.com/ — the current checkpoint is not published.
+**Deployment target:** https://adigunfifa2027.hephzibahbehulah.com/ — initial canonical publication verified through Actions; the full target remains in development.
 
 Earlier development captures remain under `docs/previews`; they are not evidence that the final visual target has been met.
 

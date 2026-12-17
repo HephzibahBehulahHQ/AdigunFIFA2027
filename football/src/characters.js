@@ -38,7 +38,12 @@ function jerseyTexture(player, team, badge) {
   texture.flipY = false;
   return texture;
 }
-export function createFootballCharacters(models, players, selection) {
+export function createFootballCharacters(
+  models,
+  players,
+  selection,
+  options = {},
+) {
   const state = {
     status: "loading",
     loaded: 0,
@@ -75,6 +80,7 @@ export function createFootballCharacters(models, players, selection) {
     if (!response.ok) throw Error("Football character manifest is unavailable");
     const manifest = await response.json(),
       compact =
+        options.compact ||
         matchMedia("(pointer:coarse)").matches ||
         matchMedia("(max-width:700px)").matches;
     const file = compact ? "football-player-mobile.glb" : "football-player.glb";
@@ -253,6 +259,9 @@ export function createFootballCharacters(models, players, selection) {
         bones,
         skinnedMeshes,
         independentSkeletons: new Set(roots).size,
+        visibleActors: mixers.filter(
+          (r) => r.root.visible && r.root.parent?.visible,
+        ).length,
         jerseyIdentities: mixers.map((r) => r.identity),
         facing: mixers.map((r) => {
           r.root.updateWorldMatrix(true, false);

@@ -1,3 +1,4 @@
+import { openingSelection, createAttractDirector } from "./attract.js";
 import { createMatchCommentator } from "./commentary.js";
 import { createImmersiveFootball } from "./immersive.js";
 import { menuGamepad } from "./menu-gamepad.js";
@@ -55,7 +56,7 @@ $("studio-account").onclick = () => {
     parent.postMessage({ type: "adigun-open-profile" }, location.origin);
   else location.href = "/#profile";
 };
-let selection = null;
+let selection = attract ? openingSelection : null;
 if (!attract) {
   try {
     selection = validateSelection(
@@ -77,6 +78,7 @@ if (!attract) {
     throw Error("A sourced match selection is required");
   }
 }
+const directAttract = createAttractDirector();
 const createMatch = (options) =>
   new (options.selection?.ucl?.stage === "penalties" ? PenaltyMatch : Match)(
     options,
@@ -176,7 +178,7 @@ renderer.setPixelRatio(
     ? Math.min(devicePixelRatio, 1)
     : Math.min(devicePixelRatio, config().quality === "high" ? 2 : 1.5),
 );
-renderer.shadowMap.enabled = true;
+renderer.shadowMap.enabled = !attract;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.15;
@@ -419,10 +421,11 @@ function playerMesh(p) {
   return { g, limbs, labelCanvas, label: sprite, displayedNumber: p.number };
 }
 const models = match.players.map(playerMesh);
-const characters =
-  !attract && selection
-    ? createFootballCharacters(models, match.players, selection)
-    : null;
+const characters = selection
+  ? createFootballCharacters(models, match.players, selection, {
+      compact: attract,
+    })
+  : null;
 window.addEventListener(
   "pagehide",
   (event) => {
@@ -437,7 +440,7 @@ window.addEventListener(
     once: true,
   },
 );
-if (attract) models.forEach((model) => (model.g.visible = false));
+if (attract) models.forEach((model) => (model.label.visible = false));
 if (selection) {
   $("hud").querySelector(".team.home").textContent =
     selection.home.short || selection.home.name;
@@ -982,7 +985,7 @@ window.adigunMatch = {
 let lastAttract = 0,
   lastViewTime = performance.now();
 function loop(now) {
-  if (attract && now - lastAttract < 100) return;
+  if (attract && now - lastAttract < 66) return;
   if (attract) lastAttract = now;
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
@@ -996,6 +999,15 @@ function loop(now) {
   // Poll controls every frame; leave paint time for menus over a paused scene.
   if (paused && !renderer.xr.isPresenting && now - lastPausedPaint < 200)
     return;
+  if (attract) {
+    if (match.phase === "halftime") match.startSecondHalf();
+    if (match.phase === "finished")
+      match = createMatch({
+        selection,
+        duration: periodSettings(selection).duration,
+      });
+    match.tick(dt, directAttract(match, now / 1000));
+  }
   if (!paused && !attract && !replaying) {
     if (shot) charge = Math.min(1, charge + dt / 0.95);
     const rawX =
@@ -1113,7 +1125,11 @@ function loop(now) {
       ? new THREE.Vector3(cp.x, 1, cp.z)
       : new THREE.Vector3(b.x * 0.55, 0, b.z * 0.4);
   const cam = attract
-    ? new THREE.Vector3(35 + Math.sin(now * 0.000035) * 8, 26, 52)
+    ? new THREE.Vector3(
+        b.x * 0.3 + Math.sin(now * 0.00012) * 8,
+        30 + Math.sin(now * 0.00008) * 4,
+        56,
+      )
     : portrait
       ? new THREE.Vector3(
           target.x,
@@ -1140,7 +1156,7 @@ function loop(now) {
         ),
     );
     lastViewTime = now;
-    camera.lookAt(attract ? new THREE.Vector3(0, 0, 0) : target);
+    camera.lookAt(target);
   }
   renderer.render(scene, camera);
   lastPausedPaint = performance.now();
