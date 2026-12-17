@@ -1,0 +1,45 @@
+{
+  "documents": [
+    {
+      "file": "console.md",
+      "bytes": 54999,
+      "sha256": "33c4c280c461ce1f1fd59b59dacd95ce2856e7c23a510c2ecbd882f07c57ca4c"
+    },
+    {
+      "file": "football.md",
+      "bytes": 83783,
+      "sha256": "ed063a225d67fa2a81f2cda4121dbdf8b2faa5019f90a6992e5a054d0942a7a0"
+    },
+    {
+      "file": "opening-menu-owner.txt",
+      "bytes": 1433,
+      "sha256": "22e4087e80acb3e47b59279dc3406e82b0933c55901c467d1711caa95f97b821"
+    },
+    {
+      "file": "real-world-v4.md",
+      "bytes": 141762,
+      "sha256": "2e35c2f69c6ccc902d8010b2a1bd57f808e648a1279cb4aae935ac7f343b398f"
+    },
+    {
+      "file": "uefa-full-requirements.md",
+      "bytes": 68161,
+      "sha256": "fd91034be25fd3c30564630e0e4c2d8170c969c5347f7012c1415347cf9724cb"
+    },
+    {
+      "file": "upgrade.md",
+      "bytes": 82534,
+      "sha256": "de14a145b00d9fbcf85c54c8d0c9bd7fab93b43849d07f772c7b410b57b5065a"
+    },
+    {
+      "file": "visual-output-v4.md",
+      "bytes": 23298,
+      "sha256": "bc18d0fc2ea995d326ff35429a5868882d847b880274c8605fd0dd6cbd712671"
+    },
+    {
+      "file": "world-database-vr-upgrade.md",
+      "bytes": 17430,
+      "sha256": "7ff7da525faedf401a41077558b20f82518f8fa861a7778c0ffc72367c008eaa"
+    }
+  ],
+  "visualTarget": "Owner attached photorealistic match image in the conversation; not claimed as a capture of this renderer."
+}

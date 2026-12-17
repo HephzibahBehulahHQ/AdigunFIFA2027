@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "models": [
+    {
+      "file": "football-player.glb",
+      "bytes": 1511612,
+      "sha256": "814c0a036762aab8b2e2830bace0cdc936e39e0d2227c3e54f05cf356e2ca16d",
+      "triangles": 15256,
+      "joints": 65,
+      "clips": [
+        {
+          "name": "Idle_Loop",
+          "duration": 2.5,
+          "tracks": 66
+        },
+        {
+          "name": "Walk_Loop",
+          "duration": 1.3333,
+          "tracks": 66
+        },
+        {
+          "name": "Jog_Fwd_Loop",
+          "duration": 0.9333,
+          "tracks": 66
+        }
+      ]
+    },
+    {
+      "file": "football-player-mobile.glb",
+      "bytes": 699796,
+      "sha256": "4003aec77fc1256c8f00217f8b92adfc114b240447066cc0b5f3ba23caf6ae55",
+      "triangles": 4875,
+      "joints": 65,
+      "clips": [
+        {
+          "name": "Idle_Loop",
+          "duration": 2.5,
+          "tracks": 66
+        },
+        {
+          "name": "Walk_Loop",
+          "duration": 1.3333,
+          "tracks": 66
+        },
+        {
+          "name": "Jog_Fwd_Loop",
+          "duration": 0.9333,
+          "tracks": 66
+        }
+      ]
+    }
+  ],
+  "source": {
+    "creator": "Quaternius",
+    "characterPack": "Universal Base Characters Standard FREE",
+    "characterArchiveSHA256": "fdbf1804c90dfc1ea03e992bff7da2dfd1a79318e13270a660180f9308455f40",
+    "animationPack": "Universal Animation Library Standard FREE",
+    "animationArchiveSHA256": "cc73fc4e495b82958207316596317a3f40b9fa38065bde1027937452da537724",
+    "license": "CC0-1.0"
+  },
+  "changes": [
+    "Original football jersey, shorts, socks and boots derived from skinned surfaces",
+    "Hidden skin removed, texture sizes reduced, source image URI errors corrected",
+    "Three licensed locomotion clips retargeted to each rig; world translation remains game-controlled"
+  ],
+  "likeness": "CC0 stock human foundation; not individual athlete likenesses",
+  "voice": "No new voice recordings in this model release"
+}

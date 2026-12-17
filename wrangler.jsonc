@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "adigunfifa2027-football",
+  "main": "server/football-worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    {
+      "pattern": "adigunfifa2027.hephzibahbehulah.com/api/football*",
+      "zone_name": "hephzibahbehulah.com",
+    },
+  ],
+  "ratelimits": [
+    {
+      "name": "RATE_LIMITER",
+      "namespace_id": "2027",
+      "simple": { "limit": 60, "period": 60 },
+    },
+  ],
+}

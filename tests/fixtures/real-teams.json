@@ -1,0 +1,26 @@
+{
+  "source": "ESPN public football data",
+  "retrievedAt": "2026-12-16T22:39:26.699Z",
+  "data": [
+    {
+      "id": "359",
+      "league": "eng.1",
+      "name": "Arsenal",
+      "short": "ARS",
+      "color": "#e20520",
+      "alternateColor": "#003399",
+      "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
+      "sourceUrl": "https://www.espn.com/soccer/club/_/id/359/arsenal"
+    },
+    {
+      "id": "363",
+      "league": "eng.1",
+      "name": "Chelsea",
+      "short": "CHE",
+      "color": "#144992",
+      "alternateColor": "#FFFFFF",
+      "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
+      "sourceUrl": "https://www.espn.com/soccer/club/_/id/363/chelsea"
+    }
+  ]
+}
