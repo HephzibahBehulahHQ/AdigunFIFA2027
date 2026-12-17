@@ -9,7 +9,7 @@ export function validateHistory(value) {
     !/^[a-f0-9]{40}$/.test(value.source?.commit || "") ||
     !Array.isArray(value.matches) ||
     !value.matches.length ||
-    value.matches.length > 5000
+    value.matches.length > 10000
   )
     throw Error("Historical match archive is invalid");
   const ids = new Set();
@@ -44,7 +44,9 @@ export function historyMatches(archive, year, search = "") {
   return archive.matches.filter(
     (m) =>
       (!year || m.year === Number(year)) &&
-      folded(`${m.home} ${m.away} ${m.venue || ""} ${m.round}`).includes(query),
+      folded(
+        `${m.home} ${m.away} ${m.venue || ""} ${m.round} ${m.season || ""}`,
+      ).includes(query),
   );
 }
 export function historyScore(match) {
