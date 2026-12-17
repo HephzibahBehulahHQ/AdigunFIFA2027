@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "source": {
+    "name": "ambientCG Grass005",
+    "url": "https://ambientcg.com/view?id=Grass005",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://docs.ambientcg.com/license/"
+  },
+  "tileMetres": 1.4,
+  "maps": {
+    "color": {
+      "file": "color.jpg",
+      "sha256": "e653c0dbd18c22c530bf9a0b838d19089bf4f395d9b614172b041af3bcc57a34",
+      "bytes": 2437430,
+      "width": 2048,
+      "height": 2048,
+      "sourceUrl": "https://f003.backblazeb2.com/file/ambientCG-Web/media/surface-preview/Grass005/Grass005_SQ_Color.jpg?45228"
+    },
+    "normal": {
+      "file": "normal.jpg",
+      "sha256": "bd9f3abe272c8eaa6fda4dd0721a9d764a78cb2fa1fe6f2a61bfb2bcd7cbbf31",
+      "bytes": 4175854,
+      "width": 2048,
+      "height": 2048,
+      "sourceUrl": "https://f003.backblazeb2.com/file/ambientCG-Web/media/surface-preview/Grass005/Grass005_SQ_NormalDX.jpg?60072"
+    },
+    "roughness": {
+      "file": "roughness.jpg",
+      "sha256": "31a9645d8cc1167d7fc703823a4f05947121f82571901272b3895efb4295bf14",
+      "bytes": 2001822,
+      "width": 2048,
+      "height": 2048,
+      "sourceUrl": "https://f003.backblazeb2.com/file/ambientCG-Web/media/surface-preview/Grass005/Grass005_SQ_Roughness.jpg?32505"
+    }
+  }
+}
