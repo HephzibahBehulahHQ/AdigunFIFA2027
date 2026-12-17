@@ -11,7 +11,8 @@
     "test:browser": "playwright test",
     "format:check": "prettier --check src football server supplied-v4 tests scripts *.ts *.js *.json wrangler.jsonc .github/workflows/release.yml",
     "server": "node --use-env-proxy --use-system-ca server/index.mjs",
-    "build:api": "wrangler deploy --dry-run --outdir /tmp/adigunfifa-worker-build"
+    "build:api": "wrangler deploy --dry-run --outdir /tmp/adigunfifa-worker-build",
+    "test:live": "playwright test --config playwright.live.config.ts"
   },
   "dependencies": {
     "lucide-react": "^0.344.0",

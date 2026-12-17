@@ -158,12 +158,20 @@ for (const viewport of [
     const nav = page.getByRole("navigation", { name: "Football opening menu" });
     for (const button of await nav.getByRole("button").all()) {
       await expect(button).toBeInViewport();
-      const box = await button.boundingBox();
-      const target = await button.evaluate(
-        (el, p) => el.contains(document.elementFromPoint(p.x, p.y)),
-        { x: box!.x + box!.width / 2, y: box!.y + box!.height / 2 },
-      );
+      await expect
+        .poll(() => button.evaluate((el) => getComputedStyle(el).pointerEvents))
+        .toBe("auto");
+      const target = await button.evaluate((el) => {
+        const box = el.getBoundingClientRect();
+        return el.contains(
+          document.elementFromPoint(
+            box.x + box.width / 2,
+            box.y + box.height / 2,
+          ),
+        );
+      });
       expect(target).toBe(true);
+      if (await button.isEnabled()) await button.click({ trial: true });
     }
     await nav.getByRole("button", { name: "Settings", exact: false }).click();
     await expect(page.getByLabel("Close submenu")).toBeInViewport();
@@ -175,3 +183,67 @@ for (const viewport of [
       ),
     ).toBe(true);
   });
+
+test("descending menu options only accept pointers after entry, including reduced motion", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.setViewportSize({ width: 844, height: 390 });
+  await page.goto("/");
+  const nav = page.getByRole("navigation", { name: "Football opening menu" });
+  await expect(nav.getByRole("button")).toHaveCount(6);
+  const entry = await nav.evaluate((el) => {
+    const buttons = [...el.querySelectorAll("button")];
+    const animations = buttons.flatMap((b) =>
+      b
+        .getAnimations()
+        .filter((a) => (a as CSSAnimation).animationName === "opening-descend"),
+    );
+    for (const animation of animations) {
+      animation.pause();
+      animation.currentTime = Number(animation.effect!.getTiming().delay) + 100;
+    }
+    return {
+      animations: animations.length,
+      buttons: buttons.map((b) => ({
+        pointer: getComputedStyle(b).pointerEvents,
+        hit: b.contains(
+          document.elementFromPoint(
+            b.getBoundingClientRect().x + b.getBoundingClientRect().width / 2,
+            b.getBoundingClientRect().y + b.getBoundingClientRect().height / 2,
+          ),
+        ),
+      })),
+    };
+  });
+  expect(entry.animations).toBe(6);
+  expect(entry.buttons.every((b) => b.pointer === "none" && !b.hit)).toBe(true);
+  await nav.evaluate((el) => {
+    for (const b of el.querySelectorAll("button"))
+      for (const animation of b.getAnimations()) animation.finish();
+  });
+  await expect
+    .poll(() =>
+      nav
+        .getByRole("button")
+        .evaluateAll((buttons) =>
+          buttons.every((b) => getComputedStyle(b).pointerEvents === "auto"),
+        ),
+    )
+    .toBe(true);
+  await nav.getByRole("button", { name: "Settings", exact: false }).click();
+  await expect(page.getByLabel("Close submenu")).toBeVisible();
+  await page.getByLabel("Close submenu").click();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect
+    .poll(() =>
+      nav
+        .getByRole("button")
+        .evaluateAll((buttons) =>
+          buttons.every((b) => getComputedStyle(b).pointerEvents === "auto"),
+        ),
+    )
+    .toBe(true);
+  await nav.getByRole("button", { name: "Settings", exact: false }).click();
+  await expect(page.getByLabel("Close submenu")).toBeVisible();
+});
