@@ -5,6 +5,64 @@ export const languages = {
   pcm: "Nigerian Pidgin",
 };
 const words = {
+  "Checking immersive VR support…": [
+    "VR-Unterstützung wird geprüft…",
+    "A ń ṣàyẹ̀wò VR…",
+    "Checking immersive VR support…",
+  ],
+  "VR could not end": [
+    "VR konnte nicht beendet werden",
+    "VR kò lè parí",
+    "VR no fit end",
+  ],
+  "Immersive VR": ["Immersive VR", "VR àyíká gidi", "Immersive VR"],
+  "VR camera": ["VR-Kamera", "Kámẹ́rà VR", "VR camera"],
+  "Stadium seat": ["Stadionplatz", "Ìjókòó pápá ìṣeré", "Stadium seat"],
+  "Player follow": ["Spieler folgen", "Tẹ̀lé eléré", "Follow player"],
+  "Enter VR": ["VR starten", "Wọ VR", "Enter VR"],
+  "Exit VR": ["VR beenden", "Jáde kúrò ní VR", "Comot VR"],
+  "Starting immersive VR…": [
+    "Immersive VR wird gestartet…",
+    "VR ń bẹ̀rẹ̀…",
+    "Immersive VR dey start…",
+  ],
+  "Immersive VR active": [
+    "Immersive VR aktiv",
+    "VR ti ń ṣiṣẹ́",
+    "Immersive VR dey active",
+  ],
+  "VR could not start": [
+    "VR konnte nicht gestartet werden",
+    "VR kò lè bẹ̀rẹ̀",
+    "VR no fit start",
+  ],
+  "A compatible headset can enter immersive VR.": [
+    "Ein kompatibles Headset kann immersive VR starten.",
+    "Ẹ̀rọ orí tó bá mu lè wọ VR.",
+    "Compatible headset fit enter immersive VR.",
+  ],
+  "Immersive VR is unavailable on this browser/device.": [
+    "Immersive VR ist auf diesem Browser/Gerät nicht verfügbar.",
+    "VR kò sí lórí ẹ̀rọ tàbí aṣàwákiri yìí.",
+    "Immersive VR no dey available for this browser/device.",
+  ],
+  "Full time": ["Spielende", "Òpin eré", "Full time"],
+  Paused: ["Pausiert", "Ó dúró", "Paused"],
+  "Left secondary/stick/pad: resume · Right secondary/stick/pad: exit VR": [
+    "Links sekundär/Stick/Pad: fortsetzen · Rechts sekundär/Stick/Pad: VR beenden",
+    "Bọ́tìnì kejì òsì: tẹ̀síwájú · ọ̀tún: jáde VR",
+    "Left secondary: resume · Right secondary: comot VR",
+  ],
+  "Left stick: move · Right trigger: hold/release shot": [
+    "Linker Stick: bewegen · Rechter Trigger: Schuss halten/loslassen",
+    "Ọ̀pá òsì: rìn · Bọ́tìnì ọ̀tún: dì/tú ìbọn",
+    "Left stick: move · Right trigger: hold/release shot",
+  ],
+  "Left secondary/stick/pad: pause · Right stick: snap turn": [
+    "Links sekundär/Stick/Pad: Pause · Rechter Stick: schrittweise drehen",
+    "Bọ́tìnì kejì òsì: dúró · Ọ̀pá ọ̀tún: yí",
+    "Left secondary: pause · Right stick: turn",
+  ],
   Substitutions: ["Auswechslungen", "Àyípadà eléré", "Player changes"],
   "Player off": [
     "Spieler auswechseln",

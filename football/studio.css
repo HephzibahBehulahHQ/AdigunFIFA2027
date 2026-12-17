@@ -526,3 +526,25 @@ html[data-theme="light"] dialog .primary {
   font-size: 0.8rem;
   line-height: 1.5;
 }
+
+.immersive-controls {
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid #bba56580;
+  border-radius: 0.75rem;
+}
+.immersive-controls h2 {
+  font-size: 1.1rem;
+}
+.immersive-controls label {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.7rem 0;
+}
+.immersive-controls select {
+  width: 100%;
+}
+.immersive-controls p {
+  font-size: 0.8rem;
+  line-height: 1.5;
+}

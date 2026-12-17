@@ -8,7 +8,7 @@ Earlier development captures remain under `docs/previews`; they are not evidence
 
 ## Active owner goal
 
-The final target is the real-world football console in [docs/GOALS.md](docs/GOALS.md), including the newly supplied full UEFA module, realistic humans/official kit assets, worldwide clubs/countries/squads and actual replay/VR. The earlier fictional-team/stylized preview is **not the accepted final product**. All additions remain tracked and the existing PR is draft while this revision is built.
+The final target is the real-world football console in [docs/GOALS.md](docs/GOALS.md), including the newly supplied full UEFA module, realistic humans/official kit assets, worldwide clubs/countries/squads and actual replay/VR. The earlier fictional-team/stylized preview is **not the accepted final product**. All additions remain tracked. Verified changes are integrated into main; full acceptance and production publication remain open.
 
 [Current opening](docs/previews/opening/desktop.png) · [Phone](docs/previews/opening/phone.png) · [Real squad selection](docs/previews/opening/real-squads.png)
 
@@ -17,6 +17,12 @@ The final target is the real-world football console in [docs/GOALS.md](docs/GOAL
 ## Open human football foundation
 
 The native game now uses locally bundled CC0 skinned human models with original football clothing, independent skeletons and idle/walk/jog motion. Selected source-backed player names and shirt numbers are drawn on the jerseys. Desktop and compact phone variants are hash-verified before loading. See [asset sources and limitations](public/licenses/football-characters.md) and [rebuild instructions](scripts/asset-source/README.md). These stock bodies and development kits are not individual athlete likenesses or verified official current kits.
+
+## Immersive football
+
+Open the native match pause menu to check actual WebXR availability. On a supported HTTPS browser with a compatible headset, select Stadium seat or Player follow and Enter VR. Unsupported browsers keep entry disabled; denied requests report the actual failure and preserve flat-screen play. The implementation requests a real `immersive-vr` session with `local-floor` tracking.
+
+XR controls: left stick moves; left trigger switches player; left squeeze sprints; right squeeze passes; right trigger charges/releases a shot; left/right primary face buttons lob/through-pass. Secondary buttons pause (left) and tackle (right), with stick/pad-click fallbacks on simpler controllers. While paused, the right secondary/fallback button exits VR; left resumes. Right stick snap-turns. Flat-screen pause throttling never throttles an active headset session. Actual headset session, controller ergonomics, comfort and frame performance still require hardware validation.
 
 ## Run
 

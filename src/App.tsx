@@ -1353,7 +1353,7 @@ export default function App() {
                 className="match-frame"
                 src={`/football/?selection=real&difficulty=${difficulty}${training ? "&training=1" : ""}${resumeMatch ? "&resume=1" : ""}`}
                 title="ADIGUNFIFA2027 match"
-                allow="gamepad; fullscreen; autoplay"
+                allow="gamepad; fullscreen; autoplay; xr-spatial-tracking"
               />
               <button
                 className="quit-match"
