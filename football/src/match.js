@@ -1,3 +1,4 @@
+import { offsideAtKick, offsideOnTouch } from "./offside.js";
 import { validateSelection } from "../../server/football-provider.mjs";
 export const FIELD = { length: 105, width: 68, goal: 7.32 };
 export const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
@@ -146,12 +147,19 @@ export class Match {
       last: 0,
     };
     this.events = [];
+    this.offside = null;
+    this.nextKickExemptTeam = null;
+    this.offsides = [0, 0];
+    this.indirect = null;
     this.stats = { passes: 0, shots: 0, tackles: 0, possession: 0 };
     this.frames = [];
     this.replay = [];
     this.reset(0);
   }
   reset(team) {
+    this.indirect = null;
+    this.offside = null;
+    this.nextKickExemptTeam = null;
     for (const p of this.players) {
       p.x = p.homeX;
       p.z = p.homeZ;
@@ -178,6 +186,18 @@ export class Match {
     if (team === this.userTeam) this.controlled = id;
   }
   kick(p, power, target, loft = 0, curve = 0) {
+    this.offside = offsideAtKick(
+      this.players,
+      p.team,
+      this.ball,
+      p.id,
+      this.nextKickExemptTeam === p.team,
+    );
+    this.nextKickExemptTeam = null;
+    if (this.indirect) {
+      if (p.id === this.indirect.takerId) this.indirect.kicked = true;
+      else this.indirect = null;
+    }
     const dx = target.x - this.ball.x,
       dz = target.z - this.ball.z,
       d = Math.hypot(dx, dz) || 1;
@@ -285,9 +305,48 @@ export class Match {
         if (this.phase === "goal") this.reset(this.kickoff);
         else {
           const r = this.restart,
-            p = this.players[r.team * 11 + 9];
-          p.x = r.x;
+            p = this.players
+              .filter((p) => p.team === r.team)
+              .sort(
+                (a, b) =>
+                  Math.hypot(a.x - r.x, a.z - r.z) -
+                  Math.hypot(b.x - r.x, b.z - r.z),
+              )[0];
+          this.nextKickExemptTeam = [
+            "THROW-IN",
+            "CORNER",
+            "GOAL KICK",
+          ].includes(r.label)
+            ? r.team
+            : null;
+          this.offside = null;
+          this.indirect = r.indirect
+            ? { team: r.team, takerId: p.id, kicked: false }
+            : null;
+          p.x = r.indirect
+            ? clamp(r.x - (r.team === 0 ? 0.8 : -0.8), -52, 52)
+            : r.x;
           p.z = r.z;
+          if (r.indirect) {
+            p.angle = r.team === 0 ? Math.PI / 2 : -Math.PI / 2;
+            for (const opponent of this.players.filter(
+              (o) => o.team !== r.team,
+            )) {
+              const dx = opponent.x - r.x,
+                dz = opponent.z - r.z,
+                d = Math.hypot(dx, dz);
+              if (d >= 9.15) continue;
+              const nx = d > 1e-6 ? dx / d : opponent.team === 0 ? -1 : 1,
+                nz = d > 1e-6 ? dz / d : 0;
+              opponent.x = clamp(r.x + nx * 9.15, -52, 52);
+              opponent.z = clamp(r.z + nz * 9.15, -33, 33);
+              if (Math.hypot(opponent.x - r.x, opponent.z - r.z) < 9.149) {
+                const n = Math.hypot(r.x, r.z) || 1;
+                opponent.x = clamp(r.x - (r.x / n || nx) * 9.15, -52, 52);
+                opponent.z = clamp(r.z - (r.z / n) * 9.15, -33, 33);
+              }
+            }
+          }
           Object.assign(this.ball, {
             x: r.x,
             z: r.z,
@@ -328,8 +387,10 @@ export class Match {
     }
     const sprint = input.sprint && cp.stamina > 0.05;
     const speed = sprint ? 10 : 6.8;
-    cp.x = clamp(cp.x + mx * speed * dt, -52, 52);
-    cp.z = clamp(cp.z + mz * speed * dt, -33, 33);
+    const setPiece =
+      this.indirect && !this.indirect.kicked && this.indirect.takerId === cp.id;
+    cp.x = clamp(cp.x + (setPiece ? 0 : mx * speed * dt), -52, 52);
+    cp.z = clamp(cp.z + (setPiece ? 0 : mz * speed * dt), -33, 33);
     if (len > 0.05) cp.angle = Math.atan2(mx, mz);
     cp.stamina = clamp(
       cp.stamina + (sprint && len > 0 ? -0.16 : 0.1) * dt,
@@ -350,6 +411,22 @@ export class Match {
       for (const p of this.players.filter(
         (p) => p.team === team && p.id !== this.controlled,
       )) {
+        if (
+          b.owner === p.id &&
+          team !== this.userTeam &&
+          this.indirect &&
+          !this.indirect.kicked
+        ) {
+          const mate = this.players
+            .filter((q) => q.team === team && q.id !== p.id)
+            .sort(
+              (a, c) =>
+                Math.hypot(a.x - p.x, a.z - p.z) -
+                Math.hypot(c.x - p.x, c.z - p.z),
+            )[0];
+          this.kick(p, 18, { x: mate.x, z: mate.z });
+          continue;
+        }
         p.slide = Math.max(0, p.slide - dt);
         let tx = p.homeX + clamp(b.x * 0.32, -14, 14),
           tz = p.homeZ + b.z * 0.16;
@@ -397,8 +474,14 @@ export class Match {
     separatePlayers(this.players);
     if (b.owner !== null) {
       const p = this.players[b.owner];
-      b.x = p.x + Math.sin(p.angle) * 0.85;
-      b.z = p.z + Math.cos(p.angle) * 0.85;
+      b.x =
+        this.indirect && !this.indirect.kicked
+          ? (this.restart?.x ?? b.x)
+          : p.x + Math.sin(p.angle) * 0.85;
+      b.z =
+        this.indirect && !this.indirect.kicked
+          ? (this.restart?.z ?? b.z)
+          : p.z + Math.cos(p.angle) * 0.85;
       b.y = BALL_RADIUS;
       b.vx = b.vz = b.vy = 0;
       if (
@@ -436,6 +519,51 @@ export class Match {
               Math.hypot(c.x - b.x, c.z - b.z),
           )[0];
         if (catcher) {
+          if (offsideOnTouch(this.offside, catcher)) {
+            this.offsides[catcher.team]++;
+            this.phase = "restart";
+            this.wait = 1.8;
+            this.restart = {
+              team: 1 - catcher.team,
+              x: clamp(catcher.x, -52, 52),
+              z: clamp(catcher.z, -33, 33),
+              label: "OFFSIDE · INDIRECT FREE KICK",
+              indirect: true,
+            };
+            Object.assign(b, {
+              owner: null,
+              vx: 0,
+              vz: 0,
+              vy: 0,
+              x: this.restart.x,
+              z: this.restart.z,
+              y: BALL_RADIUS,
+            });
+            this.offside = null;
+            this.indirect = null;
+            this.lastOwner = null;
+            this.events.push({ type: "restart", label: this.restart.label });
+            return;
+          }
+          if (this.indirect?.kicked && catcher.id === this.indirect.takerId) {
+            this.phase = "restart";
+            this.wait = 1.8;
+            this.restart = {
+              team: 1 - catcher.team,
+              x: catcher.x,
+              z: catcher.z,
+              label: "SECOND TOUCH · INDIRECT FREE KICK",
+              indirect: true,
+            };
+            Object.assign(b, { owner: null, vx: 0, vz: 0, vy: 0 });
+            this.offside = null;
+            this.indirect = null;
+            this.lastOwner = null;
+            this.events.push({ type: "restart", label: this.restart.label });
+            return;
+          }
+          this.offside = null;
+          this.indirect = null;
           b.owner = catcher.id;
           b.last = catcher.team;
           this.events.push({ type: catcher.gk ? "save" : "receive" });
@@ -443,7 +571,7 @@ export class Match {
       }
     }
     if (Math.abs(b.x) > 52.5) {
-      if (Math.abs(b.z) < 3.66 && b.y < 2.44) {
+      if (Math.abs(b.z) < 3.66 && b.y < 2.44 && !this.indirect) {
         const team = b.x > 0 ? 0 : 1;
         this.score[team]++;
         this.phase = "goal";
@@ -462,6 +590,7 @@ export class Match {
           z: corner ? Math.sign(b.z || 1) * 33 : 0,
           label: corner ? "CORNER" : "GOAL KICK",
         };
+        this.indirect = null;
         this.events.push({ type: "restart", label: this.restart.label });
       }
     } else if (Math.abs(b.z) > 34) {
@@ -473,6 +602,7 @@ export class Match {
         z: Math.sign(b.z) * 33,
         label: "THROW-IN",
       };
+      this.indirect = null;
       this.events.push({ type: "restart", label: "THROW-IN" });
     }
     this.lastOwner = b.owner;

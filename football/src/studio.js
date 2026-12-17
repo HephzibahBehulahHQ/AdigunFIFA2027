@@ -738,6 +738,10 @@ window.adigunMatch = {
     controlled: match.controlled,
     ball: { ...match.ball },
     stats: { ...match.stats },
+    offside: {
+      pending: match.offside ? structuredClone(match.offside) : null,
+      calls: [...match.offsides],
+    },
     paused,
     frames: match.frames.length,
     camera: { mode: cameraMode, position: camera.position.toArray() },

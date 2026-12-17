@@ -1,3 +1,4 @@
+import { validateOffsideState } from "./offside.js";
 import { validatePenaltySnapshot } from "./shootout-rules.js";
 import { validateSelection } from "../../server/football-provider.mjs";
 export const ACTIVE_MATCH_KEY = "adigunfifa2027:active-match:v1";
@@ -96,6 +97,36 @@ export function validateMatchSave(s) {
     )
       throw Error("Saved shootout participants or ball ownership disagree");
   }
+  if (
+    s.indirect !== undefined &&
+    s.indirect !== null &&
+    (![0, 1].includes(s.indirect.team) ||
+      !Number.isInteger(s.indirect.takerId) ||
+      s.indirect.takerId < 0 ||
+      s.indirect.takerId > 21 ||
+      Math.floor(s.indirect.takerId / 11) !== s.indirect.team ||
+      typeof s.indirect.kicked !== "boolean")
+  )
+    throw Error("Invalid saved indirect free kick");
+  if (
+    s.restart?.indirect !== undefined &&
+    typeof s.restart.indirect !== "boolean"
+  )
+    throw Error("Invalid saved restart kind");
+  validateOffsideState(s.offside);
+  if (
+    s.nextKickExemptTeam !== undefined &&
+    s.nextKickExemptTeam !== null &&
+    ![0, 1].includes(s.nextKickExemptTeam)
+  )
+    throw Error("Invalid saved restart exemption");
+  if (
+    s.offsides !== undefined &&
+    (!Array.isArray(s.offsides) ||
+      s.offsides.length !== 2 ||
+      s.offsides.some((n) => !Number.isInteger(n) || n < 0 || n > 10000))
+  )
+    throw Error("Invalid saved offside count");
   return s;
 }
 export function readActiveMatch(storage) {
@@ -111,6 +142,10 @@ export function captureMatch(match) {
   return validateMatchSave({
     version: 1,
     controlled: match.controlled,
+    offside: match.offside ?? null,
+    indirect: match.indirect ? { ...match.indirect } : null,
+    nextKickExemptTeam: match.nextKickExemptTeam ?? null,
+    offsides: [...(match.offsides || [0, 0])],
     selection: match.selection,
     duration: match.duration,
     difficulty: match.difficulty,
@@ -137,6 +172,10 @@ export function captureMatch(match) {
 export function restoreMatch(match, snapshot) {
   const s = validateMatchSave(snapshot);
   if (s.shootout) match.shootout = structuredClone(s.shootout);
+  match.indirect = s.indirect ? { ...s.indirect } : null;
+  match.offside = structuredClone(s.offside ?? null);
+  match.nextKickExemptTeam = s.nextKickExemptTeam ?? null;
+  match.offsides = [...(s.offsides || [0, 0])];
   match.time = s.time;
   match.phase = s.phase;
   match.score = [...s.score];
