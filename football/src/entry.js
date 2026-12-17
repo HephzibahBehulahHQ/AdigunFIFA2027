@@ -1,7 +1,9 @@
 import { prepareOpeningSelection } from "./attract.js";
 async function boot() {
-  if (new URLSearchParams(location.search).has("attract"))
+  if (new URLSearchParams(location.search).has("attract")) {
+    document.body.classList.add("attract");
     await prepareOpeningSelection(sessionStorage);
+  }
   await import("./studio.js");
 }
 boot().catch((error) => {
