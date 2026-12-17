@@ -47,6 +47,7 @@ export default function WorldFootball({
     [stamp, setStamp] = useState(""),
     [formation, setFormation] = useState("4-3-3"),
     [fixtures, setFixtures] = useState<any[]>([]),
+    [standings, setStandings] = useState<any>(null),
     [tab, setTab] = useState("teams"),
     [refresh, setRefresh] = useState(0);
   useEffect(() => {
@@ -67,6 +68,7 @@ export default function WorldFootball({
     return () => abort.abort();
   }, []);
   useEffect(() => {
+    if (tab !== "teams") return;
     const abort = new AbortController();
     setBusy("Loading real teams…");
     setError("");
@@ -96,9 +98,9 @@ export default function WorldFootball({
         if (!abort.signal.aborted) setBusy("");
       });
     return () => abort.abort();
-  }, [league, refresh]);
+  }, [league, refresh, tab]);
   useEffect(() => {
-    if (!home || !away || !teams.length) return;
+    if (tab !== "teams" || !home || !away || !teams.length) return;
     const abort = new AbortController();
     setHomeRoster(null);
     setAwayRoster(null);
@@ -120,21 +122,36 @@ export default function WorldFootball({
         if (!abort.signal.aborted) setBusy("");
       });
     return () => abort.abort();
-  }, [home, away, league, teams]);
-  async function scores() {
-    setTab("scores");
-    setBusy("Loading published match results…");
+  }, [home, away, league, teams, tab]);
+  useEffect(() => {
+    if (tab === "teams") return;
+    const abort = new AbortController();
+    setBusy(
+      tab === "table"
+        ? "Loading published league tables…"
+        : "Loading published match results…",
+    );
     setError("");
-    try {
-      const r = await footballData("scoreboard", { league });
-      setFixtures(r.data);
-      setStamp(r.retrievedAt);
-    } catch (e: any) {
-      setError(e.message);
-    } finally {
-      setBusy("");
-    }
-  }
+    setFixtures([]);
+    setStandings(null);
+    footballData(
+      tab === "table" ? "standings" : "scoreboard",
+      { league },
+      abort.signal,
+    )
+      .then((r) => {
+        if (tab === "table") setStandings(r.data);
+        else setFixtures(r.data);
+        setStamp(r.retrievedAt);
+      })
+      .catch((e) => {
+        if (!abort.signal.aborted) setError(e.message);
+      })
+      .finally(() => {
+        if (!abort.signal.aborted) setBusy("");
+      });
+    return () => abort.abort();
+  }, [tab, league, refresh]);
   function start() {
     try {
       const h = teams.find((t) => t.id === home),
@@ -255,9 +272,16 @@ export default function WorldFootball({
         <button
           data-nav
           className={tab === "scores" ? "active" : ""}
-          onClick={scores}
+          onClick={() => setTab("scores")}
         >
           Published scores & fixtures
+        </button>
+        <button
+          data-nav
+          className={tab === "table" ? "active" : ""}
+          onClick={() => setTab("table")}
+        >
+          Published league tables
         </button>
       </div>
       {busy && <p role="status">{busy}</p>}
@@ -375,6 +399,73 @@ export default function WorldFootball({
             official kit textures require model assets.
           </p>
         </>
+      )}
+      {tab === "table" && standings && (
+        <div className="world-standings">
+          <p>
+            {standings.season} · Published provider standings, separate from
+            your game saves.
+          </p>
+          {standings.groups.map((group: any) => (
+            <div
+              key={group.id}
+              className="world-table-scroll"
+              tabIndex={0}
+              role="region"
+              aria-label={group.name + " standings"}
+            >
+              <table>
+                <caption>{group.name}</caption>
+                <thead>
+                  <tr>
+                    {[
+                      "Pos",
+                      "Team",
+                      "P",
+                      "W",
+                      "D",
+                      "L",
+                      "GF",
+                      "GA",
+                      "GD",
+                      "Pts",
+                    ].map((h) => (
+                      <th key={h} scope="col">
+                        {h}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {group.rows.map((row: any) => (
+                    <tr key={row.teamId}>
+                      <td>{row.rank ?? "—"}</td>
+                      <th scope="row">
+                        {row.name}
+                        {row.note && <small>{row.note}</small>}
+                        {row.deductions > 0 && (
+                          <small>{row.deductions} points deducted</small>
+                        )}
+                      </th>
+                      {[
+                        "played",
+                        "won",
+                        "drawn",
+                        "lost",
+                        "goalsFor",
+                        "goalsAgainst",
+                        "goalDifference",
+                        "points",
+                      ].map((key) => (
+                        <td key={key}>{row[key] ?? "—"}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ))}
+        </div>
       )}
       {tab === "scores" && (
         <div className="world-fixtures">

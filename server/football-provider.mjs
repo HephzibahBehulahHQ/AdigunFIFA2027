@@ -1,4 +1,4 @@
-const ROOT = "https://site.api.espn.com/apis/site/v2/";
+const ROOT = "https://site.api.espn.com/apis/";
 const slug = (value) => {
   if (
     typeof value !== "string" ||
@@ -160,6 +160,51 @@ export function normalizeRoster(raw, id, league) {
     players,
   };
 }
+export function normalizeStandings(raw) {
+  const groups = [];
+  const visit = (node) => {
+    if (node?.standings?.entries?.length) {
+      const seen = new Set();
+      const rows = node.standings.entries.map((entry) => {
+        const id = teamId(entry.team?.id);
+        if (seen.has(id) || !entry.team?.displayName)
+          throw Error("Duplicate or unnamed standings team");
+        seen.add(id);
+        const statistic = (name) => {
+          const value = entry.stats?.find((s) => s.name === name)?.value;
+          return typeof value === "number" && Number.isFinite(value)
+            ? value
+            : null;
+        };
+        return {
+          teamId: id,
+          name: text(entry.team.displayName),
+          rank: statistic("rank"),
+          played: statistic("gamesPlayed"),
+          won: statistic("wins"),
+          drawn: statistic("ties"),
+          lost: statistic("losses"),
+          goalsFor: statistic("pointsFor"),
+          goalsAgainst: statistic("pointsAgainst"),
+          goalDifference: statistic("pointDifferential"),
+          points: statistic("points"),
+          deductions: statistic("deductions"),
+          note: text(entry.note?.description),
+        };
+      });
+      groups.push({
+        id: text(String(node.id ?? groups.length)),
+        name: text(node.name),
+        rows,
+      });
+    }
+    for (const child of node?.children || []) visit(child);
+  };
+  visit(raw);
+  if (!groups.length)
+    throw Error("No published standings are available for this competition");
+  return { season: text(raw.season?.displayName), groups };
+}
 export function chooseLineup(roster, formation = "4-3-3") {
   if (!Array.isArray(roster?.players))
     throw Error("No sourced squad is loaded");
@@ -289,7 +334,8 @@ export function createFootballProvider(fetcher = fetch) {
       let data,
         providerUpdatedAt = null,
         retrievedAt = null;
-      const get = async (path) => {
+      const get = async (path, version = "site/v2") => {
+        path = version + "/" + path;
         const value = await request(path);
         retrievedAt = cache.get(path)?.retrievedAt || null;
         return value;
@@ -307,6 +353,8 @@ export function createFootballProvider(fetcher = fetch) {
           const raw = await get(base + "teams/" + teamId(team) + "/roster");
           data = normalizeRoster(raw, team, league);
           providerUpdatedAt = data.providerUpdatedAt;
+        } else if (action === "standings") {
+          data = normalizeStandings(await get(base + "standings", "v2"));
         } else if (action === "scoreboard") {
           const raw = await get(base + "scoreboard?limit=100");
           data = (raw.events || []).map((e) => ({

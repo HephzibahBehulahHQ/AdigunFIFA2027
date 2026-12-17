@@ -52,6 +52,8 @@ test("opening menu staggers, selects with keyboard and retains its exact native 
 test("real squads enter gameplay and Continue restores the actual unfinished match", async ({
   page,
 }) => {
+  // Two independently loaded full-rig scenes can exceed 90 seconds under software WebGL.
+  test.setTimeout(180000);
   await page.goto("/");
   await page
     .getByRole("navigation", { name: "Football opening menu" })
@@ -68,6 +70,7 @@ test("real squads enter gameplay and Continue restores the actual unfinished mat
   await page.keyboard.down("d");
   await page.waitForTimeout(500);
   await page.keyboard.up("d");
+  await frame.locator("#menu").click();
   const before = await frame
     .locator("body")
     .evaluate(() => (window as any).adigunMatch.snapshot());
@@ -77,6 +80,13 @@ test("real squads enter gameplay and Continue restores the actual unfinished mat
     exact: false,
   });
   await expect(resume).toBeEnabled();
+  const persisted = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem("adigunfifa2027:active-match:v1")!),
+  );
+  expect(persisted.time).toBe(before.time);
+  expect(JSON.stringify(persisted.players.map((p: any) => [p.x, p.z]))).toBe(
+    JSON.stringify(before.players.map((p: any) => [p.x, p.z])),
+  );
   await resume.click();
   await frame.locator("#pitch").click();
   const after = await frame
@@ -84,7 +94,18 @@ test("real squads enter gameplay and Continue restores the actual unfinished mat
     .evaluate(() => (window as any).adigunMatch.snapshot());
   expect(after.time).toBeGreaterThanOrEqual(before.time);
   expect(after.time).toBeLessThan(before.time + 2);
-  expect(after.players[9].x).toBeGreaterThanOrEqual(before.players[9].x - 0.1);
+  // Resumed AI can move in either direction. Bound actual movement by the
+  // elapsed simulation time, while the paused save above must match exactly.
+  const movementLimit = 10 * (after.time - before.time) + 1.3;
+  for (let i = 0; i < 22; i++) {
+    expect(
+      Math.hypot(
+        after.players[i].x - before.players[i].x,
+        after.players[i].z - before.players[i].z,
+      ),
+    ).toBeLessThanOrEqual(movementLimit);
+    expect(after.players[i].externalId).toBe(before.players[i].externalId);
+  }
   expect(before.players[9].externalId).toBeTruthy();
   expect(after.players[9].externalId).toBe(before.players[9].externalId);
 });

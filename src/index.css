@@ -3064,3 +3064,36 @@ html[data-theme="light"] .opening-settings > p:not(.eyebrow) {
 .ucl-hub li {
   padding: 8px 0;
 }
+
+.world-table-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+  margin: 1rem 0;
+}
+.world-standings table {
+  width: 100%;
+  min-width: 36rem;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.world-standings caption {
+  text-align: left;
+  padding: 0.8rem 0;
+  font-weight: 700;
+}
+.world-standings th,
+.world-standings td {
+  padding: 0.7rem 0.5rem;
+  border-bottom: 1px solid var(--border, #ffffff24);
+  text-align: right;
+}
+.world-standings th[scope="row"],
+.world-standings th:nth-child(2) {
+  text-align: left;
+}
+.world-standings small {
+  display: block;
+  opacity: 0.7;
+  font-weight: 400;
+  font-size: 0.7rem;
+}
