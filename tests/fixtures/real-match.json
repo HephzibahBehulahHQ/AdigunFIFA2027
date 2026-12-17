@@ -228,5 +228,9 @@
   },
   "retrievedAt": "2026-12-16T22:39:26.699Z",
   "source": "ESPN public football data",
-  "formation": "4-3-3"
+  "formation": "4-3-3",
+  "seasons": [
+    "2026-27 English Premier League",
+    "2026-27 English Premier League"
+  ]
 }

@@ -1,38 +1,45 @@
+import { kitPalette } from "./kit-palettes.js";
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { clone } from "three/addons/utils/SkeletonUtils.js";
-function jerseyTexture(player, team, badge) {
+function jerseyTexture(player, team, badge, palette, patterns) {
   const canvas = document.createElement("canvas");
   canvas.width = 512;
   canvas.height = 512;
   const c = canvas.getContext("2d");
-  c.fillStyle = team.color || "#167b89";
+  c.fillStyle = player.gk
+    ? "#7f43b0"
+    : palette?.shirt || team.color || "#167b89";
   c.fillRect(0, 0, 512, 512);
+  if (palette && !player.gk) {
+    c.fillStyle = palette.leftSleeve;
+    c.fillRect(0, 0, 60, 512);
+    c.fillRect(452, 0, 60, 512);
+    c.fillStyle = palette.rightSleeve;
+    c.fillRect(196, 0, 60, 512);
+    c.fillRect(256, 0, 60, 512);
+  }
+  if (!player.gk) {
+    if (patterns?.body) c.drawImage(patterns.body, 60, 0, 136, 512);
+    if (patterns?.leftSleeve) c.drawImage(patterns.leftSleeve, 0, 0, 60, 512);
+    if (patterns?.rightSleeve)
+      c.drawImage(patterns.rightSleeve, 196, 0, 60, 512);
+  }
   c.textAlign = "center";
-  c.fillStyle = "#fff";
+  const shirt = palette?.shirt || team.color || "#167b89";
+  const rgb = new THREE.Color(shirt);
+  c.fillStyle =
+    !player.gk && rgb.r * 0.21 + rgb.g * 0.72 + rgb.b * 0.07 > 0.6
+      ? "#07131d"
+      : "#ffffff";
   c.shadowColor = "#07131d";
   c.shadowBlur = 3;
-  c.font = "bold 23px Arial";
-  c.fillText(
-    (team.short || team.name).slice(0, 16).toUpperCase(),
-    128,
-    96,
-    224,
-  );
-  if (badge?.complete && badge.naturalWidth)
-    c.drawImage(
-      badge,
-      77,
-      123,
-      102,
-      (102 * badge.naturalHeight) / badge.naturalWidth,
-    );
-  c.font = "bold 16px Arial";
-  c.fillText("ADIGUNFIFA2027", 128, 248, 226);
+  if (badge?.width && badge.height)
+    c.drawImage(badge, 151, 123, 42, (42 * badge.height) / badge.width);
   c.font = "bold 24px Arial";
-  c.fillText(player.name.split(" ").slice(-1)[0].toUpperCase(), 384, 110, 226);
+  c.fillText(player.name.split(" ").slice(-1)[0].toUpperCase(), 384, 110, 116);
   c.font = "bold 150px Arial";
-  c.fillText(String(player.number), 384, 302, 224);
+  c.fillText(String(player.number), 384, 302, 110);
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.flipY = false;
@@ -53,8 +60,30 @@ export function createFootballCharacters(
       "CC0 stock human foundation; individual athlete likenesses are not supplied",
   };
   let disposed = false,
-    badgeImage = null;
-  const mixers = [];
+    badgeImages = [],
+    patternImages = [];
+  const mixers = [],
+    bitmaps = new Set();
+  async function decodeBitmap(url, external = false) {
+    if (!url || typeof createImageBitmap !== "function") return null;
+    try {
+      const response = await fetch(url, {
+        mode: "cors",
+        credentials: "omit",
+        signal: external ? AbortSignal.timeout(2500) : abort.signal,
+      });
+      if (!response.ok) return null;
+      const bitmap = await createImageBitmap(await response.blob());
+      if (disposed) {
+        bitmap.close();
+        return null;
+      }
+      bitmaps.add(bitmap);
+      return bitmap;
+    } catch {
+      return null;
+    }
+  }
   const abort = new AbortController();
   const resources = {
     geometry: new Set(),
@@ -126,16 +155,35 @@ export function createFootballCharacters(
     );
     remember(gltf.scene);
     if (disposed) return;
-    const badge = new Image();
-    badge.src = "/brand/hephzibah-behulah-banner.jpg";
-    await badge.decode().catch(() => {});
-    badgeImage = badge;
+    badgeImages = await Promise.all(
+      [selection.home, selection.away].map((team) =>
+        decodeBitmap(team.crest, true),
+      ),
+    );
+    patternImages = await Promise.all(
+      [0, 1].map(async (team) =>
+        Object.fromEntries(
+          await Promise.all(
+            Object.entries(kitPalette(selection, team)?.patterns || {})
+              .filter(([name]) =>
+                ["body", "leftSleeve", "rightSleeve"].includes(name),
+              )
+              .map(async ([name, asset]) => [
+                name,
+                await decodeBitmap(asset.dataUrl),
+              ]),
+          ),
+        ),
+      ),
+    );
     if (disposed) return;
     for (let i = 0; i < players.length; i++) {
       const player = players[i],
         model = models[i],
         root = clone(gltf.scene),
-        team = [selection.home, selection.away][player.team];
+        team = [selection.home, selection.away][player.team],
+        palette = kitPalette(selection, player.team),
+        clothes = {};
       // The exported human faces +Z, matching match heading atan2(dx, dz).
       root.rotation.y = 0;
       root.traverse((o) => {
@@ -144,8 +192,14 @@ export function createFootballCharacters(
         o.castShadow = true;
         if (o.material.name === "Football_Jersey") {
           o.material = o.material.clone();
-          o.material.map = jerseyTexture(player, team, badge);
-          o.material.color.set(player.gk ? "#7f43b0" : "#ffffff");
+          o.material.map = jerseyTexture(
+            player,
+            team,
+            badgeImages[player.team],
+            palette,
+            patternImages[player.team],
+          );
+          o.material.color.set("#ffffff");
           o.material.roughness = 0.94;
         } else if (
           ["Football_Shorts", "Football_Socks"].includes(o.material.name)
@@ -153,10 +207,14 @@ export function createFootballCharacters(
           o.material = o.material.clone();
           o.material.color.set(
             o.material.name === "Football_Shorts"
-              ? team.alternateColor || "#102337"
-              : team.color || "#167b89",
+              ? (!player.gk && palette?.shorts) ||
+                  team.alternateColor ||
+                  "#102337"
+              : (!player.gk && palette?.socks) || team.color || "#167b89",
           );
         }
+        if (["Football_Shorts", "Football_Socks"].includes(o.material.name))
+          clothes[o.material.name] = o.material;
       });
       const bounds = new THREE.Box3().setFromObject(root);
       root.position.y -= bounds.min.y;
@@ -182,6 +240,7 @@ export function createFootballCharacters(
         mixer,
         actions,
         current: null,
+        clothes,
         identity: JSON.stringify([
           player.externalId,
           player.name,
@@ -218,7 +277,9 @@ export function createFootballCharacters(
           o.material.map = jerseyTexture(
             identity,
             [selection.home, selection.away][identity.team],
-            badgeImage,
+            badgeImages[identity.team],
+            kitPalette(selection, identity.team),
+            patternImages[identity.team],
           );
           resources.texture.add(o.material.map);
         });
@@ -256,6 +317,23 @@ export function createFootballCharacters(
       const thigh = mixers[0]?.root.getObjectByName("thigh_l");
       return {
         ...state,
+        kitPalettes: [0, 1].map((team) => {
+          const palette = kitPalette(selection, team);
+          return palette
+            ? {
+                season: palette.season,
+                source: palette.source,
+                variant: palette.variant,
+                patternsLoaded: Object.values(patternImages[team] || {}).filter(
+                  Boolean,
+                ).length,
+              }
+            : null;
+        }),
+        uniformColors: mixers.map((r) => ({
+          shorts: r.clothes.Football_Shorts?.color.getHexString(),
+          socks: r.clothes.Football_Socks?.color.getHexString(),
+        })),
         bones,
         skinnedMeshes,
         independentSkeletons: new Set(roots).size,
@@ -282,6 +360,7 @@ export function createFootballCharacters(
         r.mixer.uncacheRoot(r.root);
         r.root.removeFromParent();
       }
+      for (const bitmap of bitmaps) bitmap.close();
       for (const set of Object.values(resources))
         for (const resource of set) resource.dispose();
     },
