@@ -1,5 +1,7 @@
 // Native simulation seconds: one second represents thirty football seconds.
 export function periodSettings(selection) {
+  if (selection?.ucl?.stage === "penalties")
+    return { duration: 10000, offsetMinutes: 120, label: "PENALTIES" };
   return selection?.ucl?.stage === "extra-time"
     ? { duration: 60, offsetMinutes: 90, label: "EXTRA TIME" }
     : { duration: 180, offsetMinutes: 0, label: "FULL TIME" };

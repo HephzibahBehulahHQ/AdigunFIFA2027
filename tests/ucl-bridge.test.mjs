@@ -286,7 +286,7 @@ test("extra-time draws require penalties and do not invent a winner", () => {
     n = applySeasonMatch(s, extraTicket(s), { home: 1, away: 1 });
   assert.equal(resolveTie(n.rounds.playoff[0]).needs, "penalties");
   assert.equal(n.rounds.playoff[0].winnerId, null);
-  assert.equal(pendingPlayerFixture(n), null);
+  assert.equal(pendingPlayerFixture(n).stage, "penalties");
 });
 test("extra-time stage and revision cannot be forged or replayed", () => {
   const s = extraTimeState(),
@@ -312,4 +312,46 @@ test("native period settings and clock show 90 to 120 minutes for extra time", a
   assert.equal(periodClock(1000, s), "120:00");
   assert.equal(periodClock(-10, s), "90:00");
   assert.equal(periodClock(180, null), "90:00");
+});
+test("completed actual shootout kicks map back to original aggregate club order", () => {
+  const et = extraTimeState(),
+    s = applySeasonMatch(et, extraTicket(et), { home: 0, away: 0 }),
+    t = extraTicket(s);
+  const attempts = Array.from({ length: 6 }, (_, i) => ({
+    team: i % 2,
+    goal: i % 2 === 0,
+  }));
+  const n = applySeasonMatch(s, t, { home: 3, away: 0, attempts });
+  assert.equal(n.rounds.playoff[0].penalties.home, 0);
+  assert.equal(n.rounds.playoff[0].penalties.away, 3);
+  assert.equal(
+    resolveTie(n.rounds.playoff[0]).winnerId,
+    s.rounds.playoff[0].awayId,
+  );
+  assert.throws(
+    () => applySeasonMatch(n, t, { home: 3, away: 0, attempts }),
+    /changed/,
+  );
+});
+test("incomplete and forged shootout totals cannot decide a UEFA winner", () => {
+  const et = extraTimeState(),
+    s = applySeasonMatch(et, extraTicket(et), { home: 0, away: 0 }),
+    t = extraTicket(s);
+  assert.throws(
+    () =>
+      applySeasonMatch(s, t, {
+        home: 1,
+        away: 0,
+        attempts: [{ team: 0, goal: true }],
+      }),
+    /completed kicks/,
+  );
+  const attempts = Array.from({ length: 6 }, (_, i) => ({
+    team: i % 2,
+    goal: i % 2 === 0,
+  }));
+  assert.throws(
+    () => applySeasonMatch(s, t, { home: 9, away: 0, attempts }),
+    /disagrees/,
+  );
 });

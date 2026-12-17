@@ -1,3 +1,4 @@
+import { PenaltyMatch } from "./penalties.js";
 import { periodSettings, periodClock } from "./period.js";
 import {
   ACTIVE_MATCH_KEY,
@@ -65,7 +66,11 @@ if (!attract) {
     throw Error("A sourced match selection is required");
   }
 }
-let match = new Match({
+const createMatch = (options) =>
+  new (options.selection?.ucl?.stage === "penalties" ? PenaltyMatch : Match)(
+    options,
+  );
+let match = createMatch({
     selection,
     duration: periodSettings(selection).duration,
     difficulty: params.get("difficulty") || "normal",
@@ -99,7 +104,7 @@ if (params.has("resume")) {
     saved.selection.home.id === selection?.home.id &&
     saved.selection.away.id === selection?.away.id
   ) {
-    match = new Match({
+    match = createMatch({
       selection: saved.selection,
       duration: saved.duration,
       difficulty: saved.difficulty,
@@ -451,6 +456,8 @@ function perform(kind) {
   } else match.action(kind);
   sound(kind === "shoot" ? 180 : 320);
 }
+for (const button of document.querySelectorAll("[data-penalty]"))
+  button.onclick = () => perform(button.dataset.penalty);
 const keyActions = {
   j: "pass",
   l: "lob",
@@ -508,7 +515,7 @@ $("pause").addEventListener("cancel", (e) => {
   togglePause();
 });
 function restart() {
-  match = new Match({
+  match = createMatch({
     selection,
     duration: periodSettings(selection).duration,
     difficulty: params.get("difficulty") || "normal",
@@ -617,11 +624,15 @@ function recordResult() {
   const record = {
     home: match.score[0],
     away: match.score[1],
+    controlledTeam: match.userTeam,
     date: new Date().toISOString(),
     homeName: selection?.home.name,
     awayName: selection?.away.name,
     competition: selection?.competition.name,
     ucl: selection?.ucl,
+    ...(match.shootout
+      ? { attempts: structuredClone(match.shootout.attempts) }
+      : {}),
   };
   parent.postMessage({ type: "adigun-match-result", record }, location.origin);
   if (parent === window) {
@@ -641,6 +652,7 @@ $("player-search").oninput = () => {
   for (const p of match.players.filter(
     (p) =>
       p.team === match.userTeam &&
+      (!match.shootout || p.id === match.controlled) &&
       (p.name.toLowerCase().includes(q) || String(p.number) === q),
   )) {
     const b = document.createElement("button");
@@ -697,6 +709,7 @@ resize();
 window.adigunMatch = {
   snapshot: () => ({
     score: [...match.score],
+    ...(match.shootout ? { shootout: structuredClone(match.shootout) } : {}),
     phase: match.phase,
     time: match.time,
     players: match.players.map((p) => ({
@@ -739,7 +752,9 @@ function loop(now) {
       (keys.has("w") || keys.has("ArrowUp") ? 1 : 0) +
       pad.z;
     match.tick(dt, {
-      ...screenMovement(rawX, rawZ, camera.aspect < 0.75),
+      ...(match.shootout
+        ? { x: rawX, z: rawZ }
+        : screenMovement(rawX, rawZ, camera.aspect < 0.75)),
       sprint: keys.has("Shift") || pad.sprint,
     });
     for (const e of match.events) {
@@ -759,6 +774,7 @@ function loop(now) {
             })
             .catch(() => {});
       }
+      if (e.type === "penalty") announce(e.label);
       if (e.type === "restart") announce(e.label);
       if (e.type === "foul") announce("FOUL · FREE KICK");
       if (e.type === "fulltime") {
@@ -828,7 +844,21 @@ function loop(now) {
   renderer.render(scene, camera);
   if (!attract) {
     $("score").textContent = `${match.score[0]} : ${match.score[1]}`;
-    $("clock").textContent = periodClock(match.time, selection);
+    $("clock").textContent = match.shootout
+      ? "PENALTIES"
+      : periodClock(match.time, selection);
+    $("penalty-help").hidden = !match.shootout;
+    $("penalty-targets").hidden =
+      !match.shootout ||
+      match.shootout.turn !== match.userTeam ||
+      match.shootout.status !== "aim";
+    if (match.shootout) {
+      const s = match.shootout;
+      $("penalty-help").textContent =
+        s.turn === match.userTeam
+          ? `YOUR KICK · Aim ← → / ↑ ↓ or stick · Hold/release K, □ or Shoot · Aim ${s.aimZ.toFixed(1)} m / height ${s.aimHeight.toFixed(1)} m`
+          : "DEFEND · Move keeper ← → or left stick · Opponent kicks after the ready interval";
+    }
     $("player").textContent = `${cp.name.toUpperCase()} · ${cp.number}`;
     $("stamina").style.width = `${cp.stamina * 100}%`;
     $("power").style.width = `${charge * 100}%`;

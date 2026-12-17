@@ -466,7 +466,8 @@ export default function App() {
         })();
       }
       setSave((s: any) => ({ ...s, career: [...s.career.slice(-199), r] }));
-      if (r.home > r.away) award("football");
+      if (r.controlledTeam === 1 ? r.away > r.home : r.home > r.away)
+        award("football");
       notify(
         `Full time · ${r.homeName || "Home"} ${r.home} — ${r.away} ${r.awayName || "Away"} · Match saved`,
       );

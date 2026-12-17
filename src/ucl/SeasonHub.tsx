@@ -166,7 +166,9 @@ export default function SeasonHub({
             >
               {pendingPlayerFixture(active)?.stage === "extra-time"
                 ? "Play extra time"
-                : "Play your next fixture"}
+                : pendingPlayerFixture(active)?.stage === "penalties"
+                  ? "Play penalty shootout"
+                  : "Play your next fixture"}
             </button>
           )}
           {active.phase !== "league" && active.phase !== "complete" && (
@@ -216,18 +218,6 @@ export default function SeasonHub({
               >
                 Advance completed round
               </button>
-              {!pendingPlayerFixture(active) &&
-                active.rounds[active.phase].some(
-                  (tie: any) =>
-                    [tie.homeId, tie.awayId].includes(active.userTeamId) &&
-                    resolveTie(tie).needs,
-                ) && (
-                  <p role="status">
-                    Your aggregate is still tied after extra time. Playable
-                    shootouts are still being integrated; no winner has been
-                    invented.
-                  </p>
-                )}
             </div>
           )}
           <div role="tablist" aria-label="Season views">

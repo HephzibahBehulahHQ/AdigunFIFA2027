@@ -1,3 +1,4 @@
+import { validatePenaltySnapshot } from "./shootout-rules.js";
 import { validateSelection } from "../../server/football-provider.mjs";
 export const ACTIVE_MATCH_KEY = "adigunfifa2027:active-match:v1";
 export function validateMatchSave(s) {
@@ -69,6 +70,32 @@ export function validateMatchSave(s) {
       s.restart.label.length > 100)
   )
     throw Error("Invalid restart");
+  if (s.selection.ucl?.stage === "penalties") {
+    validatePenaltySnapshot(s.shootout, s.score);
+    const shot = s.shootout,
+      user = s.selection.controlledTeam === 1 ? 1 : 0;
+    const expectedControl = shot.turn === user ? shot.taker : shot.keeper;
+    const roles = [...s.selection.home.lineup, ...s.selection.away.lineup];
+    const eligible = roles
+      .map((p, id) => ({ role: p.role, id }))
+      .filter((p) => Math.floor(p.id / 11) === shot.turn)
+      .sort((a, b) => Number(a.role === "GK") - Number(b.role === "GK"));
+    const attemptIndex = Math.floor(
+      (shot.attempts.length - (shot.status === "result" ? 1 : 0)) / 2,
+    );
+    const expectedTaker = eligible[attemptIndex % 11].id;
+    if (
+      s.controlled !== expectedControl ||
+      Math.floor(shot.taker / 11) !== shot.turn ||
+      Math.floor(shot.keeper / 11) === shot.turn ||
+      shot.taker !== expectedTaker ||
+      roles[shot.keeper].role !== "GK" ||
+      (shot.status === "aim"
+        ? s.ball.owner !== shot.taker
+        : s.ball.owner !== null)
+    )
+      throw Error("Saved shootout participants or ball ownership disagree");
+  }
   return s;
 }
 export function readActiveMatch(storage) {
@@ -103,11 +130,13 @@ export function captureMatch(match) {
       angle: p.angle,
       stamina: p.stamina,
     })),
+    ...(match.shootout ? { shootout: structuredClone(match.shootout) } : {}),
     savedAt: new Date().toISOString(),
   });
 }
 export function restoreMatch(match, snapshot) {
   const s = validateMatchSave(snapshot);
+  if (s.shootout) match.shootout = structuredClone(s.shootout);
   match.time = s.time;
   match.phase = s.phase;
   match.score = [...s.score];

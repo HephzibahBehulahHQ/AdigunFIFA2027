@@ -3,6 +3,7 @@ import {
   recordLeagueResult,
   recordKnockoutLeg,
   recordKnockoutExtraTime,
+  recordKnockoutPenalties,
   simulateTie,
   seededRandom,
   resolveTie,
@@ -21,15 +22,16 @@ export function pendingPlayerFixture(state) {
     if (!tie) return null;
     const legIndex = tie.legs.findIndex((leg) => leg.homeGoals === null);
     if (legIndex < 0) {
-      if (resolveTie(tie).needs !== "extra-time") return null;
+      const needs = resolveTie(tie).needs;
+      if (!["extra-time", "penalties"].includes(needs)) return null;
       const last = tie.legs[tie.legs.length - 1];
       return {
         ...last,
-        id: tie.id + "-extra-time",
+        id: tie.id + "-" + needs,
         round: state.phase,
         tieId: tie.id,
         legIndex: tie.legs.length - 1,
-        stage: "extra-time",
+        stage: needs,
       };
     }
     return {
@@ -120,6 +122,21 @@ export function applySeasonMatch(state, ticket, result) {
     throw Error(
       "The saved season changed or this fixture was already completed. Its result was not overwritten.",
     );
+  if (fixture.stage === "penalties") {
+    const tie = state.rounds[state.phase].find((t) => t.id === fixture.tieId),
+      reverse = fixture.homeId !== tie.homeId;
+    return recordKnockoutPenalties(
+      state,
+      fixture.tieId,
+      {
+        home: reverse ? result.away : result.home,
+        away: reverse ? result.home : result.away,
+        attempts: result.attempts,
+        source: "gameplay",
+      },
+      { revision: ticket.revision },
+    );
+  }
   if (fixture.stage === "extra-time") {
     const tie = state.rounds[state.phase].find((t) => t.id === fixture.tieId);
     const reversed = fixture.homeId !== tie.homeId;

@@ -1,3 +1,4 @@
+import { shootoutResult } from "../../football/src/shootout-rules.js";
 // A repaired competition core. Uploaded sample fixtures skipped duplicate pairs
 // and never drew own-pot opponents; generated fixtures must pass all invariants.
 export function seededRandom(seed = 1) {
@@ -864,6 +865,46 @@ export function recordKnockoutExtraTime(
     home: result.home,
     away: result.away,
     source: result.source,
+  };
+  tie.winnerId = resolveTie(tie).winnerId;
+  next.revision++;
+  return next;
+}
+export function recordKnockoutPenalties(
+  state,
+  tieId,
+  result,
+  { revision } = {},
+) {
+  checkRevision(state, revision);
+  if (state.phase === "league" || state.phase === "complete")
+    throw Error("No knockout round is open");
+  const next = structuredClone(state),
+    tie = next.rounds[next.phase].find((t) => t.id === tieId);
+  if (
+    !tie ||
+    resolveTie(tie).needs !== "penalties" ||
+    result.source !== "gameplay" ||
+    !Array.isArray(result.attempts) ||
+    result.attempts.length > 200
+  )
+    throw Error("Shootout is not open or result is invalid");
+  const kicks = shootoutResult(result.attempts),
+    last = tie.legs[tie.legs.length - 1],
+    reverse = last.homeId !== tie.homeId;
+  const expected = reverse ? [kicks.score[1], kicks.score[0]] : kicks.score;
+  if (
+    kicks.winner === null ||
+    result.home !== expected[0] ||
+    result.away !== expected[1]
+  )
+    throw Error("Shootout score disagrees with actual completed kicks");
+  tie.penalties = {
+    home: result.home,
+    away: result.away,
+    source: result.source,
+    attempts: structuredClone(result.attempts),
+    firstTeamId: last.homeId,
   };
   tie.winnerId = resolveTie(tie).winnerId;
   next.revision++;
