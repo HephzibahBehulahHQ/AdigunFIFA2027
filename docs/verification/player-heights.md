@@ -7,3 +7,5 @@ Each loaded rig is uniformly scaled from its measured neutral mesh height to its
 This increment changes proportions of the existing CC0 foundation. It does not provide authentic faces, individual body scans or complete athlete likenesses.
 
 Local validation: 242 domain tests, production build and formatting passed. Unit checks cover unit conversion, identity/bench lookup, malformed measurements, mesh bounds/grounding and fallback after substitution. Desktop and phone rendering checks passed (2/2), including all eleven source heights and actual neutral mesh bounds. The native phone halftime substitution check passed (1/1), including restoring original scale for an incoming athlete with no measurement.
+
+Integrated validation after merging the kit, domestic archive and API readiness updates: 251 domain tests, production build and full formatting passed. All five combined desktop/phone model, kit-material and native substitution browser checks passed. Full main Actions and canonical deployment checks remain required.
