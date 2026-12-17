@@ -1,3 +1,5 @@
+import { createWeatherScene } from "./weather-scene.js";
+import { matchWeather } from "./weather.js";
 import { openingSelection, createAttractDirector } from "./attract.js";
 import { createMatchCommentator } from "./commentary.js";
 import { createImmersiveFootball } from "./immersive.js";
@@ -24,6 +26,7 @@ const $ = (id) => document.getElementById(id),
 let match = null;
 let substitutionsPanel = null;
 let commentator = null;
+let weatherEffects = null;
 let immersive = null,
   xrShotHeld = false;
 let prefs = getPreferences();
@@ -39,6 +42,7 @@ function localize() {
   $("pause").querySelector("h1").textContent = t("Take a breath.");
   updatePeriodUI();
   immersive?.labels();
+  weatherEffects?.apply(match?.weather || "summer", prefs.theme);
   $("restart").textContent = t("Restart match");
   $("pause").querySelector("a").textContent = t("Return to console");
 }
@@ -83,7 +87,17 @@ const createMatch = (options) =>
   new (options.selection?.ucl?.stage === "penalties" ? PenaltyMatch : Match)(
     options,
   );
+function initialWeather() {
+  try {
+    return matchWeather(
+      localStorage.getItem("adigunfifa2027:weather") || "summer",
+    );
+  } catch {
+    return "summer";
+  }
+}
 match = createMatch({
+  weather: initialWeather(),
   selection,
   duration: periodSettings(selection).duration,
   difficulty: params.get("difficulty") || "normal",
@@ -221,16 +235,30 @@ function box(w, h, d, x, y, z, color) {
 }
 const grass = mat("#176338");
 box(122, 0.4, 86, 0, -0.3, 0, grass);
+const pitchMaterials = [grass];
 for (let i = 0; i < 14; i++)
-  box(
-    7.5,
-    0.015,
-    68,
-    -48.75 + i * 7.5,
-    -0.075,
-    0,
-    i % 2 ? "#236f3e" : "#1c6638",
+  pitchMaterials.push(
+    box(
+      7.5,
+      0.015,
+      68,
+      -48.75 + i * 7.5,
+      -0.075,
+      0,
+      i % 2 ? "#236f3e" : "#1c6638",
+    ).material,
   );
+weatherEffects = createWeatherScene(scene, sun, pitchMaterials);
+weatherEffects.apply(match.weather, prefs.theme);
+$("studio-weather").value = match.weather;
+$("studio-weather").onchange = (event) => {
+  match.weather = matchWeather(event.target.value);
+  weatherEffects.apply(match.weather, prefs.theme);
+  try {
+    localStorage.setItem("adigunfifa2027:weather", match.weather);
+  } catch {}
+  persistMatch();
+};
 function line(points, color = "#d4ecdd") {
   const geo = new THREE.BufferGeometry().setFromPoints(
     points.map(([x, z]) => new THREE.Vector3(x, 0.015, z)),
@@ -431,6 +459,7 @@ window.addEventListener(
   (event) => {
     if (!event.persisted) {
       commentator?.dispose();
+      weatherEffects?.dispose();
       characters?.dispose();
       immersive?.dispose();
       renderer.setAnimationLoop(null);
@@ -609,6 +638,7 @@ $("pause").addEventListener("cancel", (e) => {
 });
 function restart() {
   match = createMatch({
+    weather: match.weather,
     selection,
     duration: periodSettings(selection).duration,
     difficulty: params.get("difficulty") || "normal",
@@ -949,6 +979,7 @@ window.adigunMatch = {
     half: match.half,
     substitutions: structuredClone(match.substitutions),
     vr: immersive?.diagnostics() || null,
+    weather: weatherEffects?.diagnostics() || null,
     commentary: commentator?.diagnostics() || null,
     attackDirections: [match.attackDirection(0), match.attackDirection(1)],
     time: match.time,
@@ -1003,6 +1034,7 @@ function loop(now) {
     if (match.phase === "halftime") match.startSecondHalf();
     if (match.phase === "finished")
       match = createMatch({
+        weather: match.weather,
         selection,
         duration: periodSettings(selection).duration,
       });
@@ -1158,6 +1190,7 @@ function loop(now) {
     lastViewTime = now;
     camera.lookAt(target);
   }
+  if (!paused) weatherEffects?.update(dt);
   renderer.render(scene, camera);
   lastPausedPaint = performance.now();
   if (!attract) {

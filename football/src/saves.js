@@ -1,3 +1,4 @@
+import { matchWeather } from "./weather.js";
 import { substitutionState, restoreSubstitutions } from "./substitutions.js";
 import { validateOffsideState } from "./offside.js";
 import { validatePenaltySnapshot } from "./shootout-rules.js";
@@ -6,6 +7,7 @@ export const ACTIVE_MATCH_KEY = "adigunfifa2027:active-match:v1";
 export function validateMatchSave(s) {
   if (s?.version !== 1 || !s.selection) throw Error("Missing real match save");
   validateSelection(s.selection);
+  matchWeather(s.weather);
   substitutionState(s.selection, s.substitutions, {
     time: s.time,
     duration: s.duration,
@@ -170,6 +172,7 @@ export function captureMatch(match) {
     half: match.half,
     firstKickoff: match.firstKickoff,
     difficulty: match.difficulty,
+    weather: match.weather || "summer",
     training: match.training,
     time: match.time,
     phase: match.phase,
@@ -192,6 +195,7 @@ export function captureMatch(match) {
 }
 export function restoreMatch(match, snapshot) {
   const s = validateMatchSave(snapshot);
+  match.weather = matchWeather(s.weather);
   if (s.shootout) match.shootout = structuredClone(s.shootout);
   match.indirect = s.indirect ? { ...s.indirect } : null;
   match.offside = structuredClone(s.offside ?? null);

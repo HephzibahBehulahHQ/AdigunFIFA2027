@@ -70,7 +70,7 @@ The v4 visual document itself says its renderer is 2.5D sprites, and the supplie
 
 - Event-driven voiced commentary with actual selected players and match incidents; interaction-unlocked sound and usable audio controls. English browser-speech integration and capability reporting implemented; audible output, additional languages and full broadcast presentation remain open.
 - Visible supporters/audience and crowd audio responding to actual match events.
-- Summer/winter settings, rain and weather presentation with tested gameplay behavior.
+- Summer/winter settings, rain and weather presentation with tested gameplay behavior. Selectable summer/rain/snow, scene precipitation/lighting, condition-specific ball drag and backward-compatible save recovery are implemented and tested locally; reference-quality presentation and representative hardware validation remain open.
 - Sourced historical matches covering roughly the previous twenty years through the present; preserve published dates, teams, results and provenance. A 424-record, six-edition World Cup results archive (2006–2026) is implemented and tested locally; broader club/domestic coverage, playable historical squads and footage remain open.
 - A substantial library of real football highlights using authorized source links/embeds or licensed footage; never substitute generated or unrelated clips.
 - Multiple usable camera angles, slow motion, replay and actual supported VR viewpoints. Existing implementations remain subject to visual and hardware acceptance.
