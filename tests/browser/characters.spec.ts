@@ -91,9 +91,8 @@ for (const viewport of [
       draws: (window as any).adigunMatch.snapshot().renderedFrames,
       at: performance.now(),
     }));
-    expect(paintAfter.draws - paintBefore.draws).toBeLessThanOrEqual(
-      Math.ceil((paintAfter.at - paintBefore.at) / 200) + 1,
-    );
+    // A stable paused scene leaves rendering time for native controls.
+    expect(paintAfter.draws - paintBefore.draws).toBeLessThanOrEqual(1);
     expect(
       await page.evaluate(
         () => (window as any).adigunMatch.snapshot().characters.animationTime,

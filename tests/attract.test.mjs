@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import {
   attractSelection,
   createAttractDirector,
+  createBackdropBudget,
 } from "../football/src/attract.js";
 import { Match } from "../football/src/match.js";
 const fixture = (name) =>
@@ -71,4 +72,21 @@ test("the opening director advances actual match physics, possession and shots w
   );
   assert.ok(match.stats.passes + match.stats.shots > 0);
   assert.ok(match.frames.length > 10);
+});
+test("a slow backdrop reduces render resolution within a bounded floor", () => {
+  const budget = createBackdropBudget();
+  for (let i = 0; i < 10; i++) assert.equal(budget.sample(42), 1);
+  let ratio;
+  for (let i = 0; i < 40; i++) ratio = budget.sample(150);
+  assert.equal(ratio, 0.6);
+  assert.equal(budget.sample(NaN), ratio);
+  assert.equal(budget.sample(-1), ratio);
+});
+test("healthy frame times recover quality without exceeding the device resolution cap", () => {
+  const budget = createBackdropBudget(0.75);
+  let ratio;
+  for (let i = 0; i < 16; i++) ratio = budget.sample(150);
+  assert.ok(ratio < 0.75);
+  for (let i = 0; i < 720; i++) ratio = budget.sample(42);
+  assert.equal(ratio, 0.75);
 });
