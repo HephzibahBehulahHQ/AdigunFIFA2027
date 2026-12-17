@@ -2991,10 +2991,15 @@ html[data-theme="light"] .opening-settings > p:not(.eyebrow) {
   from {
     opacity: 0;
     translate: 0 -24px;
+    pointer-events: none;
+  }
+  99.9% {
+    pointer-events: none;
   }
   to {
     opacity: var(--option-opacity, 1);
     translate: 0 0;
+    pointer-events: auto;
   }
 }
 .world-club-identity {

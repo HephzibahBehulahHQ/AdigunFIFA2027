@@ -1,0 +1,97 @@
+import { test, expect } from "@playwright/test";
+// These checks use the deployed data service; no API routes or squads are mocked.
+async function launchRealMatch(page: any, mobile: boolean) {
+  await page.goto("/");
+  await page
+    .getByRole("navigation", { name: "Football opening menu" })
+    .getByRole("button", {
+      name: "Play / select club or country",
+      exact: false,
+    })
+    .click();
+  const launch = page.getByRole("button", { name: "Play selected real teams" });
+  await expect(launch).toBeEnabled();
+  await launch.click();
+  const selection = await page.evaluate(() =>
+    JSON.parse(sessionStorage.getItem("adigunfifa2027:real-match")!),
+  );
+  expect(selection.source).toBe("ESPN public football data");
+  expect(Date.now() - Date.parse(selection.retrievedAt)).toBeLessThan(600000);
+  expect(selection.home.id).not.toBe(selection.away.id);
+  const frame = page.frameLocator(".match-frame");
+  const snapshot = () =>
+    frame
+      .locator("body")
+      .evaluate(() => (window as any).adigunMatch?.snapshot());
+  await expect
+    .poll(async () => (await snapshot())?.characters?.status)
+    .toBe("ready");
+  const state = await snapshot();
+  expect(state.characters.loaded).toBe(22);
+  expect(state.characters.independentSkeletons).toBe(22);
+  expect(state.characters.model).toBe(
+    mobile ? "football-player-mobile.glb" : "football-player.glb",
+  );
+  expect(
+    state.players.map((p: any) => [p.externalId, p.name, p.number]),
+  ).toEqual(
+    [...selection.home.lineup, ...selection.away.lineup].map((p: any) => [
+      p.id,
+      p.name,
+      p.number,
+    ]),
+  );
+  await expect(frame.locator("#model-status")).not.toBeVisible();
+  await page.screenshot({
+    path: mobile
+      ? "test-results/live-phone.png"
+      : "test-results/live-desktop.png",
+  });
+  return { frame, snapshot, selection };
+}
+test("real production squads enter gameplay and Continue restores the paused match", async ({
+  page,
+}) => {
+  const { frame, snapshot, selection } = await launchRealMatch(page, false);
+  await frame.locator("#pitch").click();
+  await page.keyboard.down("d");
+  await page.waitForTimeout(400);
+  await page.keyboard.up("d");
+  await frame.locator("#menu").click();
+  const before = await snapshot();
+  await page.getByLabel("Exit football to console").click();
+  const saved = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem("adigunfifa2027:active-match:v1")!),
+  );
+  expect(saved.time).toBe(before.time);
+  expect(JSON.stringify(saved.players.map((p: any) => [p.x, p.z]))).toBe(
+    JSON.stringify(before.players.map((p: any) => [p.x, p.z])),
+  );
+  await page
+    .getByRole("button", { name: "Continue match", exact: false })
+    .click();
+  await expect.poll(async () => (await snapshot())?.players?.length).toBe(22);
+  const after = await snapshot();
+  expect(after.time).toBeGreaterThanOrEqual(before.time);
+  expect(after.players.map((p: any) => p.externalId)).toEqual(
+    [...selection.home.lineup, ...selection.away.lineup].map((p: any) => p.id),
+  );
+});
+test.describe("phone production", () => {
+  test.use({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    isMobile: true,
+  });
+  test("real squads and compact human rigs load through the public service", async ({
+    page,
+  }) => {
+    const { frame } = await launchRealMatch(page, true);
+    await expect(frame.locator("#touch")).toBeVisible();
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+  });
+});

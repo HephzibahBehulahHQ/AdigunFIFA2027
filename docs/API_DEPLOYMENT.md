@@ -2,7 +2,7 @@
 
 Pages serves the built game. `server/football-worker.mjs` serves only the same-origin football data route on the existing Cloudflare-proxied product hostname. The shared HTTP handler also serves local Node development; neither implementation provides accounts, cloud saves or multiplayer.
 
-The pinned Actions release workflow verifies domain tests, frontend build, API bundle, actual workerd execution and browser checks before deployment. On main it publishes `adigunfifa2027-football`, verifies its exact commit and actual upstream data, then permits Pages publication and public runtime verification. An absent credential or failed API check stops Pages publication. No separate manual production upload is used.
+The pinned Actions release workflow checks Cloudflare account/zone/worker-route read access early, and verifies domain tests, frontend build, API bundle, actual workerd execution and the full browser regression suite before deployment. On main it publishes `adigunfifa2027-football`, verifies its exact commit and actual upstream data, then permits Pages publication and exact public runtime hash verification. Two additional desktop/phone browser checks use the actual production squad service without mocked API responses, load all 22 human rigs and verify match continuation. An absent credential or failed API check stops Pages publication. No separate manual production upload is used.
 
 ## Required production configuration
 
