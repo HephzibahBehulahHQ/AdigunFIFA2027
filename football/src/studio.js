@@ -1,6 +1,7 @@
 import { createPitchSurface } from "./pitch-surface.js";
 import { createRecordedCrowd } from "./crowd.js";
 import { createHumanSupporters } from "./supporters.js";
+import { createAllianzVenue } from "./venues/allianz-venue.js";
 import { attachPlayerPortrait } from "../../src/real-world/player-portraits.js";
 import { createWeatherScene } from "./weather-scene.js";
 import { matchWeather } from "./weather.js";
@@ -341,49 +342,81 @@ for (const sign of [-1, 1]) {
   net.position.set(sign * 53.75, 1.22, 0);
   scene.add(net);
 }
-// Tiered stands, original procedural crowd and floodlights.
-for (let row = 0; row < 9; row++) {
-  for (const s of [-1, 1]) {
-    box(126, 0.9, 2, 0, row * 0.95 + 1, s * (39 + row * 1.6), "#17243b");
-    box(2, 0.9, 79, s * (59 + row * 1.6), row * 0.95 + 1, 0, "#17243b");
-  }
+// A source-backed home venue replaces development stands only for its own club.
+let sourcedVenue = null,
+  venueError = null;
+try {
+  sourcedVenue = createAllianzVenue(scene, selection);
+} catch (error) {
+  venueError = error.message;
 }
+const venueDiagnostics = () =>
+  sourcedVenue?.diagnostics() || {
+    id: "development",
+    name: "Development stadium",
+    status: venueError ? "error" : "development",
+    error: venueError,
+  };
+$("venue-summary").textContent = sourcedVenue
+  ? "Allianz Arena · source-backed reconstruction; architectural and seating dimensions estimated"
+  : "Development stadium · real venue geometry unavailable";
+if (!sourcedVenue)
+  for (let row = 0; row < 9; row++) {
+    for (const s of [-1, 1]) {
+      box(126, 0.9, 2, 0, row * 0.95 + 1, s * (39 + row * 1.6), "#17243b");
+      box(2, 0.9, 79, s * (59 + row * 1.6), row * 0.95 + 1, 0, "#17243b");
+    }
+  }
 const crowd = new THREE.InstancedMesh(
   new THREE.BoxGeometry(0.48, 0.8, 0.42),
   mat("#6a8c9b"),
-  2800,
+  sourcedVenue?.supporterPositions.length || 2800,
 );
 const dummy = new THREE.Object3D();
 let ci = 0;
-for (let row = 0; row < 9; row++)
-  for (const s of [-1, 1])
-    for (let n = 0; n < 150; n++) {
-      if (ci >= 2800) break;
-      dummy.position.set(
-        -59 + n * 0.79,
-        row * 0.95 + 1.9,
-        s * (39 + row * 1.6),
-      );
-      dummy.updateMatrix();
-      crowd.setMatrixAt(ci, dummy.matrix);
-      crowd.setColorAt(
-        ci,
-        new THREE.Color(["#2c556b", "#d8c197", "#567c83", "#1b334d"][n % 4]),
-      );
-      ci++;
-    }
+if (sourcedVenue)
+  for (const p of sourcedVenue.supporterPositions) {
+    dummy.position.set(p.x, p.y + 0.9, p.z);
+    dummy.updateMatrix();
+    crowd.setMatrixAt(ci, dummy.matrix);
+    crowd.setColorAt(ci, new THREE.Color("#627585"));
+    ci++;
+  }
+else
+  for (let row = 0; row < 9; row++)
+    for (const s of [-1, 1])
+      for (let n = 0; n < 150; n++) {
+        if (ci >= 2800) break;
+        dummy.position.set(
+          -59 + n * 0.79,
+          row * 0.95 + 1.9,
+          s * (39 + row * 1.6),
+        );
+        dummy.updateMatrix();
+        crowd.setMatrixAt(ci, dummy.matrix);
+        crowd.setColorAt(
+          ci,
+          new THREE.Color(["#2c556b", "#d8c197", "#567c83", "#1b334d"][n % 4]),
+        );
+        ci++;
+      }
 crowd.count = ci;
 scene.add(crowd);
-const humanSupporters = createHumanSupporters(scene, crowd);
+const humanSupporters = createHumanSupporters(
+  scene,
+  crowd,
+  sourcedVenue?.supporterPositions,
+);
 const playerPortrait = attachPlayerPortrait($("player-portrait"));
-for (const x of [-55, 55])
-  for (const z of [-38, 38]) {
-    box(0.5, 29, 0.5, x, 14, z, "#485568");
-    box(9, 0.5, 1.8, x, 29, z, "#e1f3ff");
-    const lamp = new THREE.PointLight("#b7e5ff", 100, 80, 2);
-    lamp.position.set(x, 26, z);
-    scene.add(lamp);
-  }
+if (!sourcedVenue)
+  for (const x of [-55, 55])
+    for (const z of [-38, 38]) {
+      box(0.5, 29, 0.5, x, 14, z, "#485568");
+      box(9, 0.5, 1.8, x, 29, z, "#e1f3ff");
+      const lamp = new THREE.PointLight("#b7e5ff", 100, 80, 2);
+      lamp.position.set(x, 26, z);
+      scene.add(lamp);
+    }
 // Stadium boards use our identity, never third-party sponsors.
 const board = document.createElement("canvas");
 board.width = 1024;
@@ -395,15 +428,16 @@ bc.fillStyle = "#22d3ee";
 bc.font = "bold 32px Arial";
 bc.fillText("HEPHZIBAH BEHULAH   /   ADIGUNFIFA2027", 28, 53);
 const boardTex = new THREE.CanvasTexture(board);
-for (const s of [-1, 1]) {
-  const mesh = new THREE.Mesh(
-    new THREE.PlaneGeometry(90, 2.3),
-    new THREE.MeshBasicMaterial({ map: boardTex, side: THREE.DoubleSide }),
-  );
-  mesh.position.set(0, 1.5, s * 36.5);
-  if (s > 0) mesh.rotation.y = Math.PI;
-  scene.add(mesh);
-}
+if (!sourcedVenue)
+  for (const s of [-1, 1]) {
+    const mesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(90, 2.3),
+      new THREE.MeshBasicMaterial({ map: boardTex, side: THREE.DoubleSide }),
+    );
+    mesh.position.set(0, 1.5, s * 36.5);
+    if (s > 0) mesh.rotation.y = Math.PI;
+    scene.add(mesh);
+  }
 function playerMesh(p) {
   const g = new THREE.Group(),
     kit = mat(
@@ -491,6 +525,7 @@ window.addEventListener(
       commentator?.dispose();
       crowdAudio?.dispose();
       humanSupporters.dispose();
+      sourcedVenue?.dispose();
       playerPortrait.dispose();
       weatherEffects?.dispose();
       pitchSurface?.dispose();
@@ -950,7 +985,11 @@ function resize() {
   if (frame === 0) {
     const portrait = camera.aspect < 0.75;
     camera.up.set(portrait ? 1 : 0, portrait ? 0 : 1, 0);
-    camera.position.set(0, portrait ? 170 : 51, portrait ? 0.01 : 53);
+    camera.position.set(
+      0,
+      portrait ? 170 : sourcedVenue ? 30 : 51,
+      portrait ? 0.01 : sourcedVenue ? 38 : 53,
+    );
     camera.lookAt(0, 0, 0);
     camera.updateMatrixWorld();
   }
@@ -1035,6 +1074,7 @@ window.adigunMatch = {
     commentary: commentator?.diagnostics() || null,
     crowd: crowdAudio?.diagnostics() || null,
     supporters: humanSupporters.diagnostics(),
+    venue: venueDiagnostics(),
     portrait: playerPortrait.diagnostics(),
     attackDirections: [match.attackDirection(0), match.attackDirection(1)],
     time: match.time,
@@ -1272,7 +1312,13 @@ function loop(now) {
                 2.7,
                 cp.z + 6,
               )
-            : new THREE.Vector3(target.x, 51, target.z + 53);
+            : sourcedVenue
+              ? new THREE.Vector3(target.x, 30, 38)
+              : new THREE.Vector3(target.x, 51, target.z + 53);
+  if (sourcedVenue && !portrait && cameraMode === 2 && !activePenalty) {
+    cam.x = Math.max(-51, Math.min(51, cam.x));
+    cam.z = Math.max(-33, Math.min(33, cam.z));
+  }
   if (immersive?.presenting) immersive.update();
   else {
     camera.up.set(portrait ? 1 : 0, portrait ? 0 : 1, 0);

@@ -130,3 +130,7 @@ Production Cloudflare 1101 errors were reproduced by concurrent roster requests 
 ## In-match penalty checkpoint
 
 Detected box fouls now award physical in-match penalties with legal setup, aim/shoot/keeper controls, normal goal/save/miss outcomes, second-touch enforcement, period-end completion and validated save recovery. AI box challenges can produce a real game incident; no score is preassigned. Penalty marks/arcs, a kick camera and compact input controls are included. Foul/card/referee realism, advanced animations and all authentic athlete/stadium assets remain open. See `docs/verification/in-match-penalties.md`; Actions/live acceptance is required for this release.
+
+## Source-backed named venue checkpoint
+
+Supported Bayern home matches can use the MIT source-backed Allianz Arena reconstruction, with three tiers, club lettering, estimated roof/envelope geometry, HB perimeter boards and separately licensed supporters placed at source seats. The neutral UEFA final and unsupported venues retain the development setting. Source records, licence and limits are published through the studio credits. See `docs/verification/allianz-venue.md`. This is one estimated named-venue reconstruction; authentic worldwide venue geometry, athlete likenesses and reference-quality gameplay remain open.

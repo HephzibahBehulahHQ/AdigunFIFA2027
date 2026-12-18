@@ -4,7 +4,7 @@ import {
   validateSupporterManifest,
 } from "./supporter-layout.js";
 
-export function createHumanSupporters(scene, fallback) {
+export function createHumanSupporters(scene, fallback, venuePositions) {
   const abort = new AbortController();
   const state = {
     status: "loading",
@@ -77,7 +77,7 @@ export function createHumanSupporters(scene, fallback) {
     texture.minFilter = THREE.LinearFilter;
     texture.magFilter = THREE.LinearFilter;
     texture.needsUpdate = true;
-    const positions = supporterPositions();
+    const positions = venuePositions || supporterPositions();
     geometry = new THREE.PlaneGeometry(1, 1);
     const actors = new Float32Array(positions.length),
       facing = new Float32Array(positions.length),
