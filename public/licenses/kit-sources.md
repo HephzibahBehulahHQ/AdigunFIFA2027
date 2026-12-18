@@ -1,8 +1,10 @@
 # Kit palette and pattern sources
 
-Base-colour facts are transcribed from the season pages listed below. Page text is attributed to Wikipedia contributors under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Each page revision is pinned in the data.
+Base-colour facts are transcribed from the season pages below. Page text is attributed to Wikipedia contributors under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Each revision is pinned in the data.
 
-The front diagrams are approximated onto the original football garment UVs. These are not verified full official kit replicas: back details, sponsors, material construction and goalkeeper kits remain open. No missing colour was inferred. The dataset covers 19 clubs and 48 available colour sets in the 2026–27 English Premier League; Leeds United has no usable colour fields in its season-page source. Other missing variants remain unavailable.
+The dataset covers 25 clubs and 62 available colour sets from the 2026–27 English, Spanish, German and French top flights. The six added European clubs are Barcelona, Real Madrid, Borussia Dortmund, Bayern Munich, Paris Saint-Germain and Marseille. It is a partial catalogue. Blank colour fields leave Real Madrid home/third, Barcelona third, Bayern third and all Leeds variants unavailable; no missing colour is inferred. A sourced change strip can be used when the home record is unavailable.
+
+The front diagrams are approximated onto the original football garment UVs. These are not complete official kit replicas: back details, sponsors, material construction and goalkeeper kits remain open. Original source-league attribution remains visible when a club wears its strip in a Champions League game.
 
 ## Season pages
 
@@ -25,10 +27,16 @@ The front diagrams are approximated onto the original football garment UVs. Thes
 - [Nottingham Forest · 2026-27](https://en.wikipedia.org/w/index.php?oldid=1391735490) — home, away
 - [Sunderland · 2026-27](https://en.wikipedia.org/w/index.php?oldid=1392097457) — home
 - [Tottenham Hotspur · 2026-27](https://en.wikipedia.org/w/index.php?oldid=1391794064) — home, away, third
+- [Barcelona · 2026-27](https://en.wikipedia.org/w/index.php?oldid=1392070379) — home, away
+- [Real Madrid · 2026-27](https://en.wikipedia.org/w/index.php?oldid=1392137178) — away
+- [Borussia Dortmund · 2026-27](https://en.wikipedia.org/w/index.php?oldid=1391933112) — home, away, third
+- [Bayern Munich · 2026-27](https://en.wikipedia.org/w/index.php?oldid=1391932976) — home, away
+- [Paris Saint-Germain · 2026-27](https://en.wikipedia.org/w/index.php?oldid=1391979832) — home, away, third
+- [Marseille · 2026-27](https://en.wikipedia.org/w/index.php?oldid=1391403278) — home, away, third
 
-## Unmodified pattern snapshots
+## Licensed source diagrams
 
-Original image bytes are embedded in `football/data/kit-palettes.json` with individual source, author, licence and SHA256 metadata. Image rights remain under each listed licence. Mapping diagrams to the original garment texture is a game adaptation; no official endorsement is claimed.
+Each downloaded PNG retains its source page, artist, licence, timestamp and SHA-256 in the catalogue. The six additional clubs contribute 65 pattern snapshots; existing English records are preserved unchanged.
 
 - [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_body_bournemouth2627h.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
 - [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_left_arm_bournemouth2627h.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
@@ -261,5 +269,70 @@ Original image bytes are embedded in `football/data/kit-palettes.json` with indi
 - [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_right_arm_tottenham2627t.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
 - [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_shorts_tottenham2627t.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
 - [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_socks_tottenham2627tl.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_body_barcelona2627h.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_left_arm_barcelona2627h.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_right_arm_barcelona2627h.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_shorts_barcelona2627h.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_body_barcelona2627a.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_left_arm_barcelona2627a.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_right_arm_barcelona2627a.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_shorts_barcelona2627a.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_body_realmadrid2627a.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_left_arm_realmadrid2627a.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_right_arm_realmadrid2627a.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_shorts_realmadrid2627a.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_socks_realmadrid2627al.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [El chivista 197207](https://commons.wikimedia.org/wiki/File:Kit_body_bvb2627h.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [El chivista 197207](https://commons.wikimedia.org/wiki/File:Kit_left_arm_bvb2627h.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [El chivista 197207](https://commons.wikimedia.org/wiki/File:Kit_right_arm_bvb2627h.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_shorts_bvb2627h.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [ El chivista 197207](https://commons.wikimedia.org/wiki/File:Kit_socks_bvb2627hl.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_body_bvb2627a.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_left_arm_bvb2627a.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_right_arm_bvb2627a.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_shorts_bvb2627a.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [OWL1999](https://commons.wikimedia.org/wiki/File:Kit_socks_bvb2627a.png) — [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_body_bvb2627t.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_left_arm_bvb2627t.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_right_arm_bvb2627t.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_shorts_bvb2627t.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_socks_bvb2627tl.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [El chivista 197207](https://commons.wikimedia.org/wiki/File:Kit_body_bayern2627h.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [El chivista 197207](https://commons.wikimedia.org/wiki/File:Kit_left_arm_bayern2627h.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [El chivista 197207](https://commons.wikimedia.org/wiki/File:Kit_right_arm_bayern2627h.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [El chivista 197207](https://commons.wikimedia.org/wiki/File:Kit_shorts_bayern2627h.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [El chivista 197207](https://commons.wikimedia.org/wiki/File:Kit_socks_bayern2627hl.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_body_bayern2627a.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_left_arm_bayern2627a.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_right_arm_bayern2627a.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_shorts_bayern2627a.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_socks_bayern2627al.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_body_psg2627h.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_left_arm_psg2627h.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_right_arm_psg2627h.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_shorts_psg2627h.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [JonasBR](https://commons.wikimedia.org/wiki/File:Kit_socks_psg2627hl.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_body_psg2627a.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_left_arm_psg2627a.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_right_arm_psg2627a.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_shorts_psg2627a.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_socks_psg2627al.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_body_psg2627t.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_shorts_psg2627t.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_socks_psg2627tl.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_body_marseille2627h.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_left_arm_marseille2627h.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_right_arm_marseille2627h.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_shorts_mrc26a.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_body_marseille2627a.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_left_arm_marseille2627a.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_right_arm_marseille2627a.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_shorts_marseille2627a.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_socks_marseille2627al.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_body_marseille2627t.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_left_arm_marseille2627t.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_right_arm_marseille2627t.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_shorts_marseille2627t.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_socks_marseille2627tl.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
 
 Club crests, when available, are loaded from the selected team’s football-data-provider URL. Club marks retain their respective rights. HB branding remains on the interface and stadium advertising; it is not substituted for club shirt crests.

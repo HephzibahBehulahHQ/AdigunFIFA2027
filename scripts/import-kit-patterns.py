@@ -1,5 +1,6 @@
 """Refresh source-backed kit pattern snapshots from pinned season-page revisions."""
 import base64
+import argparse
 import concurrent.futures
 import hashlib
 import html
@@ -23,15 +24,21 @@ def api(host, query):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--teams", help="Comma-separated provider team IDs; preserve other snapshots")
+    args = parser.parse_args()
     catalogue = json.loads(DESTINATION.read_text())
+    records = [r for r in catalogue["records"] if not args.teams or r["teamId"] in args.teams.split(",")]
+    if not records:
+        raise ValueError("No source records matched the requested teams")
     wanted = {}
     keys = {"body": "b", "leftSleeve": "la", "rightSleeve": "ra", "shorts": "sh", "socks": "so"}
-    revisions = "|".join(str(record["source"]["revision"]) for record in catalogue["records"])
+    revisions = "|".join(str(record["source"]["revision"]) for record in records)
     response = api("en.wikipedia.org", {"action": "query", "prop": "revisions", "revids": revisions, "rvprop": "ids|content", "rvslots": "main"})
     texts = {revision["revid"]: revision["slots"]["main"]["*"] for page in response["query"]["pages"].values() for revision in page.get("revisions", [])}
-    for record in catalogue["records"]:
+    for record in records:
         text = texts[record["source"]["revision"]]
-        fields = dict(re.findall(r"^\|\s*([a-zA-Z_]+[123])\s*=\s*([^\n]*)", text, re.M))
+        fields = dict(re.findall(r"^\|[ \t]*([a-zA-Z_]+[123])[ \t]*=[ \t]*([^\n]*)", text, re.M))
         for variant, kit in record["kits"].items():
             number = {"home": 1, "away": 2, "third": 3}[variant]
             kit["patterns"] = {}
@@ -72,7 +79,7 @@ def main():
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as executor:
         assets = dict(executor.map(download, wanted.items()))
-    for record in catalogue["records"]:
+    for record in records:
         for kit in record["kits"].values():
             kit["patterns"] = {key: assets[title.replace("_", " ")] for key, title in kit["patterns"].items() if assets.get(title.replace("_", " "))}
     temporary = DESTINATION.with_suffix(".tmp")

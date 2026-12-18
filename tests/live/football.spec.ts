@@ -32,7 +32,11 @@ test("licensed archive opens and plays from the canonical deployment", async ({
     player.getByRole("link", { name: "CC BY-SA 4.0", exact: true }),
   ).toHaveAttribute("href", "https://creativecommons.org/licenses/by-sa/4.0/");
 });
-async function launchRealMatch(page: any, mobile: boolean) {
+async function launchRealMatch(
+  page: any,
+  mobile: boolean,
+  clubs?: { competition: string; home: string; away: string },
+) {
   await page.goto("/");
   const background = page.locator("video.stadium-backdrop");
   await expect
@@ -53,6 +57,22 @@ async function launchRealMatch(page: any, mobile: boolean) {
       exact: false,
     })
     .click();
+  if (clubs) {
+    await page
+      .getByLabel("Competition", { exact: true })
+      .selectOption(clubs.competition);
+    await expect(
+      page
+        .getByLabel("Home team", { exact: true })
+        .locator(`option[value="${clubs.home}"]`),
+    ).toHaveCount(1);
+    await page
+      .getByLabel("Home team", { exact: true })
+      .selectOption(clubs.home);
+    await page
+      .getByLabel("Away team", { exact: true })
+      .selectOption(clubs.away);
+  }
   const launch = page.getByRole("button", { name: "Play selected real teams" });
   await expect(launch).toBeEnabled();
   await launch.click();
@@ -197,4 +217,29 @@ test("published source-backed UEFA campaign launches actual current squads", asy
   expect(state.players.map((p: any) => p.externalId)).toEqual(
     [...selection.home.lineup, ...selection.away.lineup].map((p: any) => p.id),
   );
+});
+
+test("actual German squads wear their season-sourced club strips", async ({
+  page,
+}) => {
+  const { snapshot, selection } = await launchRealMatch(page, false, {
+    competition: "ger.1",
+    home: "132",
+    away: "124",
+  });
+  expect([selection.home.id, selection.away.id]).toEqual(["132", "124"]);
+  const characters = (await snapshot()).characters;
+  for (const palette of characters.kitPalettes) {
+    expect(palette.sourceCompetition).toBe("ger.1");
+    expect(palette.season).toBe("2026-27");
+    expect(palette.patternsLoaded).toBe(3);
+  }
+  expect(characters.uniformColors[1]).toMatchObject({
+    shorts: "ff0000",
+    socks: "ff0000",
+  });
+  expect(characters.uniformColors[12]).toMatchObject({
+    shorts: "000000",
+    socks: "ffdd00",
+  });
 });
