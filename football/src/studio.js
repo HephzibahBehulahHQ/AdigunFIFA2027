@@ -1,5 +1,6 @@
 import { createPitchSurface } from "./pitch-surface.js";
 import { createRecordedCrowd } from "./crowd.js";
+import { createHumanSupporters } from "./supporters.js";
 import { createWeatherScene } from "./weather-scene.js";
 import { matchWeather } from "./weather.js";
 import {
@@ -358,6 +359,7 @@ for (let row = 0; row < 9; row++)
     }
 crowd.count = ci;
 scene.add(crowd);
+const humanSupporters = createHumanSupporters(scene, crowd);
 for (const x of [-55, 55])
   for (const z of [-38, 38]) {
     box(0.5, 29, 0.5, x, 14, z, "#485568");
@@ -472,6 +474,7 @@ window.addEventListener(
     if (!event.persisted) {
       commentator?.dispose();
       crowdAudio?.dispose();
+      humanSupporters.dispose();
       weatherEffects?.dispose();
       pitchSurface?.dispose();
       characters?.dispose();
@@ -1007,6 +1010,7 @@ window.adigunMatch = {
     pitchSurface: pitchSurface?.diagnostics() || null,
     commentary: commentator?.diagnostics() || null,
     crowd: crowdAudio?.diagnostics() || null,
+    supporters: humanSupporters.diagnostics(),
     attackDirections: [match.attackDirection(0), match.attackDirection(1)],
     time: match.time,
     players: match.players.map((p) => ({
@@ -1061,6 +1065,7 @@ function loop(now) {
       ? immersiveInput()
       : gamepad();
   crowdAudio?.sync();
+  humanSupporters.update(dt, paused, match.weather);
   // Poll controls every frame, but redraw a paused flat scene only when it changes.
   if (paused && !renderer.xr.isPresenting) {
     const key = JSON.stringify([
@@ -1078,6 +1083,7 @@ function loop(now) {
       characters?.state.status,
       characters?.state.loaded,
       pitchSurface?.diagnostics().status,
+      humanSupporters.diagnostics().status,
       replaying,
     ]);
     if (key === lastPausedKey) return;
@@ -1124,6 +1130,7 @@ function loop(now) {
       commentator?.narrate(e, match, selection);
       if (e.type === "goal") {
         crowdAudio?.goal();
+        humanSupporters.goal();
         announce(
           "GOAL · " + (e.team ? selection?.away.name : selection?.home.name),
           3,

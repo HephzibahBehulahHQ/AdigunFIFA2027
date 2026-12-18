@@ -19,5 +19,8 @@ text +=
   readFileSync("public/licenses/quaternius-characters.txt", "utf8") +
   "\nModified football garments and retargeted CC0 locomotion; stock bases are not individual athlete likenesses. See /licenses/football-characters.md.\n";
 mkdirSync("public", { recursive: true });
+text +=
+  "\n===== Microsoft Rocketbox supporter assets =====\n" +
+  readFileSync("public/licenses/rocketbox-supporters.txt", "utf8");
 writeFileSync("public/THIRD_PARTY_NOTICES.txt", text);
 console.log("Runtime notices:", deps.length);
