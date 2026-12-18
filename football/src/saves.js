@@ -3,6 +3,7 @@ import { substitutionState, restoreSubstitutions } from "./substitutions.js";
 import { validateOffsideState } from "./offside.js";
 import { validatePenaltySnapshot } from "./shootout-rules.js";
 import { validateSelection } from "../../server/football-provider.mjs";
+import { validateInMatchPenalty } from "./in-match-penalty.js";
 export const ACTIVE_MATCH_KEY = "adigunfifa2027:active-match:v1";
 export function validateMatchSave(s) {
   if (s?.version !== 1 || !s.selection) throw Error("Missing real match save");
@@ -82,6 +83,11 @@ export function validateMatchSave(s) {
   if (s.phase === "goal" && ![0, 1].includes(s.kickoff))
     throw Error("Invalid kickoff");
   if (
+    s.lastBoxChallengeAt !== undefined &&
+    !finite(s.lastBoxChallengeAt, -1, s.time)
+  )
+    throw Error("Invalid saved challenge timer");
+  if (
     s.phase === "restart" &&
     (!s.restart ||
       ![0, 1].includes(s.restart.team) ||
@@ -134,6 +140,7 @@ export function validateMatchSave(s) {
   )
     throw Error("Invalid saved restart kind");
   validateOffsideState(s.offside);
+  validateInMatchPenalty(s.restart, s);
   if (
     s.nextKickExemptTeam !== undefined &&
     s.nextKickExemptTeam !== null &&
@@ -176,6 +183,7 @@ export function captureMatch(match) {
     training: match.training,
     time: match.time,
     phase: match.phase,
+    lastBoxChallengeAt: match.lastBoxChallengeAt ?? -1,
     score: [...match.score],
     wait: Math.max(0, match.wait),
     kickoff: match.kickoff ?? 0,
@@ -205,6 +213,7 @@ export function restoreMatch(match, snapshot) {
   match.firstKickoff = s.firstKickoff ?? 0;
   match.time = s.time;
   match.phase = s.phase;
+  match.lastBoxChallengeAt = s.lastBoxChallengeAt ?? -1;
   restoreSubstitutions(match, s.substitutions);
   match.score = [...s.score];
   match.wait = s.wait;

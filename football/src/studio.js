@@ -297,6 +297,20 @@ line(
   ]),
 );
 for (const sign of [-1, 1]) {
+  const spot = new THREE.Mesh(
+    new THREE.CircleGeometry(0.11, 12),
+    new THREE.MeshBasicMaterial({ color: "#d4ecdd" }),
+  );
+  spot.rotation.x = -Math.PI / 2;
+  spot.position.set(sign * 41.5, 0.016, 0);
+  scene.add(spot);
+  const arcStart = Math.acos(-5.5 / 9.15);
+  line(
+    Array.from({ length: 49 }, (_, i) => {
+      const angle = arcStart + ((Math.PI * 2 - arcStart * 2) * i) / 48;
+      return [sign * (41.5 + Math.cos(angle) * 9.15), Math.sin(angle) * 9.15];
+    }),
+  );
   line([
     [52.5 * sign, -20.16],
     [36 * sign, -20.16],
@@ -870,7 +884,13 @@ $("player-search").oninput = () => {
   for (const p of match.players.filter(
     (p) =>
       p.team === match.userTeam &&
-      (!match.shootout || p.id === match.controlled) &&
+      (!(
+        match.shootout ||
+        (match.penalty &&
+          (match.penalty.status !== "flight" ||
+            match.penalty.team !== match.userTeam))
+      ) ||
+        p.id === match.controlled) &&
       (p.name.toLowerCase().includes(q) || String(p.number) === q),
   )) {
     const b = document.createElement("button");
@@ -1005,6 +1025,7 @@ window.adigunMatch = {
     score: [...match.score],
     characters: characters?.diagnostics() || null,
     ...(match.shootout ? { shootout: structuredClone(match.shootout) } : {}),
+    penalty: match.penalty ? structuredClone(match.penalty) : null,
     phase: match.phase,
     half: match.half,
     substitutions: structuredClone(match.substitutions),
@@ -1114,7 +1135,10 @@ function loop(now) {
       (keys.has("w") || keys.has("ArrowUp") ? 1 : 0) +
       pad.z;
     match.tick(dt, {
-      ...(match.shootout
+      ...(match.shootout ||
+      (match.penalty &&
+        (match.penalty.status !== "flight" ||
+          match.penalty.team !== match.userTeam))
         ? { x: rawX, z: rawZ }
         : cameraMovement(
             rawX,
@@ -1152,7 +1176,8 @@ function loop(now) {
       }
       if (e.type === "penalty") announce(e.label);
       if (e.type === "restart") announce(e.label);
-      if (e.type === "foul") announce("FOUL · FREE KICK");
+      if (e.type === "foul")
+        announce(e.penalty ? "PENALTY KICK" : "FOUL · FREE KICK");
       if (e.type === "halftime") showHalftime();
       if (e.type === "fulltime") {
         recordResult();
@@ -1212,37 +1237,42 @@ function loop(now) {
   ballMesh.rotation.x += match.ball.vz * dt;
   ring.position.set(cp.x, 0.025, cp.z);
   arrow.position.set(cp.x, 3.4 + Math.sin(now * 0.004) * 0.08, cp.z);
-  const portrait = !attract && camera.aspect < 0.75;
-  const target = portrait
-    ? new THREE.Vector3(
-        cameraMode === 0 ? 0 : b.x * 0.35,
-        0,
-        cameraMode === 0 ? 0 : b.z * 0.35,
-      )
-    : cameraMode === 2
-      ? new THREE.Vector3(cp.x, 1, cp.z)
-      : new THREE.Vector3(b.x * 0.55, 0, b.z * 0.4);
+  const activePenalty = !replaying ? match.penalty : null;
+  const portrait = !attract && !activePenalty && camera.aspect < 0.75;
+  const target = activePenalty
+    ? new THREE.Vector3(activePenalty.direction * 50.5, 1.1, 0)
+    : portrait
+      ? new THREE.Vector3(
+          cameraMode === 0 ? 0 : b.x * 0.35,
+          0,
+          cameraMode === 0 ? 0 : b.z * 0.35,
+        )
+      : cameraMode === 2
+        ? new THREE.Vector3(cp.x, 1, cp.z)
+        : new THREE.Vector3(b.x * 0.55, 0, b.z * 0.4);
   const cam = attract
     ? new THREE.Vector3(
         b.x * 0.3 + Math.sin(now * 0.00012) * 8,
         30 + Math.sin(now * 0.00008) * 4,
         56,
       )
-    : portrait
-      ? new THREE.Vector3(
-          target.x,
-          [170, 145, 120][cameraMode],
-          target.z + 0.01,
-        )
-      : cameraMode === 1
-        ? new THREE.Vector3(target.x, 80, target.z + 0.01)
-        : cameraMode === 2
-          ? new THREE.Vector3(
-              cp.x - match.attackDirection(match.userTeam) * 6,
-              2.7,
-              cp.z + 6,
-            )
-          : new THREE.Vector3(target.x, 51, target.z + 53);
+    : activePenalty
+      ? new THREE.Vector3(activePenalty.direction * 30.5, 5.8, 0)
+      : portrait
+        ? new THREE.Vector3(
+            target.x,
+            [170, 145, 120][cameraMode],
+            target.z + 0.01,
+          )
+        : cameraMode === 1
+          ? new THREE.Vector3(target.x, 80, target.z + 0.01)
+          : cameraMode === 2
+            ? new THREE.Vector3(
+                cp.x - match.attackDirection(match.userTeam) * 6,
+                2.7,
+                cp.z + 6,
+              )
+            : new THREE.Vector3(target.x, 51, target.z + 53);
   if (immersive?.presenting) immersive.update();
   else {
     camera.up.set(portrait ? 1 : 0, portrait ? 0 : 1, 0);
@@ -1271,17 +1301,28 @@ function loop(now) {
       : match.training
         ? t("Training")
         : periodClock(match.time, selection);
-    $("penalty-help").hidden = !match.shootout;
+    const penalty = match.shootout || match.penalty;
+    document.body.classList.toggle("penalty-mode", !!match.penalty);
+    document.body.classList.toggle(
+      "penalty-defending",
+      !!match.penalty && match.penalty.team !== match.userTeam,
+    );
+    const penaltyTeam = penalty?.turn ?? penalty?.team;
+    $("penalty-help").hidden = !penalty;
     $("penalty-targets").hidden =
-      !match.shootout ||
-      match.shootout.turn !== match.userTeam ||
-      match.shootout.status !== "aim";
-    if (match.shootout) {
-      const s = match.shootout;
+      !penalty || penaltyTeam !== match.userTeam || penalty.status !== "aim";
+    if (penalty) {
+      const s = penalty;
       $("penalty-help").textContent =
-        s.turn === match.userTeam
-          ? `YOUR KICK · Aim ← → / ↑ ↓ or stick · Hold/release K, □ or Shoot · Aim ${s.aimZ.toFixed(1)} m / height ${s.aimHeight.toFixed(1)} m`
-          : "DEFEND · Move keeper ← → or left stick · Opponent kicks after the ready interval";
+        s.status === "setup"
+          ? "PENALTY KICK · Preparing the mark"
+          : match.penalty?.status === "flight"
+            ? s.extended
+              ? "EXTENDED PENALTY · Kick in progress"
+              : "PENALTY IN PLAY"
+            : penaltyTeam === match.userTeam
+              ? `YOUR KICK · Aim ← → / ↑ ↓ or stick · Hold/release K, □ or Shoot · Aim ${(s.aimZ * (s.direction || 1)).toFixed(1)} m / height ${s.aimHeight.toFixed(1)} m`
+              : "DEFEND · Move keeper ← → or left stick · Opponent kicks after the ready interval";
     }
     $("player").textContent = `${cp.name.toUpperCase()} · ${cp.number}`;
     playerPortrait.update(cp.externalId);

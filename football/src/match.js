@@ -2,6 +2,15 @@ import { matchWeather, MATCH_WEATHER } from "./weather.js";
 import { applySubstitutions } from "./substitutions.js";
 import { offsideAtKick, offsideOnTouch } from "./offside.js";
 import { validateSelection } from "../../server/football-provider.mjs";
+import {
+  inDefendingPenaltyArea,
+  awardInMatchPenalty,
+  inMatchPenaltyAction,
+  tickPenaltyPreparation,
+  tickPenaltyKeeper,
+  finishPenaltyFlight,
+  endPenaltyPeriod,
+} from "./in-match-penalty.js";
 export const FIELD = { length: 105, width: 68, goal: 7.32 };
 export const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
 const formation = [
@@ -171,6 +180,12 @@ export class Match {
   attackDirection(team) {
     return (team === 0 ? 1 : -1) * (this.half === 2 ? -1 : 1);
   }
+  get penalty() {
+    return this.restart?.kind === "penalty" &&
+      this.restart.status !== "complete"
+      ? this.restart
+      : null;
+  }
   setHalf(half) {
     if (![1, 2].includes(half)) throw Error("Invalid match half");
     if (this.half !== half)
@@ -190,6 +205,7 @@ export class Match {
     this.events = [{ type: "secondhalf" }];
   }
   reset(team) {
+    this.restart = null;
     this.indirect = null;
     this.offside = null;
     this.nextKickExemptTeam = null;
@@ -253,7 +269,45 @@ export class Match {
     });
     this.events.push({ type: "kick" });
   }
+  attemptTackle(p) {
+    const b = this.ball;
+    p.slide = 0.5;
+    const carrier = this.players[b.owner];
+    if (
+      carrier &&
+      carrier.team !== p.team &&
+      Math.hypot(carrier.x - p.x, carrier.z - p.z) < 2.7
+    ) {
+      const heading = carrier.angle - p.angle;
+      if (Math.abs(Math.atan2(Math.sin(heading), Math.cos(heading))) < 0.65) {
+        if (
+          inDefendingPenaltyArea(carrier, this.attackDirection(carrier.team))
+        ) {
+          awardInMatchPenalty(this, carrier);
+          this.events.push({ type: "foul", penalty: true });
+          return;
+        }
+        this.phase = "restart";
+        this.wait = 1.8;
+        this.restart = {
+          team: carrier.team,
+          x: carrier.x,
+          z: carrier.z,
+          label:
+            "FREE KICK · " +
+            (this.teams?.[carrier.team].name ||
+              (carrier.team ? "Away" : "Home")),
+        };
+        this.events.push({ type: "foul" });
+      } else {
+        b.owner = p.id;
+        b.last = p.team;
+        if (p.team === this.userTeam) this.stats.tackles++;
+      }
+    }
+  }
   action(kind, power = 0.6, curve = false) {
+    if (inMatchPenaltyAction(this, kind, power)) return;
     if (this.phase !== "playing") return;
     const p = this.players[this.controlled],
       b = this.ball;
@@ -269,31 +323,7 @@ export class Match {
       return;
     }
     if (kind === "tackle" && b.owner !== p.id) {
-      p.slide = 0.5;
-      const carrier = this.players[b.owner];
-      if (
-        carrier &&
-        carrier.team !== p.team &&
-        Math.hypot(carrier.x - p.x, carrier.z - p.z) < 2.7
-      ) {
-        if (Math.abs(carrier.angle - p.angle) < 0.65) {
-          this.phase = "restart";
-          this.wait = 1.8;
-          this.restart = {
-            team: carrier.team,
-            x: p.x,
-            z: p.z,
-            label:
-              "FREE KICK · " +
-              (this.teams?.[carrier.team].name ||
-                (carrier.team ? "Away" : "Home")),
-          };
-          this.events.push({ type: "foul" });
-        } else {
-          b.owner = p.id;
-          this.stats.tackles++;
-        }
-      }
+      this.attemptTackle(p);
       return;
     }
     if (b.owner !== p.id) return;
@@ -345,11 +375,17 @@ export class Match {
     dt = clamp(dt, 0, 0.05);
     this.events = [];
     if (this.phase === "finished" || this.phase === "halftime") return;
+    if (tickPenaltyPreparation(this, dt, input)) return;
     if (this.phase === "goal" || this.phase === "restart") {
       this.wait -= dt;
       if (this.wait <= 0) {
-        if (this.phase === "goal") this.reset(this.kickoff);
-        else {
+        if (this.phase === "goal") {
+          if (this.restart?.kind === "penalty" && this.restart.extended) {
+            endPenaltyPeriod(this);
+            return;
+          }
+          this.reset(this.kickoff);
+        } else {
           const r = this.restart,
             p = this.players
               .filter((p) => p.team === r.team)
@@ -409,17 +445,25 @@ export class Match {
       }
       return;
     }
-    const beforeTime = this.time;
     this.time += dt;
-    if (!this.training && this.time >= this.duration) {
+    const penaltyInFlight = this.penalty;
+    const extendedPenalty = penaltyInFlight?.status === "flight";
+    if (!this.training && extendedPenalty) {
+      const boundary = this.half === 1 ? this.duration / 2 : this.duration;
+      if (this.time >= boundary) {
+        this.time = boundary;
+        this.penalty.extended = true;
+      }
+    }
+    if (!this.training && !extendedPenalty && this.time >= this.duration) {
       this.phase = "finished";
       this.events.push({ type: "fulltime", score: [...this.score] });
       return;
     }
     if (
       !this.training &&
+      !extendedPenalty &&
       this.half === 1 &&
-      beforeTime < this.duration / 2 &&
       this.time >= this.duration / 2
     ) {
       this.time = this.duration / 2;
@@ -439,6 +483,13 @@ export class Match {
     const cp = this.players[this.controlled];
     let mx = input.x || 0,
       mz = input.z || 0;
+    if (
+      this.penalty?.status === "flight" &&
+      this.penalty.team !== this.userTeam
+    ) {
+      mz = mx * this.penalty.direction;
+      mx = 0;
+    }
     const len = Math.hypot(mx, mz);
     if (len > 1) {
       mx /= len;
@@ -451,6 +502,11 @@ export class Match {
     cp.x = clamp(cp.x + (setPiece ? 0 : mx * speed * dt), -52, 52);
     cp.z = clamp(cp.z + (setPiece ? 0 : mz * speed * dt), -33, 33);
     if (len > 0.05) cp.angle = Math.atan2(mx, mz);
+    if (
+      this.penalty?.status === "flight" &&
+      this.penalty.team !== this.userTeam
+    )
+      cp.angle = (-this.penalty.direction * Math.PI) / 2;
     cp.stamina = clamp(
       cp.stamina + (sprint && len > 0 ? -0.16 : 0.1) * dt,
       0,
@@ -470,6 +526,7 @@ export class Match {
       for (const p of this.players.filter(
         (p) => p.team === team && p.id !== this.controlled,
       )) {
+        if (tickPenaltyKeeper(this, p, dt)) continue;
         if (
           b.owner === p.id &&
           team !== this.userTeam &&
@@ -533,6 +590,31 @@ export class Match {
       }
     }
     separatePlayers(this.players);
+    const carrier = this.players[b.owner];
+    if (
+      !this.penalty &&
+      carrier?.team === this.userTeam &&
+      inDefendingPenaltyArea(carrier, this.attackDirection(carrier.team)) &&
+      this.time - (this.lastBoxChallengeAt ?? -1) >= 1.2
+    ) {
+      const challenger = this.players
+        .filter(
+          (p) =>
+            p.team !== carrier.team &&
+            !p.gk &&
+            Math.hypot(p.x - carrier.x, p.z - carrier.z) < 1.6,
+        )
+        .sort(
+          (a, c) =>
+            Math.hypot(a.x - carrier.x, a.z - carrier.z) -
+            Math.hypot(c.x - carrier.x, c.z - carrier.z),
+        )[0];
+      if (challenger) {
+        this.lastBoxChallengeAt = this.time;
+        this.attemptTackle(challenger);
+        if (this.phase !== "playing") return;
+      }
+    }
     if (b.owner !== null) {
       const p = this.players[b.owner];
       b.x =
@@ -611,7 +693,15 @@ export class Match {
             this.events.push({ type: "restart", label: this.restart.label });
             return;
           }
-          if (this.indirect?.kicked && catcher.id === this.indirect.takerId) {
+          if (
+            (this.indirect?.kicked && catcher.id === this.indirect.takerId) ||
+            (this.penalty?.status === "flight" &&
+              catcher.id === this.penalty.takerId)
+          ) {
+            if (this.penalty?.extended) {
+              endPenaltyPeriod(this);
+              return;
+            }
             this.phase = "restart";
             this.wait = 1.8;
             this.restart = {
@@ -674,6 +764,14 @@ export class Match {
       this.indirect = null;
       this.events.push({ type: "restart", label: "THROW-IN" });
     }
+    finishPenaltyFlight(this, dt);
+    if (
+      penaltyInFlight?.extended &&
+      this.phase !== "goal" &&
+      (this.restart !== penaltyInFlight ||
+        penaltyInFlight.status === "complete")
+    )
+      endPenaltyPeriod(this);
     this.lastOwner = b.owner;
     this.frames.push({
       time: this.time,

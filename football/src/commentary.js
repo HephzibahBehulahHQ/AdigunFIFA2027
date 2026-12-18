@@ -14,7 +14,9 @@ export function matchCommentary(event, match, selection) {
     case "secondhalf":
       return "The second half is underway.";
     case "foul":
-      return "A foul. The referee awards a free kick.";
+      return event.penalty
+        ? "A foul. The referee awards a penalty kick."
+        : "A foul. The referee awards a free kick.";
     case "restart":
       return event.label ? `${event.label}.` : null;
     case "save":

@@ -125,6 +125,9 @@ header img {
   align-items: center;
   gap: 10px;
 }
+.penalty-mode #announcement {
+  opacity: 0 !important;
+}
 .player-identity strong {
   min-width: 0;
   overflow-wrap: anywhere;
@@ -572,4 +575,69 @@ html[data-theme="light"] dialog .primary {
 .immersive-controls p {
   font-size: 0.8rem;
   line-height: 1.5;
+}
+
+@media (pointer: coarse), (max-width: 600px) {
+  .penalty-mode #penalty-targets,
+  .penalty-mode #radar {
+    display: none;
+  }
+  .penalty-mode #touch {
+    display: flex;
+    position: absolute;
+    bottom: 65px;
+    left: 18px;
+    right: 18px;
+    justify-content: space-between;
+    align-items: end;
+    pointer-events: auto;
+  }
+  .penalty-mode .dpad {
+    display: grid;
+    grid-template-columns: repeat(3, 43px);
+    gap: 4px;
+  }
+  .penalty-mode .dpad button:first-child {
+    grid-column: 2;
+  }
+  .penalty-mode .dpad button:nth-child(2) {
+    grid-column: 1;
+  }
+  .penalty-mode .dpad button {
+    padding: 10px;
+    touch-action: none;
+  }
+  .penalty-mode .player-card {
+    top: 155px;
+    bottom: auto;
+    min-width: 0;
+    max-width: min(220px, calc(50vw - 48px));
+    padding: 6px;
+    gap: 4px;
+  }
+  .penalty-mode .player-card small,
+  .penalty-mode #controller {
+    display: none;
+  }
+  .penalty-mode .player-identity {
+    gap: 6px;
+  }
+  .penalty-mode .player-card strong {
+    font-size: 13px;
+  }
+  .penalty-mode .actions {
+    display: flex;
+    max-width: 62px;
+    justify-content: flex-end;
+  }
+  .penalty-mode .actions button {
+    font-size: 10px;
+    touch-action: none;
+    width: 62px;
+    padding: 13px 0;
+  }
+  .penalty-mode .actions [data-key]:not([data-key="k"]),
+  .penalty-mode.penalty-defending .actions {
+    display: none;
+  }
 }
