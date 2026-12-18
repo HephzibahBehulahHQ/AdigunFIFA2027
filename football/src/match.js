@@ -445,6 +445,7 @@ export class Match {
       }
       return;
     }
+    const beforeTime = this.time;
     this.time += dt;
     const penaltyInFlight = this.penalty;
     const extendedPenalty = penaltyInFlight?.status === "flight";
@@ -464,6 +465,7 @@ export class Match {
       !this.training &&
       !extendedPenalty &&
       this.half === 1 &&
+      beforeTime < this.duration / 2 &&
       this.time >= this.duration / 2
     ) {
       this.time = this.duration / 2;

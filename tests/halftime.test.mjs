@@ -154,6 +154,9 @@ test("legacy late-match saves keep their recorded positions and do not invent an
   delete data.half;
   delete data.firstKickoff;
   const restored = restoreMatch(new Match({ selection }), data);
+  restored.tick(0.001);
+  assert.equal(restored.phase, "playing");
+  assert.ok(restored.time > 179.99);
   restored.tick(0.02);
   assert.equal(restored.phase, "finished");
 });
