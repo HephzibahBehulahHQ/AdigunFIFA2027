@@ -61,7 +61,11 @@ test("licensed pattern snapshots preserve actual PNG bytes and source hashes", (
       }
     }
   assert.ok(count > 100);
-  assert.equal(catalogue.coverage.teamsWithPalettes, 19);
+  assert.equal(catalogue.coverage.teamsWithPalettes, catalogue.records.length);
+  assert.equal(
+    catalogue.coverage.variants,
+    catalogue.records.reduce((n, r) => n + Object.keys(r.kits).length, 0),
+  );
 });
 
 test("matching red base shirts select a sourced change strip without recolouring", () => {
@@ -100,4 +104,37 @@ test("the same sourced club-season palette remains available in Champions League
   assert.equal(arsenal.shorts, "#FFFFFF");
   assert.equal(arsenal.sourceCompetition, "eng.1");
   assert.equal(arsenal.source.url, kitPalette(selection, 0).source.url);
+});
+
+test("Spanish, German and French club kits keep their source league in European games", () => {
+  for (const id of ["83", "86", "124", "132", "160", "176"]) {
+    const record = catalogue.records.find((r) => r.teamId === id);
+    const match = structuredClone(selection);
+    match.home.id = id;
+    match.seasons[0] = "2026-27";
+    match.competition.id = record.competition;
+    const variant = Object.keys(record.kits)[0];
+    const domestic = kitPalette(match, 0, variant);
+    assert.ok(Object.keys(domestic.patterns).length > 0);
+    match.competition.id = "uefa.champions";
+    assert.deepEqual(kitPalette(match, 0, variant), domestic);
+    assert.equal(domestic.sourceCompetition, record.competition);
+    match.competition.id = "eng.1";
+    assert.equal(kitPalette(match, 0, variant), null);
+    match.competition.id = record.competition;
+    match.seasons[0] = "2025-26";
+    assert.equal(kitPalette(match, 0, variant), null);
+  }
+});
+
+test("blank source variants remain absent while Madrid can use its verified change strip", () => {
+  const match = structuredClone(selection);
+  match.home.id = "86";
+  match.competition.id = "uefa.champions";
+  assert.equal(kitPalette(match, 0), null);
+  assert.equal(kitPalette(match, 0, "third"), null);
+  assert.equal(matchKitPalettes(match)[0].variant, "away");
+  assert.equal(kitPalette(match, 0, "away").shirt, "#162E32");
+  match.home.id = "83";
+  assert.equal(kitPalette(match, 0, "third"), null);
 });

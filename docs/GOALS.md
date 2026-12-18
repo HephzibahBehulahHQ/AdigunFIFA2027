@@ -114,3 +114,7 @@ The 2026–27 pool now contains 36 officially identified clubs, four published p
 ## Sourced supporter checkpoint
 
 The native stadium now replaces its coloured crowd blocks with verified directional images rendered from four MIT-licensed Microsoft Rocketbox human avatars. It places 3,600 supporters on all four sides, selects among four camera directions and two rigged poses, reacts to actual goals, and pauses its motion with the match. Source and derived file hashes, source commit, MIT notice and reproducible renderer are retained. These are supporter visuals, not authentic football-player likenesses; the player-model, complete kit/stadium and overall reference-quality requirements remain open. See `docs/verification/human-supporters.md`; Actions and canonical live acceptance remain required for this release.
+
+## European club kit coverage checkpoint
+
+The season-scoped kit catalogue now includes six sourced Spanish, German and French clubs in addition to the existing English records: 25 clubs, 62 available colour sets and 296 licensed PNG snapshots. Domestic source provenance is preserved in Champions League matches. Blank-colour variants remain unavailable; real-player likenesses, full uniform construction, goalkeeper designs and worldwide coverage remain open. See `docs/verification/sourced-kits.md`; this update requires its own Actions/live acceptance.

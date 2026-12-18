@@ -1,0 +1,559 @@
+{
+  "version": 1,
+  "competition": {
+    "id": "uefa.champions",
+    "name": "UEFA Champions League"
+  },
+  "home": {
+    "id": "132",
+    "league": "ger.1",
+    "name": "Bayern Munich",
+    "short": "MUN",
+    "color": "#dc052d",
+    "alternateColor": "#1a1a1a",
+    "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png",
+    "sourceUrl": "https://www.espn.com/soccer/club/_/id/132/bayern-munich",
+    "lineup": [
+      {
+        "id": "84774",
+        "name": "Manuel Neuer",
+        "number": 1,
+        "role": "GK",
+        "heightCm": 193,
+        "nationality": "Germany",
+        "position": "Goalkeeper",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/84774/manuel-neuer"
+      },
+      {
+        "id": "97111",
+        "name": "Hiroki Ito",
+        "number": 21,
+        "role": "DEF",
+        "heightCm": 188,
+        "nationality": "Japan",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/97111/hiroki-ito"
+      },
+      {
+        "id": "120829",
+        "name": "Nathaniel Brown",
+        "number": 11,
+        "role": "DEF",
+        "heightCm": 175.3,
+        "nationality": "Germany",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/120829/nathaniel-brown"
+      },
+      {
+        "id": "157688",
+        "name": "Kim Min-Jae",
+        "number": 3,
+        "role": "DEF",
+        "heightCm": 190.5,
+        "nationality": "South Korea",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/157688/kim-min-jae"
+      },
+      {
+        "id": "188052",
+        "name": "Jonathan Tah",
+        "number": 4,
+        "role": "DEF",
+        "heightCm": 195.6,
+        "nationality": "Germany",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/188052/jonathan-tah"
+      },
+      {
+        "id": "169189",
+        "name": "Konrad Laimer",
+        "number": 27,
+        "role": "MID",
+        "heightCm": 180.3,
+        "nationality": "Austria",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/169189/konrad-laimer"
+      },
+      {
+        "id": "190161",
+        "name": "Joshua Kimmich",
+        "number": 6,
+        "role": "MID",
+        "heightCm": 177.8,
+        "nationality": "Germany",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/190161/joshua-kimmich"
+      },
+      {
+        "id": "286831",
+        "name": "Michael Olise",
+        "number": 17,
+        "role": "MID",
+        "heightCm": 180.3,
+        "nationality": "France",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/286831/michael-olise"
+      },
+      {
+        "id": "142200",
+        "name": "Harry Kane",
+        "number": 9,
+        "role": "FWD",
+        "heightCm": 188,
+        "nationality": "England",
+        "position": "Forward",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/142200/harry-kane"
+      },
+      {
+        "id": "178980",
+        "name": "Serge Gnabry",
+        "number": 7,
+        "role": "FWD",
+        "heightCm": 175.3,
+        "nationality": "Germany",
+        "position": "Forward",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/178980/serge-gnabry"
+      },
+      {
+        "id": "257390",
+        "name": "Luis Díaz",
+        "number": 14,
+        "role": "FWD",
+        "heightCm": 180.3,
+        "nationality": "Colombia",
+        "position": "Forward",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/257390/luis-diaz"
+      }
+    ],
+    "bench": [
+      {
+        "id": "113733",
+        "name": "Sven Ulreich",
+        "number": 26,
+        "role": "GK",
+        "heightCm": 193,
+        "nationality": "Germany",
+        "position": "Goalkeeper",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/113733/sven-ulreich"
+      },
+      {
+        "id": "323790",
+        "name": "Jonas Urbig",
+        "number": 40,
+        "role": "GK",
+        "heightCm": 188,
+        "nationality": "Germany",
+        "position": "Goalkeeper",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/323790/jonas-urbig"
+      },
+      {
+        "id": "409827",
+        "name": "Jannis Bärtl",
+        "number": 35,
+        "role": "GK",
+        "heightCm": 182.9,
+        "nationality": "Germany",
+        "position": "Goalkeeper",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/409827/jannis-bartl"
+      },
+      {
+        "id": "3110056",
+        "name": "David Podar-Stiube",
+        "number": 38,
+        "role": "GK",
+        "heightCm": null,
+        "nationality": "",
+        "position": "Goalkeeper",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/3110056/david-podar-stiube"
+      },
+      {
+        "id": "222793",
+        "name": "Dayot Upamecano",
+        "number": 2,
+        "role": "DEF",
+        "heightCm": 185.4,
+        "nationality": "France",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/222793/dayot-upamecano"
+      },
+      {
+        "id": "236721",
+        "name": "Alphonso Davies",
+        "number": 19,
+        "role": "DEF",
+        "heightCm": 185.4,
+        "nationality": "Canada",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/236721/alphonso-davies"
+      },
+      {
+        "id": "276329",
+        "name": "Josip Stanisic",
+        "number": 44,
+        "role": "DEF",
+        "heightCm": 185.4,
+        "nationality": "Croatia",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/276329/josip-stanisic"
+      },
+      {
+        "id": "287225",
+        "name": "Sacha Boey",
+        "number": 23,
+        "role": "DEF",
+        "heightCm": 177.8,
+        "nationality": "France",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/287225/sacha-boey"
+      },
+      {
+        "id": "405586",
+        "name": "Cassiano Kiala",
+        "number": 30,
+        "role": "DEF",
+        "heightCm": 185.4,
+        "nationality": "Germany",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/405586/cassiano-kiala"
+      },
+      {
+        "id": "303821",
+        "name": "Jamal Musiala",
+        "number": 10,
+        "role": "MID",
+        "heightCm": 185.4,
+        "nationality": "Germany",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/303821/jamal-musiala"
+      },
+      {
+        "id": "304572",
+        "name": "Ismael Saibari",
+        "number": 34,
+        "role": "MID",
+        "heightCm": 185.4,
+        "nationality": "Morocco",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/304572/ismael-saibari"
+      },
+      {
+        "id": "324660",
+        "name": "Tom Bischof",
+        "number": 8,
+        "role": "MID",
+        "heightCm": 175.3,
+        "nationality": "Germany",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/324660/tom-bischof"
+      },
+      {
+        "id": "359370",
+        "name": "Aleksandar Pavlovic",
+        "number": 45,
+        "role": "MID",
+        "heightCm": 188,
+        "nationality": "Germany",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/359370/aleksandar-pavlovic"
+      },
+      {
+        "id": "402841",
+        "name": "Lennart Karl",
+        "number": 42,
+        "role": "MID",
+        "heightCm": 167.6,
+        "nationality": "Germany",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/402841/lennart-karl"
+      },
+      {
+        "id": "405585",
+        "name": "David Daiber",
+        "number": 47,
+        "role": "MID",
+        "heightCm": 185.4,
+        "nationality": "Portugal",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/405585/david-daiber"
+      }
+    ]
+  },
+  "away": {
+    "id": "160",
+    "league": "fra.1",
+    "name": "Paris Saint-Germain",
+    "short": "PSG",
+    "color": "#011F68",
+    "alternateColor": "#ffffff",
+    "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/160.png",
+    "sourceUrl": "https://www.espn.com/soccer/club/_/id/160/paris-saint-germain",
+    "lineup": [
+      {
+        "id": "248699",
+        "name": "Matvei Safonov",
+        "number": 39,
+        "role": "GK",
+        "heightCm": 193,
+        "nationality": "Russia",
+        "position": "Goalkeeper",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/248699/matvei-safonov"
+      },
+      {
+        "id": "159047",
+        "name": "Marquinhos",
+        "number": 5,
+        "role": "DEF",
+        "heightCm": 182.9,
+        "nationality": "Brazil",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/159047/marquinhos"
+      },
+      {
+        "id": "160115",
+        "name": "Lucas Digne",
+        "number": 12,
+        "role": "DEF",
+        "heightCm": 177.8,
+        "nationality": "France",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/160115/lucas-digne"
+      },
+      {
+        "id": "196200",
+        "name": "Lucas Hernández",
+        "number": 21,
+        "role": "DEF",
+        "heightCm": 182.9,
+        "nationality": "France",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/196200/lucas-hernandez"
+      },
+      {
+        "id": "240233",
+        "name": "Achraf Hakimi",
+        "number": 2,
+        "role": "DEF",
+        "heightCm": 180.3,
+        "nationality": "Morocco",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/240233/achraf-hakimi"
+      },
+      {
+        "id": "214596",
+        "name": "Fabián Ruiz",
+        "number": 8,
+        "role": "MID",
+        "heightCm": 188,
+        "nationality": "Spain",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/214596/fabian-ruiz"
+      },
+      {
+        "id": "288897",
+        "name": "Vitinha",
+        "number": 17,
+        "role": "MID",
+        "heightCm": 172.7,
+        "nationality": "Portugal",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/288897/vitinha"
+      },
+      {
+        "id": "329690",
+        "name": "Maghnes Akliouche",
+        "number": 11,
+        "role": "MID",
+        "heightCm": 182.9,
+        "nationality": "France",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/329690/maghnes-akliouche"
+      },
+      {
+        "id": "229744",
+        "name": "Ousmane Dembélé",
+        "number": 10,
+        "role": "FWD",
+        "heightCm": 177.8,
+        "nationality": "France",
+        "position": "Forward",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/229744/ousmane-dembele"
+      },
+      {
+        "id": "265869",
+        "name": "Ferran Torres",
+        "number": 9,
+        "role": "FWD",
+        "heightCm": 182.9,
+        "nationality": "Spain",
+        "position": "Forward",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/265869/ferran-torres"
+      },
+      {
+        "id": "274745",
+        "name": "Khvicha Kvaratskhelia",
+        "number": 7,
+        "role": "FWD",
+        "heightCm": 182.9,
+        "nationality": "Georgia",
+        "position": "Forward",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/274745/khvicha-kvaratskhelia"
+      }
+    ],
+    "bench": [
+      {
+        "id": "288925",
+        "name": "Lucas Chevalier",
+        "number": 30,
+        "role": "GK",
+        "heightCm": 188,
+        "nationality": "France",
+        "position": "Goalkeeper",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/288925/lucas-chevalier"
+      },
+      {
+        "id": "387725",
+        "name": "Alessandro Longoni",
+        "number": 16,
+        "role": "GK",
+        "heightCm": null,
+        "nationality": "Italy",
+        "position": "Goalkeeper",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/387725/alessandro-longoni"
+      },
+      {
+        "id": "3143886",
+        "name": "Adam Mouak",
+        "number": 80,
+        "role": "GK",
+        "heightCm": null,
+        "nationality": "",
+        "position": "Goalkeeper",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/3143886/adam-mouak"
+      },
+      {
+        "id": "5328183",
+        "name": "Arthur Bar",
+        "number": 90,
+        "role": "GK",
+        "heightCm": null,
+        "nationality": "",
+        "position": "Goalkeeper",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/5328183/arthur-bar"
+      },
+      {
+        "id": "287005",
+        "name": "Willian Pacho",
+        "number": 51,
+        "role": "DEF",
+        "heightCm": 188,
+        "nationality": "Ecuador",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/287005/willian-pacho"
+      },
+      {
+        "id": "290591",
+        "name": "Nuno Mendes",
+        "number": 25,
+        "role": "DEF",
+        "heightCm": 180.3,
+        "nationality": "Portugal",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/290591/nuno-mendes"
+      },
+      {
+        "id": "304503",
+        "name": "Illia Zabarnyi",
+        "number": 6,
+        "role": "DEF",
+        "heightCm": 188,
+        "nationality": "Ukraine",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/304503/illia-zabarnyi"
+      },
+      {
+        "id": "316128",
+        "name": "Lucas Beraldo",
+        "number": 4,
+        "role": "DEF",
+        "heightCm": 185.4,
+        "nationality": "Brazil",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/316128/lucas-beraldo"
+      },
+      {
+        "id": "403981",
+        "name": "David Boly",
+        "number": 42,
+        "role": "DEF",
+        "heightCm": null,
+        "nationality": "France",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/403981/david-boly"
+      },
+      {
+        "id": "3121651",
+        "name": "Axel Koukaba",
+        "number": 52,
+        "role": "DEF",
+        "heightCm": null,
+        "nationality": "",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/3121651/axel-koukaba"
+      },
+      {
+        "id": "345581",
+        "name": "Warren Zaïre-Emery",
+        "number": 33,
+        "role": "MID",
+        "heightCm": 177.8,
+        "nationality": "France",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/345581/warren-zaire-emery"
+      },
+      {
+        "id": "355061",
+        "name": "João Neves",
+        "number": 87,
+        "role": "MID",
+        "heightCm": 175.3,
+        "nationality": "Portugal",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/355061/joao-neves"
+      },
+      {
+        "id": "379088",
+        "name": "Senny Mayulu",
+        "number": 24,
+        "role": "MID",
+        "heightCm": 182.9,
+        "nationality": "France",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/379088/senny-mayulu"
+      },
+      {
+        "id": "403578",
+        "name": "Dro Fernández",
+        "number": 27,
+        "role": "MID",
+        "heightCm": 182.9,
+        "nationality": "Spain",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/403578/dro-fernandez"
+      },
+      {
+        "id": "3121652",
+        "name": "Younes Idder",
+        "number": 46,
+        "role": "MID",
+        "heightCm": null,
+        "nationality": "",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/3121652/younes-idder"
+      }
+    ]
+  },
+  "retrievedAt": "2026-12-18T00:45:47.682Z",
+  "source": "ESPN public football data",
+  "formation": "4-3-3",
+  "seasons": ["2026-27 German Bundesliga", "2026-27 French Ligue 1"]
+}

@@ -3047,13 +3047,898 @@
           }
         }
       }
+    },
+    {
+      "teamId": "83",
+      "teamName": "Barcelona",
+      "competition": "esp.1",
+      "season": "2026-27",
+      "source": {
+        "title": "2026–27 FC Barcelona season",
+        "revision": 1392070379,
+        "timestamp": "2026-12-17T14:42:58Z",
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1392070379",
+        "license": "CC-BY-SA-4.0"
+      },
+      "kits": {
+        "home": {
+          "shirt": "#05003B",
+          "leftSleeve": "#05003B",
+          "rightSleeve": "#05003B",
+          "shorts": "#05003B",
+          "socks": "#05003B",
+          "patterns": {
+            "body": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Kit_body_barcelona2627h.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_body_barcelona2627h.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-09-02T12:59:35Z",
+              "sha256": "38c0316209766df52a28c5b7a3e1e3226e3edc4c322cae7a094e9ba1dc0b42d2",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACYAAAA7CAYAAAAXdfjrAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADrwAAA68AZW8ckkAAAGHaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8P3hwYWNrZXQgYmVnaW49J++7vycgaWQ9J1c1TTBNcENlaGlIenJlU3pOVGN6a2M5ZCc/Pg0KPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyI+PHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj48cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0idXVpZDpmYWY1YmRkNS1iYTNkLTExZGEtYWQzMS1kMzNkNzUxODJmMWIiIHhtbG5zOnRpZmY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vdGlmZi8xLjAvIj48dGlmZjpPcmllbnRhdGlvbj4xPC90aWZmOk9yaWVudGF0aW9uPjwvcmRmOkRlc2NyaXB0aW9uPjwvcmRmOlJERj48L3g6eG1wbWV0YT4NCjw/eHBhY2tldCBlbmQ9J3cnPz4slJgLAAACrklEQVRoQ+2ZT28SQRjGnxmWtraJ+A9oIiUqCQePhpDtwWr04qHnxgPXol9BEk8GLt49lCsnzj14lJ5I0y/QxjZNYyJFa2yi9I8L46HMMDul7S4R9iXxd3r3mSX58b6z7IZlQggBgnAzoMJ/Mb+QFWMAfG3+Qa8VxpgZXQoLwxYNK66CzZljVW8dHah6+dQCAPxB3bccYwxh2Gd1Iqny9uS93jnRF726XgBvWHHMOvsqDBpWL0DYJfDNmWPUIpEr5eQ3DcP2NRa9W+UJx1x2weoFdFILEN8+9ja/HzkLWU9yjDFYyAI+pCRKbOvoAOUJB08OD9ViP3qdmwdjrK+gzMOYBzxI8e01sEQSoZPdXgZjk3uRE6mnQFdOF9SFpNRa5KbxaTdSSiLluC4FAPloErVIxJX1o5N6rGopogsBQC1yXdUX0Ukt4ENz25WFTnbdP7D5aBKffv3Wo0vR5Uy8SElezT0/J6fE8rEHrgWvCLsIYRfVccOKoWHFXOd4ZaW5o2oOKSUcfN1v6+f5QtjFgYUA4PWj93AglBwftFPDZKW50x3lBd3KrW+4jlurVbRWq67sXyK7Bq9PF7n1DbRWq5heXML04pK5PBQ4ALQn75u5Ire+gUo2MzKh9NQtAADX7/AmlWwGlWzGjIdO+tptb6MMArpik+GfaO59NvPAePbwDRzRAT+98dJcC5x0a4rwKM2ACnTFWP2tmQXOnPPjrGOzzndzLTBko+iO0gyoQFusYd0x88AQ9juAeMfOP7kGT5t0x0JX/mcxSli9ACBEumM0oS5GY5/J/YUx6Bg9NLFgx6mPEQB4eeLEdQIFWOLuWIyyDf1FxKgRdgn6fXscOkaLrliwY5To46TeMXrw5VOLxBglwi5BfNkj3DEzoAI/uxJo0bDidDvm+2X9qPgLM9XNZY+mzbMAAAAASUVORK5CYII="
+            },
+            "leftSleeve": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Kit_left_arm_barcelona2627h.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_left_arm_barcelona2627h.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-09-02T12:59:03Z",
+              "sha256": "6b360f78dce192b9c09b7e1a0f0d15894a1492e36e2d222f810c0c349e810ab7",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAA7CAYAAACDk1EZAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAOvAAADrwBlbxySQAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAGHaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8P3hwYWNrZXQgYmVnaW49J++7vycgaWQ9J1c1TTBNcENlaGlIenJlU3pOVGN6a2M5ZCc/Pg0KPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyI+PHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj48cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0idXVpZDpmYWY1YmRkNS1iYTNkLTExZGEtYWQzMS1kMzNkNzUxODJmMWIiIHhtbG5zOnRpZmY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vdGlmZi8xLjAvIj48dGlmZjpPcmllbnRhdGlvbj4xPC90aWZmOk9yaWVudGF0aW9uPjwvcmRmOkRlc2NyaXB0aW9uPjwvcmRmOlJERj48L3g6eG1wbWV0YT4NCjw/eHBhY2tldCBlbmQ9J3cnPz4slJgLAAABaElEQVRYR+3XO04DMRQF0PsiIAVIVNBAgVgFEgUtHauARSBRsQxWQ4E0WwCJDsoUSEh8RtGjiZ3xJ/Px7xX4NrE9xfF9kyIhZmYIZWYflEzFRSKGE5EMTkRYbF2VxxWM0mPvwiiJ2/Dz7ncZ3AejRPNNMHLjfTBy4kPwy9ciDz4GRo7mY2GkxqfASIlPhW8OT9PgITBSNA+FEYvHwIjBY+Hl/CQMJyJs41zvQ2AAoKk/nW34cX/PeD4WRszYVS4+PvV6CoyQ5vC0B4CHnR9jPwgfXIY1Z2a0eDLOrn/nej0GRmhzFd8E6PjI2G+CEfvOfRPgt3e97oOpuY3D0XOBIRixzVV8F5i9rvc+GLHv3I7vO8Bn9+vnHbhFk6a5im8C1NytPk0YqZuruBNY6lWLBswMyvVfzZyAC6tkweFcwIWRa+zdEBGwuox9nq25CjM7sEp2vC8VF0nFRVJxkVRcJBUXScVF8n/xPwgU1FNhRvJpAAAAAElFTkSuQmCC"
+            },
+            "rightSleeve": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Kit_right_arm_barcelona2627h.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_right_arm_barcelona2627h.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-09-02T12:59:21Z",
+              "sha256": "bcd7f59b8627a9e6189ad6c992d0d754edbb1eb884d9341d7c5bf8c0dcc70ad9",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAA7CAYAAACDk1EZAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAACXBIWXMAAA68AAAOvAGVvHJJAAAAGHRFWHRTb2Z0d2FyZQBwYWludC5uZXQgNC4xLjVkR1hSAAABh2lUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSfvu78nIGlkPSdXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQnPz4NCjx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iPjxyZGY6UkRGIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+PHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9InV1aWQ6ZmFmNWJkZDUtYmEzZC0xMWRhLWFkMzEtZDMzZDc1MTgyZjFiIiB4bWxuczp0aWZmPSJodHRwOi8vbnMuYWRvYmUuY29tL3RpZmYvMS4wLyI+PHRpZmY6T3JpZW50YXRpb24+MTwvdGlmZjpPcmllbnRhdGlvbj48L3JkZjpEZXNjcmlwdGlvbj48L3JkZjpSREY+PC94OnhtcG1ldGE+DQo8P3hwYWNrZXQgZW5kPSd3Jz8+LJSYCwAAAYBJREFUWEftlr1KA0EUhb+5SYhiYSFoSrHQVwhYWPok+lA+iZVdxFdQUCwU/C0ExZ8kXBt3mLuoJJvduc2eaubMwvnmDLs7QVUVJ0nZyKk23EUSQih72STd4QleAALgBRDP3ANA9PE4TnIDCIAXQKzdA8C857kBpPN5bYycAALgBRBr9wAwZ54bQI4eroyRE0AAvABi7R4A5sxzA8j28poxcgIIwCIAPXYrA4TT1f14db54fzaLh+tbZj7tb5q5XI7ieMyIeW/h5sznaSANrirZeVsyxiwA5eAqu6bY+TwAenNr1qoGk9Y+C0CdwQAymNzHyX8AB199s7ZoMEDoMVSAu+5GNM9XPtJn2Ht5NfM6gklr/6uBpoIBAqA9htFIGxhMnuKYmoMpdj7mLBpFA00HU+xcVQkhkDYAnThqIpj0zFXVNABTaDCY8ue1DNBkMGntxvz5S5X9uvVreC6Z2nOrDXdRG+4i3/Cqd+46JF5fN9xrLxs51Ya7qA13URvuom8G5+1tNzEspgAAAABJRU5ErkJggg=="
+            },
+            "shorts": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/4/48/Kit_shorts_barcelona2627h.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_shorts_barcelona2627h.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-09-02T12:57:05Z",
+              "sha256": "753dcb07c4a2bd6f06e34ba3b9ec02d899ef9f49170f9223c3c802d82452519a",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAAAkCAYAAAB/up84AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAACXBIWXMAAA68AAAOvAGVvHJJAAABh2lUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSfvu78nIGlkPSdXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQnPz4NCjx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iPjxyZGY6UkRGIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+PHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9InV1aWQ6ZmFmNWJkZDUtYmEzZC0xMWRhLWFkMzEtZDMzZDc1MTgyZjFiIiB4bWxuczp0aWZmPSJodHRwOi8vbnMuYWRvYmUuY29tL3RpZmYvMS4wLyI+PHRpZmY6T3JpZW50YXRpb24+MTwvdGlmZjpPcmllbnRhdGlvbj48L3JkZjpEZXNjcmlwdGlvbj48L3JkZjpSREY+PC94OnhtcG1ldGE+DQo8P3hwYWNrZXQgZW5kPSd3Jz8+LJSYCwAAAVRJREFUaEPtm0FOw0AQBHuw8wMOPCVSHsF/uPIvbpZ4Chx4gYnMgaxsNk5AsEx3oq5bVlY8csnTo9U6pmmaQCAisMHu8GsPoKuuyGauYcQA0mPBTb1guFiIGBYiBkWIXn7gUMMeALDBDhFRX5ACRYg5jYWIQRai0q4Kc9tiQRZiaixEDAsRI13IPPKq5UfhM0dYo2+6EHMeCxGDJES1XRV44y9JiDmFhYhhIWKkCokI9Nsn8fwodHjr79NH31Qh5nssRAyKkGn7WC/J8dLf1kspUIT8ByOGeukiuRoh14KFiJEmpOzyxvMD0DhHysG2Vm2r5Mfd+2v6rm+aEPMzLEQMCxGDIKRrmiPLg9EtcmSZH4wtHoIQcw4LESNFyNezvJdH5uibIuSYNjmy9mHNX3KEnR9gCBkx/PqBZcKqMzI+aVu+7uV2rVrAWvkt/nutzrV7teYD5F1egsHlIb4AAAAASUVORK5CYII="
+            }
+          }
+        },
+        "away": {
+          "shirt": "#000000",
+          "leftSleeve": "#000000",
+          "rightSleeve": "#000000",
+          "shorts": "#7F20E0",
+          "socks": "#000000",
+          "patterns": {
+            "body": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Kit_body_barcelona2627a.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_body_barcelona2627a.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-07-24T07:59:55Z",
+              "sha256": "232d04943e01eda2d452c7a00f0f31c5defff661dd6abbf0ea56cbb0e02d6e60",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACYAAAA7CAYAAAAXdfjrAAAAAXNSR0IB2cksfwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAAd0SU1FB+oHGAc7AGV7yJkAAAPXSURBVGje7Vm9axRBFP+9udn7iuGCEdaxCNgJNlapBQMWoiF2QQmx8APsDfkTtLSzUiS1plGQkFYxiAjCVYKiRYggGkLQqOyzuN3N7Ozs7ex9bI7gwJK5t/Pm/fK+Z5aYmTGCQ2BEx39ghwYYASjs/EXjhYiKa2x5qu28WCkFpVQhQUQU87mOCBMvT7U51FzXRynFSinuKM1tmHz6Q0QpmoYlRRgYuG6gbI+BIfNFqcAssnMX9ASuT1BpYC7gIoG+78c0HRAA9n3fCViWrFS6aLVa2N7edorQIAji31tbWwCAiYkJ1Gq1TsgLgc3NzVSUmunGJjMBzBWUPnzfj+d7e3sxqAio6zBly34ztKkpF0A2rVkTOQButVpOIT3MR8eQWSsXZuaxurSRKCkv76/hwunrpdVLq7baK0/49uVL/PL+Gi/MzHN75QnfvHiZH157X5bWss24urTBt2bn+M2D57wwMz90UM7AAPDn1cd8a3bOCZSt9rnyRH8jLCKvPXn76hS+fDjm1M5kRVq3biTiMXlF3sbfvzYgqwEaR/723Jf1et7JTRVXzl4tP2WMQv6ygRupnl/3xZECpvvi4T2+9XICcgLWbDYHpv5BjWaz2dGYebQalhZcj4iZpizjQFvIx4ioJyHDMKcctoC+NGYeGA7S1yIsomwTufqrWPTWB15O+tE4M2PRWx9c5rdpty+NK6WcL1TKeJan2qyU2u8uDjKpdk0XJ2i6cy53NR0FIEvXFCCAKOAhAYIwCoUd2HjFT7G413jb2iz+YD9TEYfXJ+Y7gMLbGCx663ixddc4oJPl0A6Nbltjo2ftldznvL+ER3/OpTN/vTIeiqVwOcfz/HsGjnltfDrNZd8EsJo4kruxDYBOs4F0+WfZuDyPTRmZ892PpwAREOWgKFrN3xGt2/t0YrPzM+PMxFxsRgCQ0z/vYKNxLyZURaNje9L9QN9Q8w3S5938BwZo1mSk3W/65x1ITzQSRE80LU6OLjTKCQLzntCkp7+BeKIO6Yl6bMZPu6/hUc0wRyhUN5VtbprdfJcupAkX+LT7Gotj63j05xw8qkNKqu3bNQSZ+XEnb27SXALaskYKE5g2T/KmI9B1nRmpWesTwKgGunH8GU9WT+Lb748jUSMjLFJSx3xe+JcNl3T9PEcZLt1tn6y9JdUhpeiYr0JV147Q7tSm49uCwMx55p7he0lVyLHKUfwKdlAR1ZTtizhszEecGwRRi5WoECHfr2AHY3KyU5Kkq7bK7scq5I0eMEEV5H8g4ZykxA6tEApUDEDanb7I5i4lqxgogHv7WF/G+Aeq1JNYpc3DygAAAABJRU5ErkJggg=="
+            },
+            "leftSleeve": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Kit_left_arm_barcelona2627a.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_left_arm_barcelona2627a.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-07-24T07:59:55Z",
+              "sha256": "6acefd5eb20d3fa0eccd36f8553daee4318962e344a86cb355cdcc175af5a31c",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAA7CAYAAACDk1EZAAAAAXNSR0IB2cksfwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAlwSFlzAAAuIwAALiMBeKU/dgAAAAd0SU1FB+oFGgkqJj742JUAAADtSURBVFjD7dg7DsMgDAZgu+qSzSv3PxwrN3AnKopIC37AULMm0vcbEDFBZmY4NB5wcAT+XzginsER8UzlFd6Ot/BWvIe34SN4C34Hu+PfYFf8F+yGz8Au+Cxsjq/ApvgqbIZLYBNcCqtxDazCtbAYrzAR7cXbikspqgDqDacJsIyP7hjSAKLKrQKIp90igGrNNQFSSvoNJwmQUrI721cCVNj0qzYToIVzzoDW9/PRsUtEcF3XB+zSyYxq6eH6jksP1wbop7p95ta99jPQwwAAT8++nZnfe2C0HK74HRq/RQIPPPDAAw888MADF40XUU9jFrGNKgEAAAAASUVORK5CYII="
+            },
+            "rightSleeve": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Kit_right_arm_barcelona2627a.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_right_arm_barcelona2627a.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-07-24T07:59:55Z",
+              "sha256": "38cc6eefce8bc8c68cc8fd08eb976f53d2079e072498c43dae496c24a3fbc2fc",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAA7CAYAAACDk1EZAAAAAXNSR0IB2cksfwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAlwSFlzAAAuIwAALiMBeKU/dgAAAAd0SU1FB+oFGgkwJ/nSEtgAAAD5SURBVFjD7ZixEoQgDESXjA2drf//cbZ0lLnqHPHQE0JIE0qb91gh0QRmZhgtguFyuA08hGC7cyuBI3YLgeKdzxb4OXAzBaqnfZbA7VWbIfB4z7UF/hYZTYFXFU5L4HV51RBoqu2jBZoby0iBrq42SqC7pY4QEPVzqYD4Y0IiIIKv6yoSIAk4pSRKgEaAp8V+B+759yArcBN8NBgAaNs2E/Cx8ycBLXARe01AEwwAtO87agLaYAAIAPgKzjmrg4/YmRnnBGKM6uDinV8FzkloDS/ouruzgCYYAJZavN8moT2uWWoPZ82IfCbjcIc73OEOd7jDHe7wpvUBayRmE5a6JfgAAAAASUVORK5CYII="
+            },
+            "shorts": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Kit_shorts_barcelona2627a.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_shorts_barcelona2627a.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-07-24T08:00:00Z",
+              "sha256": "ad6f6d135cffc1f891d7e8cf7e19196ec03259e581fdb096be391280abc6f650",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAAAkCAYAAAB/up84AAAAAXNSR0IB2cksfwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAlwSFlzAAAOvAAADrwBlbxySQAAAAd0SU1FB+oFGwgaJy/H06IAAAEnSURBVGje7ZvBCcMwEARXhvjhDvRTG+kmnRi3kV7Si6owJI8oL4MI9itCdw6zBSSHh909hBRKKUUGCiFoTlmS9HqvGodJlqpnWHKS0WfRIORKAAEIcgfEW39I0jhMer1XSdKcskIIOAQBBCBHq6YH1bGFQxBAAIL8AdlWXm/98d0jVqsvDiGykDsgXuPKw/qLQ3AIAghAjlfeGKPr/qh7JMbYffXFIUQWcgfk/ry6/zBWM/6NQ5accAgCCEBarrxzyrpdHs0zervY1iq2ttlul0f3U18cQmQhgADkWOMwNe2R+mJ0ix6p+8PiiAeHEFnIHEh9l/eM6rn6mjikVY/sPaz5pUes+8MEyJLTKc6drOYMPZ601Xbf/q5VBOyN3+K39+bs8cztA4rQef/KmPNTAAAAAElFTkSuQmCC"
+            }
+          }
+        }
+      }
+    },
+    {
+      "teamId": "86",
+      "teamName": "Real Madrid",
+      "competition": "esp.1",
+      "season": "2026-27",
+      "source": {
+        "title": "2026–27 Real Madrid CF season",
+        "revision": 1392137178,
+        "timestamp": "2026-12-17T22:45:23Z",
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1392137178",
+        "license": "CC-BY-SA-4.0"
+      },
+      "kits": {
+        "away": {
+          "shirt": "#162E32",
+          "leftSleeve": "#162E32",
+          "rightSleeve": "#162E32",
+          "shorts": "#162E32",
+          "socks": "#162E32",
+          "patterns": {
+            "body": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Kit_body_realmadrid2627a.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_body_realmadrid2627a.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-07-23T08:30:26Z",
+              "sha256": "7e4847952470f95ceb7966131395a491bc30e99d68dc8ae7fe6ad5ee13cba246",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACYAAAA7CAYAAAAXdfjrAAAAAXNSR0IB2cksfwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAlwSFlzAAAuIwAALiMBeKU/dgAAAAd0SU1FB+oHEQ46CABiBe8AAAPDSURBVGje7Vm/axRBFH5vdjnXcFwVRbAKlgk5sLEIWgasbAJ2gWBla2tt63+gYOr7BwwWgXBFykCsAl4lWFiEy6IxkHkWuzOZH29mf1xyt0q2GXZub+ebb9733vfukIgIOngJ6Oh1C+y/AYYA0Cj422gFERt/Jz07Pal8aGVjCwAAjvd2AREbgUNE+PH9CNY2twEAYDIe1QO2srEFIklA9jIQF+cgLy+9++u8Vja2APsDoHzKr1uOeHZ6QnUZU6w9eDisxZrLVhPG8Oz0hB49e8kit3ZmMKfAhWJOxZQLymRE9jLAJLHer8bJeAR4f/0xccfnPsyBW9vchp9fjzxgy6tD/bkLyt1saMTl1SHV2kkvA/zzG0hK7yXHe7sawNqL1z7zosxKS32gfFoLXOpNGi8lIkAhijEASiSJnRgjjNOvvABZjt5zJSkyn4KQvQywP/B2SERFapBSj6Edrj/fAQCA9ec78eNx3qfWMcNIMSnUjQKHQugvxxbhYq/J8yJJrkASeUynHlMGMxqsc8ya4YtzTb8b4Pp7Rr5S77HmjbCx8ti9J0+JykXU8XEqZZOiO0ZUVxXwFim9DATlUw0Klvr2w2qnzks9Bs2dh45NMdnLeNBlzKlNCjNG3B0pJr99/mgJhJhFLVUrQRkgdApiVKti3FK1KXkvA3/5ZIGejEdeSgnduyCq8hblU0tAQucrRoX7B4e6tk3GI9g/OGykulYqLfMbLq8OyVWjOX5490abtldv398YKCupIxa1kmOsrbrYMVSDOeOgSFLugFvcqwiReS7gvdRSYx4AAIUAoSwKpxJPpaF5pTondZgqZQXDzAMAkJRF5mcLaui4uPkKqxT8nEsdRID9AQidP24woJvWXMqnReZvU4BvalQkpVwB9fxRqCCbQnAamVDhx4rjVWF1FWOcdM2MzZQXVqUxex6LReXHSpIECgF05y4rXavwmuXFKTPkFn6OCcMQBPNZL9P+LCUpg9L1GGPchHdvmk5XxTEmnfXtLqlLYydBJUmRxzjztvAxZN6CYFtsgg34yPwVYxGV1J23CvkMhsBmbMbCi04hn8UQhDvxFoVXVvmzJoag86rsIiivEw+ppk4nbh5Lm048GGPYH0RNoKcetxOv6hUqWjhv/aik59mJO+unZuGlKsbqdEfm8TrgKaJOb/PeL4q3qqxyFyHztnDGjJ8XZy28Udvc1BDUVcm8OnGLMTlj4b3OTrw68y+oE/8HVNlRd5FWqWnenbgfYx3pxO0YC0h3EZ24zVgXO/Gmf9bP6/oLuGoB9nomzXUAAAAASUVORK5CYII="
+            },
+            "leftSleeve": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Kit_left_arm_realmadrid2627a.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_left_arm_realmadrid2627a.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-07-23T08:30:26Z",
+              "sha256": "fecc507f8523603a7e9b19980d5f568693904c1aa47c5be945c37f1c6a179196",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAA7CAYAAACDk1EZAAAAAXNSR0IB2cksfwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAlwSFlzAAAuIwAALiMBeKU/dgAAAAd0SU1FB+oGAxMxHCrCjt4AAAHbSURBVFjD7ZgxS8NAFMf/LymhSOgURXBSx6pBcVJw1C8guDn40RzFT+AqdupS0CmgU6FDhtB0KEL6HMKlySVpNck1g/eWu+MCv/fe/e/d5YiZGS2ZgRZNw/8XnIjagRMRwsDbPFyAN572NHj/8hbgDRkADgOPw8Bjp+9yGHhstBHx19tzPNFGxGHg8c7JGXfaiPjg5gEcReoEtxI8m8IwTXRUgbePT3Pgw6u7OGLTxMLqgpo+UokIzvkFjO85mBmfr08JeCHAUQSye83C02ABYmYQUQactCrBC6sLbNlg5jzYNJuJnIjg9N0swOquz4AScBSB5DFRLgOGCrBhmktVp9rcEtQFk90rFtP3PE592qHZNJMBoy6YZ9O1DsjzwoE/C06Ak3HKAVG5Ch0pEGOlyN9fHpN+DlwQqQwWYqy01YgIk/EIR9f3y8ugtL0KMyHNV4qcmbG752YyIG8vLtNAWnx1ikxRBsjuxeB0pStpa1e40iWQ1rhIjI2V1yoaaORgqaqBxo/UX2nA6sIfDtRcJtZpwB8O4m9VPA6s0oA/HCTHK6l6mShywP8YQeCISO29HQBPxiN2+i7LvwgA1N7bRXpFXzal8DKofhbRcA3XcA3XcA3XcA3X8Er2A4mVKWPnLwCvAAAAAElFTkSuQmCC"
+            },
+            "rightSleeve": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Kit_right_arm_realmadrid2627a.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_right_arm_realmadrid2627a.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-07-23T08:30:26Z",
+              "sha256": "0b888c60b9a44fee7dcd01e46018467bf992da21b4a380911d7c10faaa0ebe9b",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAA7CAYAAACDk1EZAAAAAXNSR0IB2cksfwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAlwSFlzAAAuIwAALiMBeKU/dgAAAAd0SU1FB+oGAxM0CTponnAAAAH0SURBVFjD7Zg9SwNBEIbfmTuiQrC6BMFKLYM5DIKgxNY/INr70+wEf0FKxcImoNgFsRJEm5BE8gHZsTC37l0uRpL7sNhpluPgnnfemdk9lkREkFMwcgwLzwdORPnBu+0W8hLAAJCXAN45PkduArrtlpSrNem2W9JttwSAZBUMAM83V9g+ucjeAa/i66yzdoDZcbB1dIrAgSx7gNV4jLwEMBXXEScg6IHS7l5qAsjbPxQeDbQANR7j5e4aALBdP4MoBSqu4+P+FkmfvlSu1sQEBysxQ1bWQI4D6XXAjoP3x2aiAtwQcFICGvYhSiHqSLlaAxElJsA1wdLr6Iyj4DQE6G6XwGqlQBFgaC2sagHJZT7sT9U4Dhw4UjqoL+2Aq4yMZ1mt19EAqrCqBS5bAtZWG/M+T4AYz17FX7gEHIB/s3pK2MQB43xYSADPA/NoEPse/U/9kafG5YKZ/6G5ovuAGU+NS2xs+gvVnWfVNm7cJEFwaM7jQFEnolYvAw7N+ZTVxljF1XhZ8PTeHicgYatn1lyMjHVXpwQGAH5/bH53sWFxdI7TAAMAARAAKFdr4TlOGQwALr5/U0FEWkAWYA03BXgVPxOwwf0JAOJVfHl7fUj9350mgHAjTA6JtK9r3BlW2GsRC7dwC7dwC7dwC7dwC/9/8C/HUjBqT0d12QAAAABJRU5ErkJggg=="
+            },
+            "shorts": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Kit_shorts_realmadrid2627a.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_shorts_realmadrid2627a.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-07-23T08:30:30Z",
+              "sha256": "ef561dedc9e41f3ad874c2e012be51451f734557ecea987cece06afd29ccc2db",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAAAkCAYAAAB/up84AAAAAXNSR0IB2cksfwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAAd0SU1FB+oHCxcRBr35+oUAAAEmSURBVGje7ZvNCoJAFEbvZNugV5DoKQSfQugZg54iaNvCrUR7V4LrcVopEma/48zYOVsLRk/33u8GKmOMEQcopaSuCtmkO7kc9xInmSyi6OHnG61Hr4/x7LuN1nI9HbqzrNZbcfRYZCHgFQhBCIyxDGF+WP9VRpHESdbNkboqRCnlZI4EUSHfDPT2gTda07IAIQgBhCAEZizkPvJu0p3TyNtPYv0ztdGXCqFC5r2DhLaLUCEIAYQgBIIQMhR5fcN19KVCaFmAEIRMuxSW+Xk2yyEVghDwQoityFvmZzHGvNy2fI++VAgtCxCCkGlo54eI/HyOIOTDHeTtG/Z8F6Fl/aOQEP7l9SX6Blsh/fnRMoc5QsvyDDXFK222yn3o6DZbyxSvJ9wASZaix57WUTYAAAAASUVORK5CYII="
+            },
+            "socks": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Kit_socks_realmadrid2627al.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_socks_realmadrid2627al.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-07-23T08:30:30Z",
+              "sha256": "a2f0dc4db7b17b8fb64422c446db529540e2ce1a0508a2421c133c2d65430d3d",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAAAoCAYAAAAIeF9DAAAAAXNSR0IB2cksfwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAlwSFlzAAAuIwAALiMBeKU/dgAAAAd0SU1FB+oHCxcSHoW4MRAAAAC0SURBVGje7dkxCsJAEEDRGbEVrLyA2Fp4AK/hrS1scwMrwQOMV4hRdpPwfr8M+DKQNVlVFZpNGz8BEAEBIiBABASIGrftMTQzfzo/9i7bas7iQSIiDufLpHPPx32Wc/72sPb46yQz4/0aJp3d7U9fbUiLOavYkOP1tqo5NsSG2BAbYkNsiIuh+oNUVbf3/LF3kF4fUm2IDREQIAICRECACAgQAREQIAICRECACAgQARGQRfQBOh1PpeRMRfIAAAAASUVORK5CYII="
+            }
+          }
+        }
+      }
+    },
+    {
+      "teamId": "124",
+      "teamName": "Borussia Dortmund",
+      "competition": "ger.1",
+      "season": "2026-27",
+      "source": {
+        "title": "2026–27 Borussia Dortmund season",
+        "revision": 1391933112,
+        "timestamp": "2026-12-16T20:40:47Z",
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1391933112",
+        "license": "CC-BY-SA-4.0"
+      },
+      "kits": {
+        "home": {
+          "shirt": "#FFDD00",
+          "leftSleeve": "#FFDD00",
+          "rightSleeve": "#FFDD00",
+          "shorts": "#000000",
+          "socks": "#FFDD00",
+          "patterns": {
+            "body": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Kit_body_bvb2627h.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_body_bvb2627h.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "El chivista 197207",
+              "timestamp": "2026-05-23T23:12:55Z",
+              "sha256": "1034504cb824789838745fff0d748d26fcfe6842dfb69ab8567087bddf904d1c",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACYAAAA7CAYAAAAXdfjrAAAAAXNSR0IB2cksfwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAlwSFlzAAAuIwAALiMBeKU/dgAAAAd0SU1FB+oFFxcMMO0guEcAAAPuSURBVGje7ZnBiuM4EIY/yY4yND3gqw29LNuXfYKBhX38hYF5grkEGgLJNQvDkFbW0RwsObIiyU7aboZldOl2pL/qd5Wq9EcRxhjDTzgkP+n4Rex/Q0wAN23+e2tFCHHT+vL1KwgF6g8wG0ABGiiAtntuPtXsdjuapkEIcTM5IQR1fbGx+7LvfCg7/wRma/0C+gySlSW1BfHcLepJLTVaLwBcyPnzJSsbKcC85EndEzU/WgNihbc9nF9HdBXb/NoD2VDvPu9pmqYnV9c1QojsvnHzPqmmadj9s48DvNQCCLPF6BZUESzwF9o3dHvNOQHY7+OO6rruX6Qn9WXf2XKp9CNn/ekjqA+OmAF18qwmiNFC89cwLY5gLO3+mt3n/WWbtJ5tPfSrj6AeQJgNRmMjVnhE3CiGxFzkQuex0affRcq3pT37XtT0GZQEYV5sKhnm+CqtvhH73PxdZ4n1bSGCHTx7fnULqnURO4FaecyLSHn7f0MnzId1+7105RnNecyZM9oOK3c27KnjU/JgH1xIY3vNf24zKZ8Le4KSM3COLCaoSuJVepW6ObAfQGL3l450ZfHkHVGFd2yEJ4OKdHTtNesistci2L4Ozq7znyPs3XGxDc4xgtToREkqr4mGhFJYL52SlV109AzavWC23f9mYxXAJihvFUlfG0SwTRw7MewRWAOli1hhK5PAQRi558jeiUUqN5fDroBX4D8oOQYVEXZ8z4hTIVeyRY1jk5JHBcREt0b2Ro6JxpjSUzrRv96KtXqnZA36lOjYKtKl20SU5sCeOi7qAaR+hfVvQcQiCnOQorD36JmwBayfQf8Lcv07VFXF+s9EJZFuJVfzb8T6XGQ0DSmFWUSqSy2Dlck3yCmGsbd/KxYoq6ricDikF+s7vwndiT0cDlRVZWVPrBHGFGbuAJ4Dm/om7n/pTCnMKcr2Xqx4jhDru/qC6nQK1gmG8upkX1KdTsW6iA1SmAp9m1GnM2PFE0jzcukp375nBF1K/LUj2msi9tvhgjVbd4gXw4kl1OkoFo8DIJPSZG51OgXrqQ9JO2S6mDodw7qofc9ddS6hTqdg/bPSMZykMN+iTsewDKMm31Wd3nBLWU4N7bso28nX6XOq01uwk+75Z1Knt2Ll48dMdS2kTqNYbzxWrvO7Dx7eQZ0msI9VmEo9QiinTu9RtyNYl0FhtlYojty7Xt2dpprqTFh5pcfaRE9qRxrnzFhhNjZiakRhkij3hbBdKnVmoY4YTanTGbHl1YROGFCZn1gWwJbJu9PYs8o4mhlbRptezOiU83RGrEwqTJ0Bj6nTGbAyq1pv2U8zY+VoOY9JmYWwN/9Y/17jB5RoOQS/Yc8NAAAAAElFTkSuQmCC"
+            },
+            "leftSleeve": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Kit_left_arm_bvb2627h.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_left_arm_bvb2627h.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "El chivista 197207",
+              "timestamp": "2026-05-12T07:50:55Z",
+              "sha256": "5a5b80e33a3d8697631662a787b5d1271492eef7e4d8f2d159c60f7240dce142",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAA7CAYAAACDk1EZAAAAAXNSR0IB2cksfwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAAd0SU1FB+oFDAcyDW+znMUAAAGxSURBVFjD7ZhLasMwEIb/sYJ6BvkEPUFXPX5XPUE3gUJAPkEXVRHTRSzr6ZTEkr2oBCZYfnz/PzN6OMTMjIPagANbh/8vOBEdAyci8Bk4HQK+HBB25xgAYHeEh45hdoQvjg0AuWO1L2ARuJ4FnHYJtZ0PkVxvtbAQEfgz6XQC7NX90BTsHCN33STsUVWLQIBzLbygoYljEzi2hRvl9Z5qOY9CLdeLrPrCElV1CrZJ7oNrQ9Ucy0J+kefahX2oNnOZZDiJuU8koZe+f6jiOHypLIBtkhKxAU5EUErFc7UJBCAQEYJNXAN3VzsRwT0yjiP0++Qvmjy0CxiJyEdXtXEcAQBaa4wvyudaJu7XwHgw7MyMaZpyARa5CCCPirtnyyTj8q619il4m+IhJwrpmPNtfjZUezECryraqWSO4cFPzxvH+U0BaY7nXweuMr3+KSAQYr482D1cpQFgpdRyrpRiPoP5AuYz+PsDDCQHV2xrAorg2vA1AUUwwE32cOEwJKJinRBRm92re/kauPm+vRTQtK/pR0MIK4lp/pV6q6T63yId3uEd3uEd3uEd3uEdflf7BcAqAHN3gjd7AAAAAElFTkSuQmCC"
+            },
+            "rightSleeve": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Kit_right_arm_bvb2627h.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_right_arm_bvb2627h.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "El chivista 197207",
+              "timestamp": "2026-05-12T07:52:24Z",
+              "sha256": "484fa86a18fc9d88c6709265f6c2c520dbc0083d9c78c5e01350e7dddab283d0",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAA7CAYAAACDk1EZAAAAAXNSR0IB2cksfwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAAd0SU1FB+oFDAcyF5LRZb8AAAGjSURBVFjD7ZhBasMwEEWfZdct9ATSCXqCQqH3P0M2gUAhOUNUwnRhyx45jguxZW00IGy08PvzNTMYVSIiZApDxijwPPCqqvLB5QdyCTDcQE55BBhu3UsOBwwtcOuWHPcVYPBAO27sKaBrNQ/U/U67nwBD3YO1AzsJ6DLXAthPgAnFlkNAVO2RAJ9eQJd5EIB6hj2frgtG21WxDVFPjmDjQdRQK8v9JGvtQt+OYRRv8QPUtVo7aTXivo+KcMNJ2AxDRgvQWWsxqiiDgDUOjD8TfiFrDVZFudYBM+3rxdDw/t1a+7SAJgJOhejenxHivizn8xl47giaCDiX6aTYgiD3OYKdcysKbs72cNb63HsHdMbOOS6Xy1OF1/hfaN8XbPdxu20FBqgAuR6gfXtQWGrQTK1eAx7gANcDtC8zY7UX4b63BUd9/voB/ndmyCQCD79tel0PiBz7dUKstRLCWiuAbBV3cC0gJfghHNKDRUSq/qOzI1JENj/ju2oPH340o1NdXpj/IClvTcwSLPV1TbOnzeVapMALvMALvMALvMALvMBXxR/cZe2i7jjaVwAAAABJRU5ErkJggg=="
+            },
+            "shorts": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Kit_shorts_bvb2627h.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_shorts_bvb2627h.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-05-08T21:29:33Z",
+              "sha256": "4c0a5b061369c9c8219f5f9824781ede1edf8d20a9c6549c1afedc73d847a7c5",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAAAkCAYAAAB/up84AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAACXBIWXMAAA7DAAAOwwHHb6hkAAAAAmJLR0QA75o43NsAAAAHdElNRQfqAxMAKyOqEJz+AAAAJXRFWHRkYXRlOmNyZWF0ZQAyMDI2LTAzLTE5VDAwOjQzOjMzKzAwOjAwY2+quQAAACV0RVh0ZGF0ZTptb2RpZnkAMjAyNi0wMy0xOVQwMDo0MzozMyswMDowMBIyEgUAAAGHaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8P3hwYWNrZXQgYmVnaW49J++7vycgaWQ9J1c1TTBNcENlaGlIenJlU3pOVGN6a2M5ZCc/Pg0KPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyI+PHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj48cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0idXVpZDpmYWY1YmRkNS1iYTNkLTExZGEtYWQzMS1kMzNkNzUxODJmMWIiIHhtbG5zOnRpZmY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vdGlmZi8xLjAvIj48dGlmZjpPcmllbnRhdGlvbj4xPC90aWZmOk9yaWVudGF0aW9uPjwvcmRmOkRlc2NyaXB0aW9uPjwvcmRmOlJERj48L3g6eG1wbWV0YT4NCjw/eHBhY2tldCBlbmQ9J3cnPz4slJgLAAAA/0lEQVRoQ+3YOw7CMBCE4TV9TkHN/Q9CnVPkAKZAEcrKPCS0M+Novi5pWPLbOKL13nsQtNZiu+e7GpZbBOmxxCXfMK7G3CF9Tfeux2uU0Rykx+IdooYSRGl3xOCz+/qckYESxN6TCJJXKIPCDKESxF7oQVRWZojMQg9iR9QgCisyY88EDzJ65VXEevWFB9mxV+InzNloQWwM/l8W42fgH+DH4x2ixkHEOIgYaJDZzo8gzAwNYt85iBgHEeMgYhxEjIOIgQWpfH2s/nujcvYMFsR+4yBiHETM9EH286P6HEGZPsjZOIgYSBDka2MV1HeABKmSz418PaOpg5yRg4h5AOAYMyH0ujUTAAAAAElFTkSuQmCC"
+            },
+            "socks": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Kit_socks_bvb2627hl.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_socks_bvb2627hl.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": " El chivista 197207",
+              "timestamp": "2026-05-07T20:01:49Z",
+              "sha256": "a91bf91fb71df3e1a27bb2ca5285f5097305e5823801e5c872d32c3df9289e94",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAAAoCAYAAAAIeF9DAAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAZKADAAQAAAABAAAAKAAAAACyuGsJAAABKUlEQVRoBe2XQQ6CUAwF+cabeP8jeRYVV6QbYMjjdzGuJOG1Zcbf4Pj8PoufNgQebSZxkD8BhTT7IShEIc0INBvHE6KQZgSajeMJUUgzAs3Gec6YZ4xxqe3R/7J39bn0MCXsyipAZl8qZLaB0n/KylpnOLp2yrzL2TV0V586J732hFByoZxCQmBp2Wkr6+zqoQ94Vx86X815QiqRydcKmSygtp+ystY3n3WVfN51nP3r8dq/Z3sH7UHfzra9yXdPCKEWzCgkCJeUVgihFswoJAiXlFYIoRbMKCQIl5RWCKEWzCgkCJeUVgihFswoJAiXlFYIoRbMKCQIl5RWCKEWzCgkCJeUVgihFswoJAiXlFYIoRbMKCQIl5RWCKEWzCgkCJeUVgihFsx8AcexGlekd3YIAAAAAElFTkSuQmCC"
+            }
+          }
+        },
+        "away": {
+          "shirt": "#000000",
+          "leftSleeve": "#000000",
+          "rightSleeve": "#000000",
+          "shorts": "#000000",
+          "socks": "#000000",
+          "patterns": {
+            "body": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Kit_body_bvb2627a.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_body_bvb2627a.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-08-11T13:59:53Z",
+              "sha256": "cea0ef5d252970eef8c3a52d1b1ff6bd0de0f641f84721ff89e5e9dc02046a29",
+              "dataUrl": "data:image/png;base64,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"
+            },
+            "leftSleeve": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Kit_left_arm_bvb2627a.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_left_arm_bvb2627a.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-08-11T09:49:16Z",
+              "sha256": "5d397d8429ec40b6bc64f58cf93868a37b8dd306109a39dad736d7cc50654268",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAA7CAYAAACDk1EZAAAAAXNSR0IB2cksfwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAAd0SU1FB+oICwkgOC4t+TcAAAEESURBVFjD7dgxDoMwDAXQ76oLm1m5/90Yww1+pyAUhRbiOAy1JSSYnm2EMQhJ4qF44cEI/L9wEXkGF5FnKs/wcPwID8VLeBheg4fgZ7A7/g12xX/BbvgV2AW/CnfH78Bd8btwN7wF7oK3wmbcAptwK9yMiwhUdTwuIiCJlJI5gabK53kGAHsCbAgAVNX9WlUJ4P7BxrAmoKp8GTqGbduaboGqYpom23PekkCGu0y4Owkc4W6z/UoCJdz1rfYtgRq8riuk9/d5nn4ppX0m1GCXTabsQA3O9b49djiSEBEsy3IKu26vJPf21mC3yssO5PMyXPEzNH6LBB544IEHHnjggQfeFB+Eyw2x3HtJjQAAAABJRU5ErkJggg=="
+            },
+            "rightSleeve": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/7/70/Kit_right_arm_bvb2627a.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_right_arm_bvb2627a.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-08-11T09:49:16Z",
+              "sha256": "0bf56508f48793fae2934a4a83d67f036e07874d25b3a1113a23cdb4f3b5fbe3",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAA7CAYAAACDk1EZAAAAAXNSR0IB2cksfwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAAd0SU1FB+oICwkhAvE6EcQAAAEcSURBVFjD7Zi7DoMwDEVvIhY2M/L/H5cRNsbbpaBSQkseThZbYkJwToyxIY4k0Sk8OobB+8Cdc31X3kvgSHsPgdMzby1wKbiWAtFqbyVw+6q1EPj5nmsL/G0ymgKPOpyWwOP2qiGQ1NtrCyQPlpoCWVOtlkD2SK0hUDTPSwWKPyZKBIrhIpIt4EvBy7KAZJaALwUDwDRN2Qtg6iEi3ENECIA5gf3i1mCS9OM4QkSyUr2uK0r+tjwAPBGoDT4V3C8BDfCl2mMCWmAA8CEE3AloggHAvasY8zyfTmzbpgo+0k4SsQxogo+V7zd2zl0yEEKA1ubFqeC+M6AJBoDh0ms/hoT2ds0QbfaN9ohsT8bgBje4wQ1ucIMb3OBJ8QKkexGnJjo9IAAAAABJRU5ErkJggg=="
+            },
+            "shorts": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Kit_shorts_bvb2627a.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_shorts_bvb2627a.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-08-11T09:49:22Z",
+              "sha256": "3d9d95a061ebdb6ac95a357bac82b1a291730517cf02e13f3801f05b6d2c9674",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAAAkCAYAAAB/up84AAAAAXNSR0IB2cksfwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAAd0SU1FB+oICwkwC9s/inAAAADkSURBVGje7Zo7EoMwDAUlJo07Wt3/cG59A6dKk0CKzCA9k92SxoLHWuLjc85pBbi77ftuiowxrOiy2GYgxaNy8dbax7Hee2oNEXFoSBUYIkZJIO5+eGdm23G2ZkSYu2MICAVSYYfC2hiCIWvcoSqWYAiG6O7fCrWkB3I28qpRNfpu2KFVEz2EHqJrh0JtGCKGZ38PqXpH9CvZ30Uw5J97yGp2VNSMIUxZQCAEAgRCILB0IFeOj1c/vGWOvhjClgUEQiB5vPpH1c/RBIIhcLtAVnzLW3UOSxvy3jfu0EfYsggEvvEE2ARH48xgvG0AAAAASUVORK5CYII="
+            },
+            "socks": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Kit_socks_bvb2627a.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_socks_bvb2627a.png",
+              "license": "CC BY-SA 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+              "artist": "OWL1999",
+              "timestamp": "2026-08-20T23:48:47Z",
+              "sha256": "6da39e738dcdfa20c2416d5ea73ce5107d2f6dc78a2b22c72b2f4664955642b6",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAAAZCAIAAABIPBwcAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAGxmlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgNi4wLWMwMDIgNzkuMTY0NDYwLCAyMDIwLzA1LzEyLTE2OjA0OjE3ICAgICAgICAiPiA8cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPiA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtbG5zOmRjPSJodHRwOi8vcHVybC5vcmcvZGMvZWxlbWVudHMvMS4xLyIgeG1sbnM6cGhvdG9zaG9wPSJodHRwOi8vbnMuYWRvYmUuY29tL3Bob3Rvc2hvcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RFdnQ9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZUV2ZW50IyIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgMjEuMiAoTWFjaW50b3NoKSIgeG1wOkNyZWF0ZURhdGU9IjIwMjQtMDctMjhUMTE6MzY6NDItMDY6MDAiIHhtcDpNb2RpZnlEYXRlPSIyMDI2LTA4LTIwVDE3OjQ0OjA3LTA2OjAwIiB4bXA6TWV0YWRhdGFEYXRlPSIyMDI2LTA4LTIwVDE3OjQ0OjA3LTA2OjAwIiBkYzpmb3JtYXQ9ImltYWdlL3BuZyIgcGhvdG9zaG9wOkNvbG9yTW9kZT0iMyIgcGhvdG9zaG9wOklDQ1Byb2ZpbGU9InNSR0IgSUVDNjE5NjYtMi4xIiB4bXBNTTpJbnN0YW5jZUlEPSJ4bXAuaWlkOmYxZWFiMzdjLTlhNTAtNDBiZS04MDEyLTllODExNDRmMDk1OCIgeG1wTU06RG9jdW1lbnRJRD0iYWRvYmU6ZG9jaWQ6cGhvdG9zaG9wOjViNjc3NTU2LWRjNjUtNDU0Ni1iYmE2LTdmOTliYzM2MjRjYiIgeG1wTU06T3JpZ2luYWxEb2N1bWVudElEPSJ4bXAuZGlkOjM0MTBiM2JlLTBmNmItNDA5Mi1hZGRjLTEyYmE1NjgwNDQ1MiI+IDx4bXBNTTpIaXN0b3J5PiA8cmRmOlNlcT4gPHJkZjpsaSBzdEV2dDphY3Rpb249ImNyZWF0ZWQiIHN0RXZ0Omluc3RhbmNlSUQ9InhtcC5paWQ6MzQxMGIzYmUtMGY2Yi00MDkyLWFkZGMtMTJiYTU2ODA0NDUyIiBzdEV2dDp3aGVuPSIyMDI0LTA3LTI4VDExOjM2OjQyLTA2OjAwIiBzdEV2dDpzb2Z0d2FyZUFnZW50PSJBZG9iZSBQaG90b3Nob3AgMjEuMiAoTWFjaW50b3NoKSIvPiA8cmRmOmxpIHN0RXZ0OmFjdGlvbj0ic2F2ZWQiIHN0RXZ0Omluc3RhbmNlSUQ9InhtcC5paWQ6ZTA3OWIzMzAtNDljMC00YmU5LWFjNzUtYWNkYzI1NTBmMjk1IiBzdEV2dDp3aGVuPSIyMDI0LTA3LTI4VDExOjQ0OjMyLTA2OjAwIiBzdEV2dDpzb2Z0d2FyZUFnZW50PSJBZG9iZSBQaG90b3Nob3AgMjEuMiAoTWFjaW50b3NoKSIgc3RFdnQ6Y2hhbmdlZD0iLyIvPiA8cmRmOmxpIHN0RXZ0OmFjdGlvbj0ic2F2ZWQiIHN0RXZ0Omluc3RhbmNlSUQ9InhtcC5paWQ6ZjFlYWIzN2MtOWE1MC00MGJlLTgwMTItOWU4MTE0NGYwOTU4IiBzdEV2dDp3aGVuPSIyMDI2LTA4LTIwVDE3OjQ0OjA3LTA2OjAwIiBzdEV2dDpzb2Z0d2FyZUFnZW50PSJBZG9iZSBQaG90b3Nob3AgMjEuMiAoTWFjaW50b3NoKSIgc3RFdnQ6Y2hhbmdlZD0iLyIvPiA8L3JkZjpTZXE+IDwveG1wTU06SGlzdG9yeT4gPC9yZGY6RGVzY3JpcHRpb24+IDwvcmRmOlJERj4gPC94OnhtcG1ldGE+IDw/eHBhY2tldCBlbmQ9InIiPz4QNk9cAAAAfElEQVRYhe3Y0QmAMAwA0Ua6/8pxA8mVhCLc+5YqZwJiZOZSzXP7Af7EWICxAGMBxgKMBRgLMBawh86NCHT997dx72nHnCzAWMDUGi6yC5Ut6z3tjJMFDE5W7xuem5c6JwuYinXxN9ncrZ0swFiAsQBjAcYCjAUYCzAW8AKpQhU1inv2FQAAAABJRU5ErkJggg=="
+            }
+          }
+        },
+        "third": {
+          "shirt": "#843DAF",
+          "leftSleeve": "#843DAF",
+          "rightSleeve": "#843DAF",
+          "shorts": "#843DAF",
+          "socks": "#843DAF",
+          "patterns": {
+            "body": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Kit_body_bvb2627t.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_body_bvb2627t.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-08-05T19:41:35Z",
+              "sha256": "b624fc12cdeae6ec1c31d871e05ed0f1045f1df5d5f3810e5160299b795c1670",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACYAAAA7CAYAAAAXdfjrAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADrwAAA68AZW8ckkAAAGHaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8P3hwYWNrZXQgYmVnaW49J++7vycgaWQ9J1c1TTBNcENlaGlIenJlU3pOVGN6a2M5ZCc/Pg0KPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyI+PHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj48cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0idXVpZDpmYWY1YmRkNS1iYTNkLTExZGEtYWQzMS1kMzNkNzUxODJmMWIiIHhtbG5zOnRpZmY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vdGlmZi8xLjAvIj48dGlmZjpPcmllbnRhdGlvbj4xPC90aWZmOk9yaWVudGF0aW9uPjwvcmRmOkRlc2NyaXB0aW9uPjwvcmRmOlJERj48L3g6eG1wbWV0YT4NCjw/eHBhY2tldCBlbmQ9J3cnPz4slJgLAAAB60lEQVRoQ+2ZPW7CMBiGXzsBhaG36C0qmDp1IlvHKjepxDlQx4oOdOrUKefgFgxQiOMOYMexEohJcL4hz+SfCB5eO/YnwaSUEgTh9gAVBjFXyIoxAM6b3/V9YYzZQ1dh709fMuAhkjTGcrbWE3zMkB8KgdefWLcfH5rLMcaw2Rb9z5fTd5ifn6QxPp6/dV/k2Wkp1USSxkjSQsBkNf/W7c22WQp1UlW8/c5LfZ2YnVBdv2lyttRqXiSCC58PMzEXzF9dl5wtdSmpOnjAQ4g8s8cvckmurZTIMwQ8dE9MUbXn2kqZ3CyGiuTsPdWGVmKoSaVqzJXWYveiEzEzoS7SAgC2mK6lyDOMolHtueKz3/qtvDccAOrOMvuKqruuukKlhSZ7bDlb312oCraYriUAyFCAZYGesPfAteqji/5xf2yemEJVH75oLIbzsvrCScwnHOe3gQrKhYs8g5CExGR2KhRV4/h3tJ/xjnIR8oYK1hd0xcxrgALqeqSbGKW0FKWyJ5pMyrM9MA4i3aa7lLBM+0a5cFPqIPbGI37Z73a6PQ6iYinNib4wg6G9x/pcQhvlQjcxSmkpDmJPODF7gAqDmCulk7/Pq8ksIkonPzVolz19LqGNri7sCSoMYq4MYq4MYq4MYq7c9Ge9D/4BodIQngondNEAAAAASUVORK5CYII="
+            },
+            "leftSleeve": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Kit_left_arm_bvb2627t.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_left_arm_bvb2627t.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-07-30T11:23:25Z",
+              "sha256": "60feeca56b39d28756405e1e882ff6b47015f8b36e4c4f4c2274d6e118e3ad43",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAA7CAYAAACDk1EZAAAAAXNSR0IB2cksfwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAAd0SU1FB+oHHgsUAFsWVkwAAAEfSURBVFjD7dixDcJADAVQf2CJlDRsQc0MDEDDGIiajgVoKBkiEkMg+hsAJAoKU6CL0JGE5M6+FNhVuvdtJRcnYGamgWpEA5bh/4UDGAYHQNv5KT/u4exj/4Sz4iGcDa+Ds+BNsDreBqviv2A1vAusgneFxfE+sCjeFxbDY2ARPBZOxlPgJDwVjsYBUFEU+TcZAHS9EZUXR/vrOn/n89m769QAvXFmJuecSICoziUCPJ73+Ls9JcDjeafxaJL2nMcE8LDICdcnwCcsdrZ3CRDCom+1tgB18Oa8JEh/n/vTr7y46kxYTXdfsMomE06gDvb9TjR2OGYmAHRYHBth1e2Vmavx1sFqnYcT8NdhqeJNqP0WMdxwww033HDDDTc8ql6Mk7VUfRfoFgAAAABJRU5ErkJggg=="
+            },
+            "rightSleeve": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/5/57/Kit_right_arm_bvb2627t.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_right_arm_bvb2627t.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-07-30T11:23:15Z",
+              "sha256": "385fd46851b7bb155efb148333b0a8178fd7b8e04c84c21afef75b3a9073c84b",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAA7CAYAAACDk1EZAAAAAXNSR0IB2cksfwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAAd0SU1FB+oHHgsUGEh6zhoAAAE5SURBVFjD7Zi7bQMxDEAfZS9xpRsPYcCDeIA0KTOAC8N1ulQZIGWGMOAhjAApb4EALlwwVQTcx859RKmh2gPuvaMoUkdRVaXQChRcDi8DF5Fy8OP2k1ICAaCUQNzzEgKNhMst0Mn2nAK9Ry2XwN1znkPgYZGxFvi3wlkKDCqvVgKDa7uFwKjGklpgdFdLKTCppaYSmNzPUwjMukzMFZh9k6mqarLAcg747euZ06UGQEQYewsPKcDbdZUv7G1wXddM+fcI19tPETBAWIQlQwVSgmPYhwikBjf2/JGABbiTcH0CVmCAcDjvuCdgCQYQQAH2m4/Gg/fvF1NwDLuq0o7A0+rVFBy//O/FItKJwOG8w2p40Ui4dgQswb2NRVVjl7Ie1/R2tVwzIp/JONzhDne4wx3ucIc7fNT6BVUhukxd3sVpAAAAAElFTkSuQmCC"
+            },
+            "shorts": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/9/92/Kit_shorts_bvb2627t.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_shorts_bvb2627t.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-07-30T11:23:21Z",
+              "sha256": "4e8a176cabb5e720aa41b7f8a5c80c73e68bf43560d8d693b4a722d8791d013c",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAAAkCAYAAAB/up84AAAAAXNSR0IB2cksfwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAAd0SU1FB+oHHgsSMVyS8fAAAAEKSURBVGje7ZtBCsJADEWTVsQjSaGH6AE8icVVPYmLLnuIbjySCDKuCoJ2OUnGvn+BhPl9yWfoaEopiYNUVc7Hm0TU9X4Sp2ORSlAo7TyL19V3+X19MO3h+XqEMgRCgsnFEFWVSzO607FW89KMoqoQggIZ4kFHhNoQAiFlfKFRKIEQCIk7vyP0Ym7IWuSNJq/oW0FHrJ7YIeyQuHRE6A1CICQ2Hd49QsiWCVFVGdqpmMMZ2sk8+kIIOwRhCIbYqp87DEEYgiElRN5+7iSllG1sWUdfCGFkIQzBELu4u/wUnXOPYAiEoE0ZUtotr2f0LZaQz/2x6B/2CCMrmNTiSVsu3H+1nnO0WDxzewOC+UBTaMzPbAAAAABJRU5ErkJggg=="
+            },
+            "socks": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Kit_socks_bvb2627tl.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_socks_bvb2627tl.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-07-30T11:23:31Z",
+              "sha256": "ff46900e1eaec72c14a62fc34cdc0b87ad0538d8742787b7571872c94bf72fa8",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAAAoCAYAAAAIeF9DAAAAAXNSR0IB2cksfwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAlwSFlzAAAuIwAALiMBeKU/dgAAAAd0SU1FB+oHHgsWEpqZRYYAAAC1SURBVGje7drNDcIwDIZhG3UKdoEdug9H5mAFhmAX1nDP3EoQSSo97z36pL6y6/xkVVVgGk4+ASEghBAQQggIIQSdWUaEZuZP6/fuZXvlHF5IRMT98mxad3utU+ZoWf4hIIQQEAJCCMHcQqpq2Jy/dw8y6iJVhagQEHIgctSrk8yMd0PyOb87XPx3hgrRstCTZWT449pyNL5Ol6FCtCyYskxZ0LJgyjJlgRBCQAghIIQQEIJPNpujPNQe8vp0AAAAAElFTkSuQmCC"
+            }
+          }
+        }
+      }
+    },
+    {
+      "teamId": "132",
+      "teamName": "Bayern Munich",
+      "competition": "ger.1",
+      "season": "2026-27",
+      "source": {
+        "title": "2026–27 FC Bayern Munich season",
+        "revision": 1391932976,
+        "timestamp": "2026-12-16T20:39:45Z",
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1391932976",
+        "license": "CC-BY-SA-4.0"
+      },
+      "kits": {
+        "home": {
+          "shirt": "#FF0000",
+          "leftSleeve": "#FF0000",
+          "rightSleeve": "#FF0000",
+          "shorts": "#FF0000",
+          "socks": "#FF0000",
+          "patterns": {
+            "body": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Kit_body_bayern2627h.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_body_bayern2627h.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "El chivista 197207",
+              "timestamp": "2026-05-06T13:46:48Z",
+              "sha256": "ce6ad9442350bad61e1a30d9483dea6d91a0a4f15a7975a7575f5b576be81049",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACYAAAA7CAYAAAAXdfjrAAAAAXNSR0IB2cksfwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAlwSFlzAAAuIwAALiMBeKU/dgAAAAd0SU1FB+oFBggDNnwE1QoAAAFpSURBVGje7ZnBboMwDIZ/mgQOHCbtVm1vsnfiSfZOPAo7TOqt0o4YIu9AgxBbwaA2zSZbsiIQwR+/nRhExsyMBO2ARE3B/g1YBmBT8e9dK1mWbVOMmSFxIkJTV5sDBKimrkBEkMYDAyxxImIi4qaueBBOZgC4qatxvjSehTQ1XXeb4hHGs9L7OefQdR1e3t7R1EN61uotXNNdHso5t6mYxfJuSeneFHJAklzYznwNbg41ny+JCQnQRzkcz8cp3NQD1LV5EkDsAbrVuAT4Y+cnAKcSyCPs7iEOrbUkQhyg3wDpzzXxkMJH2TylYsWobdN67fF9DwAwxuB4buOCLRW99x6vXz2MtTDG3FW56SJYVOx4bpEXBbz38H2PzycbTblFsNNzMY7GDv3eWDuevysYJbhVEIBDniBYrl9JChYD7NE98lrPTHJVnkqtMQVTMAVTMAVTMAVTMAVTMAVTMAVTMAUDsONnfSz7BnMTUlY7/wt1AAAAAElFTkSuQmCC"
+            },
+            "leftSleeve": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Kit_left_arm_bayern2627h.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_left_arm_bayern2627h.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "El chivista 197207",
+              "timestamp": "2026-05-06T08:05:19Z",
+              "sha256": "990b1518debbd348e6a26654bbb2c2b8dcc7bd3033688ed37222958919bf2b3a",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAA7CAYAAACDk1EZAAAAAXNSR0IB2cksfwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAlwSFlzAAAuIwAALiMBeKU/dgAAAAd0SU1FB+oFBggEH3H326EAAAEeSURBVFjD7dixbcMwEIXh94RYS2SU7JTKY2QnV5nDVYbIuXguHAaKQEkWyaOK3AGuXHw/z4BEmJKEg2bAgRP4/8JJHoOThKT+eIK7r30Ko+fa5zB6rT0Hd1n7EuyOr8Guv/kW7HZykvieQhnYBScJARgB2ArcHE9wmt+ADNwUn8PZAA98Cf4T4IFvwWsBQw94KWDoBecCWHJ7LYWnYyU4SZg92k/j2P8a9fV5BgDczOqOr4IBoOvlXWYmM5Mez7HdnyK8VUAx3iKgCq8NqMZrAprgpQHN8L0BaI0/GwAvfCsgPVoA6MXjDicJJHG9AK9vH7iZ4TSO4M93aVzwXMAcLn6r7X0RIQeTfiefbiD+mQg88MADDzzwwAMPvMncAViY5pez1GjWAAAAAElFTkSuQmCC"
+            },
+            "rightSleeve": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Kit_right_arm_bayern2627h.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_right_arm_bayern2627h.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "El chivista 197207",
+              "timestamp": "2026-05-06T08:05:18Z",
+              "sha256": "8b605ffb38d0ebd5a0e8bcfc2f0b0aab32a458b3fedae92071c20980acc80b98",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAA7CAYAAACDk1EZAAAAAXNSR0IB2cksfwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAlwSFlzAAAuIwAALiMBeKU/dgAAAAd0SU1FB+oFBggEJbf7AhMAAAEOSURBVFjD7dg9DoMwDAXgFwtx3E69X6eeo1MPUXd4HQg/Ea3UBAcvjoTEAPpeHCWBJJKEUxM4tsB98JSSH04SXgEEALwCCDLqEUBAwiuAZNUlwDrVHAIsY+4RYOq5U4C17D8CvIBuARKBckvd7LCaEsb5wVyJvmt77uUWBqaE1hXY9xyAAgVcvGBYAamBrSsgNbB1AKmFLQNIC2wVQFphiwDDeHDc3qrQHKB2FshRGACe92tz2dhyqSpVlY/bhdPUr2/wgptwK7gat4SrcGv4b7wHPP8du8ALDgd47fl0cypc4NsAZ8A7fA5wBkySw2653Xwu9z6uGb6u9yedEcWZTOCBBx544IEHHnjgVe0DkAe2nXYvVNYAAAAASUVORK5CYII="
+            },
+            "shorts": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Kit_shorts_bayern2627h.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_shorts_bayern2627h.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "El chivista 197207",
+              "timestamp": "2026-05-04T22:54:04Z",
+              "sha256": "3701b42d3823eada7de935873324a56c12a84e60c3411e8a10085d9fea948086",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAAAkCAYAAAB/up84AAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAZKADAAQAAAABAAAAJAAAAAB3SIYIAAABb0lEQVRoBe2bQQrCMBBFE3Epgif1ih7FGwjqXjvFFBeTkkBm/rT8bFqSkD/5L9POos2fqSVAyzmnxwkg3CB5eacEsiUdGuLjFEcHMjJD5lN4zik9f0kq94j2rz/dS/YyQxAgAmpCHlnLCYyQHQKlZKZkynQv2SExIhoECGKjW9EkkGCkCIRAgjkQLBxmCIEEcyBYOO4ZEq7kLUCClL7uQMr+edUdIBDdF1gvgcCs14UJRPcF1ksgMOt1YQLRfYH1ugIJW/IW+wOUvq5Ayr55rTtAIHVvICMEArG9LrobIPlV3+SWRnYDZEumr8VKIGvuAMbcgFiWvPK4mj9MGPHYApe+bkAAh22TkgQSDBuBEMhYB8r7Q1Yd9h4ZG2LXasyQLrvsJxOIvcddCi5ALEvert22TgaWvi6/IyxAWg1pnFdbt9bfuKw6zWJNTeiodVr03W9Xi2Wra3rrVQPpHHDLkM64mqdrP9bIabZomtZonS+4mnemcRt0fwAAAABJRU5ErkJggg=="
+            },
+            "socks": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Kit_socks_bayern2627hl.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_socks_bayern2627hl.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "El chivista 197207",
+              "timestamp": "2026-05-04T22:57:26Z",
+              "sha256": "a9f688ce1fa78a566057276a85baf6e88b90403db1acbc080349a9c6429be262",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAAAoCAYAAAAIeF9DAAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAZKADAAQAAAABAAAAKAAAAACyuGsJAAABJ0lEQVRoBe2ZwQ6CQAwFrfFq4v9/pYkfgKIcCJctMik9DCeJ3dcy48asxvS5Ll5tCFzbTOIgXwIKafZBUIhCmhFoNo47RCHNCDQbxx2ikGYEmo1zO2OeiDjUNnuWrepz6GE2i08RMs8w3X+TPJffCR6Lo9F9vDZPMLit6jMYI/223yFpVDWFCqnhnO6ikDSqmkKF1HBOd1FIGlVNoUJqOKe7KCSNqqYwzvrHcD60ZQ94axR71u2p/bfHeh3x2h1CUAQzFALCJKIUQlAEMxQCwiSiFEJQBDMUAsIkohRCUAQzFALCJKIUQlAEMxQCwiSiFEJQBDMUAsIkohRCUAQzFALCJKIUQlAEMxQCwiSiFEJQBDMUAsIkohRCUAQzFALCJKIUQlAEM95B9SpL/iQkmQAAAABJRU5ErkJggg=="
+            }
+          }
+        },
+        "away": {
+          "shirt": "#FFFFFF",
+          "leftSleeve": "#FFFFFF",
+          "rightSleeve": "#FFFFFF",
+          "shorts": "#000F5A",
+          "socks": "#FFFFFF",
+          "patterns": {
+            "body": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Kit_body_bayern2627a.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_body_bayern2627a.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-08-25T01:28:21Z",
+              "sha256": "0b638a3c6e03819d52928c7fce774a772c156823b4f8228b4de8a475e931917f",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACYAAAA7CAYAAAAXdfjrAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsQAAA7EAZUrDhsAAAGHaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8P3hwYWNrZXQgYmVnaW49J++7vycgaWQ9J1c1TTBNcENlaGlIenJlU3pOVGN6a2M5ZCc/Pg0KPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyI+PHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj48cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0idXVpZDpmYWY1YmRkNS1iYTNkLTExZGEtYWQzMS1kMzNkNzUxODJmMWIiIHhtbG5zOnRpZmY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vdGlmZi8xLjAvIj48dGlmZjpPcmllbnRhdGlvbj4xPC90aWZmOk9yaWVudGF0aW9uPjwvcmRmOkRlc2NyaXB0aW9uPjwvcmRmOlJERj48L3g6eG1wbWV0YT4NCjw/eHBhY2tldCBlbmQ9J3cnPz4slJgLAAAC3UlEQVRoQ+2ZvW4TQRCA984/BU0ooAaJB4A6dFHegA4oqCh4IGokfiQKaGiQMEJCgToSD4BSg1AiRGP7OPYbe5a99frii+LcFPmk03n3bmc/z86eLbuoPc4g5fJsjkuxrpgVK/zRufi77peiYJpulEyxyXHobrrJ5MC5nfudJpJ7/RjGEiMXO3eUf6vKzaZT3/LN5KA/XD8n1s2VHoV/N/7V6RyefHU/Jy/c/r2ni46TV358+1DNFkzePHHX9h+6Ozu70j4NEZv+eOZGo9Gy6z+z2cwNBgP3bXCrKaW0yMVSisrdrr8ve/IUVx+4cp0U0F/5pcwyO3Luyt1svUmfvyb3nIH6+KUryQiZyaEZa8BkHKMbiyPZDCFTel3vj9D52s4lGVmXMZZpPp/L67fvvvgRR67+c7A4/LsKLOWC1JLq13M3Pf7kqt+fZazE8BB36jeBJiV3LrxYncoxCIbDoZx1OXNvgHrIgRTj4oyncdJ5Ygp/sU6l4hvbpJRUbhOpGOaMywEaGTuLlNbF+PojOXeVUtK5GxmLL3aRSiW6ShGHumNuHR8yphdg02BwHlLAODbaeDyWvpVdmQuW1tA2pGIY03iOpcFSIdrbllIkYyyj7oo42Af/EaJynN+/fiyvtyHFOEqJOgepMdYWsVywycfFQ7Hy9+zt7W5NSttaZ7IryRiNdWxz+dI4KlYi1cZFSmkclrNMn7gxfUgBtSa7MkcfUnEc2ZUpfUvRt5KxvqWAexoZsyClhIxZkuJ6qQ9XsCDFM4xHWHhcWJAC4uAkv11YkgLGNXalFSkIv/ZYkgIRsybFOHmOWZOivVJj0LcUNGoMLEhBqDGwIkU7fFZakgLJmDUp4rT+M9KXFITiT+lTCrJifUvBipgFKWiIWZGCIGZJCkTMmhRxSotSIBmzJsW4y2+wXeOImDUpxmVrDPqUoh2WEqxIQaPGwIIUhBoDK1K0+X1go394Lxbn/gGm43Iaz1bCFgAAAABJRU5ErkJggg=="
+            },
+            "leftSleeve": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Kit_left_arm_bayern2627a.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_left_arm_bayern2627a.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-08-25T01:24:12Z",
+              "sha256": "0a1a081a6089f4d55672d31b709259726ed6eed9dba6d3cc2729dbeff0a0f7f4",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAA7CAYAAACDk1EZAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAOxAAADsQBlSsOGwAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAGHaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8P3hwYWNrZXQgYmVnaW49J++7vycgaWQ9J1c1TTBNcENlaGlIenJlU3pOVGN6a2M5ZCc/Pg0KPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyI+PHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj48cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0idXVpZDpmYWY1YmRkNS1iYTNkLTExZGEtYWQzMS1kMzNkNzUxODJmMWIiIHhtbG5zOnRpZmY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vdGlmZi8xLjAvIj48dGlmZjpPcmllbnRhdGlvbj4xPC90aWZmOk9yaWVudGF0aW9uPjwvcmRmOkRlc2NyaXB0aW9uPjwvcmRmOlJERj48L3g6eG1wbWV0YT4NCjw/eHBhY2tldCBlbmQ9J3cnPz4slJgLAAABlUlEQVRYR+2WwU6EMBRFiwRmqTHx5zQmfpqJcX7OxOgSCOK7b3hM05RKS0sX9izmUWam57aUQjURKhM3c81CkWchm7yqqjxyiHGLHS4XMThUrosVbS+HyU1xdfd0jNwmBsnluvhnHBdx//Gqku7tpri+f+bj8fONazK5Lh76XrUPL3yMEQtJ5BB3Xafa08k6YiH6NYd4xLWl2lMAEcuI8Z3UqCPnqabuhmFQTdNwRRvnpa3XaHIR2+hxzdt2bl2JMu0uMYAYAUx2y/8SC7YAu+RbxYIZIFjuKxb0AEFyiNXt47JVYvX6VPwfAbzlIp6+3i9tClDXNXfsU9GP963G0406B5DRm7vXFoLu87UA+r69heBNJsYMBK92ZKarr6bvM4tlDSwPEW0PX60Y+R6oH3xMtAgvbapyTCvaWXfLgSuAiyhyEBIgmhz4BMBvo8rBlgAsTiEHrgD83VyTyIE1wCwGSeVAD6CLAdpR3+Fs8IOIMDU4v+tlYguQro0vudxFkWehyLNQ5Fko8iwUeRaKPAv/Va7ULwZUVG8oMs+mAAAAAElFTkSuQmCC"
+            },
+            "rightSleeve": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Kit_right_arm_bayern2627a.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_right_arm_bayern2627a.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-08-25T01:24:29Z",
+              "sha256": "da6371b3172148ab7a91447216bb4d9afeada4b3f473877621d7d2aaffdd4779",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAA7CAYAAACDk1EZAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAGHRFWHRTb2Z0d2FyZQBwYWludC5uZXQgNC4xLjVkR1hSAAABh2lUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSfvu78nIGlkPSdXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQnPz4NCjx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iPjxyZGY6UkRGIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+PHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9InV1aWQ6ZmFmNWJkZDUtYmEzZC0xMWRhLWFkMzEtZDMzZDc1MTgyZjFiIiB4bWxuczp0aWZmPSJodHRwOi8vbnMuYWRvYmUuY29tL3RpZmYvMS4wLyI+PHRpZmY6T3JpZW50YXRpb24+MTwvdGlmZjpPcmllbnRhdGlvbj48L3JkZjpEZXNjcmlwdGlvbj48L3JkZjpSREY+PC94OnhtcG1ldGE+DQo8P3hwYWNrZXQgZW5kPSd3Jz8+LJSYCwAAAY9JREFUWEftlt1KxDAQRpOUdi8VwZdTBB9NEH05QfRyW2qdbzZT2u3a3WyTzIU5sEy6PzlfZtu0diCMEs5XFYpcBWet9cP8OJzqWgG47VoBnPGXuUYAZ28fyawTgNuuFcC1Hy88QICfvudxrgCuqirTf77yQXX3lDWA60mGl3QAAbq25XHqAJbEhz/bAzlAN6gtpt3vzW63o1Ni9rUo8MqB1GkHIMbK8VmKDvD9vOs6U9e1mVasFMLp+ziO2YGTDxMt/edN0/ijOTEDLO5qa2IgHYnBTH5OLMQKMMovFQsxArA8VCxsDeAglglwVodUvifcPFwdgJ9ksMViwpDKYmL4ers6wGKHuwTZBSFGiOH73UAdeglaanvQL5r7Z65bxSBo5bFWLCz29r9qbDFDPx7Q+rVKJxS/ZEw6GPl4C2dnSCUGq7OkFAPp/ILUYsDy40lziAHL/eBQM4nBKAcY5xKDmRyMARKLgd8nOMSI3CSO34/NSXkuFs9wOSlyFYpchSJXochVKHIVilyF/yo35hdp31aGYncmlgAAAABJRU5ErkJggg=="
+            },
+            "shorts": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Kit_shorts_bayern2627a.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_shorts_bayern2627a.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-07-20T08:04:16Z",
+              "sha256": "1af95a2f4e5dd4b2b10fc012f4dca7642053231a6666e8a2f88a2f1eaa144194",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAAAkCAYAAAB/up84AAAAAXNSR0IB2cksfwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAAd0SU1FB+oFCBUhD3CSXDIAAAELSURBVGje7ZvNCoJQEIXPhHt9O0GfL6G3y70wLbQQMsvo/mjf2cqF4X6cmTOi5u6uBDIzuSQrG/n1LCtryYrXB3xYf76md2d9kPcXWdXK+04mKdG16CSUlQACEJQdkM3zI3hBhaysp1qasTYzHBJkoE8XLh9wCAIIQBBAAIIODOQp8lZt2sg7j75Vmzz64hBaVuQdZGe7CA4BCAIIQNAugCxG3syUOvriEFoWAghAIi+FfXeY5RCHAARlASRY5O278aO2T9tW5tEXh9CyEEAAEkn3+SH9fI4A5NsdZPPEznsXoWX9I5A9vOXNJfru1yGz+fHocgeYI7Ss3JwZ45e2UHZfKj1ka4nxm9sNY193k4V1aGsAAAAASUVORK5CYII="
+            },
+            "socks": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Kit_socks_bayern2627al.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_socks_bayern2627al.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-07-20T08:04:18Z",
+              "sha256": "aadaba2b4ea79ce303a4cde30410f3c17509567a31735b27a3709e3a47466d84",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAAAoCAYAAAAIeF9DAAAAAXNSR0IB2cksfwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAlwSFlzAAAuIwAALiMBeKU/dgAAAAd0SU1FB+oFCBUmMxC8tnIAAACnSURBVGje7djRDYQwDARRFlEA/dF/HbkWLgQ5BL35RwuZ2JZJa61teA27IyAEhBACQggBIYSgmGNGaJKh5//dZatylhcy8rG9h1yVs7yQnNench573xn/spIM3dyellWR84kK2apawqTWs56Qu7ev94CrcswQM8QMsRja1Mt2kLx42M6qDhWiQkAIISCEEBBCCAgBIYSAEEJACCEghBAQQggIASHL8AOZ/zwCQPDOpwAAAABJRU5ErkJggg=="
+            }
+          }
+        }
+      }
+    },
+    {
+      "teamId": "160",
+      "teamName": "Paris Saint-Germain",
+      "competition": "fra.1",
+      "season": "2026-27",
+      "source": {
+        "title": "2026–27 Paris Saint-Germain FC season",
+        "revision": 1391979832,
+        "timestamp": "2026-12-17T03:03:12Z",
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1391979832",
+        "license": "CC-BY-SA-4.0"
+      },
+      "kits": {
+        "home": {
+          "shirt": "#0000CC",
+          "leftSleeve": "#0000CC",
+          "rightSleeve": "#0000CC",
+          "shorts": "#0000CC",
+          "socks": "#0000CC",
+          "patterns": {
+            "body": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Kit_body_psg2627h.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_body_psg2627h.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-05-10T23:01:50Z",
+              "sha256": "edf0903f7e1d3429fa74f81d0066c2de73ca1cf95703270ee0271b6b4ea2b472",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACYAAAA7CAYAAAAXdfjrAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAGHaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8P3hwYWNrZXQgYmVnaW49J++7vycgaWQ9J1c1TTBNcENlaGlIenJlU3pOVGN6a2M5ZCc/Pg0KPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyI+PHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj48cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0idXVpZDpmYWY1YmRkNS1iYTNkLTExZGEtYWQzMS1kMzNkNzUxODJmMWIiIHhtbG5zOnRpZmY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vdGlmZi8xLjAvIj48dGlmZjpPcmllbnRhdGlvbj4xPC90aWZmOk9yaWVudGF0aW9uPjwvcmRmOkRlc2NyaXB0aW9uPjwvcmRmOlJERj48L3g6eG1wbWV0YT4NCjw/eHBhY2tldCBlbmQ9J3cnPz4slJgLAAADOElEQVRoQ+2Zv2rkMBCHfzIEvBBYCPsW17pMdYFwjxwCe0+w7b1FGlcWXKEr5NGf0UiWZO+S4r5mPYpsfTsjyY5XGWMMviEDb/gu/Bdr5duKKQBNk793rSileFMRZQCjcFvDOfqjMT+htcZ4OsH3mZrlrJQ932CCXhaM4wilfrOeZ9dnULjBYAqkzq7DYwjHm2EwQeFm55jCFQZvQec5kVswrUe3prKE2fLXIM5RlQze1srMGEjCZi6US7GZBYCPKjnb5wOIzpXxUgBwxhCm0ZfVorXGOI4uhpA5SdC3y5kaxxFaaxdT+cLsrduFL11a1hSDX+vRLRKMhWiyU18ZnimSU8DVhFkD/gJ4AnDGsvywGVMKGsAIRJ8nd0EZyj4/F8ZAa43T6U8ypmWOS2k7XOi6DndBRmne8PIhkEu5rGP7nSEpZSsLpkiQx234UrpVCXyt5nnJXOZQECqdYyGZy+pg46CUHL9C9pArn13tuTFcKb/WyVcmN4hES1/P0+py4NNFqVw9kkUxvhFKcCEe91IUa4Hrh5NeWgD2C+fmdyRGq8N/0i2pVApqDyVySIJ8TKI7YzQAF5LaU5ltBr9/dbI+NLrBjXFtfdj9LMhYfmMlwjIlJSMhpdy9tQ2/60MuZV4wWx5BqL58sRAhiBGzexbjItFiyAiFsXhc3PmLYimhoCQgxb0MwDNvq4IL5OI+nilj7ZfhArm4HXuFplKGc4QL5OJemsRCuEAu7qUgZm9JYJkiuEAu1qzNHdfdK9u/HxfIxe3YM4WMyRsehwvk4m3kDX0weF0P64QILpCL6/GCBq9SxurgAqW4PnueQeFT/O9mC0lAiluxrws+758x3SnZLUbkhPayW4zTkx2JAQB655lEKWNbC4HmF9KMpfsJKudJbsAtGU88tlBKecNrpU0o3T+dWE05azJXC3+CDcsIK/bighj/aP14XqRS7qO+hGWcmMF78C60zJElJeyL6XcXH56xo9gldo/MEQNcGa/8bw/Hvsq35dyVsXuyKaa1vku5Np/5/c8lx0DzTpp/Uhu/09DPRpsZK1GzZ8kyEge8uKsR2stwZBmPwv2QWssjMkU0/1j/KP4BZWMry6pM8noAAAAASUVORK5CYII="
+            },
+            "leftSleeve": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Kit_left_arm_psg2627h.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_left_arm_psg2627h.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-05-10T23:02:57Z",
+              "sha256": "1491f4c47f63720687e80f2c57b1e1e6342f6876ebd7ca1c0570f80a9afeaecd",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAA7CAYAAACDk1EZAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAOwwAADsMBx2+oZAAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAGHaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8P3hwYWNrZXQgYmVnaW49J++7vycgaWQ9J1c1TTBNcENlaGlIenJlU3pOVGN6a2M5ZCc/Pg0KPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyI+PHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj48cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0idXVpZDpmYWY1YmRkNS1iYTNkLTExZGEtYWQzMS1kMzNkNzUxODJmMWIiIHhtbG5zOnRpZmY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vdGlmZi8xLjAvIj48dGlmZjpPcmllbnRhdGlvbj4xPC90aWZmOk9yaWVudGF0aW9uPjwvcmRmOkRlc2NyaXB0aW9uPjwvcmRmOlJERj48L3g6eG1wbWV0YT4NCjw/eHBhY2tldCBlbmQ9J3cnPz4slJgLAAABe0lEQVRYR+2UvW7DMAyEj+1aIECep1uBPnTnjn2WANmyNOwgsZIoyin0O1S32KYAf7wjbWJmxiI96cJMbfgSLYMT0Ro4EQH4mg8XMGbHHoOB6zy4BgMn0Iw/XABffeXk6qPhKdhBna5j4TY4uB8283TGImnCNTIEbi3XlNgfg0PsXeF/A4f7bnD7cyqDuy1cvtXxbKFSCE00O8/BIh17ft7k3Aan7my582rnZfCR+7RW5ZyI4Hq2Xir3x2DULFwAA4w3X7UAOnadSssfjsjfXAywSD+ntaqZExEYAOEjqj6rJmA0lSZU5ZyZIb6Dvv1Vx152X+Vc5DY+dg8AZ3997L4JjmID8QhggoFbXeyxXO/vqiojQBGMpm2PZDdwKczbgdELjmIDegkDGHhtn7mWvQPnDIyezkV5AvcMLH67w5E0cAfwEp0EMHp8akdyI/j0TwpMNBaO3wYkjbQ+JPZYzJyBRcPhR9rwJdrwJdrwJdrwJdrwJdrwJfq/8B/cUs42NdnemgAAAABJRU5ErkJggg=="
+            },
+            "rightSleeve": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Kit_right_arm_psg2627h.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_right_arm_psg2627h.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-05-10T23:02:30Z",
+              "sha256": "62327a5929a716a6fd0088ce63f22bad40c7c7313e182efc30245a55ab69a4c6",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAA7CAYAAACDk1EZAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAGHaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8P3hwYWNrZXQgYmVnaW49J++7vycgaWQ9J1c1TTBNcENlaGlIenJlU3pOVGN6a2M5ZCc/Pg0KPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyI+PHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj48cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0idXVpZDpmYWY1YmRkNS1iYTNkLTExZGEtYWQzMS1kMzNkNzUxODJmMWIiIHhtbG5zOnRpZmY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vdGlmZi8xLjAvIj48dGlmZjpPcmllbnRhdGlvbj4xPC90aWZmOk9yaWVudGF0aW9uPjwvcmRmOkRlc2NyaXB0aW9uPjwvcmRmOlJERj48L3g6eG1wbWV0YT4NCjw/eHBhY2tldCBlbmQ9J3cnPz4slJgLAAABc0lEQVRYR+2YMU4DMRBFn11RICFxntScgStyD0pugoSULg2YIh7ymXiD2F17Gv8mtrXyf/M9XiVJpZRCkLJfGKlpHqKcUvJrw5ThjSiAGnsMQIZjHY4HyPBAFECN3QCOQwEk9geBGAMgsSvEGACJXc/e1BdAYkcAxjThjdj7A9TKfexjANw9b401mX0BGve81XiazH4AC/fcf5r2BXCxt6Sp6Hw7gDSc39yv+fl2AKm8tflS1ZdxKWU1gPsa1TqCpaoB3gFWA7huV/k1D/ABQEov8sz/5Lp9KX4/PxvDIwApJdb89ljodg+g8095DuB5lTHXsXtTX7VVbHpabczZ/FSHSwA+atM2Yy6V3wKgEfV2Y35fNQMw9avYlOEg09MfzbWfMUAC6m6vsnzXtWJTpr6hrhP4kvn+xuiZXwPcV4A+xljsuvn5HW1HcOhmTMucHwBLo5+a5qMU+8+EXxipaR6iaR6iaR6iaR6iaR6iaR6iUPNvfF+yA+I9Tl0AAAAASUVORK5CYII="
+            },
+            "shorts": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Kit_shorts_psg2627h.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_shorts_psg2627h.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-05-10T23:29:40Z",
+              "sha256": "c3b827ffc5d71b2e6d7629e253a4f25d364b2675893472d90c275b02f1d6335e",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAAAkCAYAAAB/up84AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAACXBIWXMAAA7DAAAOwwHHb6hkAAAAAmJLR0QA75o43NsAAAAHdElNRQfqAxMAKyOqEJz+AAAAJXRFWHRkYXRlOmNyZWF0ZQAyMDI2LTAzLTE5VDAwOjQzOjMzKzAwOjAwY2+quQAAACV0RVh0ZGF0ZTptb2RpZnkAMjAyNi0wMy0xOVQwMDo0MzozMyswMDowMBIyEgUAAAGHaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8P3hwYWNrZXQgYmVnaW49J++7vycgaWQ9J1c1TTBNcENlaGlIenJlU3pOVGN6a2M5ZCc/Pg0KPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyI+PHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj48cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0idXVpZDpmYWY1YmRkNS1iYTNkLTExZGEtYWQzMS1kMzNkNzUxODJmMWIiIHhtbG5zOnRpZmY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vdGlmZi8xLjAvIj48dGlmZjpPcmllbnRhdGlvbj4xPC90aWZmOk9yaWVudGF0aW9uPjwvcmRmOkRlc2NyaXB0aW9uPjwvcmRmOlJERj48L3g6eG1wbWV0YT4NCjw/eHBhY2tldCBlbmQ9J3cnPz4slJgLAAABVUlEQVRoQ+2b0W3DMAxEjx2jc3gODcs5PEfWYD9iNbHiuAWqHg8G31eiADHhB/MEgbaICCRgZgBWAEBggW2fs9jXsCDptuBjXChyKSFilBAxUoSo5QcAGFYElu3butXIJ0VI8Z4SIkaqEJV21dm3rRxShRSvlBAxSogYdCF9y6uWH51HjuRsfelCinNKiBjGPu01M8TWGpS5t1TQT33rCRGjhIhRQsSgCjEzhLt8fqBvf93pW1+qkOJn+EJaQ/htXJUj/Aa0Ni7/O3whxSkXEpJ7bD6LCwm5BjlCxHMkKz/AFPI92OA+/jSBPtg2uW250099aUKK31FCxMgTIpojmfmBDCHWPifnyGMwemqOuN9rJUMXUpxTQsSgCHme5d0hliPv84O39aUIGZmXI68v1kzJkaT8QI6Q5e83jEJOnZQhh+fHvV9uVgs4Kn/Gfx/VeXSt2XwB2Adz2QCKPKEAAAAASUVORK5CYII="
+            },
+            "socks": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Kit_socks_psg2627hl.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_socks_psg2627hl.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "JonasBR",
+              "timestamp": "2026-05-10T23:34:37Z",
+              "sha256": "4e1d57bf48e8e8873f06e166ecf3b0bb1540bd491f11396c8679ecdc19af072e",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAAAoCAYAAAAIeF9DAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAOwwAADsMBx2+oZAAAAYdpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0n77u/JyBpZD0nVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkJz8+DQo8eDp4bXBtZXRhIHhtbG5zOng9ImFkb2JlOm5zOm1ldGEvIj48cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPjxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSJ1dWlkOmZhZjViZGQ1LWJhM2QtMTFkYS1hZDMxLWQzM2Q3NTE4MmYxYiIgeG1sbnM6dGlmZj0iaHR0cDovL25zLmFkb2JlLmNvbS90aWZmLzEuMC8iPjx0aWZmOk9yaWVudGF0aW9uPjE8L3RpZmY6T3JpZW50YXRpb24+PC9yZGY6RGVzY3JpcHRpb24+PC9yZGY6UkRGPjwveDp4bXBtZXRhPg0KPD94cGFja2V0IGVuZD0ndyc/PiyUmAsAAADQSURBVGhD7dgxCsMwDEDRKHfq/Q/QO9VZOgRPlhHWH/4bTYxKPzg4McYYlzDueUG9DAJjEBiDwBgExiAwBoExCEx0XAwjYl5KWf3Jp+ZUagzynZcXfZb/qFNzKnlkwRgExiAwBoExCIxBYAwC03IPuf53hJ3RmX2ZZ99291VoDfKbFxfciRv0iRnVPLJgDAJjEJjWd8jO6My+zLNvu/sqtAbZ+xK7/hX2xIxqHlkwBoExCIxBYAwCYxAYg8AYBMYgMAaBMQiMQWAMAmMQGIPAPBAUUi729z5+AAAAAElFTkSuQmCC"
+            }
+          }
+        },
+        "away": {
+          "shirt": "#FFFFFF",
+          "leftSleeve": "#FFFFFF",
+          "rightSleeve": "#FFFFFF",
+          "shorts": "#FFFFFF",
+          "socks": "#FFFFFF",
+          "patterns": {
+            "body": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Kit_body_psg2627a.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_body_psg2627a.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-06-27T16:12:41Z",
+              "sha256": "4bcbde97886d1ff9f8b3effeb5f81b47a0e70852a9afb1397bce8dc3bcfb7f88",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACYAAAA7CAYAAAAXdfjrAAAAAXNSR0IB2cksfwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAAd0SU1FB+oGGxALLydQ8JgAAAPwSURBVGje7ZlLaxtXGIafkcZjy5Id60QiEXXAlMShwVGaQkuyMgSyDKihpfQfNNBlNy2EQhcthaybVekPKMSFrhs3DaTdmUCySXAIJFUvsUapa9nW6HK6GI88Gkujc0aXCpNvczTSOeNX320efTaklJIxtBhjaq+EHRphBqCd/Lr1YhiGtjCzVCohhFDaPC3ebf0hVXGGYZBIFwDYtleUzti2TUwIgW3bYxNC27YRQrg5piruxzc/ASCRLiiFx++ts6dWlEW1Jb+SuIwV2RMvX6qLOlCVPcVdzPH02y+VvOb3VuHUCuWyuqiO7SJU3EQc5mb2iyF9FcMw2gR619Ppq21Hk0l1UR2FOY7TvUpnp2BygntffNMmzi8wkS60ifqwHJ5bQggcxwkX5jgOlhWSR7UGNJswEWe7/AOVfKlNYCJdwNi7ZaV8i+38fvzOnOl+W8uyDojT6/z/VqFWB6fReqtSvkUlX0LSxCDWug7axkbER1JPbwGsPof1IuzWDnwU9GDQcrnwWwe9Zup8i3NfnaT56zpMTSifeedTIA1r65qPpG7eSh59n0rp+7ZrAPvuDYofP4Fr1yCbhXweJifhxAk4fhyWliCVgoUFWFwkZcLrb4Fd7y3G85plWSCllNVqVQZtWrzXWr3XLx5uyL/4Wq4t/SwlSLm83HO98ZGUv92W8vp1qWSeltBQBr12/4MHnNXs+LsVaDRgZiZCKDuZX1A/Fo+7worFMQPFxKwrTpGsRidscwM2/4G1Nc1QKvUvFTt92q3GgBXvwS9JUIVYrzLNyELm5932cPkyHDvmtg4h4MoVyGTc9jE3h/EHvHgGT/8eUPJ3tKwJr8Xd1cy44mo1SCS8r7u/9/FjmJ+n+gh25sA0hyksY0F9ChamIXbU9VSlArOzsLPj7jlyxGWc8+fd9xVBsT9hF3OwcAkeTMJ3P0G9DnfuwPJy99WXglpV2YmFupoHikn9YtncVN/rOI7bLra2ttRO7IEiVlxbWDarts/TohdKHyiOhC70QLEJDkOhi+jCVp9DCtjNwc2b4Um/t/75xmecfHu/aLUeSakOHbujPdl1W7gGKOrShadFv/N/fhcWLwydLkytdgHwewPS6gkThS5a7WIs6cKyrK6/hv8PurBtG8uyXtHFIaML5Tzrgy7CxlDB/NL3WIsu9FMyqXlGr130QRe6FvP/COg56oxAFypjqGAYAWLKz8kuYyhV0xlDpVKpPuhC03K5iO0idMTZRheJoYyhvNlvtKr008VYgaKfLlZHAIpKYYxoOqDon2APHXsO3xhqICw2QFD0qtMcmIIBgWL0qhwVKGqFcUSgKIQYX1CM9M/6Udh/caw/BumHX54AAAAASUVORK5CYII="
+            },
+            "leftSleeve": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/1/18/Kit_left_arm_psg2627a.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_left_arm_psg2627a.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-06-27T16:12:41Z",
+              "sha256": "5e05c65bb5e884b4d3d717aeee90894fef6f5e5433fe9ed48314bea4a266878b",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAA7CAYAAACDk1EZAAAAAXNSR0IB2cksfwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAlwSFlzAAAuIwAALiMBeKU/dgAAAAd0SU1FB+oGFQgbI5bOKxkAAAECSURBVFjD7dg9DsIwDAVgGzEhdeESSIysnIIzcgFuws7IyNIlEuNjqhSqtLT+SQbsscv3Gqm2UwYAalQbaliB/xfOzG1wZiYA9fEBrn7sOVwVH8PV8BJcBZ+C3fE52BX/BbvhS2AXfClsjq+BTfG1sBkugU1wKazGNbAK18Ji3AIW4Tl83x/arFEDvNtf6uEAiJmJiOhMR1UA0ZsDoFP/+HomCSA+dgD07m+qAKrvXBMgpaTvcJIAKSW73r4mwACbTrUlAXK46zrbeT4XYAy7bDKlAGPY9caSB3g9r0WYiGjrtb3mnbAEu+LjAKUp6IpPofFbJPDAAw888MADDzxwUX0Am/WeoB4ujv4AAAAASUVORK5CYII="
+            },
+            "rightSleeve": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Kit_right_arm_psg2627a.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_right_arm_psg2627a.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-06-27T16:12:42Z",
+              "sha256": "c2d2633a5c95d9867493245cd6252e97aa0549883fae07302f67c2a14d95c171",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAA7CAYAAACDk1EZAAAAAXNSR0IB2cksfwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAlwSFlzAAAuIwAALiMBeKU/dgAAAAd0SU1FB+oGFQgbH7mhV54AAAEUSURBVFjD7Zg9DsIwDEY/R11A6sIlOA8DJ+QCnIkRBoZWYkEKQ5VC1CZtkzhmsA+Q9/JnxyFrrYVQGAiGwmXgRCQHt9ZCSsAAgJTAuOcSAt6Bqy0wOe01BWavWi2B4D2vIRBNMtwCixmOU2BVeuUSWJ3bOQQ2FZbSApurWkmBpJJaSiC5npcQyHpM5Apkv2RyBLLgdDxnCSTD94eTJ1Bt5g68e7wHASKk9B60tWNxYBev5xWpTY+RAgOA6fteBDzOfEmAA+wte0iACwwApm1bhAQ4wePM5wS4wV7HElsBDvCkY/kVuN8urGAAoIH7HZyI0HUd3HZw/po0sSrF/V3ThMqkfosoXOEKV7jCFa5whSv87+AfjaCngFNdBVIAAAAASUVORK5CYII="
+            },
+            "shorts": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Kit_shorts_psg2627a.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_shorts_psg2627a.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-07-15T02:58:50Z",
+              "sha256": "0193c471876605b5f908c592de6cb8e4fb5bbe6f5eb384b138cb2e665d0d1387",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAAAkCAYAAAB/up84AAAAAXNSR0IB2cksfwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAlwSFlzAAAOvAAADrwBlbxySQAAAAd0SU1FB+oGFQgcNFpcOBkAAAGHaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8P3hwYWNrZXQgYmVnaW49J++7vycgaWQ9J1c1TTBNcENlaGlIenJlU3pOVGN6a2M5ZCc/Pg0KPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyI+PHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj48cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0idXVpZDpmYWY1YmRkNS1iYTNkLTExZGEtYWQzMS1kMzNkNzUxODJmMWIiIHhtbG5zOnRpZmY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vdGlmZi8xLjAvIj48dGlmZjpPcmllbnRhdGlvbj4xPC90aWZmOk9yaWVudGF0aW9uPjwvcmRmOkRlc2NyaXB0aW9uPjwvcmRmOlJERj48L3g6eG1wbWV0YT4NCjw/eHBhY2tldCBlbmQ9J3cnPz4slJgLAAABkElEQVRoQ+3bO1IDMQwGYIkGBmjcpId6c4bUcIzcghmoOEI40OYEm2LPER9BFCDGCOexwSup0NfF2bG182ctz84EiYjAACICL51zhpSSvERVWUNZm7YrORBsRSDORCDOmATirX8AAKSUIOcMAABEBIgoL1FhEkg4LAJxxjQQL9sVK7ctK6aBhL8iEGciEGfUA+Ejr7f+wbiPWB191QMJx0UgzpgE4nW7YpbHX5NAwmERiDMRiDOqgSAiDF3vun+wlBIMXa9+9FUNJJwWgTijHshmXMFuuZXD7uyWW9iMKzk8O/VA5qK9189FPZCX90EOuWVRq3og1w+3csitm0f9WtUC4be898+L5n2E5261bXH/uHtaNJ33HGqBhPNEIM5EIN6QknKp/X5PayAauv7XNZeQtyA/TzV0Pa3hq0b23zmniCfEmQjEGZVALP9v0YLq0VfuYXOoLdOij9TmpSPjp9T6B7t0zqlUnpASIv782t4+Rvm1udfvmso6NSEp7CXljfFyrW62Vn6LuWt11tZq7ROdhWY7QFP7EQAAAABJRU5ErkJggg=="
+            },
+            "socks": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Kit_socks_psg2627al.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_socks_psg2627al.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-06-27T16:12:44Z",
+              "sha256": "de4685ac4a5da3ec2ce43fe767596b935db05de4e2750ee3d7a5f2ead8b40ef5",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAAAoCAYAAAAIeF9DAAAAAXNSR0IB2cksfwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAlwSFlzAAAuIwAALiMBeKU/dgAAAAd0SU1FB+oGGxALCmxUJN8AAAIdSURBVGje7ZpBTsMwEEX/tFULrVgAK6RKSJyDM3BYzgCnQOoOliBA0KaiGRa1U8dxQuMmdYLnr1w3mS/Ny2TsJMTMDFFnNJAUCBCRABEgIgEiQEQCRICIjqxRCFMiOuj8ffeyx/LpPRAAuMEmG69BGIOxhjuB+r8xGAsMa/nMkebO1352bPM3gNo+vQdyZQCpo0XN4+fKZwjGBoShSrg5NqXnF4HyEgzINRKkRLBzMgAjdVTKQB34WLsSV7l4ZfGj7iEAcIk1wMhSw9iONR87ZXyADxnx7XhkxaZYgZwjKU1QaZP18LlAUhmPpEL0lftdvcIBgcANgF/m4ui4rFDoMREDHDGQM6yypBTuGw375JbCBozcHFPcFTJFsrtyeXf12oky530qZqaAmLGyqrDgmPNRAWFmEBHu8dB6I51h+cetsdjs73CLUC9SRyHLc5sse71DjbbeaeZBJcsHrvCODMiJauyuplvWhOvqFF+FuFW3KQ4MJSgQnaxjQN9Hh4D/JxXyVdm4XdXi4+FKfJVnxEA+Kta85NgO+gD5RCc2GP0B0rbHe8l+nyrWWZECmeDVceWXrXb8VkETvDnOdz0543Z3qP2okBeVjhSsXl4SUgPBwLhZpZ4ezwUPV0yXf4QV8qSSMQLhx1ET7nkfjyZjtikK9W0vkd8DCkK9V7htezQt+cihYxIgAkQkQASISIAIEJEAESAiASJARF3SL7qsywElIWmJAAAAAElFTkSuQmCC"
+            }
+          }
+        },
+        "third": {
+          "shirt": "#111111",
+          "leftSleeve": "#111111",
+          "rightSleeve": "#111111",
+          "shorts": "#111111",
+          "socks": "#111111",
+          "patterns": {
+            "body": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Kit_body_psg2627t.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_body_psg2627t.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-11-23T08:59:54Z",
+              "sha256": "5e35b2e7f9d133f2fd7c564fe2a6ce6a539a5cf1bcfc541c73383df3f3a30faf",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACYAAAA7CAYAAAAXdfjrAAAAAXNSR0IB2cksfwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAAd0SU1FB+oLFwg3O+4K1NsAAAmKSURBVGje7ZnLjxxHHcc/1c957U7Per322jhuWxAJTCInIlEkHpYiIiEOBHFF4k/gwoUDB078Bdz5DyJxyIVEUSIRKTwkApFNQiAeJyaTrLF3dufVM91VxaG7d6qre9YYIRQhWir1THfX7/etX/3eJbTWms/g5fAZvf4P7H8GmAAeSfn/XVsRQjzS914cxwyHwzVMF2gDfWC7+O3C/kf7JwweFZwQgv39fP7o0ggksACOgaPit1yLKI5jnOFwSBzHhkiKj8oPS7D/qcs19klWAZWghsNhrmMn4DSggAxYFUNW6e7v7z/StpjSOrmkQT8reOo1qIryVySniknLNbjR1VEN3GkAy/cmqNHV0RpUSVtVJbVR+eM4ZvjREIJCx6LiHubL2H+/uvrRaNQIzJbS6AujHMSy0K1xcV9BfKkKaqNVxnHM8GBYBdYBvPzr/Vv7j6RWoy+Nck4ZMK8Ci/fqoBqBRVHEeDbOrdEG5hebr+C1EXz/09MB/vLMiGcvreeQ1oGxgKgbMR6PNzvYKIoYT8a55QTF8IvhrX8/E8CugtHTI0YvPVeX0EvPMXp6RF/B1/1mGif0XRhPxkRR9BDP71igvOJZOdx8LML8fReXT19cG8EnLwq6uODDMlh/X6HhWeAa4o9Xk5a5onLrhLHxAs5quNmHzvmYK/Me9y5cYvvnl9Fo5M0P2Zv3uH0+5v3xkPPGvBMajsVjtZZauaXNEivBFc5Qv1ZoYqGNzy8gkhDiM2CbQXSWyOsz8CJ2+mcZsE2ATz+DF2aG49aW0/aNxTcF8SiKGB+N1xOc9V2/ZThFDV9VcH0K8RQeu3KNbbkF95e0pi6tiQcPlvSzLR67co0LM3jyGF5QlqenyqMUwPhorWteDaZXDBf0Hwrpf23tnd90oL8ER0MrC+nrPqEM6KQdAEIVsE2fUIY4GnoreMUxPHwJsgTkGXosm5TfNfY8AH0TxLNUY6iGHyXwSRsmPgw6ewQTj0AFtNMW7axFIAOCicdOe4+5B/9owU/nVVWogDJ4mjHZqVljK7+Lr4D+bS4t/eu18l5dwaUp3OnCtj+gQw9PegRZQJAGeNKjS49tf8DdLpyfwecTS/FdyzJbdet0KvYZFKEnAP17EDfyyeJ50K8WPsoFX+Zb0s466MMUP/MJ05AwDfEzH3WY0pZt0OAq+Ni3VMW3/FnB01QsrwLRWI34hrH3AsS38vtA5sxuhbBFH2bgZz4fffAuCPCUjztz6NHnVguuKdjJ1rG2DGsnupZafq6EE0UR4+mYGkDHshwnt8hnxiAU/CyAdLJiS0S4mYcnPbwsHz0RIScpP27nzJ96UFhmA00b0HiaW6Zzoth2BDVHIbU3BXzYgrud3Mp23fP88Z3XCWW7Mv70zuuccc9Dliv/39vwikWrMrCMrIJVPaQyKAjMBJyfwhP+DdQk49bBWzzev85yMWOZzHi8f51bB2+hJxlP+DfYmcJc1Ok0XmqTjlF3D/azcwk4Elq6x1nnIo5w6Kk+vzr6BQDPnfk2jnDYdS7Q1j2Egr2kmVbtWaNVKmtIyyEWRD43h8wBqTOkShkEe/T86EQaW37EINhDqoxMZygB5+YWmCYeqioxp91ur4HJwkM3TSgIvjmAVgbCNZYmDCUWoIvlChd8Bb/bqdKoCcDkCbTb7Vxi+3v7+YvUGJkR20xwAsbtOghTH4XxbhYa6agJpgRk8pQFloqOaeNDE5RTDbwtlfvFkzKsyarEOoNwgZY0gMkN4LKqzjmN9aS0RC/XQfjJKcyNVKWxUCqeCQdWHnxxYpSFTbQb6kuntlplrVpUlf8vXQg1aAECwa5/sSo1Abv+RQQCLcDTcLtnKb9NW9Ut1DkpwZT1gWj2zI8l0EkLSYl6dlv+1sX/UMLFhObIIiyBqHU56NW7JhY4SxozD6b/YidGAIkPc6+Z1kZ/BnhhGNZB2eCMK9DQTmmeY4UVgDAD322m1cgPCMOwQWKqwQCMrdxJwJM5VSU0CI129IkP0uTPEBqNxlF5xlsBphr42BK7PRxyJY4Z3hmuLTMzLEhXHek4gM4ClFak4YpMSGbeMdeDb+ax1D9GCsmqtUJphQamvqGzZv7fwCeOY26X3Z6KWM1OT2r4sEJHOlkuEIUiDVbcW94l6LV5e/Eqby9exe+1OVjeJfVXKBToPFJUdKx05mbHx9pOr7aNJbDESHmNFQ+7IF2QjmQVLpGOZOZNuNa9AcDcmxTvVkhHchzCqIwU9uITqxV1aiWurFBh+jUHtiUECm7O3kB1c4AT55h+b5ft3i4T5wjpSFRXc3P2Bp6GnjTcgzb6GGkzqBNgt+2uoqxnFeVWLDzYWuWPVsESJSST7JD+YI9osMckG6OEZBnkGt9JIbHdhbY8P1X9avZjYl1XNjnCl3sFLQ0TcUyvt8PSX7LyVggES39Jr7fDVByDhvcjeLm/wXGX1VJ6Su+iVvQaLQJzlV9e5jkZfVj6CanI8rubizHxE1KRkvgLkHn59mRgFCFYLYKGYreiY7eHQ+LLcb06thxhAvQX+Srn/oKUFQsvIXFXLN0ViZeQkrLwE0ihs8zn1BypVfXHl9fbCOCI03J8UQf2kxDu+wUwd87h+IDETViVwNyEw/EBc3cOKUw8+GFnQ0TZUAOIU2OlTcj4vxK54n7413dJSZl5cxZuHql9f05Kyp2//RlU8a22QpXeHI5qW3ni/VVDem2nJBq+J+HgwQjv8oCxP2PqLZh6C468Gf7lAffuf8IPsrw4bkytrDxveCePQJuV3/RjsiHL0DBYwQB4MFAEV3eYqiNk7ONqwSFHqKf6qA8O2dHQSxtyMNP7n+bHGrdTbkh/NBz78K4HmVDMhWR+9z5LVzP3FPO790mEYiUUN/0i291Ax85aa8Cu2OdJZhnv1d1GCpzRDylei5ZoSoOb8CweYn0IUm6nVzEFx+j6BIYvc6uZwf4CzpoSeO9j6BQtnfc+hngAAvY07CYNfTHXag6nDXVlo50GRlvIDicK3hjAoduQVlvp9QMPfjMwGAqDh83Hkr7TeCxojgZfs1V2bqJWLql7I+iF+bg3yp9FLXCKb5t8ZBMf40xrc5V0ypnwpRS+swCOElAazhknJOf282dHCd+dwoXlQ86RT6uSTi16GyqnUkU4OIZuUGfWDeDgOG+rig0V0SnFLpAfpFYmZFZm2QBu4kM/A/a2YbaqFyKzFexts5UZaXUTqIYzy3I7vYcmimYbvNCPrjyl5DNAdsqF2UVI9vBE8ZEP6/9b1z8BIm98cqfAvPAAAAAASUVORK5CYII="
+            },
+            "leftSleeve": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Kit_left_arm_barcelona2627a.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_left_arm_barcelona2627a.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-07-24T07:59:55Z",
+              "sha256": "6acefd5eb20d3fa0eccd36f8553daee4318962e344a86cb355cdcc175af5a31c",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAA7CAYAAACDk1EZAAAAAXNSR0IB2cksfwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAlwSFlzAAAuIwAALiMBeKU/dgAAAAd0SU1FB+oFGgkqJj742JUAAADtSURBVFjD7dg7DsMgDAZgu+qSzSv3PxwrN3AnKopIC37AULMm0vcbEDFBZmY4NB5wcAT+XzginsER8UzlFd6Ot/BWvIe34SN4C34Hu+PfYFf8F+yGz8Au+Cxsjq/ApvgqbIZLYBNcCqtxDazCtbAYrzAR7cXbikspqgDqDacJsIyP7hjSAKLKrQKIp90igGrNNQFSSvoNJwmQUrI721cCVNj0qzYToIVzzoDW9/PRsUtEcF3XB+zSyYxq6eH6jksP1wbop7p95ta99jPQwwAAT8++nZnfe2C0HK74HRq/RQIPPPDAAw888MADF40XUU9jFrGNKgEAAAAASUVORK5CYII="
+            },
+            "rightSleeve": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Kit_right_arm_barcelona2627a.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_right_arm_barcelona2627a.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-07-24T07:59:55Z",
+              "sha256": "38cc6eefce8bc8c68cc8fd08eb976f53d2079e072498c43dae496c24a3fbc2fc",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAA7CAYAAACDk1EZAAAAAXNSR0IB2cksfwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAlwSFlzAAAuIwAALiMBeKU/dgAAAAd0SU1FB+oFGgkwJ/nSEtgAAAD5SURBVFjD7ZixEoQgDESXjA2drf//cbZ0lLnqHPHQE0JIE0qb91gh0QRmZhgtguFyuA08hGC7cyuBI3YLgeKdzxb4OXAzBaqnfZbA7VWbIfB4z7UF/hYZTYFXFU5L4HV51RBoqu2jBZoby0iBrq42SqC7pY4QEPVzqYD4Y0IiIIKv6yoSIAk4pSRKgEaAp8V+B+759yArcBN8NBgAaNs2E/Cx8ycBLXARe01AEwwAtO87agLaYAAIAPgKzjmrg4/YmRnnBGKM6uDinV8FzkloDS/ouruzgCYYAJZavN8moT2uWWoPZ82IfCbjcIc73OEOd7jDHe7wpvUBayRmE5a6JfgAAAAASUVORK5CYII="
+            },
+            "shorts": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Kit_shorts_psg2627t.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_shorts_psg2627t.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-11-23T09:40:33Z",
+              "sha256": "3fc47188407d64e900635b40133dea3e5040d6ad5f0bcc22753bc57647c9b748",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAAAkCAYAAAB/up84AAAAAXNSR0IB2cksfwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAlwSFlzAAAOvAAADrwBlbxySQAAAAd0SU1FB+oLFwkoBnr6/GMAAANpSURBVGje7VtNc9MwEH1ru+XrxHBhOJn/f4IeYPg1PjFcGE7QNrG0XCTyupEdOym2PJFmNHFtraLu8+7bXSmiqooVmoj8u27bFl3XhQfhZg3gA4C3AF4BuA3PBMALABUABeDDZ5StwqcH8BieKYAdgHsAvwB8B+CCjCbWAGAltaBBzu0+ABJbRYpvSPGenkeg9gSgM3Nm3PIGZE/KZDDq0KsAhiOrqggkCeBEWRfmLICc2XZBsRUpnC2BFQ1zj697AmqXNyBVVvyRaswRnjhGqGPgnpA7U7pOtK7r0LZtco3FQri50L2xEhgXBgMOA+ppnsxb/oD0RplqoioYQMSMYzD6/AGp1vzyk+4qAqK02pRb4q7m74oAOgGIdVvFQmxTE0HVhsQ1MR5mTE3uziVkisuaAYYlYyVO8An7VsMbNiDQASALIDNBiTzAOcYtJYdWpg9ZepRxBtTCIcch7yT+YHJ2RPAxaeyNgiMYe3JRPbmqCWAwj6wR+labsZCoYCZqnwDEmwDAmTmKhZwJgrWOyBk3oVeJEBcEGI/zA1aiBZDp7ooJ2Cp5LOzlexa8iaS+ZvibP6nHXofVNnhaNFRjKULWFK9rM1dxWReAsTPuSBJvvJUTk0TCzFXC3mewkLFXiZ/LAFgbsRBZcsdQRJ54mOGBpPQ3AN4DeAfgdcg/alPHkkRmH693AP4A+AngB4Df0yOuuNYldw/zLy4ikX3brVoZyO65b6Q1m1hhk3A7MhK+SsJFNdt4/VYh9VkO4GVQZGX8iCQUn3oW/8smzPU/1ng1mToGeEIT2fgdjsvtHJ3V23BZ2wGkGVGqv0C2AHIGGDW9/bZ6OwSQo/F8UqUAcgh5AeBjKEnM8tFq+KI3gHwNoelnAqQ3vKLzvo7XumTVN38L4f10W8E9JcecspFDDtsChF3SqdKJnzBPAeSCpJBzjBuMV24Vh6rwFOK/ZkC6rpvHIz2ROB9ciBPcHUobqgp8MmNYdsIxIOaPSTuaV2khvEfuKeN2JzL8CMQjNnEmK39AhNzNAw5ndGWCG4qE3gdZb+a8ZkAuChvFuB7Owt2I37EnVi4EY6nQdxULmc0jNlKKPyv4dlwaV1Xgixl7Rv6xBn8AWyq/M8FP+Z3HnmQ21BbZoGJzj1/3XC4gtfznmDu1ziU2qv4CiXWJS0A+0AcAAAAASUVORK5CYII="
+            },
+            "socks": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Kit_socks_psg2627tl.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_socks_psg2627tl.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-11-23T08:59:54Z",
+              "sha256": "35d5b4f888e18211ba034d24d6ba424bbb7a2858450ad6853979d6bd1c73dc30",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAAAoCAYAAAAIeF9DAAAAAXNSR0IB2cksfwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAlwSFlzAAAuIwAALiMBeKU/dgAAAAd0SU1FB+oLFwg4FbVExdsAAACySURBVGje7dtBCsIwEIbRifSUHtCruXZTKgjjFYrVJB3fty8/+Ihaqi0zMzRNFy8BEAEBIiBABASIOreMGG2tHbp+771sr53Tg0RExPXD626T7njL8hkiIEAERECAaGqQzBz2PX/vPcioB6lOiBMiIEAEBIiAABGQP28Zuv4qslEG5FlkowzIVmSjDMhaZMMJcUJ+06PIRhmQe5GNL9ZG/aXtyK8Ke/xy0QMqAQEiIGfrDfB6KwX3ue2qAAAAAElFTkSuQmCC"
+            }
+          }
+        }
+      }
+    },
+    {
+      "teamId": "176",
+      "teamName": "Marseille",
+      "competition": "fra.1",
+      "season": "2026-27",
+      "source": {
+        "title": "2026–27 Olympique de Marseille season",
+        "revision": 1391403278,
+        "timestamp": "2026-12-14T02:56:50Z",
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1391403278",
+        "license": "CC-BY-SA-4.0"
+      },
+      "kits": {
+        "home": {
+          "shirt": "#FFFFFF",
+          "leftSleeve": "#FFFFFF",
+          "rightSleeve": "#FFFFFF",
+          "shorts": "#FFFFFF",
+          "socks": "#FFFFFF",
+          "patterns": {
+            "body": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Kit_body_marseille2627h.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_body_marseille2627h.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-05-29T00:52:11Z",
+              "sha256": "9c52b2d6b559393ec6d820b9b49fd921b5989aefa579eec7d68bb4979c97c7d7",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACYAAAA7CAYAAAAXdfjrAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAGHaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8P3hwYWNrZXQgYmVnaW49J++7vycgaWQ9J1c1TTBNcENlaGlIenJlU3pOVGN6a2M5ZCc/Pg0KPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyI+PHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj48cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0idXVpZDpmYWY1YmRkNS1iYTNkLTExZGEtYWQzMS1kMzNkNzUxODJmMWIiIHhtbG5zOnRpZmY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vdGlmZi8xLjAvIj48dGlmZjpPcmllbnRhdGlvbj4xPC90aWZmOk9yaWVudGF0aW9uPjwvcmRmOkRlc2NyaXB0aW9uPjwvcmRmOlJERj48L3g6eG1wbWV0YT4NCjw/eHBhY2tldCBlbmQ9J3cnPz4slJgLAAABqklEQVRoQ+2ZQY6DMAxFf5DCikvMGTr3PwGcgUuwSbL4s6AuSYBC6BS84ElIJQH85JhYooYkoZAqH9DCLVaKWjEDoKj4j74rxph86C2Vc+4ZrAXJxQNowR4A2uIAeElNz1h8fnTunBuX0pgO5APGdDCmy597CrO4zjluAbRkD7IHgZbjiu5jLJX0/i2cc9wlxhW5d4Iyn9+3B+ccIT/2kAeJBefHOH9EiiQNSXrvUdd1usYrGNOB/e90/tMm80J+DflI5tcQl2IxRIUaB19CpPdK4VMxYfYmZZQICf8i9g3ERW1LusVKqQCgrmt47/O5WYvaKvZPiWt9M2PSQ8/GcGwfie0S0ui/SVHGhLMzt1sMBzfMoxSJnUmF59pqQVwq7706Me/9KBZCUCEXu+iuMY1UIQRYa/Pxy7DWIoSgOGOasiVYa6eMNU2Tzl5A7KB3KaEkW4K4VLHUMAzRJecSx26aZlrKK6WE2EF3jWnIliAuejOmKVvCMAyKM5YPaOEWKyXZ+bWQ7PwycBV5bLVN/PXtQht6iz8f0MItVsotVsotVopaseI/68/iD3kyWlOeP3T4AAAAAElFTkSuQmCC"
+            },
+            "leftSleeve": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Kit_left_arm_marseille2627h.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_left_arm_marseille2627h.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-05-29T00:53:01Z",
+              "sha256": "1cf2130fe23eeb795d1c495dcf49c747893acd7b4dce96bc2c0c0e6235dbc138",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAA7CAYAAACDk1EZAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAOwwAADsMBx2+oZAAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAGHaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8P3hwYWNrZXQgYmVnaW49J++7vycgaWQ9J1c1TTBNcENlaGlIenJlU3pOVGN6a2M5ZCc/Pg0KPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyI+PHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj48cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0idXVpZDpmYWY1YmRkNS1iYTNkLTExZGEtYWQzMS1kMzNkNzUxODJmMWIiIHhtbG5zOnRpZmY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vdGlmZi8xLjAvIj48dGlmZjpPcmllbnRhdGlvbj4xPC90aWZmOk9yaWVudGF0aW9uPjwvcmRmOkRlc2NyaXB0aW9uPjwvcmRmOlJERj48L3g6eG1wbWV0YT4NCjw/eHBhY2tldCBlbmQ9J3cnPz4slJgLAAABK0lEQVRYR+3XMXLDIBCF4X/T0+UCrnIB3f8Ezhl0CKWiWReEjEQUW8ACRXidWc98D9BoRqKqyqC8pQs9M/EhGYaLyBhcRFDV/niE6X3se5ieeArTCz+D6YH/BdMafwbTEn8F0wq/AtMCvwpjjefAWOK5MFZ4CYwFXgpTi9fA1OC1MKW4iAD3dDk72biIoCvouiDymY6zko0DyC3surZANh7ueTEpkI1jVMB7X4ZTWcB7X4dTWCDClB77PjkF9jAWOBcLpDBWOC8KnMHOOcT6+zy+/XRdwu/bnW37OPzHORdm1jhJga/37TBzzqGqiEgbnO8C23YOx7nZnadR1Z/jJYFjmu08JlxBfCCP6812HqOqv+CY5vizTHxIJj4kEx+SiQ/JxIdk4kPyf/EHZF3CcNCK3ZoAAAAASUVORK5CYII="
+            },
+            "rightSleeve": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Kit_right_arm_marseille2627h.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_right_arm_marseille2627h.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-05-29T00:52:34Z",
+              "sha256": "a32f961a54f7c5052c3b68e33040f87a15eb1175c772da9fb4334aa68598fc35",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAA7CAYAAACDk1EZAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAGHaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8P3hwYWNrZXQgYmVnaW49J++7vycgaWQ9J1c1TTBNcENlaGlIenJlU3pOVGN6a2M5ZCc/Pg0KPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyI+PHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj48cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0idXVpZDpmYWY1YmRkNS1iYTNkLTExZGEtYWQzMS1kMzNkNzUxODJmMWIiIHhtbG5zOnRpZmY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vdGlmZi8xLjAvIj48dGlmZjpPcmllbnRhdGlvbj4xPC90aWZmOk9yaWVudGF0aW9uPjwvcmRmOkRlc2NyaXB0aW9uPjwvcmRmOlJERj48L3g6eG1wbWV0YT4NCjw/eHBhY2tldCBlbmQ9J3cnPz4slJgLAAABIUlEQVRYR+3XsZHCMBBG4SfFpyLogf4r4Aq4iAYuc+ZkL+DE2GtjhNBqA/SHIvgeWANDEBHBaVEf9NzAXRZDCPqs26KI4BUQAbwC7s/cI2B14XoHbG57z4ANTseAXZxOAQ9xOgQc4hgHPMUxDCjCMQooxjEIeAmnccDLOA0DqnAaBVTjNAh4C7/tUh3wFh7CN3I9I1eqAqrxDAOE00W/XLQqfAufkYr/HnGeZ312uFYwGS8NaAmTP/aSgNYwy2d+FGABoy/cXoAVDBBTSquDZYAlDBAAAZimafVCSj+mMBnP39E64Os3mcEscbh9ReqAlJIJjL5wIsLyDljC6Hd+P/z/kdDnrbeL91rVD0urDdxlA3fZwF02cJcN3GUDd9nn4n+yOsFlMMSx/wAAAABJRU5ErkJggg=="
+            },
+            "shorts": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Kit_shorts_mrc26a.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_shorts_mrc26a.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-05-28T16:20:59Z",
+              "sha256": "64403ccaa0f7fd3cb04d9ffd62a59354a35cae56d8b546a7afa6d966bbc0de36",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAAAkCAYAAAB/up84AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAACXBIWXMAAA7DAAAOwwHHb6hkAAABh2lUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSfvu78nIGlkPSdXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQnPz4NCjx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iPjxyZGY6UkRGIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+PHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9InV1aWQ6ZmFmNWJkZDUtYmEzZC0xMWRhLWFkMzEtZDMzZDc1MTgyZjFiIiB4bWxuczp0aWZmPSJodHRwOi8vbnMuYWRvYmUuY29tL3RpZmYvMS4wLyI+PHRpZmY6T3JpZW50YXRpb24+MTwvdGlmZjpPcmllbnRhdGlvbj48L3JkZjpEZXNjcmlwdGlvbj48L3JkZjpSREY+PC94OnhtcG1ldGE+DQo8P3hwYWNrZXQgZW5kPSd3Jz8+LJSYCwAAAR9JREFUaEPt2rGOgzAURFG/1NDw/99IY3pvsYo2Rk52V8mbGaw5HRRgcY1joURrrRWCiCj7vp9PS9i2rZAeS7mdTxhXMN+QWmt3blmW7hjlOI7ueF1XvyH2jRJE6e0og3vXWktEdOdQKEHsOYkg5xnKoDCGohLEftCDqMzMIjIWehDrUYMozMgz9pjgQUZbXkWsrS88yB17Jr7CHBstiI3Bv2VFBO070X8xxuo3RIyDiHEQMdAgjDX5Ha01+NYXGsR+5yBiHETMFEHQ63ymKYLMxEHEwIJkbXnv181atjKvPQILYn/jIGIcRMylgzz+LqHX+iyXDjIjBxEDCZK15UVBLoeQIBlGkZEPLstlg8wK8ieHrFk7GnrWvcqT+33aFwgKWRM7g6enAAAAAElFTkSuQmCC"
+            }
+          }
+        },
+        "away": {
+          "shirt": "#2C2C3E",
+          "leftSleeve": "#2C2C3E",
+          "rightSleeve": "#2C2C3E",
+          "shorts": "#2C2C3E",
+          "socks": "#2C2C3E",
+          "patterns": {
+            "body": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Kit_body_marseille2627a.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_body_marseille2627a.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-06-30T15:35:24Z",
+              "sha256": "c054771e8fa4bcb670b6f700f6dcd5f72d0ed8ef1ba27f83091f9733282142fc",
+              "dataUrl": "data:image/png;base64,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"
+            },
+            "leftSleeve": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/1/18/Kit_left_arm_marseille2627a.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_left_arm_marseille2627a.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-06-30T15:35:25Z",
+              "sha256": "fe5163f38509a4777259536e09aaa78948e0253b80d99e52958e48806f186559",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAA7CAYAAACDk1EZAAAAAXNSR0IB2cksfwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAAd0SU1FB+oGHg8gFi6BkYYAAAMgSURBVFjD7ZjLaxNRFIe/k+at1iaxtkYUofhoUyitttJqF0oRfG3EhQoKIrgVRKELUcSN+Ad0I0VQ0I24kbopuhEERSlYFSuKMZXW0qRJbJrH5HFdhNQmjaBtJl04ZzPDvTPznd+5595z74hSSrFCZmIFzYD/X3ARWRm4iLDvwlWk2lNNROg9f4no2OfqwkWE1q6D2L0NiKmKYRcRdmzvJRON4fa15NuqobwAFqsF55aNADi9jforL4BNThu1vm1oMxHcrS3E/OP6wkWEA1duAZCLp4iOvCcdjBAZ+4TT26hf2AuKATw9Owm9eDPfZ13nQguG9VEuIrS099HQ11u2XwuG9Um4gmL75g1korPUNm8l8vYDuXhK3+V1YaiTgcn8dTpI4769WOtdi5+vlPKF4CJ1Thu5eApXVxuJiR8kv09VVrmI0HHoFADeI32IxYy13oWzaRNWT15xZOQ9mbl4ZZWLCHvPXSQVieJp9aHFZjE7HGQTSbJafpxzmSx2txuA0Og75sa+AmCuVJFIh6JoM2HqfM2YzBaS4TBmhwOAbDJJLpMmGZrBsb4ey5rVpGNzS1deKBJWTx01DjuxT35UOgMioBSePbsIj4yi0lncnW3MBb6T/hnD1eYj+PzV0sMuIpy8P8TI9ZtsPn4UgMDDx//0jbXtLf+ecAUwQPu1fkJvR0kEpwGwuGuru43advIEMf/4PFgsf5dG3p6e5YV9oQWGh5n94kebCuVLZtMm4l/Gy75f1+Ejl8ksL+FKHfhwe5DUxPTi8Dps+SmX+L3EKpVb3jwv54B/6AkNXZ0AfBwYxOS0UdfmIzExSeLb5Dx4980byxtzpRQPTh0uatty+BAfBwbJahoA28+ezq/xk8EicEUSrpwD7df6mQ0EMDltjN25h7e7m5pV9iJwxdb2cg5s6O4mF0/R0X+ZqdevSc9Ei8AVr+flcmD86VOmn79cBL57bL8+m4lSByx2xyKwLme10iEoBy7oNaODKaUQEc48evZHsK6nVKXUfHjLgXVTXhqBwn2p6Qr/E9T4LWLADbgBN+AG3IAbcANuwJdkvwAI8m0ubvLWhAAAAABJRU5ErkJggg=="
+            },
+            "rightSleeve": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Kit_right_arm_marseille2627a.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_right_arm_marseille2627a.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-06-30T15:35:25Z",
+              "sha256": "9862087645b5e0c5891c69277bcb24101846906757610de7a74df9073baa84a1",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAA7CAYAAACDk1EZAAAAAXNSR0IB2cksfwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAAd0SU1FB+oGHg8hNZX90bUAAANQSURBVFjD7ZjLTxRZFIe/e+nqBwoNDa0wNpoIDqCRiGaEUZmoMdFofIyJC2dhZti7mMzGxBgXbty48j9woTsTE01cGDdjiM9gHBDUIaNiFO1u+kE/q5q+sygp04ALsYre1N31uV31/ep3zr3nVgmllKJKQ1LF4cKrAxdCVA/es/MI1RIg9ViCrs6Bqgiwcl4NARUF17NreVPgadqxDYDE0xGat2+lK5pACMFybHye+NATAEL9vSTHXyJrfWzZd2JZBEiA1fsGSI+9Qo8lKOeKSK/G7tNnHU+BlAEf0aGHeIJ1lFIZAErpDDVeHzsH/3RUgCzniwAU3n6wgkZyhpqAn0A47OgqkACrBvorgq37d1PK5zGyWRDCMQESoFzUCaxrtYLvb97Bu7KO5OgYfC66zT8fsl2A1EL1JJ6NsnHwDytY295GfGQUPZpAaB4zFdNp2wV4jOk0m/86zdTjx9RtbGfm+QTBDR0YmQzFpiC+pkYau7vJx6JkXk9aKbBjGcrI0f38c+kyADPPJ8xqz+cACHZ2MJsvAJB7P0WoZxNNO7ZhVzMSXZ0Diz5CqL+X9NgrU0wqg9bcQG3bGlLDo9Z/xl/8/V0OeL42MX1/uOJ3sGsDRtZ0RPq8lIv6d6dgUbg/shqAwA8tZN++Q5+KE7v3CFnrY251APjbWjh5/taSBUgAT3BFRbBc1Kn/sQNfQwNGPIU33GjGc+aGNNeMugd/B+Dk1VtLqgEpvJq5vNZHqFkZAEDNzqKnUkwPP0NrqEOPJpA+LwBrTxwmOTJO7/kz9hSc8Goo3fgS1Dwoo/TVi+aDr/12aGm2K1WuAEeOHrBsXqC0RtoGBhCnrt9VD86cQwjzUNO86ydzQkpK2SwAKyIR3t24bSvYKri+ixdQqowWqifxdAR/uJlyqUQxmSLQ2kL6v9e2gyvOcH0XL6DHk8xm8uQ+TJm72sQkhY+faP/1mO3gBQfIOQcK0RjxoSeEf+lj3cGDjoAB5JXje5kvIPvvG/xrVhHZs8cxMIAAFMCp63crJoxC3lGwZbtSivkOaP6Ao2DryeduLIRY4MCV43sdO0JXFNx8B5wEL9rVlFJWk3D6pWHRlrpc34jcbzIu3IW7cBfuwl24C3fhLvybxv9P22OdbD31hAAAAABJRU5ErkJggg=="
+            },
+            "shorts": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Kit_shorts_marseille2627a.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_shorts_marseille2627a.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-06-30T15:35:29Z",
+              "sha256": "1552bfe228ee5758773b49268d52acb801d1feab5aa9170d97f5dab54ebb2075",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAAAkCAYAAAB/up84AAAAAXNSR0IB2cksfwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAAd0SU1FB+oGHRQuMo7Hu6YAAAENSURBVGje7ZqxEcIwDEWlHNzBJMkEdJmACaDIHlQcFZtAl442DR0TwDSmSpE7t5ZkeL9LZZ1/nvyjWFNKSRykqnK4PSSi7se9OG2LNIJCaeW5+HqzXTy/TmeXOnbXSxhDICSYXAxRVRnGKQQdubWHcRJVhRAUxBBPOiLVACEQEvfNjFILhEBITDqi1GRuSC7yRpRX9G2gI1ZtnCHBpNbTXlWVru2r2Jz352k+9YUQUhbCEAyp//wQEena3jz6QggtC2EIhth/L2AIwhAMqSDyzuONUm3LOvpCCC0LYQiG2MXdeTxe8hzBEAhBf2VIbVNez+hbLSG536u/cI7QsoLJ5JJDKdxzpZdsLRYXHr7DyF2RJFlDMQAAAABJRU5ErkJggg=="
+            },
+            "socks": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/6/63/Kit_socks_marseille2627al.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_socks_marseille2627al.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-06-30T15:35:30Z",
+              "sha256": "1ca896f88af50316d6529636e9f8fe79a1bc259263a09ffbe39a339b7e08810f",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAAAoCAYAAAAIeF9DAAAAAXNSR0IB2cksfwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAlwSFlzAAAuIwAALiMBeKU/dgAAAAd0SU1FB+oGHRQuMGDJ2ooAAACoSURBVGje7djBEYIwEEDRXcdetAJvXizBjjxRGE1INWsLCk4SmPfvzM7wSAJkVVVomE5uARABASIgQAQEiBp37jE0Mzdd/+23bKs5uweJiLhe7quuey/zkHNsWbas/3abXuue3OdjyDlWyEHLHn97M3PT3v7Lod5ijhXiO0RAgLSrqrq95498flghVoiAABEQIAICREAEBIiAABEQIAICRECACIiA7KYPA/Qwg5BsEVgAAAAASUVORK5CYII="
+            }
+          }
+        },
+        "third": {
+          "shirt": "#AEBBED",
+          "leftSleeve": "#AEBBED",
+          "rightSleeve": "#AEBBED",
+          "shorts": "#AEBBED",
+          "socks": "#AEBBED",
+          "patterns": {
+            "body": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Kit_body_marseille2627t.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_body_marseille2627t.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-07-17T10:54:16Z",
+              "sha256": "da1ff7bd0e1d0425c2c70526b4180b928cf47c3d678e8a74381bfe748be7c12b",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACYAAAA7CAYAAAAXdfjrAAAAAXNSR0IB2cksfwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAAd0SU1FB+oHEQosIC5GsB4AAAGqSURBVGje7Zk9TsMwFMefLUcCsRgiofYOXCND1wwduQDn4QKMDFkZcg0OgZBSvFStFEtmqBwZJ2nt5sOP1m9Klajvp7/fZ0KUUgoQGgWkFsEuBowAgHfw++YLIcQbjL1/fAFjCeRZCkVZ9T748vz0x5ErHCEElstl8/v17bP1jO1byvpwlPpGnqWQZ2mQo7P9MgBoaI8pNqV1+XUOfvMIirICQsjR2NH3Taddx9gbY4wlIGUNjCVOcDrWtMM+OFsFVyjNQoqyUq5gfbbfbeHm9q51fY5pltHq2M/mG2eBvX94vI7Kz8b6o/1uiw9sSLD/z+lC17KuNmG2iqnblVm2Tiqme+jsY09RVsqm7WuyU/dSL8VCKecV/HNOH7izsisjQ5lmoVLWsF4t0ICtVwuQsj4sI5xzEEIEm2DNzNcsca/0BtPSYTEhBHDOESuGSS1TNRqiqrt0FtxZiUEtW7Vm7BljJxy6M5i+6VTLxNCFBneMYVDLVg2vYpjUMlWL08XlgIUqqKfehdCpX474wLSOEpNqmoViUKuLIWZlBItgESyCXRvYWR/r57BfijW5XOTbSNoAAAAASUVORK5CYII="
+            },
+            "leftSleeve": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Kit_left_arm_marseille2627t.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_left_arm_marseille2627t.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-07-17T10:54:15Z",
+              "sha256": "94b110376a3570cc26683dd522b144e331a7e7a3efcd1352dcdfeb08fd136c38",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAA7CAYAAACDk1EZAAAAAXNSR0IB2cksfwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAAd0SU1FB+oHEQotG4ZWaHsAAAD9SURBVFjD7djNDYMwDAVgv4ohyg5dpAv02AW6WxfoQJw6AZHcU6QoCpTEdnLAPsLhe/lRYgAzMw2qCw0sx8+FAxiDA6D359sfj3D3aU/hrngOd8NLcBd8CzbH92BT/B9shh+BTfCjsDpeA6vitbAa3gKr4K2wGJfAIlwKN+MAaJ7n/p1MCr+et7FtlCRANc7MtCyLSoCmkWsECGFtn3ZJgBBWetyvsjVvCRBhlQ1XEyCF1c72IwFyWPVW2wtQgomIoP19Xjr98lBmnUw+AyU4jney6OGYmQBsvjPvXkurmT8z7dtTrBRmIuPa28/+W8Rxxx133HHHHXfc8ar6Ac0ul7WcKTZ3AAAAAElFTkSuQmCC"
+            },
+            "rightSleeve": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Kit_right_arm_marseille2627t.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_right_arm_marseille2627t.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-07-17T10:54:15Z",
+              "sha256": "e3404f89c120b6c3512df1e2d3eb61e9f69301941c98278bc691488f801b6961",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAA7CAYAAACDk1EZAAAAAXNSR0IB2cksfwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAAd0SU1FB+oHEQotItlT4HMAAAECSURBVFjD7ZjBEQIhDEU/GYuQHmzEBjzagL3ZgAVxsoLdGTzJuC7ssoSQSyiA94CQQFyMMUJpEBSHwXXgzjk9+PP1hpYAAYCWQDpzDYFFwI0WWEX7SIHsVRslULznIwQ2k4y0wG6GkxSoSq9SAtW5XULgUGHpLXC4qvUUaCqpvQSa63kPAdZjgivAfsl475sFWPDH/cISIC54+Jn/g0MIaPl70DxPKmAAoNv1jFqBnuC07TUCvcGLM98SkACvAi4nIAXORvuvgCQYAByAWMpckuC08tykIQRRcFr5d+JSipRqXtAeRLJrQlsw6XbNaeQ2W1vE4AY3uMENbnCDG9zgrPEB9e+Yrp1edasAAAAASUVORK5CYII="
+            },
+            "shorts": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/1/18/Kit_shorts_marseille2627t.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_shorts_marseille2627t.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-07-17T10:54:20Z",
+              "sha256": "ebfcff5d9160c33328a846963ebfe98045af37f1bd39f0941def6baddfb515db",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAAAkCAYAAAB/up84AAAAAXNSR0IB2cksfwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAAd0SU1FB+oHEQosJsclFSsAAADqSURBVGje7ZuxEYQwDARlWiByQTRAod/AF+Toa9BHzDC8CS2dn73QCTc+r6QBXNzdLUGlFKu1mqJaa5a0LbYYklLJJOSq1/uTsgn7tv6sQQjKC0SJjrtn9zxCCITonNAneoAQCNE9mSpeIARCNOlQ8RQeSNY4OYvXBTq0vNFD6CHadGR7hBAIQQRCIPdj5Az949xHokdfCKFkIQIhkFj1vokTCCIQAhEcefdtNXcfVraiR18IoWQhAiGQuHH3+OVzZB8hEAhBjwpktre8maPvtISc+8ehf+gjlCwxhVzYGYV7z/rI0hJxiecLA1xb+zcMINsAAAAASUVORK5CYII="
+            },
+            "socks": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Kit_socks_marseille2627tl.png",
+              "page": "https://commons.wikimedia.org/wiki/File:Kit_socks_marseille2627tl.png",
+              "license": "CC0",
+              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+              "artist": "WikipedyjniAK",
+              "timestamp": "2026-07-17T10:54:21Z",
+              "sha256": "f11b782933afa23e332631667294c53f807f240dffbb37c710b47a5d2d42fcc6",
+              "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAAAoCAYAAAAIeF9DAAAAAXNSR0IB2cksfwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAlwSFlzAAAuIwAALiMBeKU/dgAAAAd0SU1FB+oHEQotDAWF7bwAAACSSURBVGje7dnbDUBAEEDRGdGBmjSgUA2oSQ2jBSF2kXP/ZRMnO+uRVVWh1zS4BUAEBIiAABEQIGrc2GPRzLx1/dl32VbrfB4kImLd9kvXLfP0ynWMrJ+WPb5lGVl2iKcsOdQd6gIC5ImqqttIODuuev1ItUPsEAEBIiBABASIgAAREAEBIiBABASIgAAREAH5RAdhySebLC6JVgAAAABJRU5ErkJggg=="
+            }
+          }
+        }
+      }
     }
   ],
   "coverage": {
-    "competition": "eng.1",
     "season": "2026-27",
-    "teamsWithPalettes": 19,
-    "variants": 48,
+    "teamsWithPalettes": 25,
+    "variants": 62,
     "missingTeams": [
       {
         "teamId": "357",
@@ -3061,6 +3946,7 @@
         "reason": "Season page leaves base colours blank"
       }
     ],
-    "scope": "Outfield base colours and licensed front-pattern diagrams; back details, sponsors, fabric construction and goalkeeper kits are not verified."
+    "scope": "Outfield base colours and licensed front-pattern diagrams; back details, sponsors, fabric construction and goalkeeper kits are not verified.",
+    "competitions": ["eng.1", "esp.1", "fra.1", "ger.1"]
   }
 }
