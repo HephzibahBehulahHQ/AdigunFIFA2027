@@ -120,6 +120,25 @@ header img {
 .player-card strong {
   font-size: 19px;
 }
+.player-identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.player-identity strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#player-portrait {
+  width: 42px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: 3px;
+  flex: none;
+}
+#player-portrait[hidden] {
+  display: none;
+}
 .stamina {
   height: 3px;
   background: #ffffff25;
@@ -317,6 +336,11 @@ body.attract #pause {
     left: 16px;
     padding: 10px;
     min-width: 138px;
+    max-width: calc(100vw - 170px);
+  }
+  #player-portrait {
+    width: 32px;
+    height: 40px;
   }
   .player-card strong {
     font-size: 15px;

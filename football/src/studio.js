@@ -1,6 +1,7 @@
 import { createPitchSurface } from "./pitch-surface.js";
 import { createRecordedCrowd } from "./crowd.js";
 import { createHumanSupporters } from "./supporters.js";
+import { attachPlayerPortrait } from "../../src/real-world/player-portraits.js";
 import { createWeatherScene } from "./weather-scene.js";
 import { matchWeather } from "./weather.js";
 import {
@@ -360,6 +361,7 @@ for (let row = 0; row < 9; row++)
 crowd.count = ci;
 scene.add(crowd);
 const humanSupporters = createHumanSupporters(scene, crowd);
+const playerPortrait = attachPlayerPortrait($("player-portrait"));
 for (const x of [-55, 55])
   for (const z of [-38, 38]) {
     box(0.5, 29, 0.5, x, 14, z, "#485568");
@@ -475,6 +477,7 @@ window.addEventListener(
       commentator?.dispose();
       crowdAudio?.dispose();
       humanSupporters.dispose();
+      playerPortrait.dispose();
       weatherEffects?.dispose();
       pitchSurface?.dispose();
       characters?.dispose();
@@ -1011,6 +1014,7 @@ window.adigunMatch = {
     commentary: commentator?.diagnostics() || null,
     crowd: crowdAudio?.diagnostics() || null,
     supporters: humanSupporters.diagnostics(),
+    portrait: playerPortrait.diagnostics(),
     attackDirections: [match.attackDirection(0), match.attackDirection(1)],
     time: match.time,
     players: match.players.map((p) => ({
@@ -1280,6 +1284,7 @@ function loop(now) {
           : "DEFEND · Move keeper ← → or left stick · Opponent kicks after the ready interval";
     }
     $("player").textContent = `${cp.name.toUpperCase()} · ${cp.number}`;
+    playerPortrait.update(cp.externalId);
     $("stamina").style.width = `${cp.stamina * 100}%`;
     $("power").style.width = `${charge * 100}%`;
     announcement -= paused ? 0 : dt;

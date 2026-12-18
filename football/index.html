@@ -42,7 +42,11 @@
       <p id="model-status" hidden role="status"></p>
       <div id="announcement" role="status">KICK OFF</div>
       <aside class="player-card">
-        <small>IN CONTROL</small><strong id="player">Loading player…</strong>
+        <small>IN CONTROL</small>
+        <div class="player-identity">
+          <img id="player-portrait" alt="" hidden />
+          <strong id="player">Loading player…</strong>
+        </div>
         <div class="stamina"><i id="stamina"></i></div>
         <span id="controller">KEYBOARD / TOUCH</span>
       </aside>
@@ -92,6 +96,10 @@
         ><button id="studio-theme" aria-label="Switch theme">Daylight</button>
       </section>
       <p class="hint">
+        <a href="/licenses/player-portraits.md" target="_blank" rel="noreferrer"
+          >Player portrait credits</a
+        >
+        ·
         <a href="/licenses/kit-sources.md" target="_blank" rel="noreferrer"
           >Kit colour/pattern sources and coverage</a
         >

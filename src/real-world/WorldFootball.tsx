@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { PlayerPortrait } from "./PlayerPortrait";
 import {
   chooseMatchSquad,
   validateSelection,
@@ -352,11 +353,21 @@ export default function WorldFootball({
                   <>
                     <p>
                       {roster.season} · {roster.players.length} sourced players
+                      {" · "}
+                      <a
+                        data-nav
+                        href="/licenses/player-portraits.md"
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Portrait credits
+                      </a>
                     </p>
                     <div className="world-roster">
                       {roster.players.map((p: any) => (
                         <div key={p.id}>
                           <b>{p.number ?? "—"}</b>
+                          <PlayerPortrait player={p} />
                           <span>
                             {p.name}
                             <small>{p.nationality}</small>

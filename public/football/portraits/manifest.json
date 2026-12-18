@@ -1,0 +1,286 @@
+{
+  "version": 1,
+  "scope": "Licensed photographic identification portraits; not 3D player scans or complete likeness coverage",
+  "adaptation": "Cropped and resized photographs. No generated faces. Each adaptation retains its source licence.",
+  "players": [
+    {
+      "id": "142200",
+      "name": "Harry Kane",
+      "fileTitle": "File:Harry Kane England v Ghana 23 June 2026-219 (cropped).jpg",
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:Harry_Kane_England_v_Ghana_23_June_2026-219_(cropped).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Harry_Kane_England_v_Ghana_23_June_2026-219_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "revision": 1275854779,
+        "timestamp": "2026-07-01T15:20:39Z",
+        "author": "Bryan Berlin",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "description": "Harry Kane during England v Ghana on 23 June 2026 at the 2026 FIFA World CupWikiPortraits at 2026 FIFA World Cup (England v Ghana, 23 June 2026)",
+        "date": "2026-06-23 16:52:02",
+        "originalBytes": 2760831,
+        "originalSha1": "ecfb069094e4bf0ab02925dbbe6996ee91834b2b",
+        "originalSha256": "afaf216608c71b64584877d0fc7ab9a51afd71b08f1625b5e2681af4552a1731",
+        "width": 2752,
+        "height": 4126,
+        "identitySource": "https://en.wikipedia.org/wiki/Harry_Kane"
+      },
+      "crop": [684, 107, 2148, 1938],
+      "cropMethod": "Face landmarks locate the crop; original photographic pixels retained",
+      "image": {
+        "file": "142200.webp",
+        "bytes": 26718,
+        "sha256": "8e7fbb792965869a7327ef9d8653d9087c2d5882381330588d58929d54aa81b6",
+        "width": 320,
+        "height": 400
+      }
+    },
+    {
+      "id": "84774",
+      "name": "Manuel Neuer",
+      "fileTitle": "File:Manuel Neuer Ecuador v Germany 25 June 2026-148.jpg",
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:Manuel_Neuer_Ecuador_v_Germany_25_June_2026-148.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Manuel_Neuer_Ecuador_v_Germany_25_June_2026-148.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "revision": 1316892165,
+        "timestamp": "2026-07-07T03:11:53Z",
+        "author": "Bryan Berlin",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "description": "Manuel Neuer during Ecuador v Germany on 25 June 2026 at the 2026 FIFA World Cup",
+        "date": "2026-06-25 16:49:23",
+        "originalBytes": 4245810,
+        "originalSha1": "4e863e7d639b8460d606c9f149e3ac6b06de9470",
+        "originalSha256": "80faa9d6f8e13895814ddd6a7b76720a7f51fafac78d265287ca745822bc58d0",
+        "width": 3333,
+        "height": 5000,
+        "identitySource": "https://en.wikipedia.org/wiki/Manuel_Neuer"
+      },
+      "crop": [981, 197, 2372, 1936],
+      "cropMethod": "Face landmarks locate the crop; original photographic pixels retained",
+      "image": {
+        "file": "84774.webp",
+        "bytes": 22508,
+        "sha256": "520bf6bcc75fb990fb672986f5ca683585b0387daac1655677a15bd203840dcd",
+        "width": 320,
+        "height": 400
+      }
+    },
+    {
+      "id": "159047",
+      "name": "Marquinhos",
+      "fileTitle": "File:Marquinhos Brazil V Morocco 13 June 2026-153 (cropped).jpg",
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:Marquinhos_Brazil_V_Morocco_13_June_2026-153_(cropped).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Marquinhos_Brazil_V_Morocco_13_June_2026-153_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "revision": 1273014100,
+        "timestamp": "2026-06-21T18:05:02Z",
+        "author": "Bryan Berlin",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "description": "Marquinhos during Brazil v Morocco on 13 June 2026 at the 2026 FIFA World Cup at NY/NJ Stadium in East Rutherford, NJ",
+        "date": "2026-06-13 19:11:44",
+        "originalBytes": 1596320,
+        "originalSha1": "4ee4b8d5630bd01478c66ac5fad4a5aea15eb335",
+        "originalSha256": "58abd49912d43e152d3d31c023b3d435993d871642e5ba671443bd1e1cbf4002",
+        "width": 2051,
+        "height": 3076,
+        "identitySource": "https://en.wikipedia.org/wiki/Marquinhos"
+      },
+      "crop": [462, 164, 1597, 1582],
+      "cropMethod": "Face landmarks locate the crop; original photographic pixels retained",
+      "image": {
+        "file": "159047.webp",
+        "bytes": 22766,
+        "sha256": "6fdae87e0605147bfba057ebcbcd8d9b69f85324b39383916b98fc429e5a7706",
+        "width": 320,
+        "height": 400
+      }
+    },
+    {
+      "id": "203669",
+      "name": "Martin Ødegaard",
+      "fileTitle": "File:Martin Odegaard France v Norway 26 June 26-014.jpg",
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:Martin_Odegaard_France_v_Norway_26_June_26-014.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Martin_Odegaard_France_v_Norway_26_June_26-014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "revision": 1280624332,
+        "timestamp": "2026-07-06T22:45:09Z",
+        "author": "Bryan Berlin",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "description": "Martin Odegaard during France v Norway on 26 June 2026 at the 2026 FIFA World Cup",
+        "date": "2026-06-26 14:27:42",
+        "originalBytes": 3192809,
+        "originalSha1": "2e49b7a0ce9c13c6027277632a50a40edf90d04e",
+        "originalSha256": "ae2c018467d5415b0ad162a79f92348cdfda33fce69c178bfd8118bdff6dd93f",
+        "width": 3333,
+        "height": 5000,
+        "identitySource": "https://en.wikipedia.org/wiki/Martin_%C3%98degaard"
+      },
+      "crop": [762, 316, 2531, 2527],
+      "cropMethod": "Face landmarks locate the crop; original photographic pixels retained",
+      "image": {
+        "file": "203669.webp",
+        "bytes": 28306,
+        "sha256": "ab811331d33fb01ffacbccf49717ea460fd903b81c3e6976ec91443f426f5242",
+        "width": 320,
+        "height": 400
+      }
+    },
+    {
+      "id": "229744",
+      "name": "Ousmane Dembélé",
+      "fileTitle": "File:Ousmane Dembele France v Senegal 16 June 2026-341 (cropped).jpg",
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:Ousmane_Dembele_France_v_Senegal_16_June_2026-341_(cropped).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Ousmane_Dembele_France_v_Senegal_16_June_2026-341_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "revision": 1280037394,
+        "timestamp": "2026-06-23T04:12:38Z",
+        "author": "Bryan Berlin",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "description": "Ousmane Dembele during France v Senegal on 16 June 2026 at the 2026 FIFA World Cup at NY/NJ Stadium in East Rutherford, NJ",
+        "date": "2026-06-16 15:23:02",
+        "originalBytes": 1634092,
+        "originalSha1": "19329a1cbfd12fa39e4855ea21653e81d54efa3f",
+        "originalSha256": "d3be35b2bfed70a91b0d8f7c3333d620fdfdf7802c2f71c727e33c0b760596cf",
+        "width": 1875,
+        "height": 2769,
+        "identitySource": "https://en.wikipedia.org/wiki/Ousmane_Demb%C3%A9l%C3%A9"
+      },
+      "crop": [659, 179, 1594, 1347],
+      "cropMethod": "Face landmarks locate the crop; original photographic pixels retained",
+      "image": {
+        "file": "229744.webp",
+        "bytes": 28256,
+        "sha256": "87b677025bf1defd11c537351a52e241e59b6457ee74c2c522198ab1fdba9f1f",
+        "width": 320,
+        "height": 400
+      }
+    },
+    {
+      "id": "178980",
+      "name": "Serge Gnabry",
+      "fileTitle": "File:Serge Gnabry Training 2018-10-09 FC Bayern Muenchen-1.jpg",
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:Serge_Gnabry_Training_2018-10-09_FC_Bayern_Muenchen-1.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Serge_Gnabry_Training_2018-10-09_FC_Bayern_Muenchen-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "revision": 1198573635,
+        "timestamp": "2018-10-13T14:09:37Z",
+        "author": "Rufus46",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "description": "Serge Gnabry, am 9. Oktober 2018 beim Training auf dem Gelände des FC Bayern München",
+        "date": "Taken on 9 October 2018",
+        "originalBytes": 512007,
+        "originalSha1": "117eaf19e4fe69a33605f2e07f6da634b58499b5",
+        "originalSha256": "bca8986e8e8186c06ecb42a0e85809931ce6a17bdcda933a3525f4df781c4554",
+        "width": 1985,
+        "height": 2415,
+        "identitySource": "https://en.wikipedia.org/wiki/Serge_Gnabry"
+      },
+      "crop": [780, 170, 1220, 720],
+      "cropMethod": "Manual crop from visually inspected original photograph",
+      "image": {
+        "file": "178980.webp",
+        "bytes": 11934,
+        "sha256": "cb6bc23b0fa468aceb64ed997627e74a3d014c62273354b2a3796924024213dd",
+        "width": 320,
+        "height": 400
+      }
+    },
+    {
+      "id": "277385",
+      "name": "William Saliba",
+      "fileTitle": "File:William Saliba France v Paraguay 4 July 2026-183.jpg",
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:William_Saliba_France_v_Paraguay_4_July_2026-183.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/William_Saliba_France_v_Paraguay_4_July_2026-183.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "revision": 1293824900,
+        "timestamp": "2026-09-13T16:40:40Z",
+        "author": "Bryan Berlin",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "description": "William Saliba during France v Paraguay at the 2026 FIFA World Cup",
+        "date": "2026-07-04 18:50:13",
+        "originalBytes": 4391069,
+        "originalSha1": "2567eff08b5045cbda6368c765b0cad99fd805ed",
+        "originalSha256": "99a25e82f4e6281dafb9b7b9c27f3222b78a4d505c6ad074d183e5641913d60d",
+        "width": 3333,
+        "height": 5000,
+        "identitySource": "https://en.wikipedia.org/wiki/William_Saliba"
+      },
+      "crop": [811, 150, 2450, 2199],
+      "cropMethod": "Face landmarks locate the crop; original photographic pixels retained",
+      "image": {
+        "file": "277385.webp",
+        "bytes": 30476,
+        "sha256": "291df5f9d5f7ea0836cac5f1efd516342b16e46a87b332ba2c084452f6ddee96",
+        "width": 320,
+        "height": 400
+      }
+    },
+    {
+      "id": "258906",
+      "name": "Viktor Gyökeres",
+      "fileTitle": "File:Viktor Gyokeres France v Sweden 6.30.26-123 (cropped).jpg",
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:Viktor_Gyokeres_France_v_Sweden_6.30.26-123_(cropped).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Viktor_Gyokeres_France_v_Sweden_6.30.26-123_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "revision": 1317132275,
+        "timestamp": "2026-10-14T12:15:04Z",
+        "author": "Bryan Berlin",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "description": "Viktor Gyokeres during France v Sweden at the 2026 FIFA World Cup",
+        "date": "2026-06-30 17:21:04",
+        "originalBytes": 667913,
+        "originalSha1": "aba688451d8201b120b6d1bea52a2cc518594334",
+        "originalSha256": "7c5553418428878c42f037f63ea6757de86d8a19d488bf895e3a7aee6b17f6e2",
+        "width": 1138,
+        "height": 1818,
+        "identitySource": "https://en.wikipedia.org/wiki/Viktor_Gy%C3%B6keres"
+      },
+      "crop": [278, 201, 867, 938],
+      "cropMethod": "Face landmarks locate the crop; original photographic pixels retained",
+      "image": {
+        "file": "258906.webp",
+        "bytes": 27550,
+        "sha256": "5cf259c19fc62622e7692dd54cf2f3330925fbab7e4b8bb8dc458f2098b335a1",
+        "width": 320,
+        "height": 400
+      }
+    },
+    {
+      "id": "280555",
+      "name": "Bukayo Saka",
+      "fileTitle": "File:Bukayo Saka England v Ghana 23 June 2026-057 (cropped).jpg",
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:Bukayo_Saka_England_v_Ghana_23_June_2026-057_(cropped).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Bukayo_Saka_England_v_Ghana_23_June_2026-057_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "revision": 1275158532,
+        "timestamp": "2026-07-01T22:22:20Z",
+        "author": "Bryan Berlin",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "description": "Bukayo Saka during England v Ghana on 23 June 2026 at the 2026 FIFA World Cup",
+        "date": "2026-06-23 15:29:18",
+        "originalBytes": 1996432,
+        "originalSha1": "0471e4f5d028c66dfa10844d8591dc9e4121cca6",
+        "originalSha256": "b3588507ae46296b396d52d055b4e7ee664913f8c6e773ca8e8cb9c99022327b",
+        "width": 2666,
+        "height": 4000,
+        "identitySource": "https://en.wikipedia.org/wiki/Bukayo_Saka"
+      },
+      "crop": [625, 153, 2101, 1999],
+      "cropMethod": "Face landmarks locate the crop; original photographic pixels retained",
+      "image": {
+        "file": "280555.webp",
+        "bytes": 20542,
+        "sha256": "75c0881fccf77c8fbb452b0a765a84afdb9a2298159f72118873d071fb7714d9",
+        "width": 320,
+        "height": 400
+      }
+    }
+  ]
+}
