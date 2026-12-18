@@ -109,3 +109,8 @@ A reviewed ambientCG Grass005 CC0 colour/normal/roughness surface is implemented
 ## Source-backed UEFA campaign checkpoint
 
 The 2026–27 pool now contains 36 officially identified clubs, four published pots and all 144 source fixtures with dates. A new campaign starts unplayed, preserves the actual schedule, uses current source squads and recovers via IndexedDB. The 2027 final host is verified as Estadio Metropolitano, Madrid. Table-ranking and draw-seeding coefficients are retained separately, including Como's differing source values. Club cycling, desktop/phone reload recovery, actual Napoli–Arsenal squad launch and the canonical club/roster API checks pass locally. Official input evidence and source licences are retained. Full Actions and live acceptance are required for publication; this is not completion of athlete/stadium assets, refereeing, all achievements or physical VR validation.
+
+
+## Sourced supporter checkpoint
+
+The native stadium now replaces its coloured crowd blocks with verified directional images rendered from four MIT-licensed Microsoft Rocketbox human avatars. It places 3,600 supporters on all four sides, selects among four camera directions and two rigged poses, reacts to actual goals, and pauses its motion with the match. Source and derived file hashes, source commit, MIT notice and reproducible renderer are retained. These are supporter visuals, not authentic football-player likenesses; the player-model, complete kit/stadium and overall reference-quality requirements remain open. See `docs/verification/human-supporters.md`; Actions and canonical live acceptance remain required for this release.

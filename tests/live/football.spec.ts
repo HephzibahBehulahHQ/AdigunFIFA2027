@@ -70,7 +70,18 @@ async function launchRealMatch(page: any, mobile: boolean) {
   await expect
     .poll(async () => (await snapshot())?.characters?.status)
     .toBe("ready");
+  await expect
+    .poll(async () => (await snapshot())?.supporters?.status)
+    .toBe("ready");
   const state = await snapshot();
+  expect(state.supporters).toMatchObject({
+    count: 3600,
+    actors: 4,
+    poses: 2,
+    views: 4,
+    visible: true,
+    fallbackVisible: false,
+  });
   expect(state.characters.loaded).toBe(22);
   expect(state.characters.independentSkeletons).toBe(22);
   expect(state.characters.model).toBe(
