@@ -126,3 +126,7 @@ Nine source-verified real-player photographs now identify covered players in squ
 ## Edge concurrency correction checkpoint
 
 Production Cloudflare 1101 errors were reproduced by concurrent roster requests and by a native workerd regression. Worker requests now own their pending provider state while sharing only completed JSON cache records. Six-request concurrency, subsequent cache reuse and native rate limiting are covered by the edge gate; canonical API acceptance now also checks six concurrent actual roster responses. Client cancellation fixes are retained. Actions/live acceptance is required for this correction; all unfinished visual and gameplay goals remain open. See `docs/verification/edge-request-isolation.md`.
+
+## In-match penalty checkpoint
+
+Detected box fouls now award physical in-match penalties with legal setup, aim/shoot/keeper controls, normal goal/save/miss outcomes, second-touch enforcement, period-end completion and validated save recovery. AI box challenges can produce a real game incident; no score is preassigned. Penalty marks/arcs, a kick camera and compact input controls are included. Foul/card/referee realism, advanced animations and all authentic athlete/stadium assets remain open. See `docs/verification/in-match-penalties.md`; Actions/live acceptance is required for this release.
