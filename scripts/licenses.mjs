@@ -24,5 +24,8 @@ text +=
   readFileSync("public/licenses/rocketbox-supporters.txt", "utf8");
 text +=
   "\n===== Licensed player photographs =====\nCropped/resized source photographs retain their individual Creative Commons licences. Creator, source, pinned declaration, recording date and hashes: /licenses/player-portraits.md. Photographs identify players; they are not 3D likeness scans.\n";
+text +=
+  "\n===== Stadium Seat Explorer: Allianz reconstruction =====\nSource: https://github.com/hszzhua2/stadium-seat-explorer/tree/24ef369da726b948f7b523b0eb68028408109225\nAdapted venue layout/builders and helpers; estimated architecture and seating. Coverage: /licenses/allianz-venue.md; source record: /football/allianz-venue-source.json.\n" +
+  readFileSync("public/licenses/stadium-seat-explorer-MIT.txt", "utf8");
 writeFileSync("public/THIRD_PARTY_NOTICES.txt", text);
 console.log("Runtime notices:", deps.length);

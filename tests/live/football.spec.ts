@@ -219,7 +219,7 @@ test("published source-backed UEFA campaign launches actual current squads", asy
   );
 });
 
-test("actual German squads wear their season-sourced club strips", async ({
+test("actual German squads use sourced strips and the reconstructed home venue", async ({
   page,
 }) => {
   const { snapshot, selection } = await launchRealMatch(page, false, {
@@ -245,7 +245,18 @@ test("actual German squads wear their season-sourced club strips", async ({
   await expect
     .poll(async () => (await snapshot()).portrait.status)
     .toBe("ready");
+  await expect
+    .poll(async () => (await snapshot()).supporters.status)
+    .toBe("ready");
   const state = await snapshot();
+  expect(state.venue).toMatchObject({
+    id: "allianz-arena",
+    status: "ready",
+    tiers: 3,
+    sourceCommit: "24ef369da726b948f7b523b0eb68028408109225",
+  });
+  expect(state.supporters.count).toBe(9000);
+  expect(state.camera.position[1]).toBeLessThan(31);
   expect(state.portrait.displayedId).toBe(
     state.players[state.controlled].externalId,
   );

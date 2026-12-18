@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "repository": "https://github.com/hszzhua2/stadium-seat-explorer",
+  "commit": "24ef369da726b948f7b523b0eb68028408109225",
+  "license": "MIT",
+  "venue": "Allianz Arena",
+  "clubId": "132",
+  "sourceFiles": [
+    {
+      "path": "src/allianz.js",
+      "sha256": "520d22a57c03862886156b1ff4afae8e0c10661d141dc3275caa89ef1e66f67a"
+    },
+    {
+      "path": "src/allianz-data.js",
+      "sha256": "b7e6333d818d5b40015e43a79a8c97f8b9e990b5144c8ee6766ec200965b8be5"
+    },
+    {
+      "path": "src/stadium.js",
+      "sha256": "3d3b69c60d35fb2df8416aaebad924efba1639003dac93084fb54c2c345d8212"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "1b565ad075385451706c2e8f8220d3a858352a3261b9efa7686dc140a31c5402"
+    },
+    {
+      "path": "SOURCES.md",
+      "sha256": "a00068a7b6e7ed3016f07691c6c5987912092cc4fa1b7a350e47d0e6ef997936"
+    }
+  ],
+  "officialReference": "https://allianz-arena.com/en/arena/facts/general-information",
+  "pitchMeters": {
+    "length": 105,
+    "width": 68
+  },
+  "geometry": "Venue-specific procedural reconstruction; seating positions and architectural dimensions are estimated, not surveyed",
+  "changes": [
+    "Rotate pitch axis to the game X axis",
+    "Two-plane lower-cost chairs",
+    "Original source placeholder people omitted",
+    "HB perimeter advertising",
+    "Existing game pitch, ball, goals, player rigs and supporters retained"
+  ]
+}
