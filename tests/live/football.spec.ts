@@ -36,6 +36,7 @@ async function launchRealMatch(
   page: any,
   mobile: boolean,
   clubs?: { competition: string; home: string; away: string },
+  expectedSupporters = 3600,
 ) {
   await page.goto("/");
   const background = page.locator("video.stadium-backdrop");
@@ -87,15 +88,23 @@ async function launchRealMatch(
     frame
       .locator("body")
       .evaluate(() => (window as any).adigunMatch?.snapshot());
+  const modelLoadingStarted = Date.now();
   await expect
-    .poll(async () => (await snapshot())?.characters?.status)
+    .poll(async () => (await snapshot())?.characters?.status, {
+      timeout: expectedSupporters === 9000 ? 90000 : 30000,
+    })
     .toBe("ready");
+  console.log(
+    "Canonical player rig readiness:",
+    ((Date.now() - modelLoadingStarted) / 1000).toFixed(1),
+    "seconds",
+  );
   await expect
     .poll(async () => (await snapshot())?.supporters?.status)
     .toBe("ready");
   const state = await snapshot();
   expect(state.supporters).toMatchObject({
-    count: 3600,
+    count: expectedSupporters,
     actors: 4,
     poses: 2,
     views: 4,
@@ -222,11 +231,16 @@ test("published source-backed UEFA campaign launches actual current squads", asy
 test("actual German squads use sourced strips and the reconstructed home venue", async ({
   page,
 }) => {
-  const { snapshot, selection } = await launchRealMatch(page, false, {
-    competition: "ger.1",
-    home: "132",
-    away: "124",
-  });
+  const { snapshot, selection } = await launchRealMatch(
+    page,
+    false,
+    {
+      competition: "ger.1",
+      home: "132",
+      away: "124",
+    },
+    9000,
+  );
   expect([selection.home.id, selection.away.id]).toEqual(["132", "124"]);
   const characters = (await snapshot()).characters;
   for (const palette of characters.kitPalettes) {

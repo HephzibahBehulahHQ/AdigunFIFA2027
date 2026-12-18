@@ -25,3 +25,11 @@ The official Allianz general-information page was independently fetched and conv
 Authentic 3D athlete likenesses, remaining real venues, full current shirts/goalkeeper kits and the other retained goals remain incomplete. The reconstruction's estimated dimensions, approximate seat rendering and existing development character bodies do not satisfy reference-quality gameplay acceptance. Physical mobile frame rates and headset comfort/performance are not claimed by headless browser checks.
 
 The canonical German live acceptance additionally requires the actual Bayern/Dortmund selection to construct this venue, load 9,000 licensed supporter images and retain a below-roof broadcast view, alongside its existing real roster, kit and controlled-player portrait checks. This test runs against the public deployment without API mocks; it is not claimed passed before publication.
+
+## Canonical acceptance correction
+
+The first release verified its exact source commit and all 83 distributed runtime hashes; four live cases passed. The German case reached the unchanged helper's 30-second model-readiness deadline while still loading. That helper also retained a fixed 3,600-supporter expectation, incompatible with this venue's explicit 9,000-instance contract.
+
+The corrected helper takes the expected supporter count from the caller and uses the existing 90-second native model-loading budget only for this venue. Development-venue live cases retain their 30-second budget and 3,600-count checks. All 22 models, independent skeletons, actual source identities, exact uniforms, portrait identity, source venue and below-roof camera assertions remain required.
+
+A direct, unmocked canonical German probe measured all models ready after 42.4 seconds and passed the complete case in 2.2 minutes. Its actual Bayern–Dortmund screenshot was inspected. The local Cloud browser pinned the environment's proxy CA public key; that diagnostic configuration was removed and no TLS exception enters the repository or Actions. Full corrected Actions live acceptance remains required. These timing observations do not establish physical-device frame rates or reference-quality completion.
