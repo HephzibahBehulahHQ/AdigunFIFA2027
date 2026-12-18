@@ -4,30 +4,8 @@ import {
   chooseMatchSquad,
   validateSelection,
 } from "../../server/football-provider.mjs";
-export async function footballData(
-  action: string,
-  params: Record<string, string> = {},
-  signal?: AbortSignal,
-) {
-  const query = new URLSearchParams({ action, ...params });
-  const response = await fetch("/api/football?" + query, { signal });
-  let result;
-  try {
-    result = await response.json();
-  } catch {
-    throw Error(
-      "The football data service is not connected to this deployment.",
-    );
-  }
-  if (
-    !response.ok ||
-    !result?.source ||
-    !result?.retrievedAt ||
-    !("data" in result)
-  )
-    throw Error(result?.error || "Football data unavailable");
-  return result;
-}
+import { footballData } from "./football-data.js";
+export { footballData } from "./football-data.js";
 export default function WorldFootball({
   onLaunch,
   initialQuery = "",
@@ -55,6 +33,7 @@ export default function WorldFootball({
     const abort = new AbortController();
     footballData("competitions", {}, abort.signal)
       .then((r) => {
+        if (abort.signal.aborted) return;
         setCompetitions(r.data);
         if (initialQuery) {
           const match = r.data.find((c: any) =>
@@ -64,7 +43,7 @@ export default function WorldFootball({
         }
       })
       .catch((e) => {
-        if (e.name !== "AbortError") setError(e.message);
+        if (!abort.signal.aborted) setError(e.message);
       });
     return () => abort.abort();
   }, []);
@@ -79,6 +58,7 @@ export default function WorldFootball({
     setFixtures([]);
     footballData("teams", { league }, abort.signal)
       .then((r) => {
+        if (abort.signal.aborted) return;
         setTeams(r.data);
         setStamp(r.retrievedAt);
         setHome((previous) =>
@@ -93,7 +73,7 @@ export default function WorldFootball({
         );
       })
       .catch((e) => {
-        if (e.name !== "AbortError") setError(e.message);
+        if (!abort.signal.aborted) setError(e.message);
       })
       .finally(() => {
         if (!abort.signal.aborted) setBusy("");
@@ -112,12 +92,13 @@ export default function WorldFootball({
       footballData("roster", { league, team: away }, abort.signal),
     ])
       .then(([h, a]) => {
+        if (abort.signal.aborted) return;
         setHomeRoster(h.data);
         setAwayRoster(a.data);
         setStamp(h.retrievedAt);
       })
       .catch((e) => {
-        if (e.name !== "AbortError") setError(e.message);
+        if (!abort.signal.aborted) setError(e.message);
       })
       .finally(() => {
         if (!abort.signal.aborted) setBusy("");
@@ -141,6 +122,7 @@ export default function WorldFootball({
       abort.signal,
     )
       .then((r) => {
+        if (abort.signal.aborted) return;
         if (tab === "table") setStandings(r.data);
         else setFixtures(r.data);
         setStamp(r.retrievedAt);
