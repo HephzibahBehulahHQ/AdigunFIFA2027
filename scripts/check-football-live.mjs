@@ -57,9 +57,17 @@ export async function verifyFootballLive({
     teams.some((t) => !t.name || !/^\d+$/.test(t.id))
   )
     throw Error("Sourced teams are unavailable");
-  for (const team of teams.slice(0, 2)) {
-    const roster = await data("roster", { league: "eng.1", team: team.id });
-    if (roster.teamId !== team.id)
+  const selected = teams.slice(0, 2);
+  const concurrentRosters = await Promise.all(
+    Array.from({ length: 6 }, (_, index) =>
+      data("roster", {
+        league: "eng.1",
+        team: selected[index % selected.length].id,
+      }),
+    ),
+  );
+  for (const [index, roster] of concurrentRosters.entries()) {
+    if (roster.teamId !== selected[index % selected.length].id)
       throw Error("Published roster belongs to another team");
     chooseLineup(roster);
   }
@@ -108,6 +116,7 @@ export async function verifyFootballLive({
     competitions: competitions.length,
     teams: teams.length,
     playableSquads: 2,
+    concurrentRosterRequests: concurrentRosters.length,
     fixtures: scores.length,
     standingsGroups: table.groups.length,
     season: table.season,

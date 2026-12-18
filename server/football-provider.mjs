@@ -326,8 +326,10 @@ export function validateSelection(value) {
     throw Error("Missing data retrieval date");
   return value;
 }
-export function createFootballProvider(fetcher = fetch) {
-  const cache = new Map();
+export function createFootballProvider(
+  fetcher = fetch,
+  { cache = new Map() } = {},
+) {
   let active = 0;
   const queue = [];
   const semaphore = async () => {
