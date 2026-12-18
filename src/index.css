@@ -2253,6 +2253,16 @@ html[data-theme="light"] .company-links summary {
   font-size: 13px;
   color: #efc75d;
 }
+.roster-portrait {
+  width: 36px;
+  height: 45px;
+  object-fit: cover;
+  border-radius: 3px;
+  flex: none;
+}
+.roster-portrait[hidden] {
+  display: none;
+}
 .world-roster span {
   font-size: 12px;
   flex: 1;

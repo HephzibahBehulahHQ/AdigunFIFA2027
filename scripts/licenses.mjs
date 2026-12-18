@@ -22,5 +22,7 @@ mkdirSync("public", { recursive: true });
 text +=
   "\n===== Microsoft Rocketbox supporter assets =====\n" +
   readFileSync("public/licenses/rocketbox-supporters.txt", "utf8");
+text +=
+  "\n===== Licensed player photographs =====\nCropped/resized source photographs retain their individual Creative Commons licences. Creator, source, pinned declaration, recording date and hashes: /licenses/player-portraits.md. Photographs identify players; they are not 3D likeness scans.\n";
 writeFileSync("public/THIRD_PARTY_NOTICES.txt", text);
 console.log("Runtime notices:", deps.length);

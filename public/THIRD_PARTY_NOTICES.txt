@@ -174,3 +174,6 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+===== Licensed player photographs =====
+Cropped/resized source photographs retain their individual Creative Commons licences. Creator, source, pinned declaration, recording date and hashes: /licenses/player-portraits.md. Photographs identify players; they are not 3D likeness scans.

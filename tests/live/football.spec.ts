@@ -242,4 +242,12 @@ test("actual German squads wear their season-sourced club strips", async ({
     shorts: "000000",
     socks: "ffdd00",
   });
+  await expect
+    .poll(async () => (await snapshot()).portrait.status)
+    .toBe("ready");
+  const state = await snapshot();
+  expect(state.portrait.displayedId).toBe(
+    state.players[state.controlled].externalId,
+  );
+  expect(state.portrait.visible).toBe(true);
 });

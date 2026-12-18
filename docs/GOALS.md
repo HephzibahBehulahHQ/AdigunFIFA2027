@@ -118,3 +118,7 @@ The native stadium now replaces its coloured crowd blocks with verified directio
 ## European club kit coverage checkpoint
 
 The season-scoped kit catalogue now includes six sourced Spanish, German and French clubs in addition to the existing English records: 25 clubs, 62 available colour sets and 296 licensed PNG snapshots. Domestic source provenance is preserved in Champions League matches. Blank-colour variants remain unavailable; real-player likenesses, full uniform construction, goalkeeper designs and worldwide coverage remain open. See `docs/verification/sourced-kits.md`; this update requires its own Actions/live acceptance.
+
+## Licensed player-identification portrait checkpoint
+
+Nine source-verified real-player photographs now identify covered players in squad selection and the controlled-player HUD. Exact provider-ID matching, original/derived hashes, pinned file-page declarations, creator/licence/date/crop credits, image integrity checks and stale-request disposal are retained. Missing portraits stay absent. This is photographic player identification, not delivery of authentic 3D heads or worldwide player likenesses. The latest 3D-head trial failed visual acceptance and is excluded. See `docs/verification/player-portraits.md`; Actions/live acceptance remains required for publication.
