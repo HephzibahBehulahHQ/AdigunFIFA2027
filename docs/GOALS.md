@@ -122,3 +122,7 @@ The season-scoped kit catalogue now includes six sourced Spanish, German and Fre
 ## Licensed player-identification portrait checkpoint
 
 Nine source-verified real-player photographs now identify covered players in squad selection and the controlled-player HUD. Exact provider-ID matching, original/derived hashes, pinned file-page declarations, creator/licence/date/crop credits, image integrity checks and stale-request disposal are retained. Missing portraits stay absent. This is photographic player identification, not delivery of authentic 3D heads or worldwide player likenesses. The latest 3D-head trial failed visual acceptance and is excluded. See `docs/verification/player-portraits.md`; Actions/live acceptance remains required for publication.
+
+## Edge concurrency correction checkpoint
+
+Production Cloudflare 1101 errors were reproduced by concurrent roster requests and by a native workerd regression. Worker requests now own their pending provider state while sharing only completed JSON cache records. Six-request concurrency, subsequent cache reuse and native rate limiting are covered by the edge gate; canonical API acceptance now also checks six concurrent actual roster responses. Client cancellation fixes are retained. Actions/live acceptance is required for this correction; all unfinished visual and gameplay goals remain open. See `docs/verification/edge-request-isolation.md`.

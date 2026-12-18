@@ -28,6 +28,7 @@ const runtime = new Miniflare(
         outboundService: async (request) => {
           assert.equal(request.url, fixture.sourceUrl);
           upstreamCalls++;
+          await new Promise((resolve) => setTimeout(resolve, 50));
           return new Response(JSON.stringify(fixture.raw));
         },
       },
@@ -42,6 +43,23 @@ try {
   );
   assert.equal(health.status, 200);
   assert.equal((await health.json()).sourceCommit, sourceCommit);
+  const parallel = await Promise.all(
+    Array.from({ length: 6 }, (_, index) =>
+      runtime.dispatchFetch(
+        "https://adigunfifa2027.hephzibahbehulah.com/api/football?action=standings&league=eng.1",
+        { headers: { "CF-Connecting-IP": "192.0.2." + (10 + index) } },
+      ),
+    ),
+  );
+  for (const response of parallel) {
+    assert.equal(
+      response.status,
+      200,
+      "Concurrent Worker requests must remain independently valid",
+    );
+    assert.equal((await response.json()).data.groups[0].rows.length, 20);
+  }
+  const afterParallel = upstreamCalls;
   const table = await runtime.dispatchFetch(
     "https://adigunfifa2027.hephzibahbehulah.com/api/football?action=standings&league=eng.1",
     { headers },
@@ -54,9 +72,9 @@ try {
     { headers },
   );
   assert.equal(limited.status, 429);
-  assert.equal(upstreamCalls, 1);
+  assert.equal(upstreamCalls, afterParallel);
   console.log(
-    "Bundled Worker executes in workerd: source health, actual recorded source table, fixed upstream route and native rate limiting pass.",
+    "Bundled Worker executes in workerd: source health, six concurrent requests, recorded source table, completed-data caching, fixed upstream route and native rate limiting pass.",
   );
 } finally {
   await runtime.dispose();

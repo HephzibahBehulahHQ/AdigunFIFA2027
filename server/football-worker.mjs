@@ -1,7 +1,9 @@
 import { createFootballProvider } from "./football-provider.mjs";
 import { createFootballHandler } from "./football-http.mjs";
-export function createFootballWorker(provider = createFootballProvider()) {
-  const handle = createFootballHandler(provider);
+export function createFootballWorker(provider = undefined) {
+  // Only completed JSON data crosses requests. Pending queues and fetches must
+  // stay in the request that owns their workerd I/O context.
+  const cache = new Map();
   return {
     async fetch(request, env) {
       const url = new URL(request.url);
@@ -54,6 +56,9 @@ export function createFootballWorker(provider = createFootballProvider()) {
           { product: "ADIGUNFIFA2027", service: "football-data", sourceCommit },
           200,
         );
+      const handle = createFootballHandler(
+        provider || createFootballProvider(fetch, { cache }),
+      );
       const response = await handle(request);
       response.headers.set("X-Adigun-Source-Commit", sourceCommit);
       return response;

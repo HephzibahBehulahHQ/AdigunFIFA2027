@@ -88,8 +88,9 @@ test("production verifier exercises canonical health, catalogue, teams, two real
   const m = mock();
   const result = await verifyFootballLive({ expected, fetcher: m.fetcher });
   assert.equal(result.playableSquads, 2);
+  assert.equal(result.concurrentRosterRequests, 6);
   assert.equal(result.standingsGroups, 1);
-  assert.equal(m.calls.length, 7);
+  assert.equal(m.calls.length, 11);
 });
 test("production verifier refuses an API from another source commit", async () => {
   const m = mock({ marker: "c".repeat(40) });
@@ -142,9 +143,10 @@ test("readiness retries old edge versions then exercises the complete exact-sour
   });
   assert.equal(clock, 10000);
   assert.equal(stale.calls.length, 2);
-  assert.equal(current.calls.length, 7);
+  assert.equal(current.calls.length, 11);
   assert.equal(result.sourceCommit, expected);
   assert.equal(result.playableSquads, 2);
+  assert.equal(result.concurrentRosterRequests, 6);
 });
 test("readiness fails at its retry budget and never accepts stale provenance", async () => {
   let clock = 0;
@@ -198,7 +200,7 @@ test("release gate verifies all 36 campaign clubs and both actual opening squads
   });
   assert.equal(result.uefaClubs, 36);
   assert.equal(result.uefaPlayableSquads, 2);
-  assert.equal(m.calls.length, 10);
+  assert.equal(m.calls.length, 14);
   const wrong = mock({ wrongUefaRoster: true });
   await assert.rejects(
     verifyFootballLive({
