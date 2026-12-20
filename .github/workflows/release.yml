@@ -111,6 +111,8 @@ jobs:
           npm exec -- wrangler deploy --var "SOURCE_COMMIT:$GITHUB_SHA"
       - name: Verify the deployed API and actual upstream data
         run: node scripts/check-football-live.mjs
+      - name: Verify actual national squads and source-backed shirt numbers
+        run: node scripts/check-national-football-live.mjs
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: [verify, api]

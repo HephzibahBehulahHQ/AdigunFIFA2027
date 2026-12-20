@@ -1,0 +1,4232 @@
+{
+  "competitions": {
+    "source": "ESPN public football data",
+    "retrievedAt": "2026-12-20T06:17:41.118Z",
+    "providerUpdatedAt": null,
+    "data": [
+      {
+        "id": "fifa.world",
+        "name": "FIFA World Cup",
+        "region": "International",
+        "hasStandings": true,
+        "sourceId": "606"
+      },
+      {
+        "id": "fifa.wwc",
+        "name": "FIFA Women's World Cup",
+        "region": "International",
+        "hasStandings": true,
+        "sourceId": "795"
+      },
+      {
+        "id": "uefa.champions",
+        "name": "UEFA Champions League",
+        "region": "Europe",
+        "hasStandings": true,
+        "sourceId": "775"
+      },
+      {
+        "id": "eng.1",
+        "name": "English Premier League",
+        "region": "England",
+        "hasStandings": true,
+        "sourceId": "700"
+      },
+      {
+        "id": "esp.1",
+        "name": "Spanish LALIGA",
+        "region": "Spain",
+        "hasStandings": true,
+        "sourceId": "740"
+      },
+      {
+        "id": "usa.1",
+        "name": "MLS",
+        "region": "United States",
+        "hasStandings": true,
+        "sourceId": "770"
+      },
+      {
+        "id": "usa.nwsl",
+        "name": "NWSL",
+        "region": "United States",
+        "hasStandings": true,
+        "sourceId": "8301"
+      },
+      {
+        "id": "uefa.europa",
+        "name": "UEFA Europa League",
+        "region": "Europe",
+        "hasStandings": true,
+        "sourceId": "776"
+      },
+      {
+        "id": "uefa.europa.conf",
+        "name": "UEFA Conference League",
+        "region": "Europe",
+        "hasStandings": true,
+        "sourceId": "20296"
+      },
+      {
+        "id": "eng.league_cup",
+        "name": "English Carabao Cup",
+        "region": "England",
+        "hasStandings": false,
+        "sourceId": "3920"
+      },
+      {
+        "id": "concacaf.nations.league",
+        "name": "Concacaf Nations League",
+        "region": "North and Central America",
+        "hasStandings": true,
+        "sourceId": "19267"
+      },
+      {
+        "id": "uefa.nations",
+        "name": "UEFA Nations League",
+        "region": "Europe",
+        "hasStandings": true,
+        "sourceId": "2395"
+      },
+      {
+        "id": "ger.1",
+        "name": "German Bundesliga",
+        "region": "Germany",
+        "hasStandings": true,
+        "sourceId": "720"
+      },
+      {
+        "id": "ita.1",
+        "name": "Italian Serie A",
+        "region": "Italy",
+        "hasStandings": true,
+        "sourceId": "730"
+      },
+      {
+        "id": "mex.1",
+        "name": "Mexican Liga BBVA MX",
+        "region": "Mexico",
+        "hasStandings": true,
+        "sourceId": "760"
+      },
+      {
+        "id": "fifa.intercontinental_cup",
+        "name": "FIFA Intercontinental Cup",
+        "region": "International",
+        "hasStandings": false,
+        "sourceId": "22902"
+      },
+      {
+        "id": "fifa.friendly",
+        "name": "International Friendly",
+        "region": "International",
+        "hasStandings": false,
+        "sourceId": "3922"
+      },
+      {
+        "id": "concacaf.leagues.cup",
+        "name": "Leagues Cup",
+        "region": "North and Central America",
+        "hasStandings": true,
+        "sourceId": "19425"
+      },
+      {
+        "id": "campeones.cup",
+        "name": "Campeones Cup",
+        "region": null,
+        "hasStandings": false,
+        "sourceId": "18771"
+      },
+      {
+        "id": "usa.nwsl.cup",
+        "name": "NWSL Challenge Cup",
+        "region": "United States",
+        "hasStandings": false,
+        "sourceId": "19868"
+      },
+      {
+        "id": "fifa.shebelieves",
+        "name": "HerLENS Cup",
+        "region": "International",
+        "hasStandings": true,
+        "sourceId": "19728"
+      },
+      {
+        "id": "uefa.wchampions",
+        "name": "UEFA Women's Champions League",
+        "region": "Europe",
+        "hasStandings": true,
+        "sourceId": "19483"
+      },
+      {
+        "id": "eng.w.1",
+        "name": "English Women's Super League",
+        "region": "England",
+        "hasStandings": true,
+        "sourceId": "8097"
+      },
+      {
+        "id": "fra.1",
+        "name": "French Ligue 1",
+        "region": "France",
+        "hasStandings": true,
+        "sourceId": "710"
+      },
+      {
+        "id": "eng.fa",
+        "name": "English FA Cup",
+        "region": "England",
+        "hasStandings": false,
+        "sourceId": "3918"
+      },
+      {
+        "id": "esp.copa_del_rey",
+        "name": "Spanish Copa del Rey",
+        "region": "Spain",
+        "hasStandings": false,
+        "sourceId": "3951"
+      },
+      {
+        "id": "ger.dfb_pokal",
+        "name": "German Cup",
+        "region": "Germany",
+        "hasStandings": false,
+        "sourceId": "3954"
+      },
+      {
+        "id": "ita.coppa_italia",
+        "name": "Coppa Italia",
+        "region": "Italy",
+        "hasStandings": false,
+        "sourceId": "3956"
+      },
+      {
+        "id": "fra.coupe_de_france",
+        "name": "Coupe de France",
+        "region": "France",
+        "hasStandings": false,
+        "sourceId": "3952"
+      },
+      {
+        "id": "ned.1",
+        "name": "Dutch Eredivisie",
+        "region": "Netherlands",
+        "hasStandings": true,
+        "sourceId": "725"
+      },
+      {
+        "id": "esp.super_cup",
+        "name": "Spanish Supercopa",
+        "region": "Spain",
+        "hasStandings": false,
+        "sourceId": "8102"
+      },
+      {
+        "id": "ita.super_cup",
+        "name": "Italian Supercoppa",
+        "region": "Italy",
+        "hasStandings": false,
+        "sourceId": "8103"
+      },
+      {
+        "id": "fra.super_cup",
+        "name": "French Trophee des Champions",
+        "region": "France",
+        "hasStandings": false,
+        "sourceId": "8357"
+      },
+      {
+        "id": "ger.playoff.relegation",
+        "name": "German Bundesliga Promotion/Relegation Playoff",
+        "region": "Germany",
+        "hasStandings": false,
+        "sourceId": "8304"
+      },
+      {
+        "id": "ger.super_cup",
+        "name": "German Supercup",
+        "region": "Germany",
+        "hasStandings": false,
+        "sourceId": "8101"
+      },
+      {
+        "id": "eng.2",
+        "name": "English League Championship",
+        "region": "England",
+        "hasStandings": true,
+        "sourceId": "3914"
+      },
+      {
+        "id": "eng.charity",
+        "name": "English FA Community Shield",
+        "region": "England",
+        "hasStandings": false,
+        "sourceId": "5329"
+      },
+      {
+        "id": "eng.w.promotion.relegation",
+        "name": "English Women's Super League Promotion/Relegation Playoff",
+        "region": "England",
+        "hasStandings": false,
+        "sourceId": "24405"
+      },
+      {
+        "id": "concacaf.womens.championship",
+        "name": "Concacaf W Championship",
+        "region": "North and Central America",
+        "hasStandings": false,
+        "sourceId": "18969"
+      },
+      {
+        "id": "fifa.wworldq.uefa",
+        "name": "FIFA Women's World Cup Qualifying - UEFA",
+        "region": "International",
+        "hasStandings": true,
+        "sourceId": "20649"
+      },
+      {
+        "id": "fifa.friendly.w",
+        "name": "Women's International Friendly",
+        "region": "International",
+        "hasStandings": false,
+        "sourceId": "3923"
+      },
+      {
+        "id": "usa.open",
+        "name": "U.S. Open Cup",
+        "region": "United States",
+        "hasStandings": false,
+        "sourceId": "5337"
+      },
+      {
+        "id": "conmebol.libertadores",
+        "name": "CONMEBOL Libertadores",
+        "region": "South America",
+        "hasStandings": true,
+        "sourceId": "783"
+      },
+      {
+        "id": "concacaf.champions",
+        "name": "Concacaf Champions Cup",
+        "region": "North and Central America",
+        "hasStandings": false,
+        "sourceId": "5699"
+      },
+      {
+        "id": "fifa.worldq.uefa",
+        "name": "FIFA World Cup Qualifying - UEFA",
+        "region": "International",
+        "hasStandings": true,
+        "sourceId": "786"
+      },
+      {
+        "id": "fifa.wcq.ply",
+        "name": "FIFA World Cup Qualifying - Playoff Tournament",
+        "region": "International",
+        "hasStandings": false,
+        "sourceId": "23449"
+      },
+      {
+        "id": "fifa.worldq.concacaf",
+        "name": "FIFA World Cup Qualifying - Concacaf",
+        "region": "International",
+        "hasStandings": true,
+        "sourceId": "788"
+      },
+      {
+        "id": "fifa.worldq.afc",
+        "name": "FIFA World Cup Qualifying - AFC",
+        "region": "International",
+        "hasStandings": true,
+        "sourceId": "789"
+      },
+      {
+        "id": "fifa.worldq.caf",
+        "name": "FIFA World Cup Qualifying - CAF",
+        "region": "International",
+        "hasStandings": true,
+        "sourceId": "790"
+      },
+      {
+        "id": "fifa.worldq.conmebol",
+        "name": "FIFA World Cup Qualifying - CONMEBOL",
+        "region": "International",
+        "hasStandings": true,
+        "sourceId": "787"
+      },
+      {
+        "id": "fifa.worldq.ofc",
+        "name": "FIFA World Cup Qualifying - OFC",
+        "region": "International",
+        "hasStandings": true,
+        "sourceId": "792"
+      },
+      {
+        "id": "fifa.wwcq.ply",
+        "name": "FIFA Women's World Cup Qualifying - Playoff Tournament",
+        "region": "International",
+        "hasStandings": true,
+        "sourceId": "21211"
+      },
+      {
+        "id": "uefa.w.nations",
+        "name": "UEFA Women's Nations League",
+        "region": "Europe",
+        "hasStandings": true,
+        "sourceId": "23088"
+      },
+      {
+        "id": "usa.w.usl.1",
+        "name": "USL Super League",
+        "region": "United States",
+        "hasStandings": true,
+        "sourceId": "23633"
+      },
+      {
+        "id": "uefa.champions_qual",
+        "name": "UEFA Champions League Qualifying",
+        "region": "Europe",
+        "hasStandings": false,
+        "sourceId": "19874"
+      },
+      {
+        "id": "uefa.wchampions_qual",
+        "name": "UEFA Women's Champions League Qualifying",
+        "region": "Europe",
+        "hasStandings": false,
+        "sourceId": "24458"
+      },
+      {
+        "id": "eng.w.fa",
+        "name": "English Women's FA Cup",
+        "region": "England",
+        "hasStandings": false,
+        "sourceId": "20226"
+      },
+      {
+        "id": "eng.w.league_cup",
+        "name": "English WSL Players Cup",
+        "region": "England",
+        "hasStandings": true,
+        "sourceId": "23390"
+      },
+      {
+        "id": "esp.w.1",
+        "name": "Spanish Liga F",
+        "region": "Spain",
+        "hasStandings": true,
+        "sourceId": "20956"
+      },
+      {
+        "id": "esp.copa_de_la_reina",
+        "name": "Spanish Copa de la Reina",
+        "region": "Spain",
+        "hasStandings": false,
+        "sourceId": "20381"
+      },
+      {
+        "id": "fra.w.1",
+        "name": "French Première Ligue",
+        "region": "France",
+        "hasStandings": true,
+        "sourceId": "20955"
+      },
+      {
+        "id": "fifa.w.champions_cup",
+        "name": "FIFA Women's Champions Cup",
+        "region": "International",
+        "hasStandings": false,
+        "sourceId": "24081"
+      },
+      {
+        "id": "ned.cup",
+        "name": "Dutch KNVB Beker",
+        "region": "Netherlands",
+        "hasStandings": false,
+        "sourceId": "3957"
+      },
+      {
+        "id": "sco.1",
+        "name": "Scottish Premiership",
+        "region": "Scotland",
+        "hasStandings": true,
+        "sourceId": "735"
+      },
+      {
+        "id": "sco.tennents",
+        "name": "Scottish Cup",
+        "region": "Scotland",
+        "hasStandings": false,
+        "sourceId": "3959"
+      },
+      {
+        "id": "sco.cis",
+        "name": "Scottish League Cup",
+        "region": "Scotland",
+        "hasStandings": true,
+        "sourceId": "5330"
+      },
+      {
+        "id": "aus.1",
+        "name": "Australian A-League Men",
+        "region": "Australia",
+        "hasStandings": true,
+        "sourceId": "3906"
+      },
+      {
+        "id": "aus.w.1",
+        "name": "Australian A-League Women",
+        "region": "Australia",
+        "hasStandings": true,
+        "sourceId": "18992"
+      },
+      {
+        "id": "ksa.1",
+        "name": "Saudi Pro League",
+        "region": "Saudi Arabia",
+        "hasStandings": true,
+        "sourceId": "21231"
+      },
+      {
+        "id": "ksa.kings.cup",
+        "name": "Saudi King's Cup",
+        "region": "Saudi Arabia",
+        "hasStandings": false,
+        "sourceId": "22057"
+      },
+      {
+        "id": "por.1",
+        "name": "Portuguese Primeira Liga",
+        "region": "Portugal",
+        "hasStandings": true,
+        "sourceId": "715"
+      },
+      {
+        "id": "por.taca.portugal",
+        "name": "Taca de Portugal",
+        "region": "Portugal",
+        "hasStandings": false,
+        "sourceId": "20922"
+      },
+      {
+        "id": "tur.1",
+        "name": "Turkish Super Lig",
+        "region": "Türkiye",
+        "hasStandings": true,
+        "sourceId": "3946"
+      },
+      {
+        "id": "caf.nations",
+        "name": "Africa Cup of Nations",
+        "region": "Africa",
+        "hasStandings": true,
+        "sourceId": "3908"
+      },
+      {
+        "id": "afc.champions",
+        "name": "AFC Champions League Elite",
+        "region": "Asia",
+        "hasStandings": true,
+        "sourceId": "3902"
+      },
+      {
+        "id": "caf.nations_qual",
+        "name": "Africa Cup of Nations Qualifying",
+        "region": "Africa",
+        "hasStandings": true,
+        "sourceId": "8315"
+      },
+      {
+        "id": "afc.cup",
+        "name": "AFC Champions League Two",
+        "region": "Asia",
+        "hasStandings": true,
+        "sourceId": "2466"
+      },
+      {
+        "id": "fifa.cwc",
+        "name": "FIFA Club World Cup",
+        "region": "International",
+        "hasStandings": true,
+        "sourceId": "5501"
+      },
+      {
+        "id": "fifa.olympics",
+        "name": "Men's Olympic Soccer Tournament",
+        "region": "International",
+        "hasStandings": true,
+        "sourceId": "3924"
+      },
+      {
+        "id": "fifa.w.olympics",
+        "name": "Women's Olympic Soccer Tournament",
+        "region": "International",
+        "hasStandings": true,
+        "sourceId": "3925"
+      },
+      {
+        "id": "concacaf.gold",
+        "name": "Concacaf Gold Cup",
+        "region": "North and Central America",
+        "hasStandings": true,
+        "sourceId": "4004"
+      },
+      {
+        "id": "concacaf.gold_qual",
+        "name": "Concacaf Gold Cup Qualifying",
+        "region": "North and Central America",
+        "hasStandings": false,
+        "sourceId": "19778"
+      },
+      {
+        "id": "concacaf.w.gold",
+        "name": "Concacaf W Gold Cup",
+        "region": "North and Central America",
+        "hasStandings": true,
+        "sourceId": "22060"
+      },
+      {
+        "id": "concacaf.confederations_playoff",
+        "name": "Concacaf Cup",
+        "region": "North and Central America",
+        "hasStandings": false,
+        "sourceId": "8360"
+      },
+      {
+        "id": "concacaf.w.champions_cup",
+        "name": "Concacaf W Champions Cup",
+        "region": "North and Central America",
+        "hasStandings": true,
+        "sourceId": "22946"
+      },
+      {
+        "id": "uefa.euro",
+        "name": "UEFA European Championship",
+        "region": "Europe",
+        "hasStandings": true,
+        "sourceId": "781"
+      },
+      {
+        "id": "uefa.euroq",
+        "name": "UEFA European Championship Qualifying",
+        "region": "Europe",
+        "hasStandings": true,
+        "sourceId": "3947"
+      },
+      {
+        "id": "uefa.weuro",
+        "name": "UEFA Women's European Championship",
+        "region": "Europe",
+        "hasStandings": true,
+        "sourceId": "17915"
+      },
+      {
+        "id": "uefa.euro_u21",
+        "name": "UEFA European Under-21 Championship",
+        "region": "Europe",
+        "hasStandings": true,
+        "sourceId": "5693"
+      },
+      {
+        "id": "uefa.super_cup",
+        "name": "UEFA Super Cup",
+        "region": "Europe",
+        "hasStandings": false,
+        "sourceId": "5462"
+      },
+      {
+        "id": "conmebol.america",
+        "name": "Copa América",
+        "region": "South America",
+        "hasStandings": true,
+        "sourceId": "780"
+      },
+      {
+        "id": "conmebol.america.femenina",
+        "name": "Copa América Femenina",
+        "region": "South America",
+        "hasStandings": true,
+        "sourceId": "20703"
+      },
+      {
+        "id": "usa.usl.1",
+        "name": "USL Championship",
+        "region": "United States",
+        "hasStandings": true,
+        "sourceId": "4002"
+      },
+      {
+        "id": "usa.usl.l1",
+        "name": "USL League One",
+        "region": "United States",
+        "hasStandings": true,
+        "sourceId": "19915"
+      },
+      {
+        "id": "usa.usl.l1.cup",
+        "name": "USL Cup",
+        "region": "United States",
+        "hasStandings": true,
+        "sourceId": "22059"
+      },
+      {
+        "id": "mex.2",
+        "name": "Mexican Liga de Expansión MX",
+        "region": "Mexico",
+        "hasStandings": true,
+        "sourceId": "3932"
+      },
+      {
+        "id": "mex.w.1",
+        "name": "Mexican Liga BBVA MX Femenil",
+        "region": "Mexico",
+        "hasStandings": true,
+        "sourceId": "23541"
+      },
+      {
+        "id": "global.finalissima",
+        "name": "CONMEBOL-UEFA Cup of Champions",
+        "region": "International",
+        "hasStandings": false,
+        "sourceId": "20704"
+      },
+      {
+        "id": "global.u20.intercontinental_cup",
+        "name": "CONMEBOL-UEFA U20 Intercontinental Cup",
+        "region": "International",
+        "hasStandings": false,
+        "sourceId": "22781"
+      },
+      {
+        "id": "global.w.finalissima",
+        "name": "CONMEBOL-UEFA Women's Cup of Champions",
+        "region": "International",
+        "hasStandings": false,
+        "sourceId": "21191"
+      },
+      {
+        "id": "fifa.world.u20",
+        "name": "FIFA Under-20 World Cup",
+        "region": "International",
+        "hasStandings": true,
+        "sourceId": "5694"
+      },
+      {
+        "id": "afc.asian.cup",
+        "name": "AFC Asian Cup",
+        "region": "Asia",
+        "hasStandings": true,
+        "sourceId": "20219"
+      },
+      {
+        "id": "afc.w.asian.cup",
+        "name": "AFC Women's Asian Cup",
+        "region": "Asia",
+        "hasStandings": true,
+        "sourceId": "23537"
+      },
+      {
+        "id": "afc.cupq",
+        "name": "AFC Asian Cup Qualifiers",
+        "region": "Asia",
+        "hasStandings": true,
+        "sourceId": "5662"
+      },
+      {
+        "id": "aff.championship",
+        "name": "ASEAN Championship",
+        "region": "Southeast Asia",
+        "hasStandings": true,
+        "sourceId": "5672"
+      },
+      {
+        "id": "caf.w.nations",
+        "name": "Women's Africa Cup of Nations",
+        "region": "Africa",
+        "hasStandings": true,
+        "sourceId": "23523"
+      },
+      {
+        "id": "caf.championship",
+        "name": "African Nations Championship",
+        "region": "Africa",
+        "hasStandings": true,
+        "sourceId": "8365"
+      },
+      {
+        "id": "can.w.nsl",
+        "name": "Northern Super League",
+        "region": "Canada",
+        "hasStandings": true,
+        "sourceId": "23286"
+      },
+      {
+        "id": "uefa.europa_qual",
+        "name": "UEFA Europa League Qualifying",
+        "region": "Europe",
+        "hasStandings": false,
+        "sourceId": "19887"
+      },
+      {
+        "id": "uefa.europa.conf_qual",
+        "name": "UEFA Conference League Qualifying",
+        "region": "Europe",
+        "hasStandings": false,
+        "sourceId": "20221"
+      },
+      {
+        "id": "uefa.w.europa",
+        "name": "UEFA Women's Europa Cup",
+        "region": "Europe",
+        "hasStandings": false,
+        "sourceId": "24079"
+      },
+      {
+        "id": "afc.champions_qual",
+        "name": "AFC Champions League Elite Qualifying",
+        "region": "Asia",
+        "hasStandings": false,
+        "sourceId": "24452"
+      },
+      {
+        "id": "afc.cup_qual",
+        "name": "AFC Champions League Two Qualifying",
+        "region": "Asia",
+        "hasStandings": false,
+        "sourceId": "24455"
+      },
+      {
+        "id": "club.friendly",
+        "name": "Club Friendly",
+        "region": null,
+        "hasStandings": false,
+        "sourceId": "19834"
+      },
+      {
+        "id": "nonfifa",
+        "name": "Non-FIFA Friendly",
+        "region": "International",
+        "hasStandings": false,
+        "sourceId": "19725"
+      },
+      {
+        "id": "rus.1",
+        "name": "Russian Premier League",
+        "region": "Russia",
+        "hasStandings": true,
+        "sourceId": "3939"
+      },
+      {
+        "id": "rus.1.promotion.relegation",
+        "name": "Russian Premier League Relegation/Promotion Playoffs",
+        "region": "Russia",
+        "hasStandings": false,
+        "sourceId": "20731"
+      },
+      {
+        "id": "bel.1",
+        "name": "Belgian Pro League",
+        "region": "Belgium",
+        "hasStandings": true,
+        "sourceId": "3901"
+      },
+      {
+        "id": "bel.promotion.relegation",
+        "name": "Belgian Pro League Promotion/Relegation Playoffs",
+        "region": "Belgium",
+        "hasStandings": false,
+        "sourceId": "20116"
+      },
+      {
+        "id": "esp.2",
+        "name": "Spanish LALIGA 2",
+        "region": "Spain",
+        "hasStandings": true,
+        "sourceId": "3921"
+      },
+      {
+        "id": "ger.2",
+        "name": "German 2. Bundesliga",
+        "region": "Germany",
+        "hasStandings": true,
+        "sourceId": "3927"
+      },
+      {
+        "id": "ita.2",
+        "name": "Italian Serie B",
+        "region": "Italy",
+        "hasStandings": true,
+        "sourceId": "3931"
+      },
+      {
+        "id": "fra.1.promotion.relegation",
+        "name": "French Ligue 1 Promotion/Relegation Playoffs",
+        "region": "France",
+        "hasStandings": false,
+        "sourceId": "20159"
+      },
+      {
+        "id": "fra.2",
+        "name": "French Ligue 2",
+        "region": "France",
+        "hasStandings": true,
+        "sourceId": "3926"
+      },
+      {
+        "id": "por.1.promotion.relegation",
+        "name": "Portuguese Primeira Liga Promotion/Relegation Playoffs",
+        "region": "Portugal",
+        "hasStandings": false,
+        "sourceId": "20186"
+      },
+      {
+        "id": "aut.1",
+        "name": "Austrian Bundesliga",
+        "region": "Austria",
+        "hasStandings": true,
+        "sourceId": "3907"
+      },
+      {
+        "id": "gre.1",
+        "name": "Greek Super League",
+        "region": "Greece",
+        "hasStandings": true,
+        "sourceId": "3955"
+      },
+      {
+        "id": "chn.1",
+        "name": "Chinese Super League",
+        "region": "China",
+        "hasStandings": true,
+        "sourceId": "8376"
+      },
+      {
+        "id": "global.club_challenge",
+        "name": "CONMEBOL-UEFA Club Challenge",
+        "region": "International",
+        "hasStandings": false,
+        "sourceId": "21597"
+      },
+      {
+        "id": "ned.supercup",
+        "name": "Dutch Johan Cruyff Shield",
+        "region": "Netherlands",
+        "hasStandings": false,
+        "sourceId": "10749"
+      },
+      {
+        "id": "global.pinatar_cup",
+        "name": "Pinatar Cup",
+        "region": "International",
+        "hasStandings": true,
+        "sourceId": "20571"
+      },
+      {
+        "id": "friendly.emirates_cup",
+        "name": "Emirates Cup",
+        "region": "International",
+        "hasStandings": false,
+        "sourceId": "11108"
+      },
+      {
+        "id": "esp.joan_gamper",
+        "name": "Trofeo Joan Gamper",
+        "region": "Spain",
+        "hasStandings": false,
+        "sourceId": "17929"
+      },
+      {
+        "id": "jpn.world_challenge",
+        "name": "Japanese J.League World Challenge",
+        "region": "Japan",
+        "hasStandings": false,
+        "sourceId": "17931"
+      },
+      {
+        "id": "global.arnold.clark_cup",
+        "name": "Arnold Clark Cup",
+        "region": "International",
+        "hasStandings": true,
+        "sourceId": "20566"
+      },
+      {
+        "id": "fifa.conmebol.olympicsq",
+        "name": "CONMEBOL Pre-Olympic Tournament",
+        "region": "International",
+        "hasStandings": true,
+        "sourceId": "19727"
+      },
+      {
+        "id": "fifa.concacaf.olympicsq",
+        "name": "Men's Olympic Qualifying Playoff",
+        "region": "International",
+        "hasStandings": true,
+        "sourceId": "19831"
+      },
+      {
+        "id": "fifa.w.concacaf.olympicsq",
+        "name": "Concacaf Women's Olympic Qualifying",
+        "region": "International",
+        "hasStandings": true,
+        "sourceId": "5342"
+      },
+      {
+        "id": "fifa.world.u17",
+        "name": "FIFA Under-17 World Cup",
+        "region": "International",
+        "hasStandings": true,
+        "sourceId": "5697"
+      },
+      {
+        "id": "fifa.wworld.u17",
+        "name": "FIFA Under-17 Women's World Cup",
+        "region": "International",
+        "hasStandings": true,
+        "sourceId": "20865"
+      },
+      {
+        "id": "uefa.euro_u21_qual",
+        "name": "UEFA European Under-21 Championship Qualifying",
+        "region": "Europe",
+        "hasStandings": true,
+        "sourceId": "20114"
+      },
+      {
+        "id": "uefa.euro.u19",
+        "name": "UEFA European Under-19 Championship",
+        "region": "Europe",
+        "hasStandings": true,
+        "sourceId": "5698"
+      },
+      {
+        "id": "fifa.friendly_u21",
+        "name": "Under-21 International Friendly",
+        "region": "International",
+        "hasStandings": false,
+        "sourceId": "20132"
+      },
+      {
+        "id": "ger.2.promotion.relegation",
+        "name": "German Bundesliga 2. Promotion/Relegation Playoffs",
+        "region": "Germany",
+        "hasStandings": false,
+        "sourceId": "19871"
+      },
+      {
+        "id": "eng.trophy",
+        "name": "English EFL Trophy",
+        "region": "England",
+        "hasStandings": true,
+        "sourceId": "18481"
+      },
+      {
+        "id": "eng.3",
+        "name": "English League One",
+        "region": "England",
+        "hasStandings": true,
+        "sourceId": "3915"
+      },
+      {
+        "id": "eng.4",
+        "name": "English League Two",
+        "region": "England",
+        "hasStandings": true,
+        "sourceId": "3916"
+      },
+      {
+        "id": "eng.5",
+        "name": "English National League",
+        "region": "England",
+        "hasStandings": true,
+        "sourceId": "3917"
+      },
+      {
+        "id": "eng.fa_qual",
+        "name": "English FA Cup Qualifying",
+        "region": "England",
+        "hasStandings": false,
+        "sourceId": "23480"
+      },
+      {
+        "id": "sco.1.promotion.relegation",
+        "name": "Scottish Premiership Promotion/Relegation Playoffs",
+        "region": "Scotland",
+        "hasStandings": false,
+        "sourceId": "20133"
+      },
+      {
+        "id": "sco.2",
+        "name": "Scottish Championship",
+        "region": "Scotland",
+        "hasStandings": true,
+        "sourceId": "3940"
+      },
+      {
+        "id": "sco.2.promotion.relegation",
+        "name": "Scottish Championship Promotion/Relegation Playoffs",
+        "region": "Scotland",
+        "hasStandings": false,
+        "sourceId": "20134"
+      },
+      {
+        "id": "sco.challenge",
+        "name": "Scottish League Challenge Cup",
+        "region": "Scotland",
+        "hasStandings": true,
+        "sourceId": "5331"
+      },
+      {
+        "id": "sco.tennents_qual",
+        "name": "Scottish Cup Qualifying",
+        "region": "Scotland",
+        "hasStandings": false,
+        "sourceId": "24457"
+      },
+      {
+        "id": "ned.playoff.relegation",
+        "name": "Dutch Eredivisie Promotion/Relegation Playoffs",
+        "region": "Netherlands",
+        "hasStandings": false,
+        "sourceId": "8305"
+      },
+      {
+        "id": "ned.2",
+        "name": "Dutch Keuken Kampioen Divisie",
+        "region": "Netherlands",
+        "hasStandings": true,
+        "sourceId": "3933"
+      },
+      {
+        "id": "ned.3.promotion.relegation",
+        "name": "Dutch Tweede Divisie Promotion/Relegation Playoffs",
+        "region": "Netherlands",
+        "hasStandings": false,
+        "sourceId": "20798"
+      },
+      {
+        "id": "ned.w.knvb_cup",
+        "name": "Dutch KNVB Beker Vrouwen",
+        "region": "Netherlands",
+        "hasStandings": false,
+        "sourceId": "20115"
+      },
+      {
+        "id": "ned.w.1",
+        "name": "Dutch Vrouwen Eredivisie",
+        "region": "Netherlands",
+        "hasStandings": true,
+        "sourceId": "19945"
+      },
+      {
+        "id": "swe.1",
+        "name": "Swedish Allsvenskan",
+        "region": "Sweden",
+        "hasStandings": true,
+        "sourceId": "3945"
+      },
+      {
+        "id": "swe.1.promotion.relegation",
+        "name": "Swedish Allsvenskan Promotion/Relegation Playoffs",
+        "region": "Sweden",
+        "hasStandings": false,
+        "sourceId": "19968"
+      },
+      {
+        "id": "den.1",
+        "name": "Danish Superliga",
+        "region": "Denmark",
+        "hasStandings": true,
+        "sourceId": "3913"
+      },
+      {
+        "id": "nor.1.promotion.relegation",
+        "name": "Norwegian Eliteserien Promotion/Relegation Playoffs",
+        "region": "Norway",
+        "hasStandings": false,
+        "sourceId": "19989"
+      },
+      {
+        "id": "nor.1",
+        "name": "Norwegian Eliteserien",
+        "region": "Norway",
+        "hasStandings": true,
+        "sourceId": "3960"
+      },
+      {
+        "id": "conmebol.sudamericana",
+        "name": "CONMEBOL Sudamericana",
+        "region": "South America",
+        "hasStandings": true,
+        "sourceId": "5454"
+      },
+      {
+        "id": "conmebol.recopa",
+        "name": "CONMEBOL Recopa",
+        "region": "South America",
+        "hasStandings": false,
+        "sourceId": "8333"
+      },
+      {
+        "id": "arg.1",
+        "name": "Argentine Liga Profesional de Fútbol",
+        "region": "Argentina",
+        "hasStandings": true,
+        "sourceId": "745"
+      },
+      {
+        "id": "arg.copa",
+        "name": "Copa Argentina",
+        "region": "Argentina",
+        "hasStandings": false,
+        "sourceId": "8107"
+      },
+      {
+        "id": "arg.copa_de_la_superliga",
+        "name": "Argentine Copa de la Superliga",
+        "region": "Argentina",
+        "hasStandings": true,
+        "sourceId": "19264"
+      },
+      {
+        "id": "arg.trofeo_de_la_campeones",
+        "name": "Argentine Trofeo de Campeones",
+        "region": "Argentina",
+        "hasStandings": false,
+        "sourceId": "19705"
+      },
+      {
+        "id": "arg.2",
+        "name": "Argentine Nacional B",
+        "region": "Argentina",
+        "hasStandings": true,
+        "sourceId": "3903"
+      },
+      {
+        "id": "arg.supercopa",
+        "name": "Argentine Supercopa",
+        "region": "Argentina",
+        "hasStandings": false,
+        "sourceId": "8346"
+      },
+      {
+        "id": "arg.supercopa.internacional",
+        "name": "Argentine Supercopa Internacional",
+        "region": "Argentina",
+        "hasStandings": false,
+        "sourceId": "23348"
+      },
+      {
+        "id": "arg.3",
+        "name": "Argentine Primera B",
+        "region": "Argentina",
+        "hasStandings": true,
+        "sourceId": "3904"
+      },
+      {
+        "id": "bra.supercopa_do_brazil",
+        "name": "Brazilian Supercopa Rei",
+        "region": "Brazil",
+        "hasStandings": false,
+        "sourceId": "19721"
+      },
+      {
+        "id": "bra.1",
+        "name": "Brazilian Serie A",
+        "region": "Brazil",
+        "hasStandings": true,
+        "sourceId": "630"
+      },
+      {
+        "id": "bra.2",
+        "name": "Brazilian Serie B",
+        "region": "Brazil",
+        "hasStandings": true,
+        "sourceId": "4007"
+      },
+      {
+        "id": "bra.copa_do_brazil",
+        "name": "Copa do Brasil",
+        "region": "Brazil",
+        "hasStandings": false,
+        "sourceId": "8306"
+      },
+      {
+        "id": "bra.camp.carioca",
+        "name": "Brazilian Campeonato Carioca",
+        "region": "Brazil",
+        "hasStandings": true,
+        "sourceId": "2265"
+      },
+      {
+        "id": "bra.camp.paulista",
+        "name": "Brazilian Campeonato Paulista",
+        "region": "Brazil",
+        "hasStandings": true,
+        "sourceId": "8207"
+      },
+      {
+        "id": "bra.camp.gaucho",
+        "name": "Brazilian Campeonato Gaucho",
+        "region": "Brazil",
+        "hasStandings": true,
+        "sourceId": "2272"
+      },
+      {
+        "id": "bra.camp.mineiro",
+        "name": "Brazilian Campeonato Mineiro",
+        "region": "Brazil",
+        "hasStandings": true,
+        "sourceId": "10872"
+      },
+      {
+        "id": "chi.super_cup",
+        "name": "Chilean Supercopa",
+        "region": "Chile",
+        "hasStandings": false,
+        "sourceId": "8364"
+      },
+      {
+        "id": "chi.1",
+        "name": "Chilean Primera División",
+        "region": "Chile",
+        "hasStandings": true,
+        "sourceId": "640"
+      },
+      {
+        "id": "chi.1.promotion.relegation",
+        "name": "Chilean Primera División Promotion/Relegation Playoffs",
+        "region": "Chile",
+        "hasStandings": false,
+        "sourceId": "20524"
+      },
+      {
+        "id": "chi.copa_chi",
+        "name": "Copa Chile",
+        "region": "Chile",
+        "hasStandings": true,
+        "sourceId": "8312"
+      },
+      {
+        "id": "uru.1",
+        "name": "Liga AUF Uruguaya",
+        "region": "Uruguay",
+        "hasStandings": true,
+        "sourceId": "680"
+      },
+      {
+        "id": "uru.2",
+        "name": "Segunda División de Uruguay",
+        "region": "Uruguay",
+        "hasStandings": true,
+        "sourceId": "3948"
+      },
+      {
+        "id": "col.superliga",
+        "name": "Colombian Superliga",
+        "region": "Colombia",
+        "hasStandings": false,
+        "sourceId": "19112"
+      },
+      {
+        "id": "col.1",
+        "name": "Colombian Primera A",
+        "region": "Colombia",
+        "hasStandings": true,
+        "sourceId": "650"
+      },
+      {
+        "id": "col.copa",
+        "name": "Copa Colombia",
+        "region": "Colombia",
+        "hasStandings": true,
+        "sourceId": "8313"
+      },
+      {
+        "id": "per.1",
+        "name": "Peruvian Liga 1",
+        "region": "Peru",
+        "hasStandings": true,
+        "sourceId": "670"
+      },
+      {
+        "id": "par.1",
+        "name": "Paraguayan Primera División",
+        "region": "Paraguay",
+        "hasStandings": true,
+        "sourceId": "3934"
+      },
+      {
+        "id": "par.1.supercopa",
+        "name": "Paraguayan Supercopa",
+        "region": "Paraguay",
+        "hasStandings": false,
+        "sourceId": "20526"
+      },
+      {
+        "id": "ecu.1",
+        "name": "LigaPro Ecuador",
+        "region": "Ecuador",
+        "hasStandings": true,
+        "sourceId": "660"
+      },
+      {
+        "id": "ven.1",
+        "name": "Venezuelan Primera División",
+        "region": "Venezuela",
+        "hasStandings": true,
+        "sourceId": "3949"
+      },
+      {
+        "id": "bol.ply.rel",
+        "name": "Bolivian Liga Profesional Promotion/Relegation Playoffs",
+        "region": "Bolivia",
+        "hasStandings": false,
+        "sourceId": "20525"
+      },
+      {
+        "id": "bol.copa",
+        "name": "Copa Bolivia",
+        "region": "Bolivia",
+        "hasStandings": true,
+        "sourceId": "23284"
+      },
+      {
+        "id": "bol.1",
+        "name": "Bolivian Liga Profesional",
+        "region": "Bolivia",
+        "hasStandings": true,
+        "sourceId": "620"
+      },
+      {
+        "id": "jpn.1",
+        "name": "Japanese J.League",
+        "region": "Japan",
+        "hasStandings": true,
+        "sourceId": "750"
+      },
+      {
+        "id": "mex.campeon",
+        "name": "Mexican Campeon de Campeones",
+        "region": "Mexico",
+        "hasStandings": false,
+        "sourceId": "17893"
+      },
+      {
+        "id": "concacaf.central.american.cup",
+        "name": "Concacaf Central American Cup",
+        "region": "North and Central America",
+        "hasStandings": true,
+        "sourceId": "22947"
+      },
+      {
+        "id": "concacaf.champions_cup",
+        "name": "CONCACAF Champions Cup",
+        "region": "North and Central America",
+        "hasStandings": false,
+        "sourceId": "5692"
+      },
+      {
+        "id": "concacaf.u23",
+        "name": "CONCACAF U23 Tournament",
+        "region": "North and Central America",
+        "hasStandings": true,
+        "sourceId": "3911"
+      },
+      {
+        "id": "hon.1",
+        "name": "Honduran Liga Nacional",
+        "region": "Honduras",
+        "hasStandings": true,
+        "sourceId": "3929"
+      },
+      {
+        "id": "crc.1",
+        "name": "Costa Rican Primera Division",
+        "region": "Costa Rica",
+        "hasStandings": true,
+        "sourceId": "4005"
+      },
+      {
+        "id": "gua.1",
+        "name": "Guatemalan Liga Nacional",
+        "region": "Guatemala",
+        "hasStandings": true,
+        "sourceId": "3928"
+      },
+      {
+        "id": "slv.1",
+        "name": "Salvadoran Primera Division",
+        "region": "El Salvador",
+        "hasStandings": true,
+        "sourceId": "3943"
+      },
+      {
+        "id": "fifa.intercontinental.cup",
+        "name": "Intercontinental Cup (India)",
+        "region": "International",
+        "hasStandings": true,
+        "sourceId": "782"
+      },
+      {
+        "id": "afc.saff.championship",
+        "name": "SAFF Championship",
+        "region": "Asia",
+        "hasStandings": true,
+        "sourceId": "18914"
+      },
+      {
+        "id": "chn.1.promotion.relegation",
+        "name": "Chinese Super League Promotion/Relegation Playoffs",
+        "region": "China",
+        "hasStandings": false,
+        "sourceId": "19948"
+      },
+      {
+        "id": "ind.1",
+        "name": "Indian Super League",
+        "region": "India",
+        "hasStandings": true,
+        "sourceId": "8316"
+      },
+      {
+        "id": "ind.2",
+        "name": "Indian Football League",
+        "region": "India",
+        "hasStandings": true,
+        "sourceId": "18505"
+      },
+      {
+        "id": "global.gulf_cup",
+        "name": "Arabian Gulf Cup",
+        "region": "International",
+        "hasStandings": true,
+        "sourceId": "23107"
+      },
+      {
+        "id": "caf.cosafa",
+        "name": "COSAFA Cup",
+        "region": "Africa",
+        "hasStandings": true,
+        "sourceId": "20220"
+      },
+      {
+        "id": "caf.champions",
+        "name": "CAF Champions League",
+        "region": "Africa",
+        "hasStandings": true,
+        "sourceId": "2391"
+      },
+      {
+        "id": "caf.confed",
+        "name": "CAF Confederation Cup",
+        "region": "Africa",
+        "hasStandings": true,
+        "sourceId": "18000"
+      },
+      {
+        "id": "rsa.1",
+        "name": "South African Premiership",
+        "region": "South Africa",
+        "hasStandings": true,
+        "sourceId": "3937"
+      },
+      {
+        "id": "usa.ncaa.m.1",
+        "name": "NCAA Men's Soccer",
+        "region": "United States",
+        "hasStandings": false,
+        "sourceId": "5487"
+      },
+      {
+        "id": "usa.ncaa.w.1",
+        "name": "NCAA Women's Soccer",
+        "region": "United States",
+        "hasStandings": false,
+        "sourceId": "5499"
+      },
+      {
+        "id": "nga.1",
+        "name": "Nigerian Premier Football League",
+        "region": "Nigeria",
+        "hasStandings": true,
+        "sourceId": null
+      }
+    ]
+  },
+  "teams": {
+    "source": "ESPN public football data",
+    "retrievedAt": "2026-12-20T06:17:40.771Z",
+    "providerUpdatedAt": null,
+    "data": [
+      {
+        "id": "5780",
+        "league": "fifa.friendly",
+        "name": "Afghanistan",
+        "short": "AFG",
+        "color": "#000000",
+        "alternateColor": "#D32011",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/afg.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/5780/afghanistan"
+      },
+      {
+        "id": "585",
+        "league": "fifa.friendly",
+        "name": "Albania",
+        "short": "ALB",
+        "color": "#E70000",
+        "alternateColor": "#ffffff",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/alb.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/585/albania"
+      },
+      {
+        "id": "624",
+        "league": "fifa.friendly",
+        "name": "Algeria",
+        "short": "ALG",
+        "color": "#4F9A44",
+        "alternateColor": "#FFFFFF",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/alg.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/624/algeria"
+      },
+      {
+        "id": "4886",
+        "league": "fifa.friendly",
+        "name": "American Samoa",
+        "short": "ASA",
+        "color": "#000066",
+        "alternateColor": "#BD1021",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/asa.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/4886/american-samoa"
+      },
+      {
+        "id": "587",
+        "league": "fifa.friendly",
+        "name": "Andorra",
+        "short": "AND",
+        "color": "#E70000",
+        "alternateColor": "#0000cd",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/and.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/587/andorra"
+      },
+      {
+        "id": "653",
+        "league": "fifa.friendly",
+        "name": "Angola",
+        "short": "ANG",
+        "color": "#BE0027",
+        "alternateColor": "#C60000",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/ang.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/653/angola"
+      },
+      {
+        "id": "8942",
+        "league": "fifa.friendly",
+        "name": "Anguilla",
+        "short": "AIA",
+        "color": "#012169",
+        "alternateColor": "#FF9900",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/aia.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/8942/anguilla"
+      },
+      {
+        "id": "202",
+        "league": "fifa.friendly",
+        "name": "Argentina",
+        "short": "ARG",
+        "color": "#74acdf",
+        "alternateColor": "#173E69",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/arg.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/202/argentina"
+      },
+      {
+        "id": "579",
+        "league": "fifa.friendly",
+        "name": "Armenia",
+        "short": "ARM",
+        "color": "#DE2400",
+        "alternateColor": "#ffffff",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/fifa.armenia.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/579/armenia"
+      },
+      {
+        "id": "2642",
+        "league": "fifa.friendly",
+        "name": "Aruba",
+        "short": "ARU",
+        "color": "#418FDE",
+        "alternateColor": "#FBE122",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/aru.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/2642/aruba"
+      },
+      {
+        "id": "628",
+        "league": "fifa.friendly",
+        "name": "Australia",
+        "short": "AUS",
+        "color": "#FFCD00",
+        "alternateColor": "#FFCD00",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/aus.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/628/australia"
+      },
+      {
+        "id": "474",
+        "league": "fifa.friendly",
+        "name": "Austria",
+        "short": "AUT",
+        "color": "#d72b2c",
+        "alternateColor": "#000000",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/aut.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/474/austria"
+      },
+      {
+        "id": "581",
+        "league": "fifa.friendly",
+        "name": "Azerbaijan",
+        "short": "AZE",
+        "color": "#2D4AB0",
+        "alternateColor": "#ffffff",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/aze.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/581/azerbaijan"
+      },
+      {
+        "id": "2640",
+        "league": "fifa.friendly",
+        "name": "Bahamas",
+        "short": "BAH",
+        "color": "#00A9CE",
+        "alternateColor": "#FDDA25",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/bah.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/2640/bahamas"
+      },
+      {
+        "id": "4381",
+        "league": "fifa.friendly",
+        "name": "Bahrain",
+        "short": "BHR",
+        "color": "#d50032",
+        "alternateColor": "#FFFFFF",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/bhr.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/4381/bahrain"
+      },
+      {
+        "id": "5783",
+        "league": "fifa.friendly",
+        "name": "Bangladesh",
+        "short": "BAN",
+        "color": "#006747",
+        "alternateColor": "#DA291C",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/ban.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/5783/bangladesh"
+      },
+      {
+        "id": "2637",
+        "league": "fifa.friendly",
+        "name": "Barbados",
+        "short": "BRB",
+        "color": "#00267F",
+        "alternateColor": "#FFC726",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/brb.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/2637/barbados"
+      },
+      {
+        "id": "583",
+        "league": "fifa.friendly",
+        "name": "Belarus",
+        "short": "BLR",
+        "color": "#ffffff",
+        "alternateColor": "#E70000",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/blr.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/583/belarus"
+      },
+      {
+        "id": "459",
+        "league": "fifa.friendly",
+        "name": "Belgium",
+        "short": "BEL",
+        "color": "#E30613",
+        "alternateColor": "#6ECFF6",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/bel.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/459/belgium"
+      },
+      {
+        "id": "2641",
+        "league": "fifa.friendly",
+        "name": "Belize",
+        "short": "BLZ",
+        "color": "#D90F19",
+        "alternateColor": "#171696",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/blz.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/2641/belize"
+      },
+      {
+        "id": "2844",
+        "league": "fifa.friendly",
+        "name": "Benin",
+        "short": "BEN",
+        "color": "#008751",
+        "alternateColor": "#FCD116",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/ben.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/2844/benin"
+      },
+      {
+        "id": "2643",
+        "league": "fifa.friendly",
+        "name": "Bermuda",
+        "short": "BER",
+        "color": "#c8102e",
+        "alternateColor": "#0033a0",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/ber.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/2643/bermuda"
+      },
+      {
+        "id": "5784",
+        "league": "fifa.friendly",
+        "name": "Bhutan",
+        "short": "BHU",
+        "color": "#000000",
+        "alternateColor": "#000000",
+        "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/5784.png",
+        "sourceUrl": "https://www.espn.com/soccer/club/_/id/5784/bhutan"
+      },
+      {
+        "id": "204",
+        "league": "fifa.friendly",
+        "name": "Bolivia",
+        "short": "BOL",
+        "color": "#00843d",
+        "alternateColor": "#ffffff",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/bol.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/204/bolivia"
+      },
+      {
+        "id": "19314",
+        "league": "fifa.friendly",
+        "name": "Bonaire",
+        "short": "BOE",
+        "color": "#000000",
+        "alternateColor": "#C60000",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/boe.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/19314/bonaire"
+      },
+      {
+        "id": "452",
+        "league": "fifa.friendly",
+        "name": "Bosnia-Herzegovina",
+        "short": "BIH",
+        "color": "#112855",
+        "alternateColor": "#ffffff",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/bih.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/452/bosnia-herzegovina"
+      },
+      {
+        "id": "4245",
+        "league": "fifa.friendly",
+        "name": "Botswana",
+        "short": "BOT",
+        "color": "#0099ff",
+        "alternateColor": "#000000",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/bot.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/4245/botswana"
+      },
+      {
+        "id": "205",
+        "league": "fifa.friendly",
+        "name": "Brazil",
+        "short": "BRA",
+        "color": "#fee000",
+        "alternateColor": "#193375",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/bra.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/205/brazil"
+      },
+      {
+        "id": "2644",
+        "league": "fifa.friendly",
+        "name": "British Virgin Islands",
+        "short": "BVI",
+        "color": "#0033a0",
+        "alternateColor": "#c8102e",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/bvr.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/2644/british-virgin-islands"
+      },
+      {
+        "id": "462",
+        "league": "fifa.friendly",
+        "name": "Bulgaria",
+        "short": "BUL",
+        "color": "#d62612",
+        "alternateColor": "#ffffff",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/bul.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/462/bulgaria"
+      },
+      {
+        "id": "2845",
+        "league": "fifa.friendly",
+        "name": "Burkina Faso",
+        "short": "BKA",
+        "color": "#008000",
+        "alternateColor": "#EF2B2D",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/bka.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/2845/burkina-faso"
+      },
+      {
+        "id": "5779",
+        "league": "fifa.friendly",
+        "name": "Burundi",
+        "short": "BDI",
+        "color": "#D20300",
+        "alternateColor": "#1EB53A",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/bdi.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/5779/burundi"
+      },
+      {
+        "id": "5518",
+        "league": "fifa.friendly",
+        "name": "Cambodia",
+        "short": "CAM",
+        "color": "#d50032",
+        "alternateColor": "#032EA1",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/cam.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/5518/cambodia"
+      },
+      {
+        "id": "656",
+        "league": "fifa.friendly",
+        "name": "Cameroon",
+        "short": "CMR",
+        "color": "#197b63",
+        "alternateColor": "#fbd632",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/crm.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/656/cameroon"
+      },
+      {
+        "id": "206",
+        "league": "fifa.friendly",
+        "name": "Canada",
+        "short": "CAN",
+        "color": "#000000",
+        "alternateColor": "#ed2224",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/can.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/206/canada"
+      },
+      {
+        "id": "2597",
+        "league": "fifa.friendly",
+        "name": "Cape Verde",
+        "short": "CPV",
+        "color": "#000080",
+        "alternateColor": "#EF3340",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/cpv.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/2597/cape-verde"
+      },
+      {
+        "id": "2646",
+        "league": "fifa.friendly",
+        "name": "Cayman Islands",
+        "short": "CAY",
+        "color": "#ff0000",
+        "alternateColor": "#0033a0",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/cay.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/2646/cayman-islands"
+      },
+      {
+        "id": "10528",
+        "league": "fifa.friendly",
+        "name": "Central African Republic",
+        "short": "CTA",
+        "color": "#071d49",
+        "alternateColor": "#ea2300",
+        "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/10528.png",
+        "sourceUrl": "https://www.espn.com/soccer/club/_/id/10528/central-african-republic"
+      },
+      {
+        "id": "207",
+        "league": "fifa.friendly",
+        "name": "Chile",
+        "short": "CHI",
+        "color": "#d3362a",
+        "alternateColor": "#23449c",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/chi.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/207/chile"
+      },
+      {
+        "id": "658",
+        "league": "fifa.friendly",
+        "name": "China",
+        "short": "CHN",
+        "color": "#dd342c",
+        "alternateColor": "#ffe533",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/chn.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/658/china"
+      },
+      {
+        "id": "14561",
+        "league": "fifa.friendly",
+        "name": "Chinese Taipei",
+        "short": "TPE",
+        "color": "#FFFFFF",
+        "alternateColor": "#C60000",
+        "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/14561.png",
+        "sourceUrl": "https://www.espn.com/soccer/club/_/id/14561/chinese-taipei"
+      },
+      {
+        "id": "208",
+        "league": "fifa.friendly",
+        "name": "Colombia",
+        "short": "COL",
+        "color": "#fbd632",
+        "alternateColor": "#21418c",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/col.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/208/colombia"
+      },
+      {
+        "id": "8601",
+        "league": "fifa.friendly",
+        "name": "Comoros",
+        "short": "COM",
+        "color": "#3d8e33",
+        "alternateColor": "#ffc61E",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/com.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/8601/comoros"
+      },
+      {
+        "id": "2850",
+        "league": "fifa.friendly",
+        "name": "Congo DR",
+        "short": "COD",
+        "color": "#418fde",
+        "alternateColor": "#C60000",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/rdc.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/2850/congo-dr"
+      },
+      {
+        "id": "4884",
+        "league": "fifa.friendly",
+        "name": "Cook Islands",
+        "short": "COK",
+        "color": "#00205B",
+        "alternateColor": "#EF3340",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/cok.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/4884/cook-islands"
+      },
+      {
+        "id": "214",
+        "league": "fifa.friendly",
+        "name": "Costa Rica",
+        "short": "CRC",
+        "color": "#ce1126",
+        "alternateColor": "#ffffff",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/crc.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/214/costa-rica"
+      },
+      {
+        "id": "477",
+        "league": "fifa.friendly",
+        "name": "Croatia",
+        "short": "CRO",
+        "color": "#ff0000",
+        "alternateColor": "#0c2fff",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/cro.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/477/croatia"
+      },
+      {
+        "id": "2647",
+        "league": "fifa.friendly",
+        "name": "Cuba",
+        "short": "CUB",
+        "color": "#cb1515",
+        "alternateColor": "#002a8f",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/cub.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/2647/cuba"
+      },
+      {
+        "id": "11678",
+        "league": "fifa.friendly",
+        "name": "Curaçao",
+        "short": "CUW",
+        "color": "#0537e4",
+        "alternateColor": "#0537e4",
+        "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/11678.png",
+        "sourceUrl": "https://www.espn.com/soccer/club/_/id/11678/curacao"
+      },
+      {
+        "id": "445",
+        "league": "fifa.friendly",
+        "name": "Cyprus",
+        "short": "CYP",
+        "color": "#195ccd",
+        "alternateColor": "#ffffff",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/cyp.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/445/cyprus"
+      },
+      {
+        "id": "450",
+        "league": "fifa.friendly",
+        "name": "Czechia",
+        "short": "CZE",
+        "color": "#d7141a",
+        "alternateColor": "#ffffff",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/cze.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/450/czechia"
+      },
+      {
+        "id": "479",
+        "league": "fifa.friendly",
+        "name": "Denmark",
+        "short": "DEN",
+        "color": "#d02a3e",
+        "alternateColor": "#ffffff",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/den.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/479/denmark"
+      },
+      {
+        "id": "5775",
+        "league": "fifa.friendly",
+        "name": "Djibouti",
+        "short": "DJI",
+        "color": "#6AB2E7",
+        "alternateColor": "#12AD2B",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/dji.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/5775/djibouti"
+      },
+      {
+        "id": "13582",
+        "league": "fifa.friendly",
+        "name": "Dominica",
+        "short": "DMA",
+        "color": "#32ad42",
+        "alternateColor": "#C60000",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/dma.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/13582/dominica"
+      },
+      {
+        "id": "2649",
+        "league": "fifa.friendly",
+        "name": "Dominican Republic",
+        "short": "DOM",
+        "color": "#002d62",
+        "alternateColor": "#ce1127",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/dom.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/2649/dominican-republic"
+      },
+      {
+        "id": "209",
+        "league": "fifa.friendly",
+        "name": "Ecuador",
+        "short": "ECU",
+        "color": "#ffdd00",
+        "alternateColor": "#034ea2",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/ecu.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/209/ecuador"
+      },
+      {
+        "id": "2620",
+        "league": "fifa.friendly",
+        "name": "Egypt",
+        "short": "EGY",
+        "color": "#D20300",
+        "alternateColor": "#FFFFFF",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/egy.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/2620/egypt"
+      },
+      {
+        "id": "2650",
+        "league": "fifa.friendly",
+        "name": "El Salvador",
+        "short": "SLV",
+        "color": "#0537e4",
+        "alternateColor": "#000000",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/slv.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/2650/el-salvador"
+      },
+      {
+        "id": "448",
+        "league": "fifa.friendly",
+        "name": "England",
+        "short": "ENG",
+        "color": "#FFFFFF",
+        "alternateColor": "#EA1F29",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/eng.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/448/england"
+      },
+      {
+        "id": "8938",
+        "league": "fifa.friendly",
+        "name": "Equatorial Guinea",
+        "short": "EQG",
+        "color": "#d50032",
+        "alternateColor": "#ffd700",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/eqg.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/8938/equatorial-guinea"
+      },
+      {
+        "id": "444",
+        "league": "fifa.friendly",
+        "name": "Estonia",
+        "short": "EST",
+        "color": "#195ccd",
+        "alternateColor": "#ffffff",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/est.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/444/estonia"
+      },
+      {
+        "id": "6686",
+        "league": "fifa.friendly",
+        "name": "Eswatini",
+        "short": "SWZ",
+        "color": "#000000",
+        "alternateColor": "#E70000",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/swz.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/6686/eswatini"
+      },
+      {
+        "id": "5777",
+        "league": "fifa.friendly",
+        "name": "Ethiopia",
+        "short": "ETH",
+        "color": "#078930",
+        "alternateColor": "#da121a",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/eth.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/5777/ethiopia"
+      },
+      {
+        "id": "447",
+        "league": "fifa.friendly",
+        "name": "Faroe Islands",
+        "short": "FRO",
+        "color": "#ffffff",
+        "alternateColor": "#195ccd",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/fro.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/447/faroe-islands"
+      },
+      {
+        "id": "4862",
+        "league": "fifa.friendly",
+        "name": "Fiji",
+        "short": "FIJ",
+        "color": "#ffffff",
+        "alternateColor": "#000000",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/fij.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/4862/fiji"
+      },
+      {
+        "id": "458",
+        "league": "fifa.friendly",
+        "name": "Finland",
+        "short": "FIN",
+        "color": "#003580",
+        "alternateColor": "#ffffff",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/fin.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/458/finland"
+      },
+      {
+        "id": "478",
+        "league": "fifa.friendly",
+        "name": "France",
+        "short": "FRA",
+        "color": "#000080",
+        "alternateColor": "#C8E6D8",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/fra.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/478/france"
+      },
+      {
+        "id": "4231",
+        "league": "fifa.friendly",
+        "name": "Gabon",
+        "short": "GAB",
+        "color": "#00843d",
+        "alternateColor": "#4664B2",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/gab.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/4231/gabon"
+      },
+      {
+        "id": "7368",
+        "league": "fifa.friendly",
+        "name": "Gambia",
+        "short": "GAM",
+        "color": "#c8102e",
+        "alternateColor": "#0C1C8C",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/gam.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/7368/gambia"
+      },
+      {
+        "id": "584",
+        "league": "fifa.friendly",
+        "name": "Georgia",
+        "short": "GEO",
+        "color": "#ffffff",
+        "alternateColor": "#4a2942",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/geo.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/584/georgia"
+      },
+      {
+        "id": "481",
+        "league": "fifa.friendly",
+        "name": "Germany",
+        "short": "GER",
+        "color": "#FFFFFF",
+        "alternateColor": "#00CED1",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/ger.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/481/germany"
+      },
+      {
+        "id": "4469",
+        "league": "fifa.friendly",
+        "name": "Ghana",
+        "short": "GHA",
+        "color": "#fbd632",
+        "alternateColor": "#000000",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/gha.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/4469/ghana"
+      },
+      {
+        "id": "16721",
+        "league": "fifa.friendly",
+        "name": "Gibraltar",
+        "short": "GIB",
+        "color": "#DE2918",
+        "alternateColor": "#ffffff",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/gib.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/16721/gibraltar"
+      },
+      {
+        "id": "455",
+        "league": "fifa.friendly",
+        "name": "Greece",
+        "short": "GRE",
+        "color": "#295da8",
+        "alternateColor": "#ffffff",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/gre.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/455/greece"
+      },
+      {
+        "id": "2651",
+        "league": "fifa.friendly",
+        "name": "Grenada",
+        "short": "GRN",
+        "color": "#EF3340",
+        "alternateColor": "#009739",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/grn.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/2651/grenada"
+      },
+      {
+        "id": "10529",
+        "league": "fifa.friendly",
+        "name": "Guam",
+        "short": "GUA",
+        "color": "#C71B36",
+        "alternateColor": "#00257C",
+        "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/10529.png",
+        "sourceUrl": "https://www.espn.com/soccer/club/_/id/10529/guam"
+      },
+      {
+        "id": "2652",
+        "league": "fifa.friendly",
+        "name": "Guatemala",
+        "short": "GUA",
+        "color": "#4997d0",
+        "alternateColor": "#ffffff",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/gua.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/2652/guatemala"
+      },
+      {
+        "id": "2847",
+        "league": "fifa.friendly",
+        "name": "Guinea",
+        "short": "GUI",
+        "color": "#D20300",
+        "alternateColor": "#FCD116",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/gui.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/2847/guinea"
+      },
+      {
+        "id": "2653",
+        "league": "fifa.friendly",
+        "name": "Guyana",
+        "short": "GUY",
+        "color": "#fff200",
+        "alternateColor": "#22b14c",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/guy.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/2653/guyana"
+      },
+      {
+        "id": "2654",
+        "league": "fifa.friendly",
+        "name": "Haiti",
+        "short": "HAI",
+        "color": "#0033a0",
+        "alternateColor": "#FFFFFF",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/hai.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/2654/haiti"
+      },
+      {
+        "id": "215",
+        "league": "fifa.friendly",
+        "name": "Honduras",
+        "short": "HON",
+        "color": "#333ebd",
+        "alternateColor": "#000000",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/hon.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/215/honduras"
+      },
+      {
+        "id": "1928",
+        "league": "fifa.friendly",
+        "name": "Hong Kong",
+        "short": "HKG",
+        "color": "#E70000",
+        "alternateColor": "#FFFFFF",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/hkg.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/1928/hong-kong"
+      },
+      {
+        "id": "480",
+        "league": "fifa.friendly",
+        "name": "Hungary",
+        "short": "HUN",
+        "color": "#ce2029",
+        "alternateColor": "#ffffff",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/hun.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/480/hungary"
+      },
+      {
+        "id": "470",
+        "league": "fifa.friendly",
+        "name": "Iceland",
+        "short": "ISL",
+        "color": "#0c2fff",
+        "alternateColor": "#ffffff",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/isl.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/470/iceland"
+      },
+      {
+        "id": "4385",
+        "league": "fifa.friendly",
+        "name": "India",
+        "short": "IND",
+        "color": "#1e8943",
+        "alternateColor": "#f89939",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/ind.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/4385/india"
+      },
+      {
+        "id": "4895",
+        "league": "fifa.friendly",
+        "name": "Indonesia",
+        "short": "IDN",
+        "color": "#E70000",
+        "alternateColor": "#FFFFFF",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/idn.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/4895/indonesia"
+      },
+      {
+        "id": "469",
+        "league": "fifa.friendly",
+        "name": "Iran",
+        "short": "IRN",
+        "color": "#FFFFFF",
+        "alternateColor": "#da0000",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/irn.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/469/iran"
+      },
+      {
+        "id": "4375",
+        "league": "fifa.friendly",
+        "name": "Iraq",
+        "short": "IRQ",
+        "color": "#FFFFFF",
+        "alternateColor": "#0A4D2E",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/irq.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/4375/iraq"
+      },
+      {
+        "id": "461",
+        "league": "fifa.friendly",
+        "name": "Israel",
+        "short": "ISR",
+        "color": "#2f4fa2",
+        "alternateColor": "#ffffff",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/isr.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/461/israel"
+      },
+      {
+        "id": "162",
+        "league": "fifa.friendly",
+        "name": "Italy",
+        "short": "ITA",
+        "color": "#103cd6",
+        "alternateColor": "#ffffff",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/ita.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/162/italy"
+      },
+      {
+        "id": "4789",
+        "league": "fifa.friendly",
+        "name": "Ivory Coast",
+        "short": "CIV",
+        "color": "#FF8200",
+        "alternateColor": "#FF8200",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/civ.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/4789/ivory-coast"
+      },
+      {
+        "id": "1038",
+        "league": "fifa.friendly",
+        "name": "Jamaica",
+        "short": "JAM",
+        "color": "#348b42",
+        "alternateColor": "#f9e032",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/jam.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/1038/jamaica"
+      },
+      {
+        "id": "627",
+        "league": "fifa.friendly",
+        "name": "Japan",
+        "short": "JPN",
+        "color": "#000555",
+        "alternateColor": "#000555",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/jpn.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/627/japan"
+      },
+      {
+        "id": "2917",
+        "league": "fifa.friendly",
+        "name": "Jordan",
+        "short": "JOR",
+        "color": "#E70000",
+        "alternateColor": "#ffffff",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/jor.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/2917/jordan"
+      },
+      {
+        "id": "2619",
+        "league": "fifa.friendly",
+        "name": "Kazakhstan",
+        "short": "KAZ",
+        "color": "#00abc2",
+        "alternateColor": "#ffec2d",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/kaz.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/2619/kazakhstan"
+      },
+      {
+        "id": "2848",
+        "league": "fifa.friendly",
+        "name": "Kenya",
+        "short": "KEN",
+        "color": "#bb0000",
+        "alternateColor": "#006600",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/ken.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/2848/kenya"
+      },
+      {
+        "id": "18272",
+        "league": "fifa.friendly",
+        "name": "Kosovo",
+        "short": "KOS",
+        "color": "#0000cd",
+        "alternateColor": "#ffec00",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/kosovo.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/18272/kosovo"
+      },
+      {
+        "id": "841",
+        "league": "fifa.friendly",
+        "name": "Kuwait",
+        "short": "KUW",
+        "color": "#000000",
+        "alternateColor": "#CE1126",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/kuw.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/841/kuwait"
+      },
+      {
+        "id": "6724",
+        "league": "fifa.friendly",
+        "name": "Kyrgyz Republic",
+        "short": "KGZ",
+        "color": "#E70000",
+        "alternateColor": "#E70000",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/kgz.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/6724/kyrgyz-republic"
+      },
+      {
+        "id": "4388",
+        "league": "fifa.friendly",
+        "name": "Lebanon",
+        "short": "LIB",
+        "color": "#E70000",
+        "alternateColor": "#FFFFFF",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/lib.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/4388/lebanon"
+      },
+      {
+        "id": "6640",
+        "league": "fifa.friendly",
+        "name": "Lesotho",
+        "short": "LES",
+        "color": "#0000cd",
+        "alternateColor": "#009543",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/les.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/6640/lesotho"
+      },
+      {
+        "id": "4205",
+        "league": "fifa.friendly",
+        "name": "Liberia",
+        "short": "LBR",
+        "color": "#00205B",
+        "alternateColor": "#EF3340",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/lbr.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/4205/liberia"
+      },
+      {
+        "id": "2621",
+        "league": "fifa.friendly",
+        "name": "Libya",
+        "short": "LBY",
+        "color": "#E70000",
+        "alternateColor": "#239e46",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/lby.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/2621/libya"
+      },
+      {
+        "id": "589",
+        "league": "fifa.friendly",
+        "name": "Liechtenstein",
+        "short": "LIE",
+        "color": "#0000cd",
+        "alternateColor": "#E70000",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/lie.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/589/liechtenstein"
+      },
+      {
+        "id": "460",
+        "league": "fifa.friendly",
+        "name": "Lithuania",
+        "short": "LTU",
+        "color": "#ffe400",
+        "alternateColor": "#DE2918",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/ltu.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/460/lithuania"
+      },
+      {
+        "id": "582",
+        "league": "fifa.friendly",
+        "name": "Luxembourg",
+        "short": "LUX",
+        "color": "#E70000",
+        "alternateColor": "#ffffff",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/lux.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/582/luxembourg"
+      },
+      {
+        "id": "6722",
+        "league": "fifa.friendly",
+        "name": "Macau",
+        "short": "MAC",
+        "color": "#00795E",
+        "alternateColor": "#FBD20E",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/mac.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/6722/macau"
+      },
+      {
+        "id": "5533",
+        "league": "fifa.friendly",
+        "name": "Madagascar",
+        "short": "MAD",
+        "color": "#F9423A",
+        "alternateColor": "#00843D",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/mad.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/5533/madagascar"
+      },
+      {
+        "id": "4325",
+        "league": "fifa.friendly",
+        "name": "Malawi",
+        "short": "MWI",
+        "color": "#D20300",
+        "alternateColor": "#000000",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/mwi.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/4325/malawi"
+      },
+      {
+        "id": "2405",
+        "league": "fifa.friendly",
+        "name": "Malaysia",
+        "short": "MAS",
+        "color": "#ffd933",
+        "alternateColor": "#23449c",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/mas.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/2405/malaysia"
+      },
+      {
+        "id": "4390",
+        "league": "fifa.friendly",
+        "name": "Maldives",
+        "short": "MDV",
+        "color": "#D21034",
+        "alternateColor": "#007E3A",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/mdv.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/4390/maldives"
+      },
+      {
+        "id": "2849",
+        "league": "fifa.friendly",
+        "name": "Mali",
+        "short": "MLI",
+        "color": "#14b53a",
+        "alternateColor": "#fcd116",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/mli.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/2849/mali"
+      },
+      {
+        "id": "453",
+        "league": "fifa.friendly",
+        "name": "Malta",
+        "short": "MLT",
+        "color": "#DE2400",
+        "alternateColor": "#ffffff",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/mlt.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/453/malta"
+      },
+      {
+        "id": "2728",
+        "league": "fifa.friendly",
+        "name": "Martinique",
+        "short": "MTQ",
+        "color": "#0537e4",
+        "alternateColor": "#000000",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/marq.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/2728/martinique"
+      },
+      {
+        "id": "8940",
+        "league": "fifa.friendly",
+        "name": "Mauritania",
+        "short": "MTN",
+        "color": "#00843d",
+        "alternateColor": "#D01C1F",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/mtn.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/8940/mauritania"
+      },
+      {
+        "id": "5534",
+        "league": "fifa.friendly",
+        "name": "Mauritius",
+        "short": "MRI",
+        "color": "#EA2839",
+        "alternateColor": "#00A551",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/mri.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/5534/mauritius"
+      },
+      {
+        "id": "203",
+        "league": "fifa.friendly",
+        "name": "Mexico",
+        "short": "MEX",
+        "color": "#006847",
+        "alternateColor": "#000000",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/mex.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/203/mexico"
+      },
+      {
+        "id": "483",
+        "league": "fifa.friendly",
+        "name": "Moldova",
+        "short": "MDA",
+        "color": "#0046ae",
+        "alternateColor": "#ffd200",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/mda.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/483/moldova"
+      },
+      {
+        "id": "8663",
+        "league": "fifa.friendly",
+        "name": "Mongolia",
+        "short": "MGL",
+        "color": "#c4272F",
+        "alternateColor": "#F9CF02",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/mgl.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/8663/mongolia"
+      },
+      {
+        "id": "6775",
+        "league": "fifa.friendly",
+        "name": "Montenegro",
+        "short": "MNE",
+        "color": "#E70000",
+        "alternateColor": "#ffffff",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/mtg.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/6775/montenegro"
+      },
+      {
+        "id": "2869",
+        "league": "fifa.friendly",
+        "name": "Morocco",
+        "short": "MAR",
+        "color": "#df2027",
+        "alternateColor": "#ffffff",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/mar.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/2869/morocco"
+      },
+      {
+        "id": "8939",
+        "league": "fifa.friendly",
+        "name": "Mozambique",
+        "short": "MOZ",
+        "color": "#D20300",
+        "alternateColor": "#FFD100",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/moz.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/8939/mozambique"
+      },
+      {
+        "id": "6770",
+        "league": "fifa.friendly",
+        "name": "Myanmar",
+        "short": "MYA",
+        "color": "#E70000",
+        "alternateColor": "#34B233",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/mya.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/6770/myanmar"
+      },
+      {
+        "id": "6725",
+        "league": "fifa.friendly",
+        "name": "Namibia",
+        "short": "NAM",
+        "color": "#D20300",
+        "alternateColor": "#FFCE00",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/nam.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/6725/namibia"
+      },
+      {
+        "id": "449",
+        "league": "fifa.friendly",
+        "name": "Netherlands",
+        "short": "NED",
+        "color": "#fb5d00",
+        "alternateColor": "#fb5d00",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/ned.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/449/netherlands"
+      },
+      {
+        "id": "4888",
+        "league": "fifa.friendly",
+        "name": "New Caledonia",
+        "short": "NCD",
+        "color": "#000000",
+        "alternateColor": "#000000",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/ncd.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/4888/new-caledonia"
+      },
+      {
+        "id": "2666",
+        "league": "fifa.friendly",
+        "name": "New Zealand",
+        "short": "NZL",
+        "color": "#000000",
+        "alternateColor": "#ffffff",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/nzl.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/2666/new-zealand"
+      },
+      {
+        "id": "2658",
+        "league": "fifa.friendly",
+        "name": "Nicaragua",
+        "short": "NCA",
+        "color": "#333ebd",
+        "alternateColor": "#000000",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/nca.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/2658/nicaragua"
+      },
+      {
+        "id": "8937",
+        "league": "fifa.friendly",
+        "name": "Niger",
+        "short": "NIG",
+        "color": "#E05206",
+        "alternateColor": "#0DB02B",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/nig.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/8937/niger"
+      },
+      {
+        "id": "657",
+        "league": "fifa.friendly",
+        "name": "Nigeria",
+        "short": "NGA",
+        "color": "#008751",
+        "alternateColor": "#ffffff",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/nga.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/657/nigeria"
+      },
+      {
+        "id": "463",
+        "league": "fifa.friendly",
+        "name": "North Macedonia",
+        "short": "MKD",
+        "color": "#E70000",
+        "alternateColor": "#ddddea",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/mkd.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/463/north-macedonia"
+      },
+      {
+        "id": "586",
+        "league": "fifa.friendly",
+        "name": "Northern Ireland",
+        "short": "NIR",
+        "color": "#cc0000",
+        "alternateColor": "#ffffff",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/nir.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/586/northern-ireland"
+      },
+      {
+        "id": "464",
+        "league": "fifa.friendly",
+        "name": "Norway",
+        "short": "NOR",
+        "color": "#C8102E",
+        "alternateColor": "#C8102E",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/nor.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/464/norway"
+      },
+      {
+        "id": "2841",
+        "league": "fifa.friendly",
+        "name": "Oman",
+        "short": "OMA",
+        "color": "#E70000",
+        "alternateColor": "#FFFFFF",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/oma.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/2841/oman"
+      },
+      {
+        "id": "5781",
+        "league": "fifa.friendly",
+        "name": "Pakistan",
+        "short": "PAK",
+        "color": "#01411c",
+        "alternateColor": "#ffffff",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/pak.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/5781/pakistan"
+      },
+      {
+        "id": "6167",
+        "league": "fifa.friendly",
+        "name": "Palestine",
+        "short": "PLE",
+        "color": "#CE1126",
+        "alternateColor": "#007A3D",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/pal.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/6167/palestine"
+      },
+      {
+        "id": "2659",
+        "league": "fifa.friendly",
+        "name": "Panama",
+        "short": "PAN",
+        "color": "#d21034",
+        "alternateColor": "#005293",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/pan.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/2659/panama"
+      },
+      {
+        "id": "4885",
+        "league": "fifa.friendly",
+        "name": "Papua New Guinea",
+        "short": "PNG",
+        "color": "#000000",
+        "alternateColor": "#000000",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/png.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/4885/papua-new-guinea"
+      },
+      {
+        "id": "210",
+        "league": "fifa.friendly",
+        "name": "Paraguay",
+        "short": "PAR",
+        "color": "#ea2300",
+        "alternateColor": "#21418c",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/par.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/210/paraguay"
+      },
+      {
+        "id": "211",
+        "league": "fifa.friendly",
+        "name": "Peru",
+        "short": "PER",
+        "color": "#cb292e",
+        "alternateColor": "#ffffff",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/per.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/211/peru"
+      },
+      {
+        "id": "7347",
+        "league": "fifa.friendly",
+        "name": "Philippines",
+        "short": "PHI",
+        "color": "#1f449b",
+        "alternateColor": "#ce2931",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/phi.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/7347/philippines"
+      },
+      {
+        "id": "471",
+        "league": "fifa.friendly",
+        "name": "Poland",
+        "short": "POL",
+        "color": "#ffffff",
+        "alternateColor": "#dc143c",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/pol.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/471/poland"
+      },
+      {
+        "id": "482",
+        "league": "fifa.friendly",
+        "name": "Portugal",
+        "short": "POR",
+        "color": "#da291c",
+        "alternateColor": "#0D6938",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/por.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/482/portugal"
+      },
+      {
+        "id": "11766",
+        "league": "fifa.friendly",
+        "name": "Puerto Rico",
+        "short": "PUR",
+        "color": "#0537e4",
+        "alternateColor": "#C60000",
+        "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/11766.png",
+        "sourceUrl": "https://www.espn.com/soccer/club/_/id/11766/puerto-rico"
+      },
+      {
+        "id": "4398",
+        "league": "fifa.friendly",
+        "name": "Qatar",
+        "short": "QAT",
+        "color": "#691a40",
+        "alternateColor": "#FFFFFF",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/qat.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/4398/qatar"
+      },
+      {
+        "id": "476",
+        "league": "fifa.friendly",
+        "name": "Republic of Ireland",
+        "short": "IRL",
+        "color": "#049a64",
+        "alternateColor": "#f58241",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/irl.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/476/republic-of-ireland"
+      },
+      {
+        "id": "473",
+        "league": "fifa.friendly",
+        "name": "Romania",
+        "short": "ROU",
+        "color": "#fcd116",
+        "alternateColor": "#ce1126",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/rom.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/473/romania"
+      },
+      {
+        "id": "454",
+        "league": "fifa.friendly",
+        "name": "Russia",
+        "short": "RUS",
+        "color": "#e4181c",
+        "alternateColor": "#0036a7",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/rus.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/454/russia"
+      },
+      {
+        "id": "2851",
+        "league": "fifa.friendly",
+        "name": "Rwanda",
+        "short": "RWA",
+        "color": "#e2e201",
+        "alternateColor": "#00A1DE",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/rwa.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/2851/rwanda"
+      },
+      {
+        "id": "588",
+        "league": "fifa.friendly",
+        "name": "San Marino",
+        "short": "SMR",
+        "color": "#00bfff",
+        "alternateColor": "#ffffff",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/smr.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/588/san-marino"
+      },
+      {
+        "id": "11808",
+        "league": "fifa.friendly",
+        "name": "Sao Tome and Principe",
+        "short": "STP",
+        "color": "#009739",
+        "alternateColor": "#FFD100",
+        "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/11808.png",
+        "sourceUrl": "https://www.espn.com/soccer/club/_/id/11808/sao-tome-and-principe"
+      },
+      {
+        "id": "655",
+        "league": "fifa.friendly",
+        "name": "Saudi Arabia",
+        "short": "KSA",
+        "color": "#FFFFFF",
+        "alternateColor": "#125B34",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/ksa.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/655/saudi-arabia"
+      },
+      {
+        "id": "580",
+        "league": "fifa.friendly",
+        "name": "Scotland",
+        "short": "SCO",
+        "color": "#1a2d69",
+        "alternateColor": "#de4e44",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/sco.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/580/scotland"
+      },
+      {
+        "id": "654",
+        "league": "fifa.friendly",
+        "name": "Senegal",
+        "short": "SEN",
+        "color": "#FFFFFF",
+        "alternateColor": "#006436",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/sen.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/654/senegal"
+      },
+      {
+        "id": "6757",
+        "league": "fifa.friendly",
+        "name": "Serbia",
+        "short": "SRB",
+        "color": "#E70000",
+        "alternateColor": "#ffffff",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/sba.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/6757/serbia"
+      },
+      {
+        "id": "6726",
+        "league": "fifa.friendly",
+        "name": "Seychelles",
+        "short": "SEY",
+        "color": "#002F6C",
+        "alternateColor": "#D92323",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/sey.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/6726/seychelles"
+      },
+      {
+        "id": "8600",
+        "league": "fifa.friendly",
+        "name": "Sierra Leone",
+        "short": "SLE",
+        "color": "#1EB53A",
+        "alternateColor": "#0072C6",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/sle.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/8600/sierra-leone"
+      },
+      {
+        "id": "4384",
+        "league": "fifa.friendly",
+        "name": "Singapore",
+        "short": "SIN",
+        "color": "#ed2939",
+        "alternateColor": "#ffffff",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/sin.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/4384/singapore"
+      },
+      {
+        "id": "18243",
+        "league": "fifa.friendly",
+        "name": "Sint Maarten",
+        "short": "SMA",
+        "color": "#000000",
+        "alternateColor": "#C60000",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/sma.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/18243/sint-maarten"
+      },
+      {
+        "id": "468",
+        "league": "fifa.friendly",
+        "name": "Slovakia",
+        "short": "SVK",
+        "color": "#0c2fff",
+        "alternateColor": "#ffffff",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/svk.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/468/slovakia"
+      },
+      {
+        "id": "472",
+        "league": "fifa.friendly",
+        "name": "Slovenia",
+        "short": "SVN",
+        "color": "#ffffff",
+        "alternateColor": "#0c2fff",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/svn.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/472/slovenia"
+      },
+      {
+        "id": "4861",
+        "league": "fifa.friendly",
+        "name": "Solomon Islands",
+        "short": "SOL",
+        "color": "#0051BA",
+        "alternateColor": "#215B33",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/sol.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/4861/solomon-islands"
+      },
+      {
+        "id": "467",
+        "league": "fifa.friendly",
+        "name": "South Africa",
+        "short": "RSA",
+        "color": "#FFB81C",
+        "alternateColor": "#0C562E",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/rsa.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/467/south-africa"
+      },
+      {
+        "id": "451",
+        "league": "fifa.friendly",
+        "name": "South Korea",
+        "short": "KOR",
+        "color": "#ce2028",
+        "alternateColor": "#9E82C8",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/kors.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/451/south-korea"
+      },
+      {
+        "id": "164",
+        "league": "fifa.friendly",
+        "name": "Spain",
+        "short": "ESP",
+        "color": "#c60b1e",
+        "alternateColor": "#FFFFFF",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/esp.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/164/spain"
+      },
+      {
+        "id": "5782",
+        "league": "fifa.friendly",
+        "name": "Sri Lanka",
+        "short": "SRI",
+        "color": "#EB7400",
+        "alternateColor": "#00534E",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/sri.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/5782/sri-lanka"
+      },
+      {
+        "id": "2662",
+        "league": "fifa.friendly",
+        "name": "St. Kitts and Nevis",
+        "short": "SKN",
+        "color": "#228B22",
+        "alternateColor": "#000000",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/skn.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/2662/st-kitts-and-nevis"
+      },
+      {
+        "id": "2661",
+        "league": "fifa.friendly",
+        "name": "St. Lucia",
+        "short": "LCA",
+        "color": "#0077C8",
+        "alternateColor": "#FFD100",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/lca.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/2661/st-lucia"
+      },
+      {
+        "id": "10596",
+        "league": "fifa.friendly",
+        "name": "St. Martin",
+        "short": "SMN",
+        "color": "#0033a0",
+        "alternateColor": "#000000",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/stm.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/10596/st-martin"
+      },
+      {
+        "id": "13584",
+        "league": "fifa.friendly",
+        "name": "St. Vincent and the Grenadines",
+        "short": "VIN",
+        "color": "#32ad42",
+        "alternateColor": "#C60000",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/vin.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/13584/st-vincent-and-the-grenadines"
+      },
+      {
+        "id": "4319",
+        "league": "fifa.friendly",
+        "name": "Sudan",
+        "short": "SUD",
+        "color": "#D20300",
+        "alternateColor": "#000000",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/sud.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/4319/sudan"
+      },
+      {
+        "id": "2664",
+        "league": "fifa.friendly",
+        "name": "Suriname",
+        "short": "SUR",
+        "color": "#007A33",
+        "alternateColor": "#C8102E",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/sur.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/2664/suriname"
+      },
+      {
+        "id": "466",
+        "league": "fifa.friendly",
+        "name": "Sweden",
+        "short": "SWE",
+        "color": "#fecb00",
+        "alternateColor": "#006aa7",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/swe.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/466/sweden"
+      },
+      {
+        "id": "475",
+        "league": "fifa.friendly",
+        "name": "Switzerland",
+        "short": "SUI",
+        "color": "#FF0000",
+        "alternateColor": "#BCECAC",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/sui.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/475/switzerland"
+      },
+      {
+        "id": "4380",
+        "league": "fifa.friendly",
+        "name": "Syria",
+        "short": "SYR",
+        "color": "#E70000",
+        "alternateColor": "#000000",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/syr.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/4380/syria"
+      },
+      {
+        "id": "4863",
+        "league": "fifa.friendly",
+        "name": "Tahiti",
+        "short": "TAH",
+        "color": null,
+        "alternateColor": null,
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/tah.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/4863/tahiti"
+      },
+      {
+        "id": "6723",
+        "league": "fifa.friendly",
+        "name": "Tajikistan",
+        "short": "TJK",
+        "color": "#E70000",
+        "alternateColor": "#006600",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/tjk.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/6723/tajikistan"
+      },
+      {
+        "id": "5778",
+        "league": "fifa.friendly",
+        "name": "Tanzania",
+        "short": "TAN",
+        "color": "#0033a0",
+        "alternateColor": "#1EB53A",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/tan.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/5778/tanzania"
+      },
+      {
+        "id": "4396",
+        "league": "fifa.friendly",
+        "name": "Thailand",
+        "short": "THA",
+        "color": "#273476",
+        "alternateColor": "#dd2c33",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/tha.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/4396/thailand"
+      },
+      {
+        "id": "4356",
+        "league": "fifa.friendly",
+        "name": "Togo",
+        "short": "TOG",
+        "color": "#179354",
+        "alternateColor": "#C60000",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/tog.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/4356/togo"
+      },
+      {
+        "id": "2627",
+        "league": "fifa.friendly",
+        "name": "Trinidad and Tobago",
+        "short": "TRI",
+        "color": "#c8102e",
+        "alternateColor": "#000000",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/tri.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/2627/trinidad-and-tobago"
+      },
+      {
+        "id": "659",
+        "league": "fifa.friendly",
+        "name": "Tunisia",
+        "short": "TUN",
+        "color": "#D20300",
+        "alternateColor": "#ffffff",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/tun.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/659/tunisia"
+      },
+      {
+        "id": "7507",
+        "league": "fifa.friendly",
+        "name": "Turkmenistan",
+        "short": "TKM",
+        "color": "#009f4d",
+        "alternateColor": "#FFFFFF",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/tkm.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/7507/turkmenistan"
+      },
+      {
+        "id": "465",
+        "league": "fifa.friendly",
+        "name": "Türkiye",
+        "short": "TUR",
+        "color": "#ffffff",
+        "alternateColor": "#ef3340",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/tur.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/465/turkiye"
+      },
+      {
+        "id": "2645",
+        "league": "fifa.friendly",
+        "name": "US Virgin Islands",
+        "short": "USVI",
+        "color": "#FFFFFF",
+        "alternateColor": "#0033a0",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/vir.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/2645/us-virgin-islands"
+      },
+      {
+        "id": "4211",
+        "league": "fifa.friendly",
+        "name": "Uganda",
+        "short": "UGA",
+        "color": "#FCDC04",
+        "alternateColor": "#D90000",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/uga.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/4211/uganda"
+      },
+      {
+        "id": "457",
+        "league": "fifa.friendly",
+        "name": "Ukraine",
+        "short": "UKR",
+        "color": "#fede00",
+        "alternateColor": "#0c2fff",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/ukr.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/457/ukraine"
+      },
+      {
+        "id": "4397",
+        "league": "fifa.friendly",
+        "name": "United Arab Emirates",
+        "short": "UAE",
+        "color": "#E70000",
+        "alternateColor": "#00732F",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/uae.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/4397/united-arab-emirates"
+      },
+      {
+        "id": "660",
+        "league": "fifa.friendly",
+        "name": "United States",
+        "short": "USA",
+        "color": "#213065",
+        "alternateColor": "#d42339",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/660/united-states"
+      },
+      {
+        "id": "212",
+        "league": "fifa.friendly",
+        "name": "Uruguay",
+        "short": "URU",
+        "color": "#55B5E5",
+        "alternateColor": "#000080",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/uru.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/212/uruguay"
+      },
+      {
+        "id": "2570",
+        "league": "fifa.friendly",
+        "name": "Uzbekistan",
+        "short": "UZB",
+        "color": "#ffffff",
+        "alternateColor": "#0072CE",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/uzb.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/2570/uzbekistan"
+      },
+      {
+        "id": "4864",
+        "league": "fifa.friendly",
+        "name": "Vanuatu",
+        "short": "VAN",
+        "color": "#C0102E",
+        "alternateColor": "#FFCD00",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/van.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/4864/vanuatu"
+      },
+      {
+        "id": "213",
+        "league": "fifa.friendly",
+        "name": "Venezuela",
+        "short": "VEN",
+        "color": "#d02a36",
+        "alternateColor": "#f7d531",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/ven.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/213/venezuela"
+      },
+      {
+        "id": "7349",
+        "league": "fifa.friendly",
+        "name": "Vietnam",
+        "short": "VIE",
+        "color": "#E70000",
+        "alternateColor": "#FFCD00",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/vie.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/7349/vietnam"
+      },
+      {
+        "id": "578",
+        "league": "fifa.friendly",
+        "name": "Wales",
+        "short": "WAL",
+        "color": "#E70000",
+        "alternateColor": "#174A3F",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/wal.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/578/wales"
+      },
+      {
+        "id": "6014",
+        "league": "fifa.friendly",
+        "name": "Yemen",
+        "short": "YEM",
+        "color": "#CE1126",
+        "alternateColor": "#000000",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/yem.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/6014/yemen"
+      },
+      {
+        "id": "4277",
+        "league": "fifa.friendly",
+        "name": "Zambia",
+        "short": "ZAM",
+        "color": "#00843d",
+        "alternateColor": "#EF7D00",
+        "crest": "https://a.espncdn.com/i/teamlogos/countries/500/zam.png",
+        "sourceUrl": "https://www.espn.com/soccer/team/_/id/4277/zambia"
+      },
+      {
+        "id": "4214",
+        "league": "fifa.friendly",
+        "name": "Zimbabwe",
+        "short": "ZIM",
+        "color": "#FFFF00",
+        "alternateColor": "#1D8348",
+        "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/4214.png",
+        "sourceUrl": "https://www.espn.com/soccer/club/_/id/4214/zimbabwe"
+      }
+    ]
+  },
+  "rosters": {
+    "448": {
+      "source": "ESPN public football data",
+      "retrievedAt": "2026-12-20T06:17:43.038Z",
+      "providerUpdatedAt": "2026-12-20T06:11:40Z",
+      "data": {
+        "teamId": "448",
+        "league": "fifa.friendly",
+        "season": "2026 International Friendly",
+        "providerUpdatedAt": "2026-12-20T06:11:40Z",
+        "players": [
+          {
+            "id": "111114",
+            "name": "Jason Steele",
+            "number": null,
+            "role": "GK",
+            "heightCm": 188,
+            "nationality": "England",
+            "position": "Goalkeeper",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/111114/jason-steele"
+          },
+          {
+            "id": "159443",
+            "name": "Jordan Pickford",
+            "number": 1,
+            "role": "GK",
+            "heightCm": 185.4,
+            "nationality": "England",
+            "position": "Goalkeeper",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/159443/jordan-pickford"
+          },
+          {
+            "id": "307118",
+            "name": "James Trafford",
+            "number": 23,
+            "role": "GK",
+            "heightCm": 198.1,
+            "nationality": "England",
+            "position": "Goalkeeper",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/307118/james-trafford",
+            "numberSource": {
+              "type": "match-lineup",
+              "teamId": "448",
+              "eventId": "401860829",
+              "date": "2026-06-10T21:00Z",
+              "url": "https://www.espn.com/soccer/match/_/gameId/401860829"
+            }
+          },
+          {
+            "id": "106139",
+            "name": "Lewis Hall",
+            "number": null,
+            "role": "MID",
+            "heightCm": 177.8,
+            "nationality": "Scotland",
+            "position": "Midfielder",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/106139/lewis-hall"
+          },
+          {
+            "id": "198138",
+            "name": "Dan Burn",
+            "number": 15,
+            "role": "DEF",
+            "heightCm": 200.7,
+            "nationality": "England",
+            "position": "Defender",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/198138/dan-burn",
+            "numberSource": {
+              "type": "match-lineup",
+              "teamId": "448",
+              "eventId": "401860829",
+              "date": "2026-06-10T21:00Z",
+              "url": "https://www.espn.com/soccer/match/_/gameId/401860829"
+            }
+          },
+          {
+            "id": "223532",
+            "name": "Trent Alexander-Arnold",
+            "number": null,
+            "role": "DEF",
+            "heightCm": 175.3,
+            "nationality": "England",
+            "position": "Defender",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/223532/trent-alexander-arnold"
+          },
+          {
+            "id": "231859",
+            "name": "Ezri Konsa",
+            "number": 2,
+            "role": "DEF",
+            "heightCm": 182.9,
+            "nationality": "England",
+            "position": "Defender",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/231859/ezri-konsa",
+            "numberSource": {
+              "type": "match-lineup",
+              "teamId": "448",
+              "eventId": "401860829",
+              "date": "2026-06-10T21:00Z",
+              "url": "https://www.espn.com/soccer/match/_/gameId/401860829"
+            }
+          },
+          {
+            "id": "241077",
+            "name": "Ben White",
+            "number": null,
+            "role": "DEF",
+            "heightCm": 185.4,
+            "nationality": "England",
+            "position": "Defender",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/241077/ben-white"
+          },
+          {
+            "id": "267711",
+            "name": "Djed Spence",
+            "number": 25,
+            "role": "DEF",
+            "heightCm": 185.4,
+            "nationality": "England",
+            "position": "Defender",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/267711/djed-spence",
+            "numberSource": {
+              "type": "match-lineup",
+              "teamId": "448",
+              "eventId": "401860829",
+              "date": "2026-06-10T21:00Z",
+              "url": "https://www.espn.com/soccer/match/_/gameId/401860829"
+            }
+          },
+          {
+            "id": "279155",
+            "name": "James Hill",
+            "number": null,
+            "role": "DEF",
+            "heightCm": 182.9,
+            "nationality": "England",
+            "position": "Defender",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/279155/james-hill"
+          },
+          {
+            "id": "286965",
+            "name": "Jarrad Branthwaite",
+            "number": null,
+            "role": "DEF",
+            "heightCm": 195.6,
+            "nationality": "England",
+            "position": "Defender",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/286965/jarrad-branthwaite"
+          },
+          {
+            "id": "298524",
+            "name": "Jarell Quansah",
+            "number": 26,
+            "role": "DEF",
+            "heightCm": 190.5,
+            "nationality": "England",
+            "position": "Defender",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/298524/jarell-quansah",
+            "numberSource": {
+              "type": "match-lineup",
+              "teamId": "448",
+              "eventId": "401860829",
+              "date": "2026-06-10T21:00Z",
+              "url": "https://www.espn.com/soccer/match/_/gameId/401860829"
+            }
+          },
+          {
+            "id": "352758",
+            "name": "Myles Lewis-Skelly",
+            "number": null,
+            "role": "DEF",
+            "heightCm": 177.8,
+            "nationality": "England",
+            "position": "Defender",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/352758/myles-lewis-skelly"
+          },
+          {
+            "id": "238262",
+            "name": "Declan Rice",
+            "number": 4,
+            "role": "MID",
+            "heightCm": 188,
+            "nationality": "England",
+            "position": "Midfielder",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/238262/declan-rice",
+            "numberSource": {
+              "type": "match-lineup",
+              "teamId": "448",
+              "eventId": "401860829",
+              "date": "2026-06-10T21:00Z",
+              "url": "https://www.espn.com/soccer/match/_/gameId/401860829"
+            }
+          },
+          {
+            "id": "238472",
+            "name": "Elliot Anderson",
+            "number": 8,
+            "role": "MID",
+            "heightCm": 177.8,
+            "nationality": "England",
+            "position": "Midfielder",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/238472/elliot-anderson",
+            "numberSource": {
+              "type": "match-lineup",
+              "teamId": "448",
+              "eventId": "401860829",
+              "date": "2026-06-10T21:00Z",
+              "url": "https://www.espn.com/soccer/match/_/gameId/401860829"
+            }
+          },
+          {
+            "id": "243396",
+            "name": "Morgan Gibbs-White",
+            "number": null,
+            "role": "MID",
+            "heightCm": 170.2,
+            "nationality": "England",
+            "position": "Midfielder",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/243396/morgan-gibbs-white"
+          },
+          {
+            "id": "251400",
+            "name": "Eberechi Eze",
+            "number": 21,
+            "role": "MID",
+            "heightCm": 177.8,
+            "nationality": "England",
+            "position": "Midfielder",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/251400/eberechi-eze"
+          },
+          {
+            "id": "265653",
+            "name": "Morgan Rogers",
+            "number": 17,
+            "role": "MID",
+            "heightCm": 188,
+            "nationality": "England",
+            "position": "Midfielder",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/265653/morgan-rogers",
+            "numberSource": {
+              "type": "match-lineup",
+              "teamId": "448",
+              "eventId": "401860829",
+              "date": "2026-06-10T21:00Z",
+              "url": "https://www.espn.com/soccer/match/_/gameId/401860829"
+            }
+          },
+          {
+            "id": "276220",
+            "name": "James Garner",
+            "number": null,
+            "role": "MID",
+            "heightCm": 185.4,
+            "nationality": "England",
+            "position": "Midfielder",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/276220/james-garner"
+          },
+          {
+            "id": "291281",
+            "name": "Jude Bellingham",
+            "number": 10,
+            "role": "MID",
+            "heightCm": 185.4,
+            "nationality": "England",
+            "position": "Midfielder",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/291281/jude-bellingham"
+          },
+          {
+            "id": "324820",
+            "name": "Jobe Bellingham",
+            "number": null,
+            "role": "MID",
+            "heightCm": 188,
+            "nationality": "England",
+            "position": "Midfielder",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/324820/jobe-bellingham"
+          },
+          {
+            "id": "409541",
+            "name": "Josh King",
+            "number": 29,
+            "role": "MID",
+            "heightCm": 188,
+            "nationality": "England",
+            "position": "Midfielder",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/409541/josh-king",
+            "numberSource": {
+              "type": "match-lineup",
+              "teamId": "448",
+              "eventId": "401860828",
+              "date": "2026-06-06T20:00Z",
+              "url": "https://www.espn.com/soccer/match/_/gameId/401860828"
+            }
+          },
+          {
+            "id": "142200",
+            "name": "Harry Kane",
+            "number": 9,
+            "role": "FWD",
+            "heightCm": 188,
+            "nationality": "England",
+            "position": "Forward",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/142200/harry-kane"
+          },
+          {
+            "id": "197717",
+            "name": "Dominic Calvert-Lewin",
+            "number": null,
+            "role": "FWD",
+            "heightCm": 188,
+            "nationality": "England",
+            "position": "Forward",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/197717/dominic-calvert-lewin"
+          },
+          {
+            "id": "268782",
+            "name": "Anthony Gordon",
+            "number": 18,
+            "role": "FWD",
+            "heightCm": 182.9,
+            "nationality": "England",
+            "position": "Forward",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/268782/anthony-gordon",
+            "numberSource": {
+              "type": "match-lineup",
+              "teamId": "448",
+              "eventId": "401860829",
+              "date": "2026-06-10T21:00Z",
+              "url": "https://www.espn.com/soccer/match/_/gameId/401860829"
+            }
+          },
+          {
+            "id": "379588",
+            "name": "Rio Ngumoha",
+            "number": 31,
+            "role": "FWD",
+            "heightCm": 170.2,
+            "nationality": "England",
+            "position": "Forward",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/379588/rio-ngumoha",
+            "numberSource": {
+              "type": "match-lineup",
+              "teamId": "448",
+              "eventId": "401860828",
+              "date": "2026-06-06T20:00Z",
+              "url": "https://www.espn.com/soccer/match/_/gameId/401860828"
+            }
+          }
+        ]
+      }
+    },
+    "657": {
+      "source": "ESPN public football data",
+      "retrievedAt": "2026-12-20T06:17:44.528Z",
+      "providerUpdatedAt": "2026-12-20T06:13:41Z",
+      "data": {
+        "teamId": "657",
+        "league": "fifa.friendly",
+        "season": "2026 International Friendly",
+        "providerUpdatedAt": "2026-12-20T06:13:41Z",
+        "players": [
+          {
+            "id": "194669",
+            "name": "Francis Uzoho",
+            "number": 1,
+            "role": "GK",
+            "heightCm": 195.6,
+            "nationality": "Nigeria",
+            "position": "Goalkeeper",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/194669/francis-uzoho",
+            "numberSource": {
+              "type": "match-lineup",
+              "teamId": "657",
+              "eventId": "401867372",
+              "date": "2026-06-10T19:45Z",
+              "url": "https://www.espn.com/soccer/match/_/gameId/401867372"
+            }
+          },
+          {
+            "id": "280554",
+            "name": "Arthur Okonkwo",
+            "number": 16,
+            "role": "GK",
+            "heightCm": 198.1,
+            "nationality": "England",
+            "position": "Goalkeeper",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/280554/arthur-okonkwo",
+            "numberSource": {
+              "type": "match-lineup",
+              "teamId": "657",
+              "eventId": "401867372",
+              "date": "2026-06-10T19:45Z",
+              "url": "https://www.espn.com/soccer/match/_/gameId/401867372"
+            }
+          },
+          {
+            "id": "299679",
+            "name": "Stanley Nwabali",
+            "number": 23,
+            "role": "GK",
+            "heightCm": 195.6,
+            "nationality": "Nigeria",
+            "position": "Goalkeeper",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/299679/stanley-nwabali",
+            "numberSource": {
+              "type": "match-lineup",
+              "teamId": "657",
+              "eventId": "401917360",
+              "date": "2026-10-06T16:00Z",
+              "url": "https://www.espn.com/soccer/match/_/gameId/401917360"
+            }
+          },
+          {
+            "id": "178051",
+            "name": "Semi Ajayi",
+            "number": 6,
+            "role": "DEF",
+            "heightCm": 193,
+            "nationality": "Nigeria",
+            "position": "Defender",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/178051/semi-ajayi",
+            "numberSource": {
+              "type": "match-lineup",
+              "teamId": "657",
+              "eventId": "401867372",
+              "date": "2026-06-10T19:45Z",
+              "url": "https://www.espn.com/soccer/match/_/gameId/401867372"
+            }
+          },
+          {
+            "id": "206227",
+            "name": "Ola Aina",
+            "number": null,
+            "role": "DEF",
+            "heightCm": 182.9,
+            "nationality": "Nigeria",
+            "position": "Defender",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/206227/ola-aina"
+          },
+          {
+            "id": "217071",
+            "name": "Bright Osayi-Samuel",
+            "number": 2,
+            "role": "DEF",
+            "heightCm": 175.3,
+            "nationality": "Nigeria",
+            "position": "Defender",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/217071/bright-osayi-samuel"
+          },
+          {
+            "id": "263110",
+            "name": "Calvin Bassey",
+            "number": 21,
+            "role": "DEF",
+            "heightCm": 185.4,
+            "nationality": "Nigeria",
+            "position": "Defender",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/263110/calvin-bassey",
+            "numberSource": {
+              "type": "match-lineup",
+              "teamId": "657",
+              "eventId": "401867372",
+              "date": "2026-06-10T19:45Z",
+              "url": "https://www.espn.com/soccer/match/_/gameId/401867372"
+            }
+          },
+          {
+            "id": "347628",
+            "name": "Bruno Onyemaechi",
+            "number": 13,
+            "role": "DEF",
+            "heightCm": 182.9,
+            "nationality": "Nigeria",
+            "position": "Defender",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/347628/bruno-onyemaechi",
+            "numberSource": {
+              "type": "match-lineup",
+              "teamId": "657",
+              "eventId": "401867372",
+              "date": "2026-06-10T19:45Z",
+              "url": "https://www.espn.com/soccer/match/_/gameId/401867372"
+            }
+          },
+          {
+            "id": "362266",
+            "name": "Benjamin Fredrick",
+            "number": 5,
+            "role": "DEF",
+            "heightCm": 188,
+            "nationality": "Nigeria",
+            "position": "Defender",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/362266/benjamin-fredrick",
+            "numberSource": {
+              "type": "match-lineup",
+              "teamId": "657",
+              "eventId": "401917360",
+              "date": "2026-10-06T16:00Z",
+              "url": "https://www.espn.com/soccer/match/_/gameId/401917360"
+            }
+          },
+          {
+            "id": "391744",
+            "name": "Chibuike Nwaiwu",
+            "number": null,
+            "role": "DEF",
+            "heightCm": 193,
+            "nationality": "Nigeria",
+            "position": "Defender",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/391744/chibuike-nwaiwu"
+          },
+          {
+            "id": "187638",
+            "name": "Wilfred Ndidi",
+            "number": 4,
+            "role": "MID",
+            "heightCm": 182.9,
+            "nationality": "Nigeria",
+            "position": "Midfielder",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/187638/wilfred-ndidi"
+          },
+          {
+            "id": "276684",
+            "name": "Alhassan Yusuf",
+            "number": null,
+            "role": "MID",
+            "heightCm": 175.3,
+            "nationality": "Nigeria",
+            "position": "Midfielder",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/276684/alhassan-yusuf"
+          },
+          {
+            "id": "295515",
+            "name": "Fisayo Dele-Bashiru",
+            "number": 10,
+            "role": "MID",
+            "heightCm": 175.3,
+            "nationality": "Nigeria",
+            "position": "Midfielder",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/295515/fisayo-dele-bashiru",
+            "numberSource": {
+              "type": "match-lineup",
+              "teamId": "657",
+              "eventId": "401867372",
+              "date": "2026-06-10T19:45Z",
+              "url": "https://www.espn.com/soccer/match/_/gameId/401867372"
+            }
+          },
+          {
+            "id": "297318",
+            "name": "Samson Tijani",
+            "number": null,
+            "role": "MID",
+            "heightCm": 175.3,
+            "nationality": "Nigeria",
+            "position": "Midfielder",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/297318/samson-tijani"
+          },
+          {
+            "id": "343114",
+            "name": "Tochukwu Nnadi",
+            "number": 12,
+            "role": "MID",
+            "heightCm": 175.3,
+            "nationality": "Nigeria",
+            "position": "Midfielder",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/343114/tochukwu-nnadi",
+            "numberSource": {
+              "type": "match-lineup",
+              "teamId": "657",
+              "eventId": "401867372",
+              "date": "2026-06-10T19:45Z",
+              "url": "https://www.espn.com/soccer/match/_/gameId/401867372"
+            }
+          },
+          {
+            "id": "406242",
+            "name": "Abdullahi Bewene",
+            "number": 2,
+            "role": "MID",
+            "heightCm": null,
+            "nationality": "Nigeria",
+            "position": "Midfielder",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/406242/abdullahi-bewene",
+            "numberSource": {
+              "type": "match-lineup",
+              "teamId": "657",
+              "eventId": "401917360",
+              "date": "2026-10-06T16:00Z",
+              "url": "https://www.espn.com/soccer/match/_/gameId/401917360"
+            }
+          },
+          {
+            "id": "418535",
+            "name": "Mubarak Suleiman",
+            "number": null,
+            "role": "MID",
+            "heightCm": null,
+            "nationality": "Nigeria",
+            "position": "Midfielder",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/418535/mubarak-suleiman"
+          },
+          {
+            "id": "175063",
+            "name": "Alex Iwobi",
+            "number": 17,
+            "role": "FWD",
+            "heightCm": 180.3,
+            "nationality": "Nigeria",
+            "position": "Forward",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/175063/alex-iwobi",
+            "numberSource": {
+              "type": "match-lineup",
+              "teamId": "657",
+              "eventId": "401867372",
+              "date": "2026-06-10T19:45Z",
+              "url": "https://www.espn.com/soccer/match/_/gameId/401867372"
+            }
+          },
+          {
+            "id": "187647",
+            "name": "Moses Simon",
+            "number": 15,
+            "role": "FWD",
+            "heightCm": 167.6,
+            "nationality": "Nigeria",
+            "position": "Forward",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/187647/moses-simon"
+          },
+          {
+            "id": "194686",
+            "name": "Taiwo Awoniyi",
+            "number": null,
+            "role": "FWD",
+            "heightCm": 182.9,
+            "nationality": "Nigeria",
+            "position": "Forward",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/194686/taiwo-awoniyi"
+          },
+          {
+            "id": "229645",
+            "name": "Ademola Lookman",
+            "number": null,
+            "role": "FWD",
+            "heightCm": 175.3,
+            "nationality": "Nigeria",
+            "position": "Forward",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/229645/ademola-lookman"
+          },
+          {
+            "id": "288472",
+            "name": "Akor Adams",
+            "number": 22,
+            "role": "FWD",
+            "heightCm": 190.5,
+            "nationality": "Nigeria",
+            "position": "Forward",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/288472/akor-adams",
+            "numberSource": {
+              "type": "match-lineup",
+              "teamId": "657",
+              "eventId": "401917360",
+              "date": "2026-10-06T16:00Z",
+              "url": "https://www.espn.com/soccer/match/_/gameId/401917360"
+            }
+          },
+          {
+            "id": "305372",
+            "name": "Tolu Arokodare",
+            "number": null,
+            "role": "FWD",
+            "heightCm": 198.1,
+            "nationality": "Nigeria",
+            "position": "Forward",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/305372/tolu-arokodare"
+          },
+          {
+            "id": "340760",
+            "name": "Moses Usor",
+            "number": null,
+            "role": "FWD",
+            "heightCm": 180.3,
+            "nationality": "Nigeria",
+            "position": "Forward",
+            "sourceUrl": "https://www.espn.com/soccer/player/_/id/340760/moses-usor"
+          }
+        ]
+      }
+    }
+  }
+}

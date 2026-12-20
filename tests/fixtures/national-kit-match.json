@@ -1,0 +1,486 @@
+{
+  "version": 1,
+  "competition": {
+    "id": "fifa.friendly",
+    "name": "International Friendly",
+    "region": "International",
+    "hasStandings": false,
+    "sourceId": "3922"
+  },
+  "home": {
+    "id": "657",
+    "league": "fifa.friendly",
+    "name": "Nigeria",
+    "short": "NGA",
+    "color": "#008751",
+    "alternateColor": "#ffffff",
+    "crest": "https://a.espncdn.com/i/teamlogos/countries/500/nga.png",
+    "sourceUrl": "https://www.espn.com/soccer/team/_/id/657/nigeria",
+    "lineup": [
+      {
+        "id": "194669",
+        "name": "Francis Uzoho",
+        "number": 1,
+        "role": "GK",
+        "heightCm": 195.6,
+        "nationality": "Nigeria",
+        "position": "Goalkeeper",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/194669/francis-uzoho",
+        "numberSource": {
+          "type": "match-lineup",
+          "teamId": "657",
+          "eventId": "401867372",
+          "date": "2026-06-10T19:45Z",
+          "url": "https://www.espn.com/soccer/match/_/gameId/401867372"
+        }
+      },
+      {
+        "id": "178051",
+        "name": "Semi Ajayi",
+        "number": 6,
+        "role": "DEF",
+        "heightCm": 193,
+        "nationality": "Nigeria",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/178051/semi-ajayi",
+        "numberSource": {
+          "type": "match-lineup",
+          "teamId": "657",
+          "eventId": "401867372",
+          "date": "2026-06-10T19:45Z",
+          "url": "https://www.espn.com/soccer/match/_/gameId/401867372"
+        }
+      },
+      {
+        "id": "217071",
+        "name": "Bright Osayi-Samuel",
+        "number": 2,
+        "role": "DEF",
+        "heightCm": 175.3,
+        "nationality": "Nigeria",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/217071/bright-osayi-samuel"
+      },
+      {
+        "id": "263110",
+        "name": "Calvin Bassey",
+        "number": 21,
+        "role": "DEF",
+        "heightCm": 185.4,
+        "nationality": "Nigeria",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/263110/calvin-bassey",
+        "numberSource": {
+          "type": "match-lineup",
+          "teamId": "657",
+          "eventId": "401867372",
+          "date": "2026-06-10T19:45Z",
+          "url": "https://www.espn.com/soccer/match/_/gameId/401867372"
+        }
+      },
+      {
+        "id": "347628",
+        "name": "Bruno Onyemaechi",
+        "number": 13,
+        "role": "DEF",
+        "heightCm": 182.9,
+        "nationality": "Nigeria",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/347628/bruno-onyemaechi",
+        "numberSource": {
+          "type": "match-lineup",
+          "teamId": "657",
+          "eventId": "401867372",
+          "date": "2026-06-10T19:45Z",
+          "url": "https://www.espn.com/soccer/match/_/gameId/401867372"
+        }
+      },
+      {
+        "id": "187638",
+        "name": "Wilfred Ndidi",
+        "number": 4,
+        "role": "MID",
+        "heightCm": 182.9,
+        "nationality": "Nigeria",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/187638/wilfred-ndidi"
+      },
+      {
+        "id": "295515",
+        "name": "Fisayo Dele-Bashiru",
+        "number": 10,
+        "role": "MID",
+        "heightCm": 175.3,
+        "nationality": "Nigeria",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/295515/fisayo-dele-bashiru",
+        "numberSource": {
+          "type": "match-lineup",
+          "teamId": "657",
+          "eventId": "401867372",
+          "date": "2026-06-10T19:45Z",
+          "url": "https://www.espn.com/soccer/match/_/gameId/401867372"
+        }
+      },
+      {
+        "id": "343114",
+        "name": "Tochukwu Nnadi",
+        "number": 12,
+        "role": "MID",
+        "heightCm": 175.3,
+        "nationality": "Nigeria",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/343114/tochukwu-nnadi",
+        "numberSource": {
+          "type": "match-lineup",
+          "teamId": "657",
+          "eventId": "401867372",
+          "date": "2026-06-10T19:45Z",
+          "url": "https://www.espn.com/soccer/match/_/gameId/401867372"
+        }
+      },
+      {
+        "id": "175063",
+        "name": "Alex Iwobi",
+        "number": 17,
+        "role": "FWD",
+        "heightCm": 180.3,
+        "nationality": "Nigeria",
+        "position": "Forward",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/175063/alex-iwobi",
+        "numberSource": {
+          "type": "match-lineup",
+          "teamId": "657",
+          "eventId": "401867372",
+          "date": "2026-06-10T19:45Z",
+          "url": "https://www.espn.com/soccer/match/_/gameId/401867372"
+        }
+      },
+      {
+        "id": "187647",
+        "name": "Moses Simon",
+        "number": 15,
+        "role": "FWD",
+        "heightCm": 167.6,
+        "nationality": "Nigeria",
+        "position": "Forward",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/187647/moses-simon"
+      },
+      {
+        "id": "288472",
+        "name": "Akor Adams",
+        "number": 22,
+        "role": "FWD",
+        "heightCm": 190.5,
+        "nationality": "Nigeria",
+        "position": "Forward",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/288472/akor-adams",
+        "numberSource": {
+          "type": "match-lineup",
+          "teamId": "657",
+          "eventId": "401917360",
+          "date": "2026-10-06T16:00Z",
+          "url": "https://www.espn.com/soccer/match/_/gameId/401917360"
+        }
+      }
+    ],
+    "bench": [
+      {
+        "id": "280554",
+        "name": "Arthur Okonkwo",
+        "number": 16,
+        "role": "GK",
+        "heightCm": 198.1,
+        "nationality": "England",
+        "position": "Goalkeeper",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/280554/arthur-okonkwo",
+        "numberSource": {
+          "type": "match-lineup",
+          "teamId": "657",
+          "eventId": "401867372",
+          "date": "2026-06-10T19:45Z",
+          "url": "https://www.espn.com/soccer/match/_/gameId/401867372"
+        }
+      },
+      {
+        "id": "299679",
+        "name": "Stanley Nwabali",
+        "number": 23,
+        "role": "GK",
+        "heightCm": 195.6,
+        "nationality": "Nigeria",
+        "position": "Goalkeeper",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/299679/stanley-nwabali",
+        "numberSource": {
+          "type": "match-lineup",
+          "teamId": "657",
+          "eventId": "401917360",
+          "date": "2026-10-06T16:00Z",
+          "url": "https://www.espn.com/soccer/match/_/gameId/401917360"
+        }
+      },
+      {
+        "id": "362266",
+        "name": "Benjamin Fredrick",
+        "number": 5,
+        "role": "DEF",
+        "heightCm": 188,
+        "nationality": "Nigeria",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/362266/benjamin-fredrick",
+        "numberSource": {
+          "type": "match-lineup",
+          "teamId": "657",
+          "eventId": "401917360",
+          "date": "2026-10-06T16:00Z",
+          "url": "https://www.espn.com/soccer/match/_/gameId/401917360"
+        }
+      }
+    ]
+  },
+  "away": {
+    "id": "448",
+    "league": "fifa.friendly",
+    "name": "England",
+    "short": "ENG",
+    "color": "#FFFFFF",
+    "alternateColor": "#EA1F29",
+    "crest": "https://a.espncdn.com/i/teamlogos/countries/500/eng.png",
+    "sourceUrl": "https://www.espn.com/soccer/team/_/id/448/england",
+    "lineup": [
+      {
+        "id": "159443",
+        "name": "Jordan Pickford",
+        "number": 1,
+        "role": "GK",
+        "heightCm": 185.4,
+        "nationality": "England",
+        "position": "Goalkeeper",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/159443/jordan-pickford"
+      },
+      {
+        "id": "198138",
+        "name": "Dan Burn",
+        "number": 15,
+        "role": "DEF",
+        "heightCm": 200.7,
+        "nationality": "England",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/198138/dan-burn",
+        "numberSource": {
+          "type": "match-lineup",
+          "teamId": "448",
+          "eventId": "401860829",
+          "date": "2026-06-10T21:00Z",
+          "url": "https://www.espn.com/soccer/match/_/gameId/401860829"
+        }
+      },
+      {
+        "id": "231859",
+        "name": "Ezri Konsa",
+        "number": 2,
+        "role": "DEF",
+        "heightCm": 182.9,
+        "nationality": "England",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/231859/ezri-konsa",
+        "numberSource": {
+          "type": "match-lineup",
+          "teamId": "448",
+          "eventId": "401860829",
+          "date": "2026-06-10T21:00Z",
+          "url": "https://www.espn.com/soccer/match/_/gameId/401860829"
+        }
+      },
+      {
+        "id": "267711",
+        "name": "Djed Spence",
+        "number": 25,
+        "role": "DEF",
+        "heightCm": 185.4,
+        "nationality": "England",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/267711/djed-spence",
+        "numberSource": {
+          "type": "match-lineup",
+          "teamId": "448",
+          "eventId": "401860829",
+          "date": "2026-06-10T21:00Z",
+          "url": "https://www.espn.com/soccer/match/_/gameId/401860829"
+        }
+      },
+      {
+        "id": "298524",
+        "name": "Jarell Quansah",
+        "number": 26,
+        "role": "DEF",
+        "heightCm": 190.5,
+        "nationality": "England",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/298524/jarell-quansah",
+        "numberSource": {
+          "type": "match-lineup",
+          "teamId": "448",
+          "eventId": "401860829",
+          "date": "2026-06-10T21:00Z",
+          "url": "https://www.espn.com/soccer/match/_/gameId/401860829"
+        }
+      },
+      {
+        "id": "238262",
+        "name": "Declan Rice",
+        "number": 4,
+        "role": "MID",
+        "heightCm": 188,
+        "nationality": "England",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/238262/declan-rice",
+        "numberSource": {
+          "type": "match-lineup",
+          "teamId": "448",
+          "eventId": "401860829",
+          "date": "2026-06-10T21:00Z",
+          "url": "https://www.espn.com/soccer/match/_/gameId/401860829"
+        }
+      },
+      {
+        "id": "238472",
+        "name": "Elliot Anderson",
+        "number": 8,
+        "role": "MID",
+        "heightCm": 177.8,
+        "nationality": "England",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/238472/elliot-anderson",
+        "numberSource": {
+          "type": "match-lineup",
+          "teamId": "448",
+          "eventId": "401860829",
+          "date": "2026-06-10T21:00Z",
+          "url": "https://www.espn.com/soccer/match/_/gameId/401860829"
+        }
+      },
+      {
+        "id": "251400",
+        "name": "Eberechi Eze",
+        "number": 21,
+        "role": "MID",
+        "heightCm": 177.8,
+        "nationality": "England",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/251400/eberechi-eze"
+      },
+      {
+        "id": "142200",
+        "name": "Harry Kane",
+        "number": 9,
+        "role": "FWD",
+        "heightCm": 188,
+        "nationality": "England",
+        "position": "Forward",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/142200/harry-kane"
+      },
+      {
+        "id": "268782",
+        "name": "Anthony Gordon",
+        "number": 18,
+        "role": "FWD",
+        "heightCm": 182.9,
+        "nationality": "England",
+        "position": "Forward",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/268782/anthony-gordon",
+        "numberSource": {
+          "type": "match-lineup",
+          "teamId": "448",
+          "eventId": "401860829",
+          "date": "2026-06-10T21:00Z",
+          "url": "https://www.espn.com/soccer/match/_/gameId/401860829"
+        }
+      },
+      {
+        "id": "379588",
+        "name": "Rio Ngumoha",
+        "number": 31,
+        "role": "FWD",
+        "heightCm": 170.2,
+        "nationality": "England",
+        "position": "Forward",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/379588/rio-ngumoha",
+        "numberSource": {
+          "type": "match-lineup",
+          "teamId": "448",
+          "eventId": "401860828",
+          "date": "2026-06-06T20:00Z",
+          "url": "https://www.espn.com/soccer/match/_/gameId/401860828"
+        }
+      }
+    ],
+    "bench": [
+      {
+        "id": "307118",
+        "name": "James Trafford",
+        "number": 23,
+        "role": "GK",
+        "heightCm": 198.1,
+        "nationality": "England",
+        "position": "Goalkeeper",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/307118/james-trafford",
+        "numberSource": {
+          "type": "match-lineup",
+          "teamId": "448",
+          "eventId": "401860829",
+          "date": "2026-06-10T21:00Z",
+          "url": "https://www.espn.com/soccer/match/_/gameId/401860829"
+        }
+      },
+      {
+        "id": "265653",
+        "name": "Morgan Rogers",
+        "number": 17,
+        "role": "MID",
+        "heightCm": 188,
+        "nationality": "England",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/265653/morgan-rogers",
+        "numberSource": {
+          "type": "match-lineup",
+          "teamId": "448",
+          "eventId": "401860829",
+          "date": "2026-06-10T21:00Z",
+          "url": "https://www.espn.com/soccer/match/_/gameId/401860829"
+        }
+      },
+      {
+        "id": "291281",
+        "name": "Jude Bellingham",
+        "number": 10,
+        "role": "MID",
+        "heightCm": 185.4,
+        "nationality": "England",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/291281/jude-bellingham"
+      },
+      {
+        "id": "409541",
+        "name": "Josh King",
+        "number": 29,
+        "role": "MID",
+        "heightCm": 188,
+        "nationality": "England",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/409541/josh-king",
+        "numberSource": {
+          "type": "match-lineup",
+          "teamId": "448",
+          "eventId": "401860828",
+          "date": "2026-06-06T20:00Z",
+          "url": "https://www.espn.com/soccer/match/_/gameId/401860828"
+        }
+      }
+    ]
+  },
+  "formation": "4-3-3",
+  "retrievedAt": "2026-12-20T06:17:44.528Z",
+  "source": "ESPN public football data",
+  "seasons": ["2026 International Friendly", "2026 International Friendly"]
+}

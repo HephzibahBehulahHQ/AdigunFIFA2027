@@ -348,7 +348,20 @@ export default function WorldFootball({
                     <div className="world-roster">
                       {roster.players.map((p: any) => (
                         <div key={p.id}>
-                          <b>{p.number ?? "—"}</b>
+                          <b>
+                            {p.numberSource ? (
+                              <a
+                                href={p.numberSource.url}
+                                target="_blank"
+                                rel="noreferrer"
+                                title={`Shirt number from ${p.numberSource.date.slice(0, 10)} match lineup`}
+                              >
+                                {p.number}
+                              </a>
+                            ) : (
+                              (p.number ?? "—")
+                            )}
+                          </b>
                           <PlayerPortrait player={p} />
                           <span>
                             {p.name}
@@ -388,9 +401,9 @@ export default function WorldFootball({
           <p className="muted">
             The starting XI and eligible bench are game selections from the
             retrieved squad, not an official match-day lineup. Player ratings
-            are not invented. Current rendering uses development geometry;
-            photorealistic likenesses and official kit textures require model
-            assets.
+            are not invented. Linked shirt numbers come from verified recent
+            match appearances when the roster omits them. Player likenesses and
+            complete kit replicas remain in development.
           </p>
         </>
       )}

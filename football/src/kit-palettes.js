@@ -7,17 +7,32 @@ export function kitPalette(selection, teamIndex, variant = "home") {
   )
     return null;
   const season = selection?.seasons?.[teamIndex];
-  const match =
-    typeof season === "string" && season.match(/\b(20\d{2})[–-](\d{2})\b/);
-  if (!match) return null;
+  if (typeof season !== "string") return null;
+  const match = season.match(/\b(20\d{2})[–-](\d{2})\b/);
+  const years = season.match(/\b20\d{2}\b/g) || [];
   const team = [selection.home, selection.away][teamIndex];
-  const record = catalogue.records.find(
-    (r) =>
-      r.teamId === team?.id &&
-      (r.competition === selection.competition?.id ||
-        selection.competition?.id === "uefa.champions") &&
-      r.season === `${match[1]}-${match[2]}`,
-  );
+  const national =
+    !match && years.length === 1
+      ? catalogue.records.find(
+          (r) =>
+            r.kind === "national" &&
+            r.teamId === team?.id &&
+            r.season === years[0] &&
+            r.eligibleCompetitions?.includes(selection.competition?.id),
+        )
+      : null;
+  const record =
+    national ||
+    (match
+      ? catalogue.records.find(
+          (r) =>
+            r.kind !== "national" &&
+            r.teamId === team?.id &&
+            (r.competition === selection.competition?.id ||
+              selection.competition?.id === "uefa.champions") &&
+            r.season === `${match[1]}-${match[2]}`,
+        )
+      : null);
   return record?.kits[variant]
     ? {
         ...record.kits[variant],
