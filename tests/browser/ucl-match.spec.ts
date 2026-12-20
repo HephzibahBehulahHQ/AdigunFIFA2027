@@ -51,6 +51,24 @@ test("actual native full time records the resumed UEFA fixture and advances the 
     },
   };
   const match = new Match({ selection, duration: 1 });
+  const offender = match.players[12];
+  Object.assign(match.players[9], { x: 32, z: 0, angle: Math.PI / 2 });
+  Object.assign(offender, { x: 31, z: 0, angle: Math.PI / 2 });
+  for (const p of match.players.filter(
+    (p) => p.team === 1 && !p.gk && p !== offender,
+  ))
+    p.x = 0;
+  match.attemptTackle(offender);
+  expect(offender.sentOff).toBe(true);
+  match.reset(0);
+  match.phase = "playing";
+  const booked = match.players[13];
+  Object.assign(match.players[9], { x: 0, z: 0, angle: Math.PI / 2 });
+  Object.assign(booked, { x: -1, z: 0, angle: Math.PI / 2 });
+  match.attemptTackle(booked);
+  expect(match.cards).toHaveLength(2);
+  match.reset(0);
+  match.phase = "playing";
   match.time = 0.95;
   const saved = captureMatch(match);
   await page.addInitScript(
@@ -100,12 +118,21 @@ test("actual native full time records the resumed UEFA fixture and advances the 
             r.onerror = () => reject(r.error);
           });
           try {
-            return await new Promise<number>((resolve, reject) => {
+            return await new Promise<any>((resolve, reject) => {
               const r = db
                 .transaction("seasons")
                 .objectStore("seasons")
                 .getAll();
-              r.onsuccess = () => resolve(r.result[0].currentMatchday);
+              r.onsuccess = () =>
+                resolve({
+                  day: r.result[0].currentMatchday,
+                  caution: r.result[0].fixtures.find(
+                    (f: any) => f.cautions?.length,
+                  )?.cautions[0],
+                  ban: r.result[0].fixtures.find(
+                    (f: any) => f.dismissals?.length,
+                  )?.dismissals[0],
+                });
               r.onerror = () => reject(r.error);
             });
           } finally {
@@ -114,7 +141,11 @@ test("actual native full time records the resumed UEFA fixture and advances the 
         }),
       { timeout: 15000 },
     )
-    .toBe(2);
+    .toMatchObject({
+      day: 2,
+      caution: { playerId: booked.externalId, reason: "yellow" },
+      ban: { playerId: offender.externalId, reason: "straight-red" },
+    });
 });
 test("native away-club controls and player search stay within the selected away squad", async ({
   page,

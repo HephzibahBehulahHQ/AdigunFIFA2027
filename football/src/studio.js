@@ -1,3 +1,4 @@
+import { dismissalReport, cautionReport } from "../../src/ucl/suspensions.js";
 import { broadcastView } from "./broadcast.js";
 import { sampleReplay, replayRate } from "./replay.js";
 import { createPitchSurface } from "./pitch-surface.js";
@@ -596,12 +597,71 @@ function announce(text, seconds = 2) {
   $("announcement").textContent = text;
   announcement = seconds;
 }
+function updateCards() {
+  const cards = match?.cards || [];
+  $("card-history").hidden = !cards.length;
+  $("card-history").textContent = cards
+    .map((c) =>
+      [
+        c.reason
+          ? "🟥 Straight red · Denied clear chance"
+          : c.second
+            ? "🟥 Second yellow"
+            : "🟨 Yellow",
+        match.teams?.[Math.floor(c.id / 11)]?.name,
+        c.name,
+        c.replacement ? "In goal: " + c.replacement : null,
+        periodClock(c.time, selection),
+      ]
+        .filter(Boolean)
+        .join(" · "),
+    )
+    .join(" / ");
+}
+function showDiscipline(e) {
+  updateCards();
+  const c = e.card;
+  if (e.type === "abandoned") {
+    paused = true;
+    persistMatch();
+    $("pause").querySelector("h1").textContent = "Match abandoned";
+    $("match-summary").textContent =
+      "Fewer than seven players remain on one team.";
+    $("resume").textContent = "Play again";
+    if (!$("pause").open) $("pause").showModal();
+    return;
+  }
+  announce(
+    [
+      c
+        ? c.reason
+          ? "🟥 STRAIGHT RED · SENT OFF"
+          : c.second
+            ? "🟥 SECOND YELLOW · SENT OFF"
+            : "🟨 YELLOW CARD"
+        : "FOUL",
+      c?.name,
+      c?.replacement ? "IN GOAL: " + c.replacement : null,
+      e.penalty ? "PENALTY KICK" : "FREE KICK",
+    ]
+      .filter(Boolean)
+      .join(" · "),
+    3,
+  );
+}
 function perform(kind) {
-  if (paused || attract) return;
+  if (paused || attract || replaying) return;
+  const start = match.events.length;
   if (kind === "shoot") {
     match.action(kind, charge, keys.has("e"));
     charge = 0;
   } else match.action(kind);
+  for (const event of match.events.slice(start)) {
+    if (event.type === "foul" || event.type === "abandoned") {
+      showDiscipline(event);
+      commentator?.narrate(event, match, selection);
+    }
+  }
   sound(kind === "shoot" ? 180 : 320);
 }
 for (const button of document.querySelectorAll("[data-penalty]"))
@@ -647,6 +707,7 @@ function onKey(e, down) {
 addEventListener("keydown", (e) => onKey(e, true));
 addEventListener("keyup", (e) => onKey(e, false));
 function updatePeriodUI() {
+  updateCards();
   substitutionsPanel?.refresh();
   const interval = match?.phase === "halftime",
     extra = match?.selection?.ucl?.stage === "extra-time";
@@ -678,6 +739,7 @@ function showHalftime() {
   persistMatch();
 }
 function resumePlaying() {
+  if (match.phase === "abandoned") return;
   if (match.phase === "halftime") {
     match.startSecondHalf();
     commentator?.narrate({ type: "secondhalf" }, match, selection);
@@ -693,7 +755,8 @@ function togglePause() {
     resumePlaying();
     return;
   }
-  if (attract || match.phase === "finished") return;
+  if (attract || match.phase === "finished" || match.phase === "abandoned")
+    return;
   paused = !paused;
   crowdAudio?.sync(true);
   if (paused) commentator?.stop();
@@ -706,7 +769,7 @@ function togglePause() {
 }
 $("menu").onclick = togglePause;
 $("resume").onclick = () => {
-  if (match.phase === "finished") {
+  if (match.phase === "finished" || match.phase === "abandoned") {
     restart();
   } else {
     resumePlaying();
@@ -905,6 +968,9 @@ function recordResult() {
     awayName: selection?.away.name,
     competition: selection?.competition.name,
     ucl: selection?.ucl,
+    ...(selection?.ucl
+      ? { dismissals: dismissalReport(match), cautions: cautionReport(match) }
+      : {}),
     ...(match.shootout
       ? { attempts: structuredClone(match.shootout.attempts) }
       : {}),
@@ -926,6 +992,8 @@ $("player-search").oninput = () => {
   if (!q) return;
   for (const p of match.players.filter(
     (p) =>
+      match.phase !== "abandoned" &&
+      !p.sentOff &&
       p.team === match.userTeam &&
       (!(
         match.shootout ||
@@ -966,6 +1034,7 @@ function drawRadar(view) {
   radar.arc(105, 68, 17, 0, Math.PI * 2);
   radar.stroke();
   for (const p of view.players) {
+    if (p.sentOff) continue;
     radar.fillStyle =
       p.id === view.controlled
         ? "#fff"
@@ -1075,6 +1144,7 @@ window.adigunMatch = {
     penalty: match.penalty ? structuredClone(match.penalty) : null,
     phase: match.phase,
     half: match.half,
+    cards: structuredClone(match.cards || []),
     substitutions: structuredClone(match.substitutions),
     vr: immersive?.diagnostics() || null,
     weather: weatherEffects?.diagnostics() || null,
@@ -1088,6 +1158,9 @@ window.adigunMatch = {
     time: match.time,
     players: match.players.map((p) => ({
       id: p.id,
+      gk: !!p.gk,
+      sentOff: !!p.sentOff,
+      rendered: models[p.id].g.visible,
       externalId: p.externalId,
       name: p.name,
       number: p.number,
@@ -1226,8 +1299,7 @@ function loop(now) {
       }
       if (e.type === "penalty") announce(e.label);
       if (e.type === "restart") announce(e.label);
-      if (e.type === "foul")
-        announce(e.penalty ? "PENALTY KICK" : "FOUL · FREE KICK");
+      if (e.type === "foul" || e.type === "abandoned") showDiscipline(e);
       if (e.type === "halftime") showHalftime();
       if (e.type === "fulltime") {
         recordResult();
@@ -1255,6 +1327,7 @@ function loop(now) {
   for (let i = 0; i < models.length; i++) {
     const p = replayFrame?.players[i] || match.players[i],
       { g, limbs } = models[i];
+    g.visible = !p.sentOff;
     const distance = g.position.distanceTo(new THREE.Vector3(p.x, 0, p.z));
     const moved = distance > 0.004;
     g.position.set(p.x, 0, p.z);

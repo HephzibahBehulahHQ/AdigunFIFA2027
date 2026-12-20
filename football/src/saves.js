@@ -1,3 +1,5 @@
+import { assignKeeper } from "./keeper-role.js";
+import { validateCards } from "./discipline.js";
 import { matchWeather } from "./weather.js";
 import { substitutionState, restoreSubstitutions } from "./substitutions.js";
 import { validateOffsideState } from "./offside.js";
@@ -10,10 +12,12 @@ export function validateMatchSave(s) {
   validateSelection(s.selection);
   matchWeather(s.weather);
   substitutionState(s.selection, s.substitutions, {
+    cards: s.cards,
     time: s.time,
     duration: s.duration,
     half: s.half ?? 1,
   });
+  const dismissed = validateCards(s);
   if (s.half !== undefined && ![1, 2].includes(s.half))
     throw Error("Invalid saved match half");
   if (s.firstKickoff !== undefined && ![0, 1].includes(s.firstKickoff))
@@ -140,7 +144,7 @@ export function validateMatchSave(s) {
   )
     throw Error("Invalid saved restart kind");
   validateOffsideState(s.offside);
-  validateInMatchPenalty(s.restart, s);
+  validateInMatchPenalty(s.restart, s, dismissed);
   if (
     s.nextKickExemptTeam !== undefined &&
     s.nextKickExemptTeam !== null &&
@@ -165,9 +169,15 @@ export function readActiveMatch(storage) {
   }
 }
 export function captureMatch(match) {
-  if (!match.selection || match.phase === "finished") return null;
+  if (
+    !match.selection ||
+    match.phase === "abandoned" ||
+    match.phase === "finished"
+  )
+    return null;
   return validateMatchSave({
     version: 1,
+    cards: structuredClone(match.cards || []),
     controlled: match.controlled,
     offside: match.offside ?? null,
     indirect: match.indirect ? { ...match.indirect } : null,
@@ -214,6 +224,7 @@ export function restoreMatch(match, snapshot) {
   match.time = s.time;
   match.phase = s.phase;
   match.lastBoxChallengeAt = s.lastBoxChallengeAt ?? -1;
+  match.cards = structuredClone(s.cards || []);
   restoreSubstitutions(match, s.substitutions);
   match.score = [...s.score];
   match.wait = s.wait;
@@ -223,6 +234,9 @@ export function restoreMatch(match, snapshot) {
   match.lastOwner = s.ball.owner;
   match.stats = { ...s.stats };
   for (const p of s.players) Object.assign(match.players[p.id], p);
+  const out = validateCards(s);
+  for (const p of match.players) p.sentOff = out.has(p.id);
+  for (const team of [0, 1]) assignKeeper(match.players, team);
   match.controlled = s.controlled;
   return match;
 }

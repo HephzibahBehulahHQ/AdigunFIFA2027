@@ -162,3 +162,31 @@ The default camera tracks the ball closer to play and widens on fast passes. Por
 ## Lower uniform patterns
 
 The renderer now uses 68 licensed shorts and 62 socks pattern references on outfield players. The artwork is cropped from source diagrams, projected over the legs and shared within a team. Missing panels retain base colours. Both shipped character meshes have coverage checks. These are approximate front designs wrapped over stock garments. Individual athlete geometry, full backs, goalkeeper equipment and worldwide coverage remain open.
+
+## Goalkeeper kit checkpoint
+
+Arsenal and Real Madrid now use their fifth published goalkeeper variant when the season and pinned club revision match. Ten CC0 pattern references cover shirts, sleeves, shorts and socks. The design is a game selection and the garment geometry is approximate. Other clubs retain development goalkeeper colours. See public/licenses/kit-sources.md.
+
+## Match discipline checkpoint
+
+The simplified outfield slide foul from behind now receives a yellow card. A second booking dismisses the offender, prevents replacement and removes them from simulation, display and control. Below seven active players the game abandons the fixture without awarding a result. The pause menu and saved game retain card history. Training, goalkeeper sanctions, straight reds, broader referee judgement and tournament suspensions remain outside this checkpoint.
+
+## Denial of a clear scoring opportunity
+
+An outfield sliding foul from behind outside the penalty area can now produce a straight red. The simulation considers possession, direction, distance to goal and available cover. Numerical thresholds are game heuristics. The penalty-area ball challenge retains the existing caution. Both types of dismissal survive reload and exclude the offender from control. Goalkeeper sanctions, other straight-red offences and competition suspensions remain open.
+
+## Goalkeeper discipline and emergency cover
+
+Keepers are eligible for the existing slide-foul cautions and denial-of-chance decisions. After a dismissal the game automatically assigns the first available defender in lineup order, then a midfielder or forward if necessary. The team plays short. Keeper control, penalty setup, uniform role and saved decisions follow the new assignment. The emergency player stays in goal for the match. Tactical selection of a reserve keeper and tournament suspensions remain open.
+
+## Reserve goalkeeper checkpoint
+
+During an eligible regulation stoppage after a keeper dismissal, select the active emergency goalkeeper marked GK in the substitution panel and bring on a sourced bench goalkeeper. The dismissed slot stays empty. The substitution uses normal allowances and the new keeper retains control after reload. This requires an eligible reserve and does not add extra-time substitution support.
+
+## UEFA dismissal suspensions
+
+Completed gameplay fixtures retain straight-red and second-yellow dismissals in the season result. A dismissed athlete is unavailable to that club for its next fixture. The roster filter runs before selecting starters and substitutes. Extra time and penalties belong to the same leg for eligibility. Import, reload and simulations of unrelated games do not consume the suspension. This is a one-match game rule, without accumulated yellow cards, extended disciplinary rulings or full player-count continuity into separately launched extra time.
+
+### UEFA season discipline
+
+Played fixtures retain single yellows. The third, fifth and subsequent odd bookings trigger one match out. Totals reset after the quarter-finals, with outstanding bans served in the semi-final. Extra time carries regulation bookings by player ID for immediate second-yellow dismissals. Extra time still starts with a separately selected lineup. Coverage includes season reload, eligibility, shootout exclusions and browser persistence.

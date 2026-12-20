@@ -1,3 +1,4 @@
+import { unavailable, eligibleRoster, checkDismissals } from "./suspensions.js";
 import {
   validateSeason,
   recordLeagueResult,
@@ -73,17 +74,27 @@ export async function prepareSeasonMatch(state, readData) {
     a.data?.league !== league
   )
     throw Error("Sourced roster does not match this competition fixture.");
+  const absences = unavailable(state, fixture);
   const selection = {
     version: 1,
     competition: { id: league, name: "UEFA Champions League" },
-    home: { ...home, ...chooseMatchSquad(h.data, "4-3-3") },
-    away: { ...away, ...chooseMatchSquad(a.data, "4-3-3") },
+    home: {
+      ...home,
+      ...chooseMatchSquad(eligibleRoster(h.data, absences), "4-3-3"),
+    },
+    away: {
+      ...away,
+      ...chooseMatchSquad(eligibleRoster(a.data, absences), "4-3-3"),
+    },
     formation: "4-3-3",
     controlledTeam: state.userTeamId === fixture.awayId ? 1 : 0,
     retrievedAt: catalogue.retrievedAt,
     source: catalogue.source,
     seasons: [h.data.season, a.data.season],
     ucl: {
+      ...(fixture.stage === "extra-time" && fixture.cautions?.length
+        ? { regulationBookings: fixture.cautions.map((c) => c.playerId) }
+        : {}),
       seasonId: state.id,
       revision: state.revision,
       fixtureId: fixture.id,
@@ -122,6 +133,25 @@ export function applySeasonMatch(state, ticket, result) {
     throw Error(
       "The saved season changed or this fixture was already completed. Its result was not overwritten.",
     );
+  const dismissals = structuredClone(result.dismissals ?? []);
+  const cautions = structuredClone(result.cautions ?? []);
+  checkDismissals({
+    ...fixture,
+    homeGoals: result.home,
+    source: "gameplay",
+    dismissals,
+    cautions,
+  });
+  if (
+    [...dismissals, ...cautions].some((d) =>
+      unavailable(state, fixture).some((p) => p.playerId === d.playerId),
+    )
+  )
+    throw Error("Suspended player cannot appear");
+  const report = {
+    ...(dismissals.length ? { dismissals } : {}),
+    ...(cautions.length ? { cautions } : {}),
+  };
   if (fixture.stage === "penalties") {
     const tie = state.rounds[state.phase].find((t) => t.id === fixture.tieId),
       reverse = fixture.homeId !== tie.homeId;
@@ -140,7 +170,7 @@ export function applySeasonMatch(state, ticket, result) {
   if (fixture.stage === "extra-time") {
     const tie = state.rounds[state.phase].find((t) => t.id === fixture.tieId);
     const reversed = fixture.homeId !== tie.homeId;
-    return recordKnockoutExtraTime(
+    const next = recordKnockoutExtraTime(
       state,
       fixture.tieId,
       {
@@ -150,19 +180,49 @@ export function applySeasonMatch(state, ticket, result) {
       },
       { revision: ticket.revision },
     );
+    if (dismissals.length || cautions.length) {
+      const leg = next.rounds[state.phase].find((t) => t.id === fixture.tieId)
+        .legs[fixture.legIndex];
+      leg.dismissals = [...(leg.dismissals || []), ...dismissals];
+      const previous = leg.cautions || [];
+      for (const card of cautions) {
+        if (
+          previous.some(
+            (c) => c.playerId === card.playerId && c.teamId === card.teamId,
+          )
+        )
+          leg.dismissals.push({ ...card, reason: "second-yellow" });
+      }
+      const dismissed = new Set(leg.dismissals.map((d) => d.playerId));
+      leg.cautions = [...previous, ...cautions].filter(
+        (c) => !dismissed.has(c.playerId),
+      );
+      checkDismissals(leg);
+    }
+    return next;
   }
   if (fixture.tieId)
     return recordKnockoutLeg(
       state,
       fixture.tieId,
       fixture.legIndex,
-      { homeGoals: result.home, awayGoals: result.away, source: "gameplay" },
+      {
+        homeGoals: result.home,
+        awayGoals: result.away,
+        source: "gameplay",
+        ...report,
+      },
       { revision: ticket.revision },
     );
   return recordLeagueResult(
     state,
     fixture.id,
-    { homeGoals: result.home, awayGoals: result.away, source: "gameplay" },
+    {
+      homeGoals: result.home,
+      awayGoals: result.away,
+      source: "gameplay",
+      ...report,
+    },
     { revision: ticket.revision },
   );
 }

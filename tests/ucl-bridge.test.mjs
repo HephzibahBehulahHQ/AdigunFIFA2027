@@ -355,3 +355,120 @@ test("incomplete and forged shootout totals cannot decide a UEFA winner", () => 
     /disagrees/,
   );
 });
+
+import { unavailable, eligibleRoster } from "../src/ucl/suspensions.js";
+import { importSeason, exportSeason } from "../src/ucl/store.js";
+test("a dismissal excludes the athlete for exactly one club fixture across export and reload", () => {
+  const s = simulateMatchday(season());
+  const roster = read("arsenal-roster.json").data;
+  const player = roster.players.find((p) => p.role === "DEF");
+  const ban = {
+    teamId: s.userTeamId,
+    playerId: player.id,
+    name: player.name,
+    reason: "straight-red",
+  };
+  const n = importSeason(
+    exportSeason(
+      applySeasonMatch(s, ticket(s), { home: 1, away: 1, dismissals: [ban] }),
+    ),
+  );
+  const absent = unavailable(n, pendingPlayerFixture(n));
+  assert.deepEqual(absent, [ban]);
+  assert.ok(
+    !eligibleRoster({ ...roster, teamId: s.userTeamId }, absent).players.some(
+      (p) => p.id === player.id,
+    ),
+  );
+  const other = simulateMatchday(n);
+  assert.deepEqual(unavailable(other, pendingPlayerFixture(other)), [ban]);
+  const served = applySeasonMatch(other, ticket(other), { home: 2, away: 0 });
+  assert.deepEqual(unavailable(served, pendingPlayerFixture(served)), []);
+  assert.throws(() =>
+    applySeasonMatch(s, ticket(s), {
+      home: 0,
+      away: 0,
+      dismissals: [ban, ban],
+    }),
+  );
+});
+
+import { cautionReport } from "../src/ucl/suspensions.js";
+test("third and fifth cautions each cost one fixture, excluding second yellows", () => {
+  let s = season();
+  const player = read("arsenal-roster.json").data.players[1];
+  const card = {
+    teamId: s.userTeamId,
+    name: player.name,
+    playerId: player.id,
+    reason: "yellow",
+  };
+  const booking = {
+    id: 1,
+    name: player.name,
+    externalId: player.id,
+    second: false,
+  };
+  assert.deepEqual(
+    cautionReport({
+      teams: [{ id: s.userTeamId }],
+      cards: [booking, { ...booking, second: true }],
+    }),
+    [],
+  );
+  for (let day = 1; day <= 8; day++) {
+    const banned = unavailable(s, pendingPlayerFixture(s));
+    assert.deepEqual(
+      banned.map((p) => p.count),
+      day === 4 ? [3] : day === 7 ? [5] : [],
+    );
+    s = simulateMatchday(s);
+    s = applySeasonMatch(s, ticket(s), {
+      home: 1,
+      away: 1,
+      cautions: banned.length ? [] : [card],
+    });
+    s = importSeason(exportSeason(s));
+  }
+});
+test("a repeat booking in extra time excludes the player from penalties", () => {
+  const s = extraTimeState(),
+    f = pendingPlayerFixture(s);
+  const card = {
+    teamId: f.homeId,
+    playerId: "123",
+    name: "Test",
+    reason: "yellow",
+  };
+  s.rounds.playoff[0].legs[f.legIndex].cautions = [card];
+  const n = applySeasonMatch(s, extraTicket(s), {
+    home: 0,
+    away: 0,
+    cautions: [card],
+  });
+  assert.deepEqual(n.rounds.playoff[0].legs[f.legIndex].cautions, []);
+  assert.deepEqual(unavailable(n, pendingPlayerFixture(n)), [
+    { ...card, reason: "second-yellow" },
+  ]);
+});
+test("quarter-final ban carries into the semi-final but the count resets", () => {
+  const card = { teamId: "1", playerId: "42", name: "Test", reason: "yellow" };
+  const game = { homeId: "1", awayId: "2", homeGoals: 0, cautions: [card] };
+  const state = {
+    fixtures: [],
+    rounds: {
+      playoff: [],
+      r16: [{ legs: [game] }],
+      qf: [{ legs: [game, game] }],
+      sf: [],
+      final: [],
+    },
+  };
+  assert.equal(unavailable(state, game)[0].count, 3);
+  state.rounds.sf.push({ legs: [{ ...game, cautions: [] }, game] });
+  assert.deepEqual(unavailable(state, game), []);
+  state.rounds.r16 = [];
+  state.rounds.qf[0].legs = [game];
+  state.rounds.sf[0].legs = [game, game];
+  assert.deepEqual(unavailable(state, game), []);
+});

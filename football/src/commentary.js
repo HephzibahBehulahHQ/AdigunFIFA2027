@@ -13,7 +13,19 @@ export function matchCommentary(event, match, selection) {
       return `The final whistle. ${score}`;
     case "secondhalf":
       return "The second half is underway.";
+    case "abandoned":
+      return "The match is abandoned. Fewer than seven players remain.";
     case "foul":
+      if (event.card)
+        return (
+          event.card.name +
+          (event.card.reason
+            ? " is sent off for denying an obvious goal-scoring opportunity. "
+            : event.card.second
+              ? " is sent off for a second yellow card. "
+              : " receives a yellow card. ") +
+          (event.penalty ? "Penalty kick." : "Free kick.")
+        );
       return event.penalty
         ? "A foul. The referee awards a penalty kick."
         : "A foul. The referee awards a free kick.";

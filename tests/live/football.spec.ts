@@ -340,7 +340,18 @@ test("Real Madrid host Barcelona at the renovated Bernabéu", async ({
     { competition: "esp.1", home: "86", away: "83" },
     9000,
   );
-  expect((await snapshot()).venue).toMatchObject({
+  const madrid = await snapshot();
+  expect(madrid.characters.goalkeeperKits[0]).toMatchObject({
+    shirt: "#FFF900",
+    loaded: 5,
+  });
+  expect(madrid.characters.uniformColors[0]).toMatchObject({
+    shorts: "fff900",
+    socks: "fff900",
+    shortsPattern: true,
+    socksPattern: true,
+  });
+  expect(madrid.venue).toMatchObject({
     id: "bernabeu",
     status: "ready",
     tiers: 4,

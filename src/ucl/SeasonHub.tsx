@@ -1,3 +1,4 @@
+import { unavailable } from "./suspensions.js";
 import { validateSourcePool, createSourceSeason } from "./source-season.js";
 import { useEffect, useState } from "react";
 import {
@@ -258,6 +259,16 @@ export default function SeasonHub({
               Delete this season
             </button>
           </div>
+          {unavailable(active, pendingPlayerFixture(active)).map((d: any) => (
+            <p key={d.playerId}>
+              Unavailable · {active.teams[d.teamId].name} · {d.name} ·{" "}
+              {d.reason === "accumulation"
+                ? d.count + " yellow cards"
+                : d.reason === "second-yellow"
+                  ? "Second yellow"
+                  : "Straight red"}
+            </p>
+          ))}
           {pendingPlayerFixture(active) && (
             <button
               data-nav

@@ -40,6 +40,8 @@ for (const viewport of [
         })
         .toBe(22);
       const ready = await state();
+      expect(ready.cards).toHaveLength(1);
+      expect(ready.cards[0]).toMatchObject({ id: 12, second: false });
       expect(ready.score).toEqual([0, 0]);
       expect(ready.ball.x).toBe(41.5);
       expect(ready.penalty.takerId).toBe(ready.controlled);
@@ -112,3 +114,136 @@ for (const viewport of [
       expect(errors).toEqual([]);
     });
   });
+test("a second booking removes the defender and preserves the decision on reload", async ({
+  page,
+}) => {
+  test.setTimeout(180000);
+  await installFootballFixture(page);
+  const m = penaltyScenario();
+  m.attemptTackle(m.players[12]);
+  const next = penaltyScenario();
+  next.cards = structuredClone(m.cards);
+  next.time += 1;
+  const game = captureMatch(next);
+  await page.addInitScript(
+    ({ key, game }) => {
+      if (!localStorage.getItem(key))
+        localStorage.setItem(key, JSON.stringify(game));
+    },
+    { key: ACTIVE_MATCH_KEY, game },
+  );
+  await page.goto("/football/?resume=1");
+  const state = () =>
+    page.evaluate(() => (window as any).adigunMatch?.snapshot());
+  for (let attempt = 0; attempt < 2; attempt++) {
+    await expect
+      .poll(async () => (await state())?.penalty?.status, { timeout: 90000 })
+      .toBe("aim");
+    const result = await state();
+    expect(result.cards).toHaveLength(2);
+    expect(result.players[12]).toMatchObject({
+      sentOff: true,
+      rendered: false,
+    });
+    await page.getByLabel("Pause match", { exact: true }).click();
+    await expect(page.locator("#card-history")).toContainText("Second yellow");
+    await expect(page.locator("#card-history")).toContainText(
+      m.players[12].name,
+    );
+    if (!attempt) await page.reload();
+  }
+});
+
+test("straight red survives a saved free kick and excludes the defender from control", async ({
+  page,
+}) => {
+  test.setTimeout(150000);
+  await installFootballFixture(page);
+  const m = penaltyScenario({ userTeam: 1 });
+  Object.assign(m.players[9], { x: 32, z: 0 });
+  Object.assign(m.players[12], { x: 31, z: 0 });
+  Object.assign(m.players[11], { x: 49, z: 0 });
+  m.ball.x = 32.8;
+  m.action("tackle");
+  const game = captureMatch(m);
+  await page.addInitScript(
+    ({ key, game }) => localStorage.setItem(key, JSON.stringify(game)),
+    { key: ACTIVE_MATCH_KEY, game },
+  );
+  await page.goto("/football/?resume=1");
+  const state = () =>
+    page.evaluate(() => (window as any).adigunMatch?.snapshot());
+  await expect
+    .poll(async () => (await state())?.characters.loaded, { timeout: 90000 })
+    .toBe(22);
+  const result = await state();
+  expect(result.players[12]).toMatchObject({ sentOff: true, rendered: false });
+  expect(result.controlled).not.toBe(12);
+  await page.getByLabel("Pause match", { exact: true }).click();
+  await expect(page.locator("#card-history")).toContainText("Straight red");
+  await expect(page.locator("#card-history")).toContainText(m.players[12].name);
+  await page.locator("#player-search").fill(m.players[12].name);
+  await expect(
+    page.getByRole("button", { name: m.players[12].name }),
+  ).toHaveCount(0);
+});
+
+test("emergency keeper defends the penalty in keeper colours after reload", async ({
+  page,
+}) => {
+  test.setTimeout(150000);
+  await installFootballFixture(page);
+  const m = penaltyScenario({ userTeam: 1 });
+  const keeper = m.players[11];
+  Object.assign(keeper, { x: 44, z: 0, angle: m.players[9].angle });
+  m.attemptTackle(keeper);
+  m.phase = "playing";
+  m.time += 1;
+  m.ball.owner = 9;
+  m.attemptTackle(keeper);
+  const game = captureMatch(m);
+  await page.addInitScript(
+    ({ key, game }) => {
+      if (!localStorage.getItem(key))
+        localStorage.setItem(key, JSON.stringify(game));
+    },
+    { key: ACTIVE_MATCH_KEY, game },
+  );
+  await page.goto("/football/?resume=1");
+  const state = () =>
+    page.evaluate(() => (window as any).adigunMatch?.snapshot());
+  await expect
+    .poll(async () => (await state())?.characters.loaded, { timeout: 90000 })
+    .toBe(22);
+  await expect
+    .poll(async () => (await state())?.penalty?.status, { timeout: 30000 })
+    .toBe("aim");
+  const result = await state();
+  expect(result.controlled).toBe(12);
+  expect(result.characters.keeperSlots).toEqual([0, 12]);
+  expect(result.players[11]).toMatchObject({ sentOff: true, rendered: false });
+  expect(result.players[12]).toMatchObject({ gk: true, rendered: true });
+  await page.getByLabel("Pause match", { exact: true }).click();
+  await expect(page.locator("#card-history")).toContainText(
+    "In goal: " + m.players[12].name,
+  );
+  const reserve = m.selection.away.bench.find((p: any) => p.role === "GK");
+  await page.locator("#sub-off").selectOption("12");
+  await page.locator("#sub-on").selectOption(reserve.id);
+  await page.locator("#sub-apply").click();
+  await expect
+    .poll(async () => (await state()).players[12].externalId)
+    .toBe(reserve.id);
+  await page.reload();
+  await expect
+    .poll(async () => (await state())?.characters.loaded, { timeout: 90000 })
+    .toBe(22);
+  const saved = await state();
+  expect(saved.players[11].rendered).toBe(false);
+  expect(saved.players[12]).toMatchObject({
+    gk: true,
+    externalId: reserve.id,
+    rendered: true,
+  });
+  expect(saved.controlled).toBe(12);
+});
