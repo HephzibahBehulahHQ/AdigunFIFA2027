@@ -1,3 +1,4 @@
+import { ownerDatabase } from "../account/owner.js";
 import { validateSeason } from "./core.js";
 const DATABASE = "adigunfifa2027-ucl";
 const STORE = "seasons";
@@ -13,7 +14,8 @@ export function openSeasonStore(factory = globalThis.indexedDB) {
       Error("IndexedDB is unavailable; season progress cannot be stored."),
     );
   return new Promise((resolve, reject) => {
-    const request = factory.open(DATABASE, 1);
+    const scope = ownerDatabase(DATABASE);
+    const request = factory.open(scope.name, 1);
     request.onupgradeneeded = () => {
       if (!request.result.objectStoreNames.contains(STORE))
         request.result.createObjectStore(STORE, { keyPath: "id" });
@@ -22,6 +24,11 @@ export function openSeasonStore(factory = globalThis.indexedDB) {
     request.onblocked = () =>
       reject(Error("Close older game tabs to upgrade season storage."));
     request.onsuccess = () => {
+      if (!scope.fence.current()) {
+        request.result.close();
+        reject(Error("Account changed"));
+        return;
+      }
       const db = request.result;
       db.onversionchange = () => db.close();
       resolve(db);
@@ -29,7 +36,12 @@ export function openSeasonStore(factory = globalThis.indexedDB) {
   });
 }
 async function transaction(mode, operation, factory) {
+  const scope = ownerDatabase(DATABASE);
   const db = await openSeasonStore(factory);
+  if (!scope.fence.current()) {
+    db.close();
+    throw Error("Account changed");
+  }
   return new Promise((resolve, reject) => {
     const tx = db.transaction(STORE, mode);
     let result, failure;
@@ -39,6 +51,10 @@ async function transaction(mode, operation, factory) {
     };
     tx.oncomplete = () => {
       db.close();
+      if (!scope.fence.current()) {
+        reject(Error("Account changed"));
+        return;
+      }
       resolve(result);
     };
     tx.onabort = tx.onerror = () => {
@@ -52,6 +68,7 @@ async function transaction(mode, operation, factory) {
           result = value;
         },
         fail,
+        scope.fence,
       );
     } catch (error) {
       fail(error);
@@ -71,9 +88,13 @@ export async function saveSeason(
     throw Error("Invalid season save identifier");
   return transaction(
     "readwrite",
-    (store, done, fail) => {
+    (store, done, fail, fence) => {
       const read = store.get(snapshot.id);
       read.onsuccess = () => {
+        if (!fence.current()) {
+          fail(Error("Account changed"));
+          return;
+        }
         if (
           (read.result?.revision ?? null) !== expectedRevision ||
           (read.result && snapshot.revision <= read.result.revision)
@@ -91,9 +112,13 @@ export async function saveSeason(
 export async function loadSeason(id, { factory } = {}) {
   return transaction(
     "readonly",
-    (store, done, fail) => {
+    (store, done, fail, fence) => {
       const read = store.get(id);
       read.onsuccess = () => {
+        if (!fence.current()) {
+          fail(Error("Account changed"));
+          return;
+        }
         try {
           done(read.result ? validateSeason(read.result) : null);
         } catch (error) {
@@ -107,9 +132,13 @@ export async function loadSeason(id, { factory } = {}) {
 export async function listSeasons({ factory } = {}) {
   return transaction(
     "readonly",
-    (store, done, fail) => {
+    (store, done, fail, fence) => {
       const read = store.getAll();
       read.onsuccess = () => {
+        if (!fence.current()) {
+          fail(Error("Account changed"));
+          return;
+        }
         try {
           done(read.result.map(validateSeason));
         } catch (error) {
@@ -123,9 +152,13 @@ export async function listSeasons({ factory } = {}) {
 export async function deleteSeason(id, { expectedRevision, factory } = {}) {
   return transaction(
     "readwrite",
-    (store, done, fail) => {
+    (store, done, fail, fence) => {
       const read = store.get(id);
       read.onsuccess = () => {
+        if (!fence.current()) {
+          fail(Error("Account changed"));
+          return;
+        }
         if ((read.result?.revision ?? null) !== expectedRevision) {
           fail(new SeasonConflictError());
           return;

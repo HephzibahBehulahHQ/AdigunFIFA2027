@@ -1,3 +1,10 @@
+import {
+  accountsEnabled,
+  ownerStorage,
+  setOwner,
+} from "../../src/account/owner.js";
+const localStorage = ownerStorage(window.localStorage);
+const sessionStorage = ownerStorage(window.sessionStorage);
 import { dismissalReport, cautionReport } from "../../src/ucl/suspensions.js";
 import { broadcastView } from "./broadcast.js";
 import { sampleReplay, replayRate } from "./replay.js";

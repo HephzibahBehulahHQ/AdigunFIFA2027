@@ -1,3 +1,5 @@
+import AccountProfile from "./account/AccountProfile";
+import { accountsEnabled, ownerStorage, ownerFence } from "./account/owner.js";
 import { loadSeason, saveSeason } from "./ucl/store.js";
 import { applySeasonMatch } from "./ucl/match-bridge.js";
 import OpeningMenu from "./real-world/OpeningMenu";
@@ -154,6 +156,9 @@ function Brand() {
   );
 }
 export default function App() {
+  const [localStorage] = useState(() => ownerStorage(window.localStorage));
+  const [sessionStorage] = useState(() => ownerStorage(window.sessionStorage));
+  const [identityFence] = useState(ownerFence);
   const [initial] = useState(() => loadSave(localStorage)),
     [save, setSave] = useState<any>(initial.save),
     [notice, setNotice] = useState(initial.error || ""),
@@ -185,7 +190,7 @@ export default function App() {
   const menuSound = useMenuAudio(save.volume);
   useEffect(() => {
     const update = (e: StorageEvent) => {
-      if (e.key === ACTIVE_MATCH_KEY)
+      if (e.key === identityFence.prefix + ACTIVE_MATCH_KEY)
         setActiveMatch(readActiveMatch(localStorage));
     };
     window.addEventListener("storage", update);
@@ -526,6 +531,7 @@ export default function App() {
     try {
       if (f.size > 1000000) throw Error();
       const parsed = JSON.parse(await f.text());
+      identityFence.assert();
       const valid = validateSave(parsed);
       if (parsed.activeMatch) validateMatchSave(parsed.activeMatch);
       if (parsed.activeMatch)
@@ -1139,6 +1145,7 @@ export default function App() {
                   </div>
                 </div>
                 <div className="settings-layout">
+                  {page === "profile" && <AccountProfile />}
                   <section className="settings-card">
                     <h2>
                       <User size={18} /> {t("Player & preferences")}
@@ -1267,7 +1274,9 @@ export default function App() {
                       {pad || "No controller detected"} ·{" "}
                       {online ? "Browser is online" : "Browser is offline"}
                       <br />
-                      No account, online multiplayer or cloud sync is connected.
+                      {accountsEnabled
+                        ? "Private browser progress is scoped to your verified account. Cloud project storage is not connected."
+                        : "No account, online multiplayer or cloud sync is connected."}
                     </p>
                   </section>
                 </div>

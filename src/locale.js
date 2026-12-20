@@ -5,6 +5,58 @@ export const languages = {
   pcm: "Nigerian Pidgin",
 };
 const words = {
+  Account: ["Konto", "Àkọọlẹ̀", "Account"],
+  "Sign in": ["Anmelden", "Wọlé", "Sign in"],
+  "Sign out": ["Abmelden", "Jáde", "Sign out"],
+  "Create account": ["Konto erstellen", "Ṣẹ̀dá àkọọlẹ̀", "Create account"],
+  "Reset password": [
+    "Passwort zurücksetzen",
+    "Tún ọ̀rọ̀ aṣínà ṣe",
+    "Reset password",
+  ],
+  "Forgot password?": [
+    "Passwort vergessen?",
+    "Ṣé o gbàgbé ọ̀rọ̀ aṣínà?",
+    "You forget password?",
+  ],
+  "Verify email code": [
+    "E-Mail-Code bestätigen",
+    "Jẹ́rìí kóòdù ímeèlì",
+    "Verify email code",
+  ],
+  "Email code": ["E-Mail-Code", "Kóòdù ímeèlì", "Email code"],
+  Email: ["E-Mail", "Ímeèlì", "Email"],
+  Password: ["Passwort", "Ọ̀rọ̀ aṣínà", "Password"],
+  "New password": ["Neues Passwort", "Ọ̀rọ̀ aṣínà tuntun", "New password"],
+  "Show password": ["Passwort anzeigen", "Fi ọ̀rọ̀ aṣínà hàn", "Show password"],
+  Close: ["Schließen", "Pa dé", "Close"],
+  "Please wait…": ["Bitte warten…", "Jọ̀wọ́ dúró…", "Abeg wait…"],
+  "Checking account…": [
+    "Konto wird geprüft…",
+    "À ń ṣàyẹ̀wò àkọọlẹ̀…",
+    "Checking account…",
+  ],
+  "Sign in to open your private game progress.": [
+    "Melde dich an, um deinen privaten Spielfortschritt zu öffnen.",
+    "Wọlé láti ṣí ìtẹ̀síwájú eré àdáni rẹ.",
+    "Sign in to open your private game progress.",
+  ],
+  "Account service unavailable. Try again later.": [
+    "Kontodienst nicht verfügbar. Versuche es später erneut.",
+    "Iṣẹ́ àkọọlẹ̀ kò sí. Gbìyànjú lẹ́yìn náà.",
+    "Account service no dey available. Try again later.",
+  ],
+  "Account created. Sign in with a fresh email code.": [
+    "Konto erstellt. Melde dich mit einem neuen E-Mail-Code an.",
+    "A ti ṣẹ̀dá àkọọlẹ̀. Wọlé pẹ̀lú kóòdù ímeèlì tuntun.",
+    "Account don create. Sign in with fresh email code.",
+  ],
+  "Password reset. Sign in with a fresh email code.": [
+    "Passwort zurückgesetzt. Melde dich mit einem neuen E-Mail-Code an.",
+    "A ti tún ọ̀rọ̀ aṣínà ṣe. Wọlé pẹ̀lú kóòdù ímeèlì tuntun.",
+    "Password don reset. Sign in with fresh email code.",
+  ],
+
   "Checking immersive VR support…": [
     "VR-Unterstützung wird geprüft…",
     "A ń ṣàyẹ̀wò VR…",

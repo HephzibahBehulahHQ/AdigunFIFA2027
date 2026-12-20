@@ -1,0 +1,189 @@
+// Synthetic transport tests exercise the real native UI. They do not certify
+// hosted email delivery, database policies, or production privacy.
+import { test, expect } from "@playwright/test";
+const A = "11111111-1111-4111-8111-111111111111";
+test("registration, separate sign-in, challenge resume and keyboard close use the native account dialog", async ({
+  page,
+}) => {
+  let pending = false,
+    mode = "",
+    emails = 0;
+  await page.route("**/api/account", async (route) => {
+    const body = route.request().postDataJSON();
+    let value: any = { step: "guest", trialAvailable: true, remainingMs: 0 };
+    if (body.step === "guest" && pending)
+      value = {
+        ...value,
+        challengePending: true,
+        mode,
+        challengeID: "fixture-challenge",
+      };
+    if (body.step === "cancel") {
+      pending = false;
+      value = { step: "cancelled" };
+    }
+    if (body.step === "begin") {
+      emails++;
+      pending = true;
+      mode = body.mode;
+      value = { step: "verify", challengeID: "fixture-challenge" };
+    }
+    if (body.step === "verify") {
+      pending = false;
+      value = {
+        step: mode === "register" ? "registered" : "signed-in",
+        userID: A,
+        identityEpoch: "fixture-session",
+        email: "fixture@example.test",
+        remainingMs: 3600000,
+      };
+    }
+    await route.fulfill({ json: value });
+  });
+  await page.goto("/#profile");
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  await dialog
+    .getByRole("button", { name: "Create account", exact: true })
+    .click();
+  await dialog
+    .getByLabel("Email", { exact: true })
+    .fill("fixture@example.test");
+  await dialog
+    .getByLabel("Password", { exact: true })
+    .fill("synthetic-fixture-password");
+  await dialog
+    .getByRole("button", { name: "Create account", exact: true })
+    .click();
+  await expect(dialog.getByLabel("Email code")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  await expect(page.getByLabel("Email code")).toBeVisible();
+  expect(emails).toBe(1);
+  await page.reload();
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  await page.getByLabel("Email code").fill("123456");
+  await page
+    .getByRole("button", { name: "Verify email code", exact: true })
+    .click();
+  await expect(dialog.getByRole("status")).toContainText("Account created");
+  await expect(dialog.getByLabel("Password", { exact: true })).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Sign out", exact: true }),
+  ).toHaveCount(0);
+  await dialog
+    .getByLabel("Email", { exact: true })
+    .fill("fixture@example.test");
+  await dialog
+    .getByLabel("Password", { exact: true })
+    .fill("synthetic-fixture-password");
+  await dialog.getByRole("button", { name: "Sign in", exact: true }).click();
+  await dialog.getByLabel("Email code").fill("123456");
+  await dialog
+    .getByRole("button", { name: "Verify email code", exact: true })
+    .click();
+  await expect(
+    page.getByRole("button", { name: "Sign out", exact: true }),
+  ).toBeVisible();
+  expect(emails).toBe(2);
+});
+for (const [language, signIn, email, password, close] of [
+  ["en", "Sign in", "Email", "Password", "Close"],
+  ["de", "Anmelden", "E-Mail", "Passwort", "Schließen"],
+  ["yo", "Wọlé", "Ímeèlì", "Ọ̀rọ̀ aṣínà", "Pa dé"],
+  ["pcm", "Sign in", "Email", "Password", "Close"],
+])
+  test(`native ${language} account form remains reachable on a short phone viewport`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 568, height: 320 });
+    await page.addInitScript(
+      ({ language }) =>
+        localStorage.setItem(
+          "adigunfifa2027:preferences",
+          JSON.stringify({ language, theme: "light" }),
+        ),
+      { language },
+    );
+    await page.route("**/api/account", (route) =>
+      route.fulfill({ json: { step: "guest", remainingMs: 0 } }),
+    );
+    await page.goto("/#profile");
+    await page.getByRole("button", { name: signIn, exact: true }).click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog.getByLabel(email, { exact: true })).toBeVisible();
+    await expect(dialog.getByLabel(password, { exact: true })).toBeVisible();
+    const bounds = await dialog.boundingBox();
+    expect(bounds!.height).toBeLessThanOrEqual(296);
+    await dialog.getByRole("button", { name: close, exact: true }).click();
+    await expect(dialog).toHaveCount(0);
+  });
+
+test("same browser account change conceals both tabs and preserves separately scoped native progress", async ({
+  page,
+  context,
+}) => {
+  const B = "22222222-2222-4222-8222-222222222222";
+  let owner: string | null = A;
+  await context.route("**/api/account", async (route) => {
+    const body = route.request().postDataJSON();
+    let value: any = { step: "guest", remainingMs: 0 };
+    if (body.step === "sign-out") {
+      owner = null;
+      value = { step: "signed-out", remoteRevocationConfirmed: true };
+    } else if (body.step === "begin")
+      value = { step: "verify", challengeID: "fixture-B" };
+    else if (body.step === "verify") {
+      owner = B;
+    } else if (body.step === "cancel") value = { step: "cancelled" };
+    if (owner && (body.step === "guest" || body.step === "verify"))
+      value = {
+        step: "signed-in",
+        userID: owner,
+        identityEpoch: "fixture-" + owner,
+        remainingMs: 3600000,
+      };
+    await route.fulfill({ json: value });
+  });
+  await page.goto("/#profile");
+  await page
+    .getByLabel("Player name", { exact: true })
+    .fill("A private nickname");
+  const second = await context.newPage();
+  await second.goto("/#profile");
+  await expect(second.getByLabel("Player name", { exact: true })).toHaveValue(
+    "A private nickname",
+  );
+  await page.getByRole("button", { name: "Sign out", exact: true }).click();
+  await expect(page.getByLabel("Player name", { exact: true })).toHaveCount(0);
+  await expect(second.getByLabel("Player name", { exact: true })).toHaveCount(
+    0,
+  );
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog
+    .getByLabel("Email", { exact: true })
+    .fill("fixture-b@example.test");
+  await dialog
+    .getByLabel("Password", { exact: true })
+    .fill("synthetic-fixture-password");
+  await dialog.getByRole("button", { name: "Sign in", exact: true }).click();
+  await dialog.getByLabel("Email code").fill("123456");
+  await dialog
+    .getByRole("button", { name: "Verify email code", exact: true })
+    .click();
+  await expect(page.getByLabel("Player name", { exact: true })).toHaveValue(
+    "Player One",
+  );
+  const preserved = await page.evaluate(
+    ({ A }) =>
+      localStorage.getItem(
+        `adigunfifa2027:owner:${A}:adigunfifa2027:console:v1`,
+      ),
+    { A },
+  );
+  expect(JSON.parse(preserved!).name).toBe("A private nickname");
+  await second.close();
+});

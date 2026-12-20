@@ -40,10 +40,11 @@ async function handleRequest(request, env, origin) {
     if (!(await env.ACCOUNT_LIMITER.limit({ key: bucket + ip })).success)
       return reply(429, { error: "wait-and-retry" });
     if (body?.step === "guest") return await guestTrial(body, request, env);
+    if (body?.step === "cancel") return reply(200, { step: "cancelled" }, cookie("", 0));
     if (body?.step === "sign-out") {
       const rawSession=readCookie(request,sessionCookieName),saved=await open(env,rawSession);let revoked=!rawSession;
       if(saved?.userID&&saved?.accessToken){try{const result=await provider(env,'/rest/v1/rpc/'+(env.PRODUCT_ACCOUNT_PREFIX||'adigunfifa2027')+'_revoke_product_session',{},saved.accessToken,'public');revoked=result.ok&&await result.json()===true}catch{revoked=false}}
-      return reply(200,{step:'signed-out',remoteRevocationConfirmed:revoked},cookie('',0,sessionCookieName));
+      return reply(200,{step:'signed-out',remoteRevocationConfirmed:revoked},[cookie('',0,sessionCookieName),cookie('',0)]);
     }
     if (body?.step === "begin") {
       return await begin(body, env, origin);

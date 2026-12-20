@@ -502,3 +502,21 @@ test("incomplete or insecure provider configuration cannot send a verification e
     provider.mock.restore();
   }
 });
+
+test("explicit account change and sign-out clear the pending verification cookie", async () => {
+  const cancelled = await post({ step: "cancel" });
+  assert.deepEqual(await cancelled.json(), { step: "cancelled" });
+  assert.match(
+    cancelled.headers.get("set-cookie"),
+    /__Host-adigunfifa2027-account=;.*Max-Age=0/,
+  );
+  const signedOut = await post({ step: "sign-out" });
+  assert.match(
+    signedOut.headers.get("set-cookie"),
+    /__Host-adigunfifa2027-account=;.*Max-Age=0/,
+  );
+  assert.match(
+    signedOut.headers.get("set-cookie"),
+    /__Host-adigunfifa2027-session=;.*Max-Age=0/,
+  );
+});

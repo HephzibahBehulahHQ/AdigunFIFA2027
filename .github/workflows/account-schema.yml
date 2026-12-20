@@ -2,6 +2,16 @@ name: Validate product-owned account proposal
 on:
   pull_request:
     paths:
+      - src/account/**
+      - src/App.tsx
+      - src/main.tsx
+      - src/locale.js
+      - src/ucl/store.js
+      - football/src/entry.js
+      - football/src/studio.js
+      - tests/accounts-browser/**
+      - tests/account-owner.test.mjs
+      - playwright.accounts.config.ts
       - cloudflare/**
       - supabase/**
       - scripts/test-account-sql.py
@@ -20,5 +30,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: node --test tests/product-account-worker.test.mjs
+      - run: node --test tests/product-account-worker.test.mjs tests/account-owner.test.mjs
       - run: python3 scripts/test-account-sql.py
+
+  native-account:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Exercise the real native account form with explicitly synthetic transport
+        run: npx playwright test --config playwright.accounts.config.ts
