@@ -1,3 +1,9 @@
+import CloudProjects from "./CloudProjects";
+import {
+  cloudContent,
+  privateDataEnabled,
+  privateRequest,
+} from "./private-client";
 import { useEffect, useRef, useState } from "react";
 import {
   listProjects,
@@ -22,6 +28,7 @@ export default function NativeProjects({
   saving: boolean;
   onClose: () => void;
 }) {
+  const [cloudRefresh, setCloudRefresh] = useState(0);
   const [rows, setRows] = useState<any[]>([]),
     [name, setName] = useState(value.project?.name || ""),
     [destination, setDestination] = useState("");
@@ -127,6 +134,21 @@ export default function NativeProjects({
         onOpen(saved);
         await refresh();
         setMessage("Saved in this browser. Clearing site data can remove it.");
+      } else if (destination === "cloud" && privateDataEnabled) {
+        const result = await privateRequest("projects", {
+          operation: "save",
+          id,
+          name: title,
+          revision:
+            !copy && value.project?.destination === "cloud"
+              ? value.project.revision
+              : 0,
+          content: nativeProgress(value),
+        });
+        fence.current.assert();
+        onOpen(cloudContent(nativeProgress(result.content)));
+        setCloudRefresh((token) => token + 1);
+        setMessage("Saved to your private cloud.");
       } else if (destination === "file") {
         const handle = filePromise ? await filePromise : null;
         fence.current.assert();
@@ -135,7 +157,8 @@ export default function NativeProjects({
           project: {
             id,
             name: title,
-            revision: (!copy && value.project?.revision) || 0,
+            revision: 0,
+            destination: "file",
           },
         };
         const text = JSON.stringify(snapshot, null, 2);
@@ -192,7 +215,9 @@ export default function NativeProjects({
       </p>
       <p>
         {t(
-          "Named browser projects are separate from automatic progress recovery. Cloud project storage is not connected.",
+          privateDataEnabled
+            ? "Named browser and private cloud projects are separate from automatic progress recovery."
+            : "Named browser projects are separate from automatic progress recovery. Cloud project storage is not connected.",
         )}
       </p>
       {!rows.length && (
@@ -232,6 +257,14 @@ export default function NativeProjects({
           </form>
         </article>
       ))}
+      {privateDataEnabled && (
+        <CloudProjects
+          value={value}
+          onOpen={onOpen}
+          language={language}
+          refreshToken={cloudRefresh}
+        />
+      )}
       {!saving && <p role="status">{t(message)}</p>}
       {saving && (
         <dialog
@@ -274,6 +307,9 @@ export default function NativeProjects({
               >
                 <option value="">{t("Choose where to save.")}</option>
                 <option value="browser">{t("Save in this browser")}</option>
+                {privateDataEnabled && (
+                  <option value="cloud">{t("Save to my cloud")}</option>
+                )}
                 <option value="file">
                   {t(picker ? "Save on this device…" : "Download a file")}
                 </option>

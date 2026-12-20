@@ -76,7 +76,9 @@ export function validateSave(value) {
       value.project.name.length > 100 ||
       /[\u0000-\u001f]/u.test(value.project.name) ||
       !Number.isSafeInteger(value.project.revision) ||
-      value.project.revision < 0)
+      value.project.revision < 0 ||
+      (value.project.destination !== undefined &&
+        !["browser", "cloud", "file"].includes(value.project.destination)))
   )
     throw Error("Invalid project metadata");
   return structuredClone({
@@ -86,6 +88,9 @@ export function validateSave(value) {
             id: value.project.id,
             name: value.project.name,
             revision: value.project.revision,
+            ...(value.project.destination
+              ? { destination: value.project.destination }
+              : {}),
           },
         }
       : {}),

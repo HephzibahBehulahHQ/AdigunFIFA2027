@@ -539,6 +539,8 @@ export default function App() {
       const parsed = JSON.parse(await f.text());
       identityFence.assert();
       const valid = validateSave(parsed);
+      if (valid.project)
+        valid.project = { ...valid.project, destination: "file", revision: 0 };
       if (parsed.activeMatch) validateMatchSave(parsed.activeMatch);
       if (parsed.activeMatch)
         localStorage.setItem(
@@ -1149,6 +1151,11 @@ export default function App() {
                       )}
                     </h1>
                   </div>
+                  {page === "profile" && accountsEnabled && (
+                    <button className="outline" onClick={() => setPage("home")}>
+                      {t("Close")}
+                    </button>
+                  )}
                 </div>
                 <div className="settings-layout">
                   {page === "profile" && <AccountProfile />}

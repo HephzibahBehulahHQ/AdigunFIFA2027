@@ -14,7 +14,7 @@ async function boot() {
       throw Error(
         "Sign in through the console before opening a private match.",
       );
-    setOwner(account.userID);
+    setOwner(account.userID, account.identityEpoch);
     const conceal = () => {
       document.body.hidden = true;
       setOwner(null);

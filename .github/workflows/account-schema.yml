@@ -19,6 +19,7 @@ on:
       - scripts/test-account-sql.py
       - tests/account-schema.sql
       - tests/product-account-worker.test.mjs
+      - tests/product-private-data.test.mjs
       - .github/workflows/account-schema.yml
       - wrangler.accounts.toml
 permissions:
@@ -32,7 +33,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: node --test tests/product-account-worker.test.mjs tests/account-owner.test.mjs
+      - run: node --test tests/product-account-worker.test.mjs tests/account-owner.test.mjs tests/product-private-data.test.mjs
       - run: python3 scripts/test-account-sql.py
 
   native-account:

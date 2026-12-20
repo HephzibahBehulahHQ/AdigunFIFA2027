@@ -7,6 +7,7 @@ preview_urls = false
 
 [vars]
 PRODUCT_ACCOUNT_PREFIX = "adigunfifa2027_preview"
+PRIVATE_DATA_ENABLED = "false"
 
 [[ratelimits]]
 name = "ACCOUNT_LIMITER"
@@ -20,6 +21,7 @@ preview_urls = false
 
 [env.production.vars]
 PRODUCT_ACCOUNT_PREFIX = "adigunfifa2027"
+PRIVATE_DATA_ENABLED = "false"
 
 [[env.production.ratelimits]]
 name = "ACCOUNT_LIMITER"
