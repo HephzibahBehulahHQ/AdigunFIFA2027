@@ -166,3 +166,7 @@ The renderer now uses 68 licensed shorts and 62 socks pattern references on outf
 ## Goalkeeper kit checkpoint
 
 Arsenal and Real Madrid now use their fifth published goalkeeper variant when the season and pinned club revision match. Ten CC0 pattern references cover shirts, sleeves, shorts and socks. The design is a game selection and the garment geometry is approximate. Other clubs retain development goalkeeper colours. See public/licenses/kit-sources.md.
+
+## Match discipline checkpoint
+
+The simplified outfield slide foul from behind now receives a yellow card. A second booking dismisses the offender, prevents replacement and removes them from simulation, display and control. Below seven active players the game abandons the fixture without awarding a result. The pause menu and saved game retain card history. Training, goalkeeper sanctions, straight reds, broader referee judgement and tournament suspensions remain outside this checkpoint.

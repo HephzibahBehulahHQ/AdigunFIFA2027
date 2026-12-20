@@ -1,3 +1,4 @@
+import { validateCards } from "./discipline.js";
 import { matchWeather } from "./weather.js";
 import { substitutionState, restoreSubstitutions } from "./substitutions.js";
 import { validateOffsideState } from "./offside.js";
@@ -14,6 +15,7 @@ export function validateMatchSave(s) {
     duration: s.duration,
     half: s.half ?? 1,
   });
+  validateCards(s);
   if (s.half !== undefined && ![1, 2].includes(s.half))
     throw Error("Invalid saved match half");
   if (s.firstKickoff !== undefined && ![0, 1].includes(s.firstKickoff))
@@ -165,9 +167,15 @@ export function readActiveMatch(storage) {
   }
 }
 export function captureMatch(match) {
-  if (!match.selection || match.phase === "finished") return null;
+  if (
+    !match.selection ||
+    match.phase === "abandoned" ||
+    match.phase === "finished"
+  )
+    return null;
   return validateMatchSave({
     version: 1,
+    cards: structuredClone(match.cards || []),
     controlled: match.controlled,
     offside: match.offside ?? null,
     indirect: match.indirect ? { ...match.indirect } : null,
@@ -223,6 +231,9 @@ export function restoreMatch(match, snapshot) {
   match.lastOwner = s.ball.owner;
   match.stats = { ...s.stats };
   for (const p of s.players) Object.assign(match.players[p.id], p);
+  match.cards = structuredClone(s.cards || []);
+  const out = validateCards(s);
+  for (const p of match.players) p.sentOff = out.has(p.id);
   match.controlled = s.controlled;
   return match;
 }

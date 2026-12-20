@@ -41,6 +41,7 @@ export function recordFrame(match, dt) {
       x: p.x,
       z: p.z,
       id: p.id,
+      sentOff: !!p.sentOff,
       stamina: p.stamina,
       angle: p.angle,
       externalId: p.externalId,
