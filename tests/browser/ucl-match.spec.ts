@@ -62,6 +62,13 @@ test("actual native full time records the resumed UEFA fixture and advances the 
   expect(offender.sentOff).toBe(true);
   match.reset(0);
   match.phase = "playing";
+  const booked = match.players[13];
+  Object.assign(match.players[9], { x: 0, z: 0, angle: Math.PI / 2 });
+  Object.assign(booked, { x: -1, z: 0, angle: Math.PI / 2 });
+  match.attemptTackle(booked);
+  expect(match.cards).toHaveLength(2);
+  match.reset(0);
+  match.phase = "playing";
   match.time = 0.95;
   const saved = captureMatch(match);
   await page.addInitScript(
@@ -119,6 +126,9 @@ test("actual native full time records the resumed UEFA fixture and advances the 
               r.onsuccess = () =>
                 resolve({
                   day: r.result[0].currentMatchday,
+                  caution: r.result[0].fixtures.find(
+                    (f: any) => f.cautions?.length,
+                  )?.cautions[0],
                   ban: r.result[0].fixtures.find(
                     (f: any) => f.dismissals?.length,
                   )?.dismissals[0],
@@ -133,6 +143,7 @@ test("actual native full time records the resumed UEFA fixture and advances the 
     )
     .toMatchObject({
       day: 2,
+      caution: { playerId: booked.externalId, reason: "yellow" },
       ban: { playerId: offender.externalId, reason: "straight-red" },
     });
 });

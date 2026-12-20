@@ -262,7 +262,11 @@ export default function SeasonHub({
           {unavailable(active, pendingPlayerFixture(active)).map((d: any) => (
             <p key={d.playerId}>
               Unavailable · {active.teams[d.teamId].name} · {d.name} ·{" "}
-              {d.reason === "second-yellow" ? "Second yellow" : "Straight red"}
+              {d.reason === "accumulation"
+                ? d.count + " yellow cards"
+                : d.reason === "second-yellow"
+                  ? "Second yellow"
+                  : "Straight red"}
             </p>
           ))}
           {pendingPlayerFixture(active) && (

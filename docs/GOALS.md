@@ -186,3 +186,7 @@ During an eligible regulation stoppage after a keeper dismissal, select the acti
 ## UEFA dismissal suspensions
 
 Completed gameplay fixtures retain straight-red and second-yellow dismissals in the season result. A dismissed athlete is unavailable to that club for its next fixture. The roster filter runs before selecting starters and substitutes. Extra time and penalties belong to the same leg for eligibility. Import, reload and simulations of unrelated games do not consume the suspension. This is a one-match game rule, without accumulated yellow cards, extended disciplinary rulings or full player-count continuity into separately launched extra time.
+
+### UEFA season discipline
+
+Played fixtures retain single yellows. The third, fifth and subsequent odd bookings trigger one match out. Totals reset after the quarter-finals, with outstanding bans served in the semi-final. Extra time carries regulation bookings by player ID for immediate second-yellow dismissals. Extra time still starts with a separately selected lineup. Coverage includes season reload, eligibility, shootout exclusions and browser persistence.

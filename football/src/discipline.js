@@ -36,14 +36,21 @@ function deniesClearChance(match, offender, runner) {
   return cover < 2;
 }
 // The engine's sliding foul from behind is treated as reckless.
+function priorBookings(selection) {
+  const ucl = selection?.ucl;
+  return ucl?.stage === "extra-time" && Array.isArray(ucl.regulationBookings)
+    ? ucl.regulationBookings
+    : [];
+}
 export function book(match, player, runner) {
   if (player.sentOff || match.training) return null;
   const straight = deniesClearChance(match, player, runner);
   const second =
     !straight &&
-    match.cards.some(
-      (c) => c.id === player.id && c.externalId === player.externalId,
-    );
+    (priorBookings(match.selection).includes(player.externalId) ||
+      match.cards.some(
+        (c) => c.id === player.id && c.externalId === player.externalId,
+      ));
   const card = {
     id: player.id,
     externalId: player.externalId,
@@ -77,7 +84,7 @@ export function validateCards(save) {
   const cards = save.cards === undefined ? [] : save.cards;
   if (!Array.isArray(cards) || cards.length > 64)
     throw Error("Invalid card history");
-  const booked = new Set(),
+  const booked = new Set(priorBookings(save.selection)),
     out = new Set();
   let time = 0;
   for (const c of cards) {
