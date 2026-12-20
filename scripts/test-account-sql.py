@@ -11,10 +11,11 @@ try:
   if subprocess.run(base+['exec',name,'pg_isready','-h','127.0.0.1','-U','postgres'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode==0:break
   time.sleep(0.5)
  else:raise RuntimeError('PostgreSQL readiness timeout')
- for folder in ['supabase/migrations','tests']:
+ for folder in ['supabase/migrations','development/proposals','tests']:
   run(['exec',name,'mkdir','-p','/work/'+folder])
- for p in ['supabase/migrations/20261220122000_adigunfifa2027_product_accounts.sql','tests/account-schema.sql']:
+ for p in ['supabase/migrations/20261220122000_adigunfifa2027_product_accounts.sql','tests/account-schema.sql','development/proposals/fifa-private-projects-profile.sql','tests/account-private-data.sql']:
   run(['cp',str(root/p),name+':/work/'+p])
  run(['exec',name,'psql','-h','127.0.0.1','-U','postgres','-v','ON_ERROR_STOP=1','-f','/work/tests/account-schema.sql'])
+ run(['exec',name,'psql','-h','127.0.0.1','-U','postgres','-v','ON_ERROR_STOP=1','-f','/work/tests/account-private-data.sql'])
 
 finally:run(['stop',name],stdout=subprocess.DEVNULL)

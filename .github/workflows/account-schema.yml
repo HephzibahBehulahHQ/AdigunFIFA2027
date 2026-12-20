@@ -12,6 +12,8 @@ on:
       - tests/accounts-browser/**
       - tests/account-owner.test.mjs
       - playwright.accounts.config.ts
+      - development/proposals/**
+      - tests/account-private-data.sql
       - cloudflare/**
       - supabase/**
       - scripts/test-account-sql.py
