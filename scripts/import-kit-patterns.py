@@ -24,32 +24,7 @@ def api(host, query):
     return json.loads(get(f"https://{host}/w/api.php?" + urllib.parse.urlencode({**query, "format": "json"})))
 
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--teams", help="Comma-separated provider team IDs; preserve other snapshots")
-    args = parser.parse_args()
-    catalogue = json.loads(DESTINATION.read_text())
-    records = [r for r in catalogue["records"] if not args.teams or r["teamId"] in args.teams.split(",")]
-    if not records:
-        raise ValueError("No source records matched the requested teams")
-    wanted = {}
-    keys = {"body": "b", "leftSleeve": "la", "rightSleeve": "ra", "shorts": "sh", "socks": "so"}
-    revisions = "|".join(str(record["source"]["revision"]) for record in records)
-    response = api("en.wikipedia.org", {"action": "query", "prop": "revisions", "revids": revisions, "rvprop": "ids|content", "rvslots": "main"})
-    texts = {revision["revid"]: revision["slots"]["main"]["*"] for page in response["query"]["pages"].values() for revision in page.get("revisions", [])}
-    for record in records:
-        text = texts[record["source"]["revision"]]
-        fields = kit_fields(text, record.get("kind") == "national")
-        for variant, kit in record["kits"].items():
-            number = {"home": 1, "away": 2, "third": 3}[variant]
-            kit["patterns"] = {}
-            for name, key in keys.items():
-                pattern = fields.get(f"pattern_{key}{number}", "").strip()
-                if not re.fullmatch(r"_[a-zA-Z0-9_-]+", pattern):
-                    continue
-                title = f"File:Kit_{'body' if key == 'b' else 'left_arm' if key == 'la' else 'right_arm' if key == 'ra' else 'shorts' if key == 'sh' else 'socks'}{pattern}.png"
-                kit["patterns"][name] = title
-                wanted[title.replace("_", " ")] = None
+def licensed_assets(wanted):
     titles = list(wanted)
     for start in range(0, len(titles), 20):
         response = api("commons.wikimedia.org", {"action": "query", "titles": "|".join(titles[start:start + 20]), "prop": "imageinfo", "iiprop": "url|size|extmetadata|timestamp"})
@@ -80,6 +55,36 @@ def main():
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as executor:
         assets = dict(executor.map(download, wanted.items()))
+    return assets
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--teams", help="Comma-separated provider team IDs; preserve other snapshots")
+    args = parser.parse_args()
+    catalogue = json.loads(DESTINATION.read_text())
+    records = [r for r in catalogue["records"] if not args.teams or r["teamId"] in args.teams.split(",")]
+    if not records:
+        raise ValueError("No source records matched the requested teams")
+    wanted = {}
+    keys = {"body": "b", "leftSleeve": "la", "rightSleeve": "ra", "shorts": "sh", "socks": "so"}
+    revisions = "|".join(str(record["source"]["revision"]) for record in records)
+    response = api("en.wikipedia.org", {"action": "query", "prop": "revisions", "revids": revisions, "rvprop": "ids|content", "rvslots": "main"})
+    texts = {revision["revid"]: revision["slots"]["main"]["*"] for page in response["query"]["pages"].values() for revision in page.get("revisions", [])}
+    for record in records:
+        text = texts[record["source"]["revision"]]
+        fields = kit_fields(text, record.get("kind") == "national")
+        for variant, kit in record["kits"].items():
+            number = {"home": 1, "away": 2, "third": 3}[variant]
+            kit["patterns"] = {}
+            for name, key in keys.items():
+                pattern = fields.get(f"pattern_{key}{number}", "").strip()
+                if not re.fullmatch(r"_[a-zA-Z0-9_-]+", pattern):
+                    continue
+                title = f"File:Kit_{'body' if key == 'b' else 'left_arm' if key == 'la' else 'right_arm' if key == 'ra' else 'shorts' if key == 'sh' else 'socks'}{pattern}.png"
+                kit["patterns"][name] = title
+                wanted[title.replace("_", " ")] = None
+    assets = licensed_assets(wanted)
     for record in records:
         for kit in record["kits"].values():
             kit["patterns"] = {key: assets[title.replace("_", " ")] for key, title in kit["patterns"].items() if assets.get(title.replace("_", " "))}

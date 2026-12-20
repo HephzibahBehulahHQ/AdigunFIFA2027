@@ -1,0 +1,124 @@
+{
+  "359": {
+    "revision": 1392092308,
+    "variant": 5,
+    "patterns": {
+      "body": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/92/Kit_body_adidasoriginalsgk26green.png",
+        "page": "https://commons.wikimedia.org/wiki/File:Kit_body_adidasoriginalsgk26green.png",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "artist": "M4t1S3lvd",
+        "timestamp": "2026-05-29T22:13:10Z",
+        "sha256": "b09b8728b978f128914a42e90cc6139fb7744df48b670b51c77a9e92fa3de2dd",
+        "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACYAAAA7CAYAAAAXdfjrAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAGHaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8P3hwYWNrZXQgYmVnaW49J++7vycgaWQ9J1c1TTBNcENlaGlIenJlU3pOVGN6a2M5ZCc/Pg0KPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyI+PHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj48cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0idXVpZDpmYWY1YmRkNS1iYTNkLTExZGEtYWQzMS1kMzNkNzUxODJmMWIiIHhtbG5zOnRpZmY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vdGlmZi8xLjAvIj48dGlmZjpPcmllbnRhdGlvbj4xPC90aWZmOk9yaWVudGF0aW9uPjwvcmRmOkRlc2NyaXB0aW9uPjwvcmRmOlJERj48L3g6eG1wbWV0YT4NCjw/eHBhY2tldCBlbmQ9J3cnPz4slJgLAAACeUlEQVRoQ+2ZvWobQRSFz8jWWuAmAbmKwF0Kgyq/gsFpAmlSufEzOKRxlUo4GOUZ8hgx9isYDIKAU9mgpHHagLyKGBfKHd+5nh3NxPszAn2waHXPzO7R/dGCpLTWGgnSkoFUWBmLJVljCkBU8//vrCilZMiLml3dBN1J72wBANazzWhzSin8zf/Mz7/fSdmJennyPugud0dfzXmMOW4KALa+HFp6EdEZI9azzXm8wCCVjptCTMZmVze6++2jjDvhWSPIoEQaQkS2fr85DS8l4TIXQqgpIujrQk+m5ugODqS8kO7gwLpGCIUZ4xfY2N22NOLn/kCGLF6dHcsQAOD+8tacq07b0ognxsgQmdH5DCpb40sMZWhkUhq0SqknU2zsblum+CunLI3uJ0tsjOnJFFm/B53PzMHh8Sq0rN+zzFkZU9madTSptcBKKKHFclNVGi9p0NfFoumrAq8xaUi+r5IWb3rJ8Pocv95+Bv6ZGl6fG43Wu/Y9R6MhUC8+vdNZvyfXGD683jPnwx8XllYV+WhsG5MNyT9VnVo+Gj/2mFzEY3VrWNT8TZK+saIpaUKDzJgOfK7VoaX9rKRFEorVrQFAS3XayEdja0GT5KMxVKe9msooDbL5fVNSt7aayhgNMmMpkb4x2Xw8VrcGmTHflNStpT2VRY8lWiw3VaXR4wgyYymxnMaoIWVjVqVx0p9KGoCiKfFNUBkab3zIjEnoQvKCVWkcr7EmWQ5jqtO2flGmhpSNWbZ2f3nr/3GYcE2Jb4Keq7lwGls0QWVrLp4Y4+WkTa7NZWmuMsJlLBWWyxiVkxrT1aBlaEVlRJExFyHTFav5iP6zvi4eACKGITY4ayxeAAAAAElFTkSuQmCC"
+      },
+      "leftSleeve": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Kit_left_arm_adidasoriginalsgk26green.png",
+        "page": "https://commons.wikimedia.org/wiki/File:Kit_left_arm_adidasoriginalsgk26green.png",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "artist": "M4t1S3lvd",
+        "timestamp": "2026-05-29T22:14:19Z",
+        "sha256": "83d623c273f195619126862c63db0adb3454aa1ebb64077eb7df3743ee6b0ba8",
+        "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAA7CAYAAACDk1EZAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAOwwAADsMBx2+oZAAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAGHaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8P3hwYWNrZXQgYmVnaW49J++7vycgaWQ9J1c1TTBNcENlaGlIenJlU3pOVGN6a2M5ZCc/Pg0KPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyI+PHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj48cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0idXVpZDpmYWY1YmRkNS1iYTNkLTExZGEtYWQzMS1kMzNkNzUxODJmMWIiIHhtbG5zOnRpZmY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vdGlmZi8xLjAvIj48dGlmZjpPcmllbnRhdGlvbj4xPC90aWZmOk9yaWVudGF0aW9uPjwvcmRmOkRlc2NyaXB0aW9uPjwvcmRmOlJERj48L3g6eG1wbWV0YT4NCjw/eHBhY2tldCBlbmQ9J3cnPz4slJgLAAABXUlEQVRYR+3XMUoDQRSH8e9JEgJpFPROlmnsPYMgpLQUBPEI9rmAx/AI9hq2EoKrPBsfbsZNdmd2ZqdwvnIsfv8ZcEVRVSVTR+7BmBU8S9lwEcmDiwhfzy/j4wYz9rM34dOn6/FwF347vxsHb4MZ49n3wcmf/RBMypt3waTCRYTjmyUcgAEk9p9UEeHk9gIA3dZslg/QAhMbb8KWbmtkPt05s6I9exsMIPMpuq3dY4iF74OtfQMG412w1TZgEN4XttwBwbgvbDUHBOEiwufHu3vcOxvg/avmwmf3lzs/9yno5s1erx7do95546rKZLbYOQsd4I0TcUAQTqQBwTgRBgzCGThgMM6AAVFwAgZUq3U8HI8B1WoNMW9udQ2oVmvso+r9ee2b+xkGmMwWv3DKfxTdF2jCVrKbWyICP2Pc82Q3t1T1D2wlxw9V8CwVPEsFz1LBs1TwLBU8S/8X/wah4L1V8ssXjAAAAABJRU5ErkJggg=="
+      },
+      "rightSleeve": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Kit_right_arm_adidasoriginalsgk26green.png",
+        "page": "https://commons.wikimedia.org/wiki/File:Kit_right_arm_adidasoriginalsgk26green.png",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "artist": "M4t1S3lvd",
+        "timestamp": "2026-05-29T22:14:37Z",
+        "sha256": "9d45dcb7ff16422ede80a0e3ddbcaef978eef6aa595cb0a0d36e9b5ba39412ec",
+        "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAA7CAYAAACDk1EZAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAGHaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8P3hwYWNrZXQgYmVnaW49J++7vycgaWQ9J1c1TTBNcENlaGlIenJlU3pOVGN6a2M5ZCc/Pg0KPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyI+PHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj48cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0idXVpZDpmYWY1YmRkNS1iYTNkLTExZGEtYWQzMS1kMzNkNzUxODJmMWIiIHhtbG5zOnRpZmY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vdGlmZi8xLjAvIj48dGlmZjpPcmllbnRhdGlvbj4xPC90aWZmOk9yaWVudGF0aW9uPjwvcmRmOkRlc2NyaXB0aW9uPjwvcmRmOlJERj48L3g6eG1wbWV0YT4NCjw/eHBhY2tldCBlbmQ9J3cnPz4slJgLAAABUElEQVRYR+2VMUoDQRRA3/8kIZDGoIeytMk9RBBSWga8hH0aS4/hEewVUgUkRsYizuDObshmd2Z/4bwun5D3Ztn8EeecwwiNB0NS5CaoiMSzwdDv1zesAhTAKkCvXu7BKEA/rh+xClAAq4Dw2C0CFAjSoQPCkrEIqGy4poCLh5tsAbX1+jfg8vkWmY6ZrxZZAmS+WjTe5+7zC5mOK7PNck3K6792co6IgeRPoCY/JvakDKjIT4k9qQKCvK3YkyJA6SD29A3QrmLPfrftHKB9xO93T9AjoPa2t8WL+9BJHotHk1mn5XO2PJWYc+UpxZwjTy2mrTyHmDbyXGIA3SzX8SyQU4w/eVNAbjFhtztXCRhCDCAH9+GHRYT9blv5Qi4x8QvnnGM0mYXPOcXEJw/D30sinqemUT4UJ//nOSlyE4rchCI3ochNKHITityE/yv/Ac5ytLI9hUI6AAAAAElFTkSuQmCC"
+      },
+      "shorts": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Kit_shorts_adidasoriginalsgk26green.png",
+        "page": "https://commons.wikimedia.org/wiki/File:Kit_shorts_adidasoriginalsgk26green.png",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "artist": "M4t1S3lvd",
+        "timestamp": "2026-05-29T22:13:57Z",
+        "sha256": "410fda4c082d99dc7643d07eff9d9cb8f58f035a04910791192fd29c046f9657",
+        "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAAAkCAYAAAB/up84AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAACXBIWXMAAA7DAAAOwwHHb6hkAAAAAmJLR0QA75o43NsAAAAHdElNRQfqAxMAKyOqEJz+AAAAJXRFWHRkYXRlOmNyZWF0ZQAyMDI2LTAzLTE5VDAwOjQzOjMzKzAwOjAwY2+quQAAACV0RVh0ZGF0ZTptb2RpZnkAMjAyNi0wMy0xOVQwMDo0MzozMyswMDowMBIyEgUAAAGHaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8P3hwYWNrZXQgYmVnaW49J++7vycgaWQ9J1c1TTBNcENlaGlIenJlU3pOVGN6a2M5ZCc/Pg0KPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyI+PHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj48cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0idXVpZDpmYWY1YmRkNS1iYTNkLTExZGEtYWQzMS1kMzNkNzUxODJmMWIiIHhtbG5zOnRpZmY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vdGlmZi8xLjAvIj48dGlmZjpPcmllbnRhdGlvbj4xPC90aWZmOk9yaWVudGF0aW9uPjwvcmRmOkRlc2NyaXB0aW9uPjwvcmRmOlJERj48L3g6eG1wbWV0YT4NCjw/eHBhY2tldCBlbmQ9J3cnPz4slJgLAAABXElEQVRoQ+3bvY3CQBCG4Zk7WXKOC6CEK4PwSiGxRA8k1wcJocugBArgRGrJQnOREbcy/hHemW/xPOFiZItXsLMBLCJCBpiZbqczFVVJl82eVsctcZ6Fl91J3fS+3mfovVI39Pv9c3+Wz681GX0s9BEuOFseBIwHAWMSZOr+ERvnGa2OW7ps9lRUJd1OZ2Lm8DIVJkGmGtqUh3CekdRNuAwpiSBL4kHAeBAwHgSMBwGjHiQceYuqfGmCmgvn2b9nshp91YO4fvBBXj2DtFI5i8AHWRoPAsaDgPEgYFSDdI28aKxHX9UgbpgHAeNBwEAHGXsovO4O4VKnFA6H0EGWyIOAUQsSa+S97g4kIqN/tsawHH3VgrhxPAgYDwIm6SDt/kFEs+8jVmCDjD2DTIV+FoENslQqQWKNvDFZjb4qQWJ43D9a77CPJBvkXbHGX9pifd27Hj3WvejJ/eb2B90koTReBTagAAAAAElFTkSuQmCC"
+      },
+      "socks": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Kit_socks_adidasoriginalsgk26greenL.png",
+        "page": "https://commons.wikimedia.org/wiki/File:Kit_socks_adidasoriginalsgk26greenL.png",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "artist": "JonasBR",
+        "timestamp": "2026-06-16T01:51:50Z",
+        "sha256": "c079730091ba86e060be56aeb978af98aca12f2c44a704b094ae49a58761093f",
+        "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAAAoCAYAAAAIeF9DAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAOwgAADsIBFShKgAAAAYdpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0n77u/JyBpZD0nVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkJz8+DQo8eDp4bXBtZXRhIHhtbG5zOng9ImFkb2JlOm5zOm1ldGEvIj48cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPjxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSJ1dWlkOmZhZjViZGQ1LWJhM2QtMTFkYS1hZDMxLWQzM2Q3NTE4MmYxYiIgeG1sbnM6dGlmZj0iaHR0cDovL25zLmFkb2JlLmNvbS90aWZmLzEuMC8iPjx0aWZmOk9yaWVudGF0aW9uPjE8L3RpZmY6T3JpZW50YXRpb24+PC9yZGY6RGVzY3JpcHRpb24+PC9yZGY6UkRGPjwveDp4bXBtZXRhPg0KPD94cGFja2V0IGVuZD0ndyc/PiyUmAsAAADkSURBVGhD7dexDcJADEDRHEzABozAMuySEdglyzACGzABMv1JSIdk2b/4r3TjKN8pMiIiNmGc5oF6GQTGIDAGgTEIjEFgDAJjEJjR8WM4xphHf1l95Ko9mdqCXB73ebzkvR/LL6pqT6a2IJ/nax4vOd+uyy+qak+mtiAVl1u1J1NbkIrLrdqTqS1IxeVW7cnUFqTicqv2ZGoLUnG5VXsy+WMI0xIkIrb3fsxjjK6vY+sKot8MAmMQGIPAGATGIDAGgTEIjEFgDAJjEBiDwBgExiAwBoExCIxBYAwCYxAYg8AYBOYLomaIQnbZMTUAAAAASUVORK5CYII="
+      }
+    },
+    "shirt": "#16AD6C",
+    "leftSleeve": "#118855",
+    "rightSleeve": "#118855",
+    "shorts": "#118855",
+    "socks": "#118855"
+  },
+  "86": {
+    "revision": 1392137178,
+    "variant": 5,
+    "patterns": {
+      "body": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Kit_body_adidasoriginalsgk26yellow.png",
+        "page": "https://commons.wikimedia.org/wiki/File:Kit_body_adidasoriginalsgk26yellow.png",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "artist": "M4t1S3lvd",
+        "timestamp": "2026-06-04T01:46:09Z",
+        "sha256": "617cf52ee3b983b51a20e95941a30756dfac3a35067dff7f1e7582fc3651142b",
+        "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACYAAAA7CAYAAAAXdfjrAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAGHaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8P3hwYWNrZXQgYmVnaW49J++7vycgaWQ9J1c1TTBNcENlaGlIenJlU3pOVGN6a2M5ZCc/Pg0KPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyI+PHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj48cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0idXVpZDpmYWY1YmRkNS1iYTNkLTExZGEtYWQzMS1kMzNkNzUxODJmMWIiIHhtbG5zOnRpZmY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vdGlmZi8xLjAvIj48dGlmZjpPcmllbnRhdGlvbj4xPC90aWZmOk9yaWVudGF0aW9uPjwvcmRmOkRlc2NyaXB0aW9uPjwvcmRmOlJERj48L3g6eG1wbWV0YT4NCjw/eHBhY2tldCBlbmQ9J3cnPz4slJgLAAACUElEQVRoQ+2ZsU7rMBSG/1NVDDwECKkba3fKBgNiYEFC6sB0pz4MEwNiQLrjHZhgA/aubEiIhwCJKrpmKCc5PnFcG5zWkfotVfynzRf7HBpcMsYYZEhPD+TCWiyWbMUIQFTx/7RXiEgPeaGtwSToSjuDMQDg6X4YLUdE2DuYAgBeX2507ITMZ9iMjY7nH4xIOSkFAI+3QytvInrGmKf7+QWaBHnppBRiZmxrMDFvzxd63ImcNYYFNVoIEbO1vTsJX0rGJRdCqBQTJGYK+3j/JE7u4Z8tRX3r0EmjmJShTffdjg4v9ZDF490fPQQAMB/VjTVJ1sRYqJQppkDfLZYiY0ktaImZQs1OIZZMXyRxZj6mllwpZgqANqpgFZhZNXO2mK6lhrsD2snkrPXQJAXxRv3hcixhRpvDssaDni4WdV8beMW0kD5uk15Z9HLtvxmfXmF0NB8fHV5ifHpVhXy+432/yWjju7T+v8P4uvH6b/VH8vxsOTNmZlpMF6Sng9rMzEzWmD5Jji07W1T8q6QDYg1dYr1K2sygiz8T1l1pEZIB6FF/bpgL/Oiz7sqSkIwfFHN4emV4KW0xXZABHQSkzeo1pk+SY8vOuvGVlBnrrgylG13Z+LUU0kEJM/mfeAeKPzP8YiEdlDIT5L/bA9fmyoIOKkmQ6f0x/1J6OqiVTOAXWyHdEKO+vaPs7aCEma4v6OLHirpTdiPjFpNb6Ywu1oSZa8ZqNWYtp6+DEmUuKbjEciFbsVqNMbUm0MviqJWSwMxV9Ey4WAt4xRD5Y/2y+AJ+27NgcCMQYAAAAABJRU5ErkJggg=="
+      },
+      "leftSleeve": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Kit_left_arm_adidasoriginalsgk26yellow.png",
+        "page": "https://commons.wikimedia.org/wiki/File:Kit_left_arm_adidasoriginalsgk26yellow.png",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "artist": "M4t1S3lvd",
+        "timestamp": "2026-06-04T01:47:16Z",
+        "sha256": "3783fa94e5ee9948f082618e34294ec7954525efa8db07ffc996d395e53f7b9c",
+        "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAA7CAYAAACDk1EZAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAOwwAADsMBx2+oZAAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAGHaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8P3hwYWNrZXQgYmVnaW49J++7vycgaWQ9J1c1TTBNcENlaGlIenJlU3pOVGN6a2M5ZCc/Pg0KPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyI+PHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj48cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0idXVpZDpmYWY1YmRkNS1iYTNkLTExZGEtYWQzMS1kMzNkNzUxODJmMWIiIHhtbG5zOnRpZmY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vdGlmZi8xLjAvIj48dGlmZjpPcmllbnRhdGlvbj4xPC90aWZmOk9yaWVudGF0aW9uPjwvcmRmOkRlc2NyaXB0aW9uPjwvcmRmOlJERj48L3g6eG1wbWV0YT4NCjw/eHBhY2tldCBlbmQ9J3cnPz4slJgLAAABUUlEQVRYR+3XPU7DQBAF4PcAybcgFHQUNOmhpOMmHIab0KUkPS0H4BAUSIahWEZZb9aO979gXxNrHel7M5IdhSIiaJQz96BmOt4kzXCSbXCSuLx+qo8rjNprt+GP9+d6uAtvbiqt3Qejxtrn4OJrX4JRcvJTMErhJPHzaa7nYABg7p9UkpAvcy0jcHXrh5Ebt2GNjAAvpmeabGv3wYCBZXRPTbLgc7BmrkAyfgrW+Aok4RP427npiVsgGj+a+Ny6XohdIAonibuHN/d4dbRA8KPmwq8v28n9kERNbuf+MX4DwbiIYL+bThtbIBhHxgJRODIViMaRoUASjsQCyTgSCmTBEVGAQ0YcAQU4mM+sOFYU4GC+A0S8XtfGfQ0DwH63PcAl/yi6G7BhTbHJNSSBvzLuebHJNSJyBGuK40vpeJN0vEk63iQdb5KON0nHm+T/4r8127ZxoOIFtwAAAABJRU5ErkJggg=="
+      },
+      "rightSleeve": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/42/Kit_right_arm_adidasoriginalsgk26yellowMt.png",
+        "page": "https://commons.wikimedia.org/wiki/File:Kit_right_arm_adidasoriginalsgk26yellowMt.png",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "artist": "JonasBR",
+        "timestamp": "2026-06-17T01:32:39Z",
+        "sha256": "61dfbb1f86b560565fada5f2f75a24546cedb8e8a5c4cd07bcc5d3d6bc138304",
+        "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAA7CAYAAACDk1EZAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsIAAA7CARUoSoAAAAGHaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8P3hwYWNrZXQgYmVnaW49J++7vycgaWQ9J1c1TTBNcENlaGlIenJlU3pOVGN6a2M5ZCc/Pg0KPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyI+PHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj48cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0idXVpZDpmYWY1YmRkNS1iYTNkLTExZGEtYWQzMS1kMzNkNzUxODJmMWIiIHhtbG5zOnRpZmY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vdGlmZi8xLjAvIj48dGlmZjpPcmllbnRhdGlvbj4xPC90aWZmOk9yaWVudGF0aW9uPjwvcmRmOkRlc2NyaXB0aW9uPjwvcmRmOlJERj48L3g6eG1wbWV0YT4NCjw/eHBhY2tldCBlbmQ9J3cnPz4slJgLAAABs0lEQVRYR+2WO3LCMBRFj5RM2EVo0tHSk5IuO2ExrIaWniZF+mQRKcgkUQojMbZl/PRvchpA4/G5V3ierIwxhkbo4UJN/uVN0Eqp4Vo19OPTjlYBNECrAPrjbQ+NAujlakerABqgVQC37S0CaMBJawdwQ6ZFgN6E8wX4/aRYAGXOjI7U5WoHwPvrHnXfrakF5D59vXIA840TW3IH8B4sPjGAOef9C0byKbElZ4CefE5syRXAyaVifrqPHAE0IWKAu+vX1AA6SOxhsz1FB9Ap4ueXEyQEGD3tUqw4hSj5UHw8rKOGT7DcKz4DX4W3fVJsCQwgls+KLQEBRHKx2CIMMCsPFlsEAbRaDJeuRIuFaC7n9JDSYtxsN6YXoIYYQHXubkAopdhsM4kf5odO/zw3huNh7X5Hi4X0mrvFyyERLRa0ZtjcYozpZrXwJrF45T1CAwRcPy8vyLxcMKkcAa0RyQtyW16wNbPywkzLC7fmprwCfnmF1kzKK5EmT2iNVx6y5YmM5VISWzOSV2zNSC4lQ2t68sqtiWqeqTVR8oxc5ZJGkmsC6DfPfPM5vG+v4HkACwT7A+vIxw0jiwi7AAAAAElFTkSuQmCC"
+      },
+      "shorts": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/63/Kit_shorts_adidasoriginalsgk26yellow.png",
+        "page": "https://commons.wikimedia.org/wiki/File:Kit_shorts_adidasoriginalsgk26yellow.png",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "artist": "M4t1S3lvd",
+        "timestamp": "2026-06-04T01:50:56Z",
+        "sha256": "aabe1a58445ccba0c549846b16bf663a2407c55f6b40fde6c52047c9c09185d7",
+        "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAAAkCAYAAAB/up84AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAACXBIWXMAAA7DAAAOwwHHb6hkAAAAAmJLR0QA75o43NsAAAAHdElNRQfqAxMAKyOqEJz+AAAAJXRFWHRkYXRlOmNyZWF0ZQAyMDI2LTAzLTE5VDAwOjQzOjMzKzAwOjAwY2+quQAAACV0RVh0ZGF0ZTptb2RpZnkAMjAyNi0wMy0xOVQwMDo0MzozMyswMDowMBIyEgUAAAGHaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8P3hwYWNrZXQgYmVnaW49J++7vycgaWQ9J1c1TTBNcENlaGlIenJlU3pOVGN6a2M5ZCc/Pg0KPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyI+PHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj48cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0idXVpZDpmYWY1YmRkNS1iYTNkLTExZGEtYWQzMS1kMzNkNzUxODJmMWIiIHhtbG5zOnRpZmY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vdGlmZi8xLjAvIj48dGlmZjpPcmllbnRhdGlvbj4xPC90aWZmOk9yaWVudGF0aW9uPjwvcmRmOkRlc2NyaXB0aW9uPjwvcmRmOlJERj48L3g6eG1wbWV0YT4NCjw/eHBhY2tldCBlbmQ9J3cnPz4slJgLAAABPElEQVRoQ+2XQQqDMBBFJ0XwFl31fL29C6E4XUjATmMdqTE/5j8YhFiTyGvMj2ghRETvj6fqOF+nQVTH9dq6/6u2np2Gz7mIiJ3uadyEQEEhYFAIGvYbdgZ794/4nbdt3vI8i7KPVLFC9CUSOtvqJ3RzHzVQhZCWoBAwKAQMCgGDQtCwsSs3NvLa+JkqT2zdKm8fpaMvVwgY8EL+PYNEajmLwAtpDQoBg0LAoBA0bOzKSanIG8vbV8noyxUCBoWAQSFgQAvxHgpDb1vS1HA4hBbSIhSCho1ducgVeeMriHzfS5WnTy0YfblCwKAQMCgEjKqFhF5k3j7mqzf+IgMrxHsG2Qv6WQRWSLPY2JWD3JF3OY79Tao8fWuh6FvtClnuH5Er7CPVCrkqQe3fLAMhBNt0CKmp5xpLVsY7mjfaJy+qI1sk5wAAAABJRU5ErkJggg=="
+      },
+      "socks": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Kit_socks_adidasoriginalsgk26yellowL.png",
+        "page": "https://commons.wikimedia.org/wiki/File:Kit_socks_adidasoriginalsgk26yellowL.png",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "artist": "JonasBR",
+        "timestamp": "2026-06-16T03:09:28Z",
+        "sha256": "4a6b01663ce0b60c8935ef4adcee8c9d2928b8315bf773966bd44e558a20f6a3",
+        "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAAAoCAYAAAAIeF9DAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAOwgAADsIBFShKgAAAAYdpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0n77u/JyBpZD0nVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkJz8+DQo8eDp4bXBtZXRhIHhtbG5zOng9ImFkb2JlOm5zOm1ldGEvIj48cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPjxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSJ1dWlkOmZhZjViZGQ1LWJhM2QtMTFkYS1hZDMxLWQzM2Q3NTE4MmYxYiIgeG1sbnM6dGlmZj0iaHR0cDovL25zLmFkb2JlLmNvbS90aWZmLzEuMC8iPjx0aWZmOk9yaWVudGF0aW9uPjE8L3RpZmY6T3JpZW50YXRpb24+PC9yZGY6RGVzY3JpcHRpb24+PC9yZGY6UkRGPjwveDp4bXBtZXRhPg0KPD94cGFja2V0IGVuZD0ndyc/PiyUmAsAAADaSURBVGhD7dexDcJQDADRmCZbUDEfwzAfFVtQmf5LSD+SZV9xr3TjKOcUiczMQxi3daBZBoExCIxBYAwCYxAYg8AYBCYmfgwjYh1dsvvIXXsqjQXJ7zrdE+f+i+raU2ksyP3xXMdbPu/X9ovq2lNpLEjH5XbtqTQWpONyu/ZUGgvScbldeyqNBem43K49lcaCdFxu155K/hjCjATJzCPOdcox9XUcU0H0n0FgDAJjEBiDwBgExiAwBoExCIxBYAwCYxAYg8AYBMYgMAaBMQiMQWAMAmMQGIPA/ABCPXwulJnDJQAAAABJRU5ErkJggg=="
+      }
+    },
+    "shirt": "#FFF900",
+    "leftSleeve": "#FFF900",
+    "rightSleeve": "#FFF900",
+    "shorts": "#FFF900",
+    "socks": "#FFF900"
+  }
+}
