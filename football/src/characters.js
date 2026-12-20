@@ -383,20 +383,18 @@ export function createFootballCharacters(
       const thigh = mixers[0]?.root.getObjectByName("thigh_l");
       return {
         ...state,
-        goalkeeperKits: palettes
-          .slice(2)
-          .map((kit, i) =>
-            kit
-              ? {
-                  shirt: kit.shirt,
-                  revision: kit.revision,
-                  variant: kit.variant,
-                  loaded: Object.values(patternImages[2 + i] || {}).filter(
-                    Boolean,
-                  ).length,
-                }
-              : null,
-          ),
+        goalkeeperKits: palettes.slice(2).map((kit, i) =>
+          kit
+            ? {
+                shirt: kit.shirt,
+                revision: kit.revision,
+                variant: kit.variant,
+                loaded: Object.values(patternImages[2 + i] || {}).filter(
+                  Boolean,
+                ).length,
+              }
+            : null,
+        ),
         kitPalettes: [0, 1].map((team) => {
           const palette = palettes[team];
           return palette
