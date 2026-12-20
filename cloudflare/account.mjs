@@ -24,13 +24,14 @@ async function handleRequest(request, env, origin) {
   if (
     !env.SUPABASE_URL ||
     !env.SUPABASE_PUBLISHABLE_KEY ||
-    !env.ACCOUNT_SECRET ||
-    !env.ACCOUNT_RPC_PROOF ||
+    typeof env.ACCOUNT_SECRET!=='string'||env.ACCOUNT_SECRET.length<32 ||
+    typeof env.ACCOUNT_RPC_PROOF!=='string'||env.ACCOUNT_RPC_PROOF.length!==72 ||
     !env.ACCOUNT_LIMITER
   ) {
     return reply(503, { error: "account-unavailable" });
   }
   try {
+    if(new URL(env.SUPABASE_URL).protocol!=='https:')return reply(503,{error:'account-unavailable'});
     const ip = request.headers.get("CF-Connecting-IP") || "unknown";
     if (!request.headers.get("Content-Type")?.startsWith("application/json"))
       return reply(415, { error: "json-required" });

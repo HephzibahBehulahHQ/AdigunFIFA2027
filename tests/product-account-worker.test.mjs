@@ -8,8 +8,8 @@ const password = "A FIFA2027-only password";
 const env = {
   SUPABASE_URL: "https://example.supabase.co",
   SUPABASE_PUBLISHABLE_KEY: "test-key",
-  ACCOUNT_SECRET: "test-encryption-key",
-  ACCOUNT_RPC_PROOF: "test-rpc-proof",
+  ACCOUNT_SECRET: "test-only-seal-key-with-at-least-thirty-two-characters",
+  ACCOUNT_RPC_PROOF: "p".repeat(72),
   ACCOUNT_LIMITER: { limit: async () => ({ success: true }) },
 };
 
@@ -464,6 +464,40 @@ test("credible provider Retry-After is forwarded for request and verify without 
     result = await verify(cookieFrom(start));
     assert.equal(result.status, 429);
     assert.equal(result.headers.get("Retry-After"), header);
+  } finally {
+    provider.mock.restore();
+  }
+});
+
+test("incomplete or insecure provider configuration cannot send a verification email", async () => {
+  let calls = 0;
+  const provider = mock.method(globalThis, "fetch", async () => {
+    calls++;
+    throw Error("provider must not be called");
+  });
+  try {
+    for (const bad of [
+      { ACCOUNT_SECRET: "short" },
+      { ACCOUNT_RPC_PROOF: "p".repeat(71) },
+      { SUPABASE_URL: "http://example.supabase.co" },
+    ]) {
+      const result = await worker.fetch(
+        new Request(origin + "/api/account", {
+          method: "POST",
+          headers: { Origin: origin, "Content-Type": "application/json" },
+          body: JSON.stringify({
+            step: "begin",
+            mode: "register",
+            email,
+            password,
+          }),
+        }),
+        { ...env, ...bad },
+      );
+      assert.equal(result.status, 503);
+      assert.equal(result.headers.has("Set-Cookie"), false);
+    }
+    assert.equal(calls, 0);
   } finally {
     provider.mock.restore();
   }
