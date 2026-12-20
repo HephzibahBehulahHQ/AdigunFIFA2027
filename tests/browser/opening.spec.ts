@@ -88,6 +88,15 @@ test("real squads enter gameplay and Continue restores the actual unfinished mat
     JSON.stringify(before.players.map((p: any) => [p.x, p.z])),
   );
   await resume.click();
+  await expect
+    .poll(
+      () =>
+        frame
+          .locator("body")
+          .evaluate(() => typeof (window as any).adigunMatch?.snapshot),
+      { timeout: 60000 },
+    )
+    .toBe("function");
   await frame.locator("#pitch").click();
   const after = await frame
     .locator("body")
