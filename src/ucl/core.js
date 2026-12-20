@@ -1,3 +1,4 @@
+import { checkDismissals } from "./suspensions.js";
 import { shootoutResult } from "../../football/src/shootout-rules.js";
 // A repaired competition core. Uploaded sample fixtures skipped duplicate pairs
 // and never drew own-pot opponents; generated fixtures must pass all invariants.
@@ -1010,6 +1011,7 @@ export function validateSeason(state) {
   validateDraw(teams, state.fixtures, {
     associationLimits: state.associationLimits,
   });
+  state.fixtures.forEach(checkDismissals);
   const recoveredTable = computeLeagueTable(teams, state.fixtures);
   if (JSON.stringify(recoveredTable) !== JSON.stringify(state.table))
     throw Error("Saved league table disagrees with recorded results");
@@ -1035,6 +1037,7 @@ export function validateSeason(state) {
         tie.legs.length !== (phase === "final" ? 1 : 2)
       )
         throw Error("Invalid bracket participant or leg count");
+      tie.legs.forEach(checkDismissals);
       used.add(tie.homeId);
       used.add(tie.awayId);
       resolveTie(tie);
