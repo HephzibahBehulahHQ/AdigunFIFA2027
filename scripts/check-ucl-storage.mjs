@@ -11,10 +11,13 @@ const rules = dataURL(
     "utf8",
   ),
 );
+const suspensions = dataURL(
+  await readFile(new URL("../src/ucl/suspensions.js", import.meta.url), "utf8"),
+);
 const core = dataURL(
-  (
-    await readFile(new URL("../src/ucl/core.js", import.meta.url), "utf8")
-  ).replace('"../../football/src/shootout-rules.js"', JSON.stringify(rules)),
+  (await readFile(new URL("../src/ucl/core.js", import.meta.url), "utf8"))
+    .replace('"../../football/src/shootout-rules.js"', JSON.stringify(rules))
+    .replace('"./suspensions.js"', JSON.stringify(suspensions)),
 );
 const store = dataURL(
   (
