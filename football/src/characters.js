@@ -113,6 +113,31 @@ export function createFootballCharacters(
           if (v?.isTexture) resources.texture.add(v);
       }
     });
+  const mapped = new WeakSet();
+  let legMaps;
+  function dressLegs(o, index, team) {
+    const palette = palettes[index];
+    o.material.map = null;
+    delete o.material.userData.base;
+    const part = o.material.name === "Football_Shorts" ? "shorts" : "socks";
+    const pattern = legMaps[index][part];
+    o.material.color.set(
+      o.material.name === "Football_Shorts"
+        ? palette?.shorts || team.alternateColor || "#102337"
+        : palette?.socks || team.color || "#167b89",
+    );
+    if (pattern) {
+      if (!mapped.has(o.geometry)) {
+        garmentUV(o.geometry);
+        mapped.add(o.geometry);
+      }
+      o.material.userData.base = o.material.color.getHexString();
+      o.material.color.set("#ffffff");
+      o.material.map = pattern;
+    }
+
+    o.material.needsUpdate = true;
+  }
   async function load() {
     const response = await fetch("/football/characters/manifest.json", {
       signal: abort.signal,
@@ -194,8 +219,7 @@ export function createFootballCharacters(
       ),
     );
     if (disposed) return;
-    const mapped = new WeakSet();
-    const legMaps = patternImages.map((images, team) =>
+    legMaps = patternImages.map((images, team) =>
       Object.fromEntries(
         ["shorts", "socks"].map((part) => [
           part,
@@ -235,23 +259,7 @@ export function createFootballCharacters(
           ["Football_Shorts", "Football_Socks"].includes(o.material.name)
         ) {
           o.material = o.material.clone();
-          const part =
-            o.material.name === "Football_Shorts" ? "shorts" : "socks";
-          const pattern = legMaps[index][part];
-          o.material.color.set(
-            o.material.name === "Football_Shorts"
-              ? palette?.shorts || team.alternateColor || "#102337"
-              : palette?.socks || team.color || "#167b89",
-          );
-          if (pattern) {
-            if (!mapped.has(o.geometry)) {
-              garmentUV(o.geometry);
-              mapped.add(o.geometry);
-            }
-            o.material.userData.base = o.material.color.getHexString();
-            o.material.color.set("#ffffff");
-            o.material.map = pattern;
-          }
+          dressLegs(o, index, team);
         }
         if (["Football_Shorts", "Football_Socks"].includes(o.material.name))
           clothes[o.material.name] = o.material;
@@ -293,6 +301,7 @@ export function createFootballCharacters(
         base,
         sourcedHeight,
         neutralHeight,
+        kit: index,
         identity: JSON.stringify([
           player.externalId,
           player.name,
@@ -320,12 +329,20 @@ export function createFootballCharacters(
       const key =
         identity &&
         JSON.stringify([identity.externalId, identity.name, identity.number]);
-      if (key && key !== r.identity) {
+      if (key && (key !== r.identity || r.kit !== kitIndex(identity))) {
+        r.kit = kitIndex(identity);
         r.sourcedHeight = playerHeight(selection, identity);
         const factor = fitPlayerHeight(r.root, r.base, r.sourcedHeight);
         r.neutralHeight = r.base.height * factor;
         r.root.traverse((o) => {
-          if (!o.isMesh || o.material.name !== "Football_Jersey") return;
+          if (!o.isMesh) return;
+          if (["Football_Shorts", "Football_Socks"].includes(o.material.name))
+            dressLegs(
+              o,
+              r.kit,
+              [selection.home, selection.away][identity.team],
+            );
+          if (o.material.name !== "Football_Jersey") return;
           const old = o.material.map;
           resources.texture.delete(old);
           old.dispose();
@@ -430,6 +447,7 @@ export function createFootballCharacters(
           neutralMetres: r.neutralHeight,
           scale: r.root.scale.y / r.base.scale.y,
         })),
+        keeperSlots: mixers.flatMap((r, i) => (r.kit >= 2 ? [i] : [])),
         jerseyIdentities: mixers.map((r) => r.identity),
         strideCycles: mixers.map(({ current }) =>
           current && current.getClip().name !== "Idle_Loop"

@@ -1,3 +1,4 @@
+import { assignKeeper } from "./keeper-role.js";
 import { inDefendingPenaltyArea } from "./in-match-penalty.js";
 
 // Conservative gameplay interpretation of Law 12 for a slide challenging
@@ -34,9 +35,9 @@ function deniesClearChance(match, offender, runner) {
   }
   return cover < 2;
 }
-// The engine's outfield sliding foul from behind is treated as reckless.
+// The engine's sliding foul from behind is treated as reckless.
 export function book(match, player, runner) {
-  if (player.gk || player.sentOff || match.training) return null;
+  if (player.sentOff || match.training) return null;
   const straight = deniesClearChance(match, player, runner);
   const second =
     !straight &&
@@ -54,6 +55,12 @@ export function book(match, player, runner) {
   match.cards.push(card);
   if (second || straight) {
     player.sentOff = true;
+    if (player.gk) {
+      const replacement = assignKeeper(match.players, player.team);
+      replacement.x = -match.attackDirection(player.team) * 49;
+      replacement.z = 0;
+      card.replacement = replacement.name;
+    }
     const teammates = match.players.filter(
       (p) => p.team === player.team && !p.sentOff,
     );
@@ -88,7 +95,6 @@ export function validateCards(save) {
     if (
       !Number.isInteger(c.id) ||
       !player ||
-      player.role === "GK" ||
       player.id !== c.externalId ||
       player.name !== c.name ||
       !Number.isFinite(c.time) ||

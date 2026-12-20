@@ -1,3 +1,4 @@
+import { keeperSlot } from "./keeper-role.js";
 // IFAB Laws 12/14: fixed 105 m pitch, 11 m mark and 9.15 m exclusion.
 const GOAL_X = 52.5,
   BOX_X = 36,
@@ -189,7 +190,7 @@ export function endPenaltyPeriod(match) {
     score: [...match.score],
   });
 }
-export function validateInMatchPenalty(restart, save) {
+export function validateInMatchPenalty(restart, save, out = new Set()) {
   if (restart?.kind !== "penalty") return;
   const r = restart,
     finite = (n, a, b) =>
@@ -254,7 +255,7 @@ export function validateInMatchPenalty(restart, save) {
     }
   }
   if (
-    defending.lineup[r.keeperId % 11]?.role !== "GK" ||
+    keeperSlot(defending.lineup, 1 - r.team, out) !== r.keeperId ||
     (["setup", "aim"].includes(r.status) && save.phase !== "restart") ||
     (r.status === "setup" && save.ball.owner !== null) ||
     (r.status === "aim" && save.ball.owner !== r.takerId) ||

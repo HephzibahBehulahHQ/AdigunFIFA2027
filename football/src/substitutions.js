@@ -92,6 +92,13 @@ export function applySubstitutions(match, changes, team = match.userTeam) {
     throw Error("Substitutions require a stoppage or halftime");
   if (changes.some((c) => match.players[team * 11 + c.slot]?.sentOff))
     throw Error("Dismissed players cannot be replaced");
+  if (
+    changes.some((c) => {
+      const p = match.players[team * 11 + c.slot];
+      return p?.gk && p.role !== "GK";
+    })
+  )
+    throw Error("Emergency goalkeeper must remain on the field");
   const history = [
     ...(match.substitutions || []),
     {
