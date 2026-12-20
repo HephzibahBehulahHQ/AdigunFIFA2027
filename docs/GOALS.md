@@ -178,3 +178,7 @@ An outfield sliding foul from behind outside the penalty area can now produce a 
 ## Goalkeeper discipline and emergency cover
 
 Keepers are eligible for the existing slide-foul cautions and denial-of-chance decisions. After a dismissal the game automatically assigns the first available defender in lineup order, then a midfielder or forward if necessary. The team plays short. Keeper control, penalty setup, uniform role and saved decisions follow the new assignment. The emergency player stays in goal for the match. Tactical selection of a reserve keeper and tournament suspensions remain open.
+
+## Reserve goalkeeper checkpoint
+
+During an eligible regulation stoppage after a keeper dismissal, select the active emergency goalkeeper marked GK in the substitution panel and bring on a sourced bench goalkeeper. The dismissed slot stays empty. The substitution uses normal allowances and the new keeper retains control after reload. This requires an eligible reserve and does not add extra-time substitution support.

@@ -1,3 +1,4 @@
+import { chooseMatchSquad } from "../../server/football-provider.mjs";
 import { readFileSync } from "node:fs";
 import { Match, BALL_RADIUS } from "../../football/src/match.js";
 const source = JSON.parse(
@@ -11,6 +12,11 @@ export function penaltyScenario({
 } = {}) {
   const selection = structuredClone(source);
   selection.controlledTeam = userTeam;
+  selection.away.bench = chooseMatchSquad(
+    JSON.parse(
+      readFileSync(new URL("../fixtures/chelsea-roster.json", import.meta.url)),
+    ).data,
+  ).bench;
   const m = new Match({ selection, duration });
   m.setHalf(half);
   m.reset(0);

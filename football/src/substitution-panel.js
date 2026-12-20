@@ -26,6 +26,7 @@ export function createSubstitutionPanel(getMatch, onChange, t) {
     if (section.hidden) return;
     try {
       state = substitutionState(match.selection, match.substitutions, {
+        cards: match.cards,
         time: match.time,
         duration: match.duration,
       });
@@ -33,9 +34,14 @@ export function createSubstitutionPanel(getMatch, onChange, t) {
         previous = off.value;
       off.replaceChildren();
       for (const p of match.players.filter(
-        (p) => !p.sentOff && (!p.gk || p.role === "GK") && p.team === team,
+        (p) => !p.sentOff && p.team === team,
       ))
-        off.add(new Option(`${p.name} · ${p.number}`, String(p.id)));
+        off.add(
+          new Option(
+            `${p.name} · ${p.number}${p.gk ? " · GK" : ""}`,
+            String(p.id),
+          ),
+        );
       if ([...off.options].some((o) => o.value === previous))
         off.value = previous;
       const sameWindow = match.substitutions.some(

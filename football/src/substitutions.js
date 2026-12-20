@@ -1,8 +1,9 @@
+import { keeperSlot } from "./keeper-role.js";
 import { validateSelection } from "../../server/football-provider.mjs";
 export function substitutionState(
   selection,
   history = [],
-  { time = 604800, duration = 180, half = 2 } = {},
+  { time = 604800, duration = 180, half = 2, cards = [] } = {},
 ) {
   validateSelection(selection);
   if (!Array.isArray(history) || history.length > 10)
@@ -53,6 +54,12 @@ export function substitutionState(
       windows[team].add(`${event.half}:${event.phase}:${event.time}`);
     if (windows[team].size > 3 || counts[team] + event.changes.length > 5)
       throw Error("Substitution allowance exceeded");
+    const dismissed = new Set(
+      cards
+        .filter((c) => c.time <= event.time && (c.second || c.reason))
+        .map((c) => c.id),
+    );
+    const keeper = keeperSlot(teams[team].lineup, team, dismissed);
     for (const change of event.changes) {
       if (
         !Number.isInteger(change.slot) ||
@@ -68,7 +75,7 @@ export function substitutionState(
         !incoming ||
         outgoing.id !== change.outId ||
         used[team].has(incoming.id) ||
-        (outgoing.role === "GK") !== (incoming.role === "GK")
+        (keeper === team * 11 + change.slot) !== (incoming.role === "GK")
       )
         throw Error("Choose an unused sourced substitute for this position");
       lineups[team][change.slot] = { ...incoming, role: outgoing.role };
@@ -95,10 +102,16 @@ export function applySubstitutions(match, changes, team = match.userTeam) {
   if (
     changes.some((c) => {
       const p = match.players[team * 11 + c.slot];
-      return p?.gk && p.role !== "GK";
+      return (
+        p?.gk &&
+        p.role !== "GK" &&
+        !match.teams[team].bench?.some(
+          (b) => b.id === c.inId && b.role === "GK",
+        )
+      );
     })
   )
-    throw Error("Emergency goalkeeper must remain on the field");
+    throw Error("Emergency goalkeeper requires a reserve goalkeeper");
   const history = [
     ...(match.substitutions || []),
     {
@@ -110,6 +123,7 @@ export function applySubstitutions(match, changes, team = match.userTeam) {
     },
   ];
   const state = substitutionState(match.selection, history, {
+    cards: match.cards,
     time: match.time,
     duration: match.duration,
     half: match.half,
@@ -130,6 +144,7 @@ export function applySubstitutions(match, changes, team = match.userTeam) {
 }
 export function restoreSubstitutions(match, history = []) {
   const state = substitutionState(match.selection, history, {
+    cards: match.cards,
     time: match.time,
     duration: match.duration,
     half: match.half,

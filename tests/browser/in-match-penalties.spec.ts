@@ -203,7 +203,10 @@ test("emergency keeper defends the penalty in keeper colours after reload", asyn
   m.attemptTackle(keeper);
   const game = captureMatch(m);
   await page.addInitScript(
-    ({ key, game }) => localStorage.setItem(key, JSON.stringify(game)),
+    ({ key, game }) => {
+      if (!localStorage.getItem(key))
+        localStorage.setItem(key, JSON.stringify(game));
+    },
     { key: ACTIVE_MATCH_KEY, game },
   );
   await page.goto("/football/?resume=1");
@@ -224,4 +227,23 @@ test("emergency keeper defends the penalty in keeper colours after reload", asyn
   await expect(page.locator("#card-history")).toContainText(
     "In goal: " + m.players[12].name,
   );
+  const reserve = m.selection.away.bench.find((p: any) => p.role === "GK");
+  await page.locator("#sub-off").selectOption("12");
+  await page.locator("#sub-on").selectOption(reserve.id);
+  await page.locator("#sub-apply").click();
+  await expect
+    .poll(async () => (await state()).players[12].externalId)
+    .toBe(reserve.id);
+  await page.reload();
+  await expect
+    .poll(async () => (await state())?.characters.loaded, { timeout: 90000 })
+    .toBe(22);
+  const saved = await state();
+  expect(saved.players[11].rendered).toBe(false);
+  expect(saved.players[12]).toMatchObject({
+    gk: true,
+    externalId: reserve.id,
+    rendered: true,
+  });
+  expect(saved.controlled).toBe(12);
 });

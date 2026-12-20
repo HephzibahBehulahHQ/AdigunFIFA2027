@@ -120,6 +120,23 @@ test("dismissed keeper is replaced by an active defender for the penalty, reload
     () => applySubstitutions(restored, [{ slot: 1 }]),
     /Emergency goalkeeper/,
   );
+  const reserve = m.selection.away.bench.find((p) => p.role === "GK");
+  const change = {
+    slot: 1,
+    outId: restored.players[12].externalId,
+    inId: reserve.id,
+  };
+  const state = applySubstitutions(restored, [change]);
+  assert.equal(state.counts[1], 1);
+  assert.equal(state.windows[1], 1);
+  const updated = captureMatch(restored);
+  const resumed = restoreMatch(penaltyScenario({ userTeam: 1 }), updated);
+  assert.equal(resumed.players[12].externalId, reserve.id);
+  assert.equal(resumed.players[12].gk, true);
+  assert.equal(resumed.penalty.keeperId, 12);
+  assert.equal(resumed.players[11].sentOff, true);
+  updated.cards = [];
+  assert.throws(() => validateMatchSave(updated));
   restored.setHalf(2);
   restored.reset(1);
   assert.equal(restored.players[12].x, -49);
