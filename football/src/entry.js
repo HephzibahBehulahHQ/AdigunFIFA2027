@@ -1,5 +1,37 @@
+import { accountsEnabled, setOwner } from "../../src/account/owner.js";
 import { prepareOpeningSelection } from "./attract.js";
 async function boot() {
+  if (accountsEnabled && !new URLSearchParams(location.search).has("attract")) {
+    const response = await fetch("/api/account", {
+      method: "POST",
+      credentials: "same-origin",
+      cache: "no-store",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ step: "guest", allowStart: false }),
+    });
+    const account = await response.json();
+    if (!response.ok || account.step !== "signed-in")
+      throw Error(
+        "Sign in through the console before opening a private match.",
+      );
+    setOwner(account.userID);
+    const conceal = () => {
+      document.body.hidden = true;
+      setOwner(null);
+    };
+    const check = () => {
+      if (parent === window) location.replace("/#profile");
+    };
+    addEventListener("blur", () => {
+      if (parent === window && !document.hasFocus()) conceal();
+    });
+    addEventListener("pagehide", conceal);
+    addEventListener("focus", check);
+    if (typeof BroadcastChannel !== "undefined") {
+      const channel = new BroadcastChannel("adigunfifa2027-account");
+      channel.onmessage = conceal;
+    }
+  }
   if (new URLSearchParams(location.search).has("attract")) {
     document.body.classList.add("attract");
     await prepareOpeningSelection(sessionStorage);

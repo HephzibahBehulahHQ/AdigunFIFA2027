@@ -8,7 +8,7 @@ permissions:
   contents: read
 concurrency:
   group: fifa-release-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: false
 jobs:
   verify:
     permissions:
@@ -100,6 +100,12 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Reject a superseded main revision before publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          current=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          test "$current" = "$GITHUB_SHA" || { echo "Main advanced; this source revision may not publish."; exit 1; }
       - name: Publish the exact-source football API route
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -118,12 +124,19 @@ jobs:
     needs: [verify, api]
     runs-on: ubuntu-24.04
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.publication.outputs.page_url }}
     steps:
+      - name: Reject a superseded main revision before publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          current=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          test "$current" = "$GITHUB_SHA" || { echo "Main advanced; this source revision may not publish."; exit 1; }
       - name: Publish reviewed runtime
         id: publication
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e

@@ -5,6 +5,221 @@ export const languages = {
   pcm: "Nigerian Pidgin",
 };
 const words = {
+  "Use a valid email and a password of 12–256 characters.": [
+    "Verwende eine gültige E-Mail-Adresse und ein Passwort mit 12–256 Zeichen.",
+    "Lo ímeèlì tó pé àti ọ̀rọ̀ aṣínà oní àmì 12–256.",
+    "Use correct email and password wey get 12–256 characters.",
+  ],
+  "The email or password is incorrect.": [
+    "Die E-Mail-Adresse oder das Passwort ist falsch.",
+    "Ímeèlì tàbí ọ̀rọ̀ aṣínà kò tọ́.",
+    "Email or password no correct.",
+  ],
+  "The email code is incorrect or expired.": [
+    "Der E-Mail-Code ist falsch oder abgelaufen.",
+    "Kóòdù ímeèlì kò tọ́ tàbí àkókò rẹ̀ ti kọjá.",
+    "Email code no correct or e don expire.",
+  ],
+  "Enter the email code using 6–10 digits.": [
+    "Gib den E-Mail-Code mit 6–10 Ziffern ein.",
+    "Tẹ kóòdù ímeèlì onínọ́mbà 6–10.",
+    "Enter email code with 6–10 numbers.",
+  ],
+  "Request a fresh email code before verifying.": [
+    "Fordere vor der Bestätigung einen neuen E-Mail-Code an.",
+    "Béèrè kóòdù ímeèlì tuntun kí o tó jẹ́rìí.",
+    "Request fresh email code before you verify.",
+  ],
+  "Too many attempts. Please try again later.": [
+    "Zu viele Versuche. Bitte versuche es später erneut.",
+    "Ìgbìyànjú ti pọ̀. Jọ̀wọ́ gbìyànjú lẹ́yìn náà.",
+    "Too many attempts. Abeg try again later.",
+  ],
+  "Server retry time": [
+    "Vom Server vorgegebene Wartezeit",
+    "Àkókò àtúngbìyànjú tí ẹ̀rọ fún",
+    "Server retry time",
+  ],
+  "This account request could not be completed. Return to Sign in or Reset password.":
+    [
+      "Die Kontoanfrage konnte nicht abgeschlossen werden. Kehre zu Anmelden oder Passwort zurücksetzen zurück.",
+      "A kò lè parí ìbéèrè àkọọlẹ̀ yìí. Padà sí Wọlé tàbí Tún ọ̀rọ̀ aṣínà ṣe.",
+      "This account request no complete. Go back to Sign in or Reset password.",
+    ],
+  "The verification email could not be sent. Please try again later.": [
+    "Die Bestätigungs-E-Mail konnte nicht gesendet werden. Bitte versuche es später erneut.",
+    "A kò lè fi ímeèlì ìjẹ́rìí ránṣẹ́. Jọ̀wọ́ gbìyànjú lẹ́yìn náà.",
+    "Verification email no send. Abeg try again later.",
+  ],
+  "Remote sign-out could not be confirmed. Your local workspace is locked.": [
+    "Die Abmeldung beim Server konnte nicht bestätigt werden. Dein lokaler Arbeitsbereich ist gesperrt.",
+    "A kò lè jẹ́rìí ìjáde lórí ẹ̀rọ iṣẹ́. A ti ti ibi iṣẹ́ abẹ́lé rẹ pa.",
+    "Server sign-out never confirm. Your local workspace don lock.",
+  ],
+
+  "Saved in this browser. Clearing site data can remove it.": [
+    "In diesem Browser gespeichert. Beim Löschen der Websitedaten kann es verloren gehen.",
+    "A ti fi pamọ́ sínú aṣàwákiri yìí. Pípa dátà ojúlé rẹ́ lè pa á rẹ́.",
+    "Saved inside this browser. Clearing site data fit remove am.",
+  ],
+  "Project reopened.": [
+    "Projekt erneut geöffnet.",
+    "A ti tún ṣí iṣẹ́.",
+    "Project don open again.",
+  ],
+  "Project renamed.": [
+    "Projekt umbenannt.",
+    "A ti tún orúkọ iṣẹ́ ṣe.",
+    "Project name don change.",
+  ],
+  "File saved on this device.": [
+    "Datei auf diesem Gerät gespeichert.",
+    "A ti fi fáìlì pamọ́ sórí ẹ̀rọ yìí.",
+    "File don save for this device.",
+  ],
+  "Download requested. Browser settings control the folder prompt.": [
+    "Download angefordert. Die Browsereinstellungen bestimmen die Ordnerauswahl.",
+    "A ti béèrè ìgbàsílẹ̀. Ètò aṣàwákiri ló ń darí yíyan fódà.",
+    "Download requested. Na browser settings control folder prompt.",
+  ],
+  "Save cancelled. Your project is unchanged.": [
+    "Speichern abgebrochen. Dein Projekt ist unverändert.",
+    "A fagilé ìpamọ́. Iṣẹ́ rẹ kò yí padà.",
+    "Save cancel. Your project no change.",
+  ],
+  "Save failed. Your project is unchanged.": [
+    "Speichern fehlgeschlagen. Dein Projekt ist unverändert.",
+    "Ìpamọ́ kùnà. Iṣẹ́ rẹ kò yí padà.",
+    "Save fail. Your project no change.",
+  ],
+  "Progress recovery is automatic and private to your verified account in this browser. Use Save game progress to name a separate project and choose its destination.":
+    [
+      "Die automatische Wiederherstellung ist in diesem Browser deinem bestätigten Konto zugeordnet. Mit Spielfortschritt speichern benennst du ein separates Projekt und wählst dessen Speicherort.",
+      "Ìgbàpadà ìtẹ̀síwájú jẹ́ aládàáṣiṣẹ́ fún àkọọlẹ̀ rẹ tí a ti jẹ́rìí nínú aṣàwákiri yìí. Lo Fi ìtẹ̀síwájú eré pamọ́ láti lorúkọ iṣẹ́ mìíràn àti ibi ìpamọ́ rẹ̀.",
+      "Progress recovery dey automatic and private to your verified account for this browser. Use Save game progress to name separate project and choose where e go save.",
+    ],
+
+  "My projects": ["Meine Projekte", "Àwọn iṣẹ́ mi", "My projects"],
+  "Unnamed draft": [
+    "Unbenannter Entwurf",
+    "Àkọ́kọ́ iṣẹ́ láìlórúkọ",
+    "Draft wey no get name",
+  ],
+  "Project name": ["Projektname", "Orúkọ iṣẹ́", "Project name"],
+  "Save game progress": [
+    "Spielfortschritt speichern",
+    "Fi ìtẹ̀síwájú eré pamọ́",
+    "Save game progress",
+  ],
+  Destination: ["Speicherort", "Ibi ìpamọ́", "Where to save"],
+  Save: ["Speichern", "Fi pamọ́", "Save"],
+  "Saving…": ["Wird gespeichert…", "À ń fi pamọ́…", "Saving…"],
+  "Save in this browser": [
+    "In diesem Browser speichern",
+    "Fi pamọ́ sínú aṣàwákiri yìí",
+    "Save inside this browser",
+  ],
+  "Save on this device…": [
+    "Auf diesem Gerät speichern…",
+    "Fi pamọ́ sórí ẹ̀rọ yìí…",
+    "Save for this device…",
+  ],
+  "Download a file": [
+    "Datei herunterladen",
+    "Ṣe ìgbàsílẹ̀ fáìlì",
+    "Download file",
+  ],
+  Reopen: ["Erneut öffnen", "Tún ṣí", "Open again"],
+  Rename: ["Umbenennen", "Tún orúkọ ṣe", "Change name"],
+  "Save as a separate copy": [
+    "Als separate Kopie speichern",
+    "Fi ẹ̀dà mìíràn pamọ́",
+    "Save as another copy",
+  ],
+  "Choose where to save.": [
+    "Wähle einen Speicherort.",
+    "Yan ibi ìpamọ́.",
+    "Choose where to save.",
+  ],
+  "Clearing site data can remove browser projects.": [
+    "Beim Löschen der Websitedaten können Browserprojekte verloren gehen.",
+    "Pípa dátà ojúlé rẹ́ lè pa àwọn iṣẹ́ aṣàwákiri rẹ́.",
+    "If you clear site data, browser projects fit disappear.",
+  ],
+  "Choose a folder and filename in the system dialog.": [
+    "Wähle Ordner und Dateinamen im Systemdialog.",
+    "Yan fódà àti orúkọ fáìlì nínú àpótí ẹ̀rọ.",
+    "Choose folder and file name for system dialog.",
+  ],
+  "Browser settings control whether a folder prompt appears.": [
+    "Die Browsereinstellungen bestimmen, ob eine Ordnerauswahl erscheint.",
+    "Ètò aṣàwákiri ló pinnu bóyá ìbéèrè fódà yóò hàn.",
+    "Na browser settings decide whether folder prompt go show.",
+  ],
+  "No named projects saved in this browser for this account.": [
+    "Für dieses Konto sind hier keine benannten Projekte gespeichert.",
+    "Kò sí iṣẹ́ olórúkọ tí a fi pamọ́ fún àkọọlẹ̀ yìí.",
+    "No named project save for this account inside this browser.",
+  ],
+  "Named browser projects are separate from automatic progress recovery. Cloud project storage is not connected.":
+    [
+      "Benannte Browserprojekte sind von der automatischen Wiederherstellung getrennt. Cloudspeicherung ist nicht verbunden.",
+      "Àwọn iṣẹ́ olórúkọ yàtọ̀ sí ìgbàpadà ìtẹ̀síwájú aládàáṣiṣẹ́. Ìpamọ́ ìkùukùu kò tíì sopọ̀.",
+      "Named browser projects dey separate from automatic progress recovery. Cloud storage never connect.",
+    ],
+
+  Account: ["Konto", "Àkọọlẹ̀", "Account"],
+  "Sign in": ["Anmelden", "Wọlé", "Sign in"],
+  "Sign out": ["Abmelden", "Jáde", "Sign out"],
+  "Create account": ["Konto erstellen", "Ṣẹ̀dá àkọọlẹ̀", "Create account"],
+  "Reset password": [
+    "Passwort zurücksetzen",
+    "Tún ọ̀rọ̀ aṣínà ṣe",
+    "Reset password",
+  ],
+  "Forgot password?": [
+    "Passwort vergessen?",
+    "Ṣé o gbàgbé ọ̀rọ̀ aṣínà?",
+    "You forget password?",
+  ],
+  "Verify email code": [
+    "E-Mail-Code bestätigen",
+    "Jẹ́rìí kóòdù ímeèlì",
+    "Verify email code",
+  ],
+  "Email code": ["E-Mail-Code", "Kóòdù ímeèlì", "Email code"],
+  Email: ["E-Mail", "Ímeèlì", "Email"],
+  Password: ["Passwort", "Ọ̀rọ̀ aṣínà", "Password"],
+  "New password": ["Neues Passwort", "Ọ̀rọ̀ aṣínà tuntun", "New password"],
+  "Show password": ["Passwort anzeigen", "Fi ọ̀rọ̀ aṣínà hàn", "Show password"],
+  Close: ["Schließen", "Pa dé", "Close"],
+  "Please wait…": ["Bitte warten…", "Jọ̀wọ́ dúró…", "Abeg wait…"],
+  "Checking account…": [
+    "Konto wird geprüft…",
+    "À ń ṣàyẹ̀wò àkọọlẹ̀…",
+    "Checking account…",
+  ],
+  "Sign in to open your private game progress.": [
+    "Melde dich an, um deinen privaten Spielfortschritt zu öffnen.",
+    "Wọlé láti ṣí ìtẹ̀síwájú eré àdáni rẹ.",
+    "Sign in to open your private game progress.",
+  ],
+  "Account service unavailable. Try again later.": [
+    "Kontodienst nicht verfügbar. Versuche es später erneut.",
+    "Iṣẹ́ àkọọlẹ̀ kò sí. Gbìyànjú lẹ́yìn náà.",
+    "Account service no dey available. Try again later.",
+  ],
+  "Account created. Sign in with a fresh email code.": [
+    "Konto erstellt. Melde dich mit einem neuen E-Mail-Code an.",
+    "A ti ṣẹ̀dá àkọọlẹ̀. Wọlé pẹ̀lú kóòdù ímeèlì tuntun.",
+    "Account don create. Sign in with fresh email code.",
+  ],
+  "Password reset. Sign in with a fresh email code.": [
+    "Passwort zurückgesetzt. Melde dich mit einem neuen E-Mail-Code an.",
+    "A ti tún ọ̀rọ̀ aṣínà ṣe. Wọlé pẹ̀lú kóòdù ímeèlì tuntun.",
+    "Password don reset. Sign in with fresh email code.",
+  ],
+
   "Checking immersive VR support…": [
     "VR-Unterstützung wird geprüft…",
     "A ń ṣàyẹ̀wò VR…",

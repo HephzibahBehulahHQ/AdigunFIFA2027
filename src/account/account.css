@@ -1,0 +1,107 @@
+.account-dialog {
+  width: min(390px, calc(100vw - 32px));
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  box-sizing: border-box;
+  border: 1px solid #bba159;
+  border-radius: 14px;
+  padding: 28px;
+  background: #0b1528;
+  color: #f4efe0;
+}
+.account-dialog::backdrop {
+  background: #020817b8;
+}
+.account-dialog small {
+  color: #d5b66e;
+  letter-spacing: 0.12em;
+  font-size: 11px;
+}
+.account-dialog h2 {
+  font-size: 26px;
+  margin: 12px 0 22px;
+}
+.account-dialog label {
+  display: grid;
+  gap: 7px;
+  margin: 14px 0;
+  font-size: 14px;
+}
+.account-dialog input:not([type="checkbox"]) {
+  width: 100%;
+  box-sizing: border-box;
+  color: inherit;
+  background: #111e33;
+  border: 1px solid #697181;
+  border-radius: 7px;
+  padding: 11px;
+}
+.account-dialog .account-visible {
+  display: flex;
+  align-items: center;
+}
+.account-dialog button {
+  min-height: 40px;
+  cursor: pointer;
+}
+.account-dialog .primary {
+  width: 100%;
+  background: #d5b66e;
+  color: #101827;
+  border: 0;
+  border-radius: 7px;
+}
+.account-dialog .account-close {
+  float: right;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  font-size: 26px;
+  margin: -18px -14px 0 0;
+}
+.account-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+}
+.account-actions button {
+  background: transparent;
+  color: #e4cc94;
+  border: 0;
+}
+.account-dialog :focus-visible {
+  outline: 3px solid #e4cc94;
+  outline-offset: 3px;
+}
+[data-theme="light"] .account-dialog {
+  background: #f7f3e8;
+  color: #12213a;
+}
+[data-theme="light"] .account-dialog input:not([type="checkbox"]) {
+  background: white;
+}
+[data-theme="light"] .account-actions button {
+  color: #63490f;
+}
+@media (max-height: 450px) {
+  .account-dialog {
+    padding: 16px 24px;
+  }
+  .account-dialog h2 {
+    margin: 5px 0 10px;
+  }
+  .account-dialog label {
+    margin: 8px 0;
+  }
+}
+.account-lock {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  padding: 24px;
+  text-align: center;
+}
