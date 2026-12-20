@@ -158,3 +158,7 @@ Walk and jog clips now respond to movement speed and model height. A sprint incr
 ## Broadcast and turf checkpoint
 
 The default camera tracks the ball closer to play and widens on fast passes. Portrait mode retains the full-pitch tactical view on the camera button. The existing CC0 turf gains spatial colour variation, worn goal mouths and centre-spot wear. Shirt-number indicators use outlined white text. Camera projection checks cover corners and aerial passes, with desktop and touch gameplay reviewed at the Bernabéu. Athlete likenesses remain unfinished.
+
+## Lower uniform patterns
+
+The renderer now uses 68 licensed shorts and 62 socks pattern references on outfield players. The artwork is cropped from source diagrams, projected over the legs and shared within a team. Missing panels retain base colours. Both shipped character meshes have coverage checks. These are approximate front designs wrapped over stock garments. Individual athlete geometry, full backs, goalkeeper equipment and worldwide coverage remain open.

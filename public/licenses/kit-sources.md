@@ -4,7 +4,7 @@ Base-colour facts are transcribed from the season pages below. Page text is attr
 
 The dataset covers 25 clubs and 62 available colour sets from the 2026–27 English, Spanish, German and French top flights. The six added European clubs are Barcelona, Real Madrid, Borussia Dortmund, Bayern Munich, Paris Saint-Germain and Marseille. It is a partial catalogue. Blank colour fields leave Real Madrid home/third, Barcelona third, Bayern third and all Leeds variants unavailable; no missing colour is inferred. A sourced change strip can be used when the home record is unavailable.
 
-The front diagrams are approximated onto the original football garment UVs. These are not complete official kit replicas: back details, sponsors, material construction and goalkeeper kits remain open. Original source-league attribution remains visible when a club wears its strip in a Champions League game.
+The renderer projects the front shirt diagrams onto the jersey. For shorts and socks, it crops the illustrated garment panels, scales them to each leg and composites them over the source base colour. The same front artwork wraps around the leg. Missing patterns retain the base colour. These adaptations retain the corresponding licences below. These are not complete official kit replicas: back details, sponsors, material construction and goalkeeper kits remain open. Original source-league attribution remains visible when a club wears its strip in a Champions League game.
 
 ## Season pages
 
