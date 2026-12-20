@@ -5,6 +5,17 @@ export const languages = {
   pcm: "Nigerian Pidgin",
 };
 const words = {
+  "Choose a filename without reserved device characters.": [
+    "Wähle einen Dateinamen ohne reservierte Gerätezeichen.",
+    "Yan orúkọ fáìlì tí kò ní àmì ẹ̀rọ tí a fi pamọ́.",
+    "Choose file name without reserved device characters.",
+  ],
+  "Choose the native .json file extension.": [
+    "Wähle die native Dateiendung .json.",
+    "Yan ìparí fáìlì abinibi .json.",
+    "Choose the native .json file extension.",
+  ],
+
   "Save to my cloud": [
     "In meiner Cloud speichern",
     "Fi pamọ́ sínú ìkùukùu mi",

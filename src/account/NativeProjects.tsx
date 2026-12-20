@@ -39,14 +39,28 @@ export default function NativeProjects({
     pending = useRef(false),
     fence = useRef(ownerFence());
   const picker = typeof (window as any).showSaveFilePicker === "function";
+  const alive = useRef(true);
+  function current() {
+    return alive.current && fence.current.current();
+  }
+  function check() {
+    fence.current.assert();
+    if (!alive.current) throw Error("This panel is closed.");
+  }
+  useEffect(() => {
+    alive.current = true;
+    return () => {
+      alive.current = false;
+    };
+  }, []);
   const t = (text: string) => translate(text, language);
   async function refresh() {
     try {
       const items = await listProjects();
-      fence.current.assert();
+      check();
       setRows(items as any[]);
     } catch (error) {
-      if (fence.current.current())
+      if (current())
         setMessage(
           error instanceof Error ? error.message : "Project storage failed",
         );
@@ -70,11 +84,11 @@ export default function NativeProjects({
     setBusy(true);
     try {
       const saved = await readProject(id);
-      fence.current.assert();
+      check();
       onOpen(saved);
       setMessage("Project reopened.");
     } catch (error) {
-      if (fence.current.current())
+      if (current())
         setMessage(
           error instanceof Error ? error.message : "Project storage failed",
         );
@@ -89,13 +103,13 @@ export default function NativeProjects({
     setBusy(true);
     try {
       const saved = await renameProject(row.id, title, row.revision);
-      fence.current.assert();
+      check();
       if (value.project?.id === row.id)
         onOpen({ ...value, project: saved.project });
       await refresh();
       setMessage("Project renamed.");
     } catch (error) {
-      if (fence.current.current())
+      if (current())
         setMessage(
           error instanceof Error ? error.message : "Project storage failed",
         );
@@ -112,14 +126,22 @@ export default function NativeProjects({
     setMessage("");
     let writable: any;
     try {
-      fence.current.assert();
+      check();
       const title = projectName(name),
         id = (!copy && value.project?.id) || crypto.randomUUID();
+      if (
+        destination === "file" &&
+        (/[\\/:*?"<>|]/.test(title) ||
+          /[. ]$/.test(title) ||
+          /^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])$/i.test(title))
+      )
+        throw Error("Choose a filename without reserved device characters.");
       // Invoke the operating-system picker synchronously from this confirmation.
       const filePromise =
         destination === "file" && picker
           ? (window as any).showSaveFilePicker({
-              suggestedName: title.replace(/[\\/:*?"<>|]/g, "_") + ".json",
+              suggestedName: title + ".json",
+              excludeAcceptAllOption: true,
               types: [
                 {
                   description: "ADIGUNFIFA2027 native save",
@@ -130,7 +152,7 @@ export default function NativeProjects({
           : null;
       if (destination === "browser") {
         const saved = await writeProject(value, title, { copy });
-        fence.current.assert();
+        check();
         onOpen(saved);
         await refresh();
         setMessage("Saved in this browser. Clearing site data can remove it.");
@@ -145,18 +167,27 @@ export default function NativeProjects({
               : 0,
           content: nativeProgress(value),
         });
-        fence.current.assert();
+        check();
         onOpen(cloudContent(nativeProgress(result.content)));
         setCloudRefresh((token) => token + 1);
         setMessage("Saved to your private cloud.");
       } else if (destination === "file") {
         const handle = filePromise ? await filePromise : null;
-        fence.current.assert();
+        check();
+        if (
+          handle &&
+          (typeof handle.name !== "string" ||
+            !handle.name.toLowerCase().endsWith(".json"))
+        )
+          throw Error("Choose the native .json file extension.");
+        const actualTitle = handle
+          ? projectName(handle.name.slice(0, -5))
+          : title;
         const snapshot = {
           ...nativeProgress(value),
           project: {
             id,
-            name: title,
+            name: actualTitle,
             revision: 0,
             destination: "file",
           },
@@ -166,12 +197,12 @@ export default function NativeProjects({
           throw Error("Project exceeds the 1 MB native save limit.");
         if (handle) {
           writable = await handle.createWritable();
-          fence.current.assert();
+          check();
           await writable.write(text);
-          fence.current.assert();
+          check();
           await writable.close();
           writable = null;
-          fence.current.assert();
+          check();
           setMessage("File saved on this device.");
         } else {
           const url = URL.createObjectURL(
@@ -180,7 +211,7 @@ export default function NativeProjects({
           try {
             const link = document.createElement("a");
             link.href = url;
-            link.download = title.replace(/[\\/:*?"<>|]/g, "_") + ".json";
+            link.download = title + ".json";
             link.click();
           } finally {
             setTimeout(() => URL.revokeObjectURL(url), 2000);
@@ -190,11 +221,12 @@ export default function NativeProjects({
           );
         }
         // Metadata and normal progress recovery remain separate from named browser projects.
+        setName(actualTitle);
         onOpen(snapshot);
       } else throw Error("Choose where to save.");
     } catch (error) {
       if (writable) await writable.abort().catch(() => {});
-      if (fence.current.current())
+      if (current())
         setMessage(
           error instanceof DOMException && error.name === "AbortError"
             ? "Save cancelled. Your project is unchanged."
@@ -204,7 +236,7 @@ export default function NativeProjects({
         );
     } finally {
       pending.current = false;
-      if (fence.current.current()) setBusy(false);
+      if (current()) setBusy(false);
     }
   }
   return (

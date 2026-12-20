@@ -23,10 +23,24 @@ export default function CloudProjects({
     [busy, setBusy] = useState(false);
   const fence = useRef(ownerFence()),
     pending = useRef(false);
+  const alive = useRef(true);
+  function current() {
+    return alive.current && fence.current.current();
+  }
+  function check() {
+    fence.current.assert();
+    if (!alive.current) throw Error("This panel is closed.");
+  }
+  useEffect(() => {
+    alive.current = true;
+    return () => {
+      alive.current = false;
+    };
+  }, []);
   const t = (text: string) => translate(text, language);
   async function refresh() {
     const result = await privateRequest("projects", { operation: "list" });
-    fence.current.assert();
+    check();
     if (!Array.isArray(result.projects))
       throw Error(
         "Private cloud operation failed. Your saved work is unchanged.",
@@ -36,7 +50,7 @@ export default function CloudProjects({
   useEffect(() => {
     if (!privateDataEnabled) return;
     refresh().catch((error) => {
-      if (fence.current.current())
+      if (current())
         setMessage(
           error instanceof Error
             ? error.message
@@ -63,14 +77,14 @@ export default function CloudProjects({
     setBusy(true);
     setMessage("");
     try {
-      fence.current.assert();
+      check();
       const result = await privateRequest("projects", {
         operation,
         id: row.id,
         revision: row.revision,
         ...(operation === "rename" ? { name: projectName(name) } : {}),
       });
-      fence.current.assert();
+      check();
       if (operation === "read")
         onOpen(cloudContent(nativeProgress(result.content)));
       else if (
@@ -97,7 +111,7 @@ export default function CloudProjects({
             : "Private cloud project deleted.",
       );
     } catch (error) {
-      if (fence.current.current())
+      if (current())
         setMessage(
           error instanceof Error
             ? error.message
@@ -105,7 +119,7 @@ export default function CloudProjects({
         );
     } finally {
       pending.current = false;
-      if (fence.current.current()) setBusy(false);
+      if (current()) setBusy(false);
     }
   }
   if (!privateDataEnabled) return null;
@@ -117,7 +131,7 @@ export default function CloudProjects({
         disabled={busy}
         onClick={() =>
           refresh().catch((error) => {
-            if (fence.current.current()) setMessage(error.message);
+            if (current()) setMessage(error.message);
           })
         }
       >

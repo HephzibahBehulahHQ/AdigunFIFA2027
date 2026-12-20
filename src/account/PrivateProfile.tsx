@@ -17,10 +17,24 @@ export default function PrivateProfile() {
   const fence = useRef(ownerFence()),
     pending = useRef(false),
     input = useRef<HTMLInputElement>(null);
+  const alive = useRef(true);
+  function current() {
+    return alive.current && fence.current.current();
+  }
+  function check() {
+    fence.current.assert();
+    if (!alive.current) throw Error("This panel is closed.");
+  }
+  useEffect(() => {
+    alive.current = true;
+    return () => {
+      alive.current = false;
+    };
+  }, []);
   const t = (text: string) => translate(text, getPreferences().language);
   async function photoFromServer() {
     const value = await privateRequest("avatar", { operation: "read" });
-    fence.current.assert();
+    check();
     if (!value.avatar) {
       setPhoto("");
       return;
@@ -41,12 +55,12 @@ export default function PrivateProfile() {
     setMessage("");
     try {
       const value = await privateRequest("profile", { operation: "read" });
-      fence.current.assert();
+      check();
       setProfile(value.profile);
       setName(value.profile?.displayName || "");
       await photoFromServer();
     } catch (error) {
-      if (fence.current.current())
+      if (current())
         setMessage(
           error instanceof Error
             ? error.message
@@ -54,7 +68,7 @@ export default function PrivateProfile() {
         );
     } finally {
       pending.current = false;
-      if (fence.current.current()) setBusy(false);
+      if (current()) setBusy(false);
     }
   }
   useEffect(() => {
@@ -69,18 +83,18 @@ export default function PrivateProfile() {
     setMessage("");
     let committed = false;
     try {
-      fence.current.assert();
+      check();
       const avatarPath = file
         ? (await uploadAvatar(file)).avatarPath
         : profile?.avatarPath || null;
-      fence.current.assert();
+      check();
       const value = await privateRequest("profile", {
         operation: "save",
         revision: profile?.revision || 0,
         displayName: name.trim(),
         avatarPath,
       });
-      fence.current.assert();
+      check();
       if (
         !value.profile ||
         typeof value.profile.displayName !== "string" ||
@@ -96,7 +110,7 @@ export default function PrivateProfile() {
       setMessage("Profile saved.");
       await photoFromServer();
     } catch (error) {
-      if (fence.current.current())
+      if (current())
         setMessage(
           committed
             ? "Profile saved. Its image could not be loaded."
@@ -106,7 +120,7 @@ export default function PrivateProfile() {
         );
     } finally {
       pending.current = false;
-      if (fence.current.current()) {
+      if (current()) {
         setBusy(false);
         setSaving(false);
       }
@@ -124,6 +138,7 @@ export default function PrivateProfile() {
           value={name}
           onChange={(event) => setName(event.target.value)}
           maxLength={80}
+          disabled={busy}
           required
         />
       </label>
@@ -132,6 +147,7 @@ export default function PrivateProfile() {
         <input
           ref={input}
           type="file"
+          disabled={busy}
           accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp"
           onChange={(event) => setFile(event.target.files?.[0] || null)}
         />
