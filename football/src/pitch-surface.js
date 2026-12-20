@@ -1,6 +1,6 @@
 import * as THREE from "three";
 export function createPitchSurface(scene, renderer, initialWeather = "summer") {
-  const geometry = new THREE.PlaneGeometry(105, 68, 14, 1).toNonIndexed();
+  const geometry = new THREE.PlaneGeometry(105, 68, 140, 90).toNonIndexed();
   const positions = geometry.attributes.position;
   const colors = new Float32Array(positions.count * 3);
   for (let i = 0; i < positions.count; i += 3) {
@@ -8,11 +8,28 @@ export function createPitchSurface(scene, renderer, initialWeather = "summer") {
       (positions.getX(i) + positions.getX(i + 1) + positions.getX(i + 2)) / 3;
     const stripe = Math.min(13, Math.floor((x + 52.5) / 7.5));
     const color = new THREE.Color(stripe % 2 ? "#ffffff" : "#d8e6d1");
-    for (let j = 0; j < 3; j++) color.toArray(colors, (i + j) * 3);
+    // Continuous colour across shared vertices, with wear in the goal mouths
+    // and around the centre spot. Keep the original CC0 texture scale.
+    for (let j = 0; j < 3; j++) {
+      const u = positions.getX(i + j),
+        v = positions.getY(i + j);
+      const wear =
+        Math.exp(-(((52.5 - Math.abs(u)) / 4) ** 2 + (v / 5) ** 2)) +
+        0.4 * Math.exp(-(u * u + v * v) / 18);
+      const grain =
+        Math.sin(u * 19.74 + v * 73.42) * 0.045 +
+        Math.sin(u * 1.35 + v * 0.63) * 0.025 +
+        Math.sin(v * 0.3 - u * 0.16) * 0.035;
+      color
+        .clone()
+        .lerp(new THREE.Color("#ffca85"), wear * 0.68)
+        .multiplyScalar(1 + grain + 0.24 * wear)
+        .toArray(colors, (i + j) * 3);
+    }
   }
   geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
   const material = new THREE.MeshStandardMaterial({
-    color: "#789cae",
+    color: "#91b6b3",
     vertexColors: true,
     roughness: 0.96,
   });
@@ -39,7 +56,7 @@ export function createPitchSurface(scene, renderer, initialWeather = "summer") {
     material.map = nextMap;
     material.normalMap = textures.normal || null;
     material.roughnessMap = textures.roughness || null;
-    material.color.set(value === "winter" ? "#dbe7eb" : "#789cae");
+    material.color.set(value === "winter" ? "#dbe7eb" : "#91b6b3");
     material.roughness =
       value === "winter" ? 1 : value === "rain" ? 0.62 : 0.96;
     // The source is DirectX tangent-space; Three uses the opposite green axis.

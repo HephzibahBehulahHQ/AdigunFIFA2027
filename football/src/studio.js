@@ -1,3 +1,4 @@
+import { broadcastView } from "./broadcast.js";
 import { sampleReplay, replayRate } from "./replay.js";
 import { createPitchSurface } from "./pitch-surface.js";
 import { createRecordedCrowd } from "./crowd.js";
@@ -224,7 +225,8 @@ scene.add(new THREE.HemisphereLight("#b7ddff", "#16341d", 2.2));
 const sun = new THREE.DirectionalLight("#e5f3ff", 2.7);
 sun.position.set(-30, 60, 30);
 sun.castShadow = true;
-sun.shadow.mapSize.set(1024, 1024);
+const shadowSize = innerWidth >= 1000 ? 2048 : 1024;
+sun.shadow.mapSize.set(shadowSize, shadowSize);
 Object.assign(sun.shadow.camera, {
   left: -65,
   right: 65,
@@ -500,7 +502,11 @@ function playerMesh(p) {
   const ctx = labelCanvas.getContext("2d");
   ctx.font = "bold 42px Arial";
   ctx.textAlign = "center";
-  ctx.fillStyle = "#071a24";
+  ctx.strokeStyle = "#071a24";
+  ctx.lineWidth = 7;
+  ctx.lineJoin = "round";
+  ctx.strokeText(String(p.number), 32, 48);
+  ctx.fillStyle = "#ffffff";
   ctx.fillText(String(p.number), 32, 48);
   const sprite = new THREE.Sprite(
     new THREE.SpriteMaterial({
@@ -508,7 +514,7 @@ function playerMesh(p) {
       depthTest: false,
     }),
   );
-  sprite.scale.set(0.6, 0.6, 1);
+  sprite.scale.set(0.76, 0.76, 1);
   sprite.position.set(0, 2.6, 0);
   g.add(sprite);
   scene.add(g);
@@ -1257,6 +1263,7 @@ function loop(now) {
     if (models[i].displayedNumber !== identity.number) {
       const context = models[i].labelCanvas.getContext("2d");
       context.clearRect(0, 0, 64, 64);
+      context.strokeText(String(identity.number), 32, 48);
       context.fillText(String(identity.number), 32, 48);
       models[i].label.material.map.needsUpdate = true;
       models[i].displayedNumber = identity.number;
@@ -1284,42 +1291,48 @@ function loop(now) {
   arrow.position.set(cp.x, 3.4 + Math.sin(now * 0.004) * 0.08, cp.z);
   const activePenalty = !replaying ? match.penalty : null;
   const portrait = !attract && !activePenalty && camera.aspect < 0.75;
-  const target = activePenalty
-    ? new THREE.Vector3(activePenalty.direction * 50.5, 1.1, 0)
-    : portrait
-      ? new THREE.Vector3(
-          cameraMode === 0 ? 0 : b.x * 0.35,
-          0,
-          cameraMode === 0 ? 0 : b.z * 0.35,
-        )
-      : cameraMode === 2
-        ? new THREE.Vector3(cp.x, 1, cp.z)
-        : new THREE.Vector3(b.x * 0.55, 0, b.z * 0.4);
-  const cam = attract
-    ? new THREE.Vector3(
-        b.x * 0.3 + Math.sin(now * 0.00012) * 8,
-        30 + Math.sin(now * 0.00008) * 4,
-        56,
-      )
+  const broadcast =
+    !activePenalty && !attract && cameraMode === 0
+      ? broadcastView(b, portrait)
+      : null;
+  const target = broadcast
+    ? new THREE.Vector3(...broadcast.target)
     : activePenalty
-      ? new THREE.Vector3(activePenalty.direction * 30.5, 5.8, 0)
+      ? new THREE.Vector3(activePenalty.direction * 50.5, 1.1, 0)
       : portrait
         ? new THREE.Vector3(
-            target.x,
-            [170, 145, 120][cameraMode],
-            target.z + 0.01,
+            cameraMode === 1 ? 0 : cp.x,
+            0,
+            cameraMode === 1 ? 0 : cp.z,
           )
-        : cameraMode === 1
-          ? new THREE.Vector3(target.x, 80, target.z + 0.01)
-          : cameraMode === 2
-            ? new THREE.Vector3(
-                cp.x - match.attackDirection(match.userTeam) * 6,
-                2.7,
-                cp.z + 6,
-              )
-            : sourcedVenue
-              ? new THREE.Vector3(target.x, 30, 38)
-              : new THREE.Vector3(target.x, 51, target.z + 53);
+        : cameraMode === 2
+          ? new THREE.Vector3(cp.x, 1, cp.z)
+          : new THREE.Vector3(b.x * 0.55, 0, b.z * 0.4);
+  const cam = broadcast
+    ? new THREE.Vector3(...broadcast.eye)
+    : attract
+      ? new THREE.Vector3(
+          b.x * 0.3 + Math.sin(now * 0.00012) * 8,
+          30 + Math.sin(now * 0.00008) * 4,
+          56,
+        )
+      : activePenalty
+        ? new THREE.Vector3(activePenalty.direction * 30.5, 5.8, 0)
+        : portrait
+          ? new THREE.Vector3(
+              target.x,
+              cameraMode === 1 ? 170 : 36,
+              target.z + 0.01,
+            )
+          : cameraMode === 1
+            ? new THREE.Vector3(target.x, 80, target.z + 0.01)
+            : cameraMode === 2
+              ? new THREE.Vector3(
+                  cp.x - match.attackDirection(match.userTeam) * 6,
+                  2.7,
+                  cp.z + 6,
+                )
+              : new THREE.Vector3(target.x, 30, 38);
   if (sourcedVenue && !portrait && cameraMode === 2 && !activePenalty) {
     cam.x = Math.max(-51, Math.min(51, cam.x));
     cam.z = Math.max(-33, Math.min(33, cam.z));
@@ -1331,7 +1344,8 @@ function loop(now) {
       cam,
       1 -
         Math.exp(
-          -Math.min(0.25, Math.max(dt, (now - lastViewTime) / 1000)) * 2,
+          -Math.min(0.25, Math.max(dt, (now - lastViewTime) / 1000)) *
+            (broadcast ? 5 : 2),
         ),
     );
     lastViewTime = now;
