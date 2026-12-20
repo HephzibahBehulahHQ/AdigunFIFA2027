@@ -1,0 +1,72 @@
+-- Disposable real PostgreSQL fixture. Never run this file against a provider project.
+create role anon;
+create role authenticated;
+create schema auth;
+create schema extensions;
+create extension pgcrypto schema extensions;
+create table auth.users(id uuid primary key,email text,email_confirmed_at timestamptz);
+create table auth.sessions(id uuid primary key,user_id uuid references auth.users(id),not_after timestamptz);
+create function auth.jwt() returns jsonb language sql stable as $$select coalesce(nullif(current_setting('request.jwt.claims',true),''),'{}')::jsonb$$;
+create function auth.uid() returns uuid language sql stable as $$select (auth.jwt()->>'sub')::uuid$$;
+grant usage on schema auth to anon,authenticated;
+grant execute on function auth.jwt(),auth.uid() to anon,authenticated;
+\i /work/supabase/migrations/20261220122000_adigunfifa2027_product_accounts.sql
+insert into adigunfifa2027_private.account_worker_key(proof_hash) values(sha256(convert_to(repeat('p',72),'UTF8')));
+insert into adigunfifa2027_preview_private.account_worker_key(proof_hash) values(sha256(convert_to(repeat('v',72),'UTF8')));
+insert into auth.users values('11111111-1111-4111-8111-111111111111','a@example.test',now()),('22222222-2222-4222-8222-222222222222','b@example.test',now());
+insert into auth.sessions values('33333333-3333-4333-8333-333333333333','11111111-1111-4111-8111-111111111111',now()+interval '1 hour'),('44444444-4444-4444-8444-444444444444','22222222-2222-4222-8222-222222222222',now()+interval '1 hour');
+select set_config('request.jwt.claims',jsonb_build_object('sub','11111111-1111-4111-8111-111111111111','email','a@example.test','session_id','33333333-3333-4333-8333-333333333333','exp',extract(epoch from now())+3600,'amr',jsonb_build_array(jsonb_build_object('method','otp','timestamp',extract(epoch from now()))))::text,false);
+set role authenticated;
+do $$begin
+ assert not public.adigunfifa2027_has_verified_product_session(),'registration is not sign in';
+ assert public.adigunfifa2027_activate_product_account(repeat('p',72),'a@example.test',repeat('a',64)),'fresh A registration';
+ assert not public.adigunfifa2027_has_verified_product_session(),'registration still does not sign in';
+ assert not public.adigunfifa2027_verify_product_session(repeat('p',72),'a@example.test',repeat('b',64)),'wrong password denied';
+ assert public.adigunfifa2027_verify_product_session(repeat('p',72),'a@example.test',repeat('a',64)),'password plus fresh OTP binds own provider session';
+ assert public.adigunfifa2027_has_verified_product_session(),'A verified';
+ assert not public.adigunfifa2027_preview_has_verified_product_session(),'preview not production membership';
+ begin perform 1 from adigunfifa2027_private.product_accounts;raise exception 'direct table read granted';exception when insufficient_privilege then null;end;
+ assert not has_table_privilege('authenticated','adigunfifa2027_private.product_accounts','TRUNCATE'),'no implicit truncate';
+end$$;
+reset role;
+select set_config('request.jwt.claims',jsonb_build_object('sub','22222222-2222-4222-8222-222222222222','email','b@example.test','session_id','44444444-4444-4444-8444-444444444444','exp',extract(epoch from now())+3600,'amr',jsonb_build_array(jsonb_build_object('method','otp','timestamp',extract(epoch from now()))))::text,false);
+set role authenticated;
+do $$begin
+ assert not public.adigunfifa2027_has_verified_product_session(),'B cannot inherit A binding';
+ assert not public.adigunfifa2027_verify_product_session(repeat('p',72),'a@example.test',repeat('a',64)),'B cannot sign in as A';
+ assert not public.adigunfifa2027_reset_product_password(repeat('p',72),'a@example.test',repeat('b',64)),'B cannot reset A';
+ assert public.adigunfifa2027_activate_product_account(repeat('p',72),'b@example.test',repeat('b',64)),'B own registration';
+ assert public.adigunfifa2027_verify_product_session(repeat('p',72),'b@example.test',repeat('b',64)),'B own binding';
+ assert public.adigunfifa2027_revoke_product_session(),'B revokes own binding';
+ assert not public.adigunfifa2027_has_verified_product_session(),'B revoked';
+ assert not public.adigunfifa2027_revoke_product_session(),'repeat revoke reports false';
+end$$;
+reset role;
+select set_config('request.jwt.claims',jsonb_build_object('sub','11111111-1111-4111-8111-111111111111','email','a@example.test','session_id','33333333-3333-4333-8333-333333333333','exp',extract(epoch from now())-1)::text,false);
+set role authenticated;
+do $$begin assert not public.adigunfifa2027_has_verified_product_session(),'expired provider JWT denied';end$$;
+reset role;
+select set_config('request.jwt.claims',jsonb_build_object('sub','11111111-1111-4111-8111-111111111111','email','a@example.test','session_id','44444444-4444-4444-8444-444444444444','exp',extract(epoch from now())+3600)::text,false);
+set role authenticated;
+do $$begin assert not public.adigunfifa2027_has_verified_product_session(),'mismatched provider session denied';end$$;
+reset role;
+select set_config('request.jwt.claims',jsonb_build_object('sub','11111111-1111-4111-8111-111111111111','email','a@example.test','session_id','33333333-3333-4333-8333-333333333333','exp',extract(epoch from now())+3600,'amr',jsonb_build_array(jsonb_build_object('method','otp','timestamp',extract(epoch from now()))))::text,false);
+update auth.users set email_confirmed_at=null where email='a@example.test';
+set role authenticated;
+do $$begin assert not public.adigunfifa2027_has_verified_product_session(),'unconfirmed owner denied';end$$;
+reset role;
+update auth.users set email_confirmed_at=now() where email='a@example.test';
+set role authenticated;
+do $$begin
+ assert public.adigunfifa2027_reset_product_password(repeat('p',72),'a@example.test',repeat('c',64)),'fresh own recovery';
+ assert not public.adigunfifa2027_has_verified_product_session(),'recovery revokes existing bindings and never auto signs in';
+end$$;
+reset role;
+set role anon;
+do $$begin
+ assert not public.adigunfifa2027_check_product_password('wrong','a@example.test',repeat('c',64)),'anonymous caller without trusted worker proof denied';
+ assert not has_function_privilege('anon','public.adigunfifa2027_revoke_product_session()','EXECUTE'),'anonymous revoke forbidden';
+ assert not has_table_privilege('anon','adigunfifa2027_private.product_accounts','SELECT'),'anonymous account table forbidden';
+end$$;
+reset role;
+select 'PASS: actual account grants, separate preview, A/B identity, JWT expiry, confirmation, revocation and own recovery' as result;

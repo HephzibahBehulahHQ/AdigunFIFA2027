@@ -1,0 +1,21 @@
+# Product-owned account foundation — review only
+
+Base: `e63e57d632dc8311f7ada2d9a950e4806a416b09`. The HB account-and-saving standard 20December2026v1 and hallo/account-login-proposal are documentation references only; neither is a runtime/build dependency. No game content, engine, artwork, generated deployment file, football API or current publisher was modified.
+
+## What the source does
+
+The independent Worker implements genuine product-password registration → provider email OTP → account created, then a separate password + fresh OTP sign-in. Recovery requires a fresh email code and does not auto-login. HttpOnly encrypted sessions contain the verified UID/provider token, random epoch and provider-bounded expiry. Restore revalidates the provider user and this product's live provider-session binding; no credentials appear in response JSON. Unknown legacy sessions cannot act as verified users. Guest trial cookies have one signed absolute four-minute deadline, unchanged by reload. A public per-attempt challenge identifier binds begin/verify and resume to the same sealed challenge; cross-tab replacement or a missing identifier is rejected before contacting the provider. Credible provider Retry-After headers are forwarded, with no fabricated countdown. Any future guest import must bind only to the provider-confirmed email and current challenge, never to an unverified typed address. Streamed request limits, Origin checks, product-specific password proofs, rate limiting, compact cookie-size limits and truthful remote-revocation acknowledgement are included.
+
+The atomic SQL proposal creates only this product's production/preview private account schemas. Product membership, password hashes, verified provider sessions and trusted Worker proof hashes have no direct anonymous/authenticated table access. Own fresh OTP/password checks establish product sessions; provider expiry, deletion, confirmation, revocation and mismatched subjects deny access. Production and preview memberships are separate. Public RPCs do not confer arbitrary user-ID authority. The proof value and session credentials must never be published.
+
+## Verification
+
+Eight actual Worker transport tests pass using explicitly synthetic provider responses, including registration/separate sign-in/recovery, immutable guest lease, stable owner/session restore, false/legacy logout acknowledgement, streaming cancellation and real Set-Cookie byte limits. The disposable pinned PostgreSQL16 harness is provided for actual grants, A/B subject isolation, separate preview membership, provider JWT expiry, confirmation, revocation and own recovery. The FIFA local run could not start because the shared disk filled during Docker creation; no SQL result is claimed. Its own remote CI must pass before review/merge. These fixtures are not real hosted email/identity/privacy certification.
+
+## No live changes / outstanding release gates
+
+Root's read-only discovery found no GTA/FIFA schemas on either existing Supabase project. This migration remains UNAPPLIED. No Worker or route was deployed. `wrangler.accounts.toml` deliberately has no public routes, workers.dev or preview URLs; its proposed rate-limit IDs need central collision review. The live football game and its existing API remains unchanged.
+
+Before activation, root must select the existing provider project, review/apply this exact SQL centrally, configure product-owned protected `ACCOUNT_SECRET`, a distinct 72-character `ACCOUNT_RPC_PROOF` (store only its hash in the private database), public provider URL/key, and review limiter namespaces. A same-origin account route must be explicitly configured without replacing the game publisher. No new paid service/project is proposed.
+
+The native four-locale themed account UI, owner-scoped game save adapters, unknown-legacy quarantine, explicit project naming/browser/native-file destinations, profile/image and real cloud project CRUD still need implementation and native tests. Existing game saves are not claimed account-isolated or cloud-backed. No fake account/cloud buttons were added. Two real controlled accounts and actual hosted denial tests are required before privacy certification. External game work must be fetched and preserved before integrating any account entry point; no uncoordinated deployment is permitted.

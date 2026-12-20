@@ -1,0 +1,24 @@
+name: Validate product-owned account proposal
+on:
+  pull_request:
+    paths:
+      - cloudflare/**
+      - supabase/**
+      - scripts/test-account-sql.py
+      - tests/account-schema.sql
+      - tests/product-account-worker.test.mjs
+      - .github/workflows/account-schema.yml
+      - wrangler.accounts.toml
+permissions:
+  contents: read
+jobs:
+  account:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test tests/product-account-worker.test.mjs
+      - run: python3 scripts/test-account-sql.py
