@@ -1,7 +1,7 @@
 import { createPitchSurface } from "./pitch-surface.js";
 import { createRecordedCrowd } from "./crowd.js";
 import { createHumanSupporters } from "./supporters.js";
-import { createAllianzVenue } from "./venues/allianz-venue.js";
+import { createHomeVenue } from "./venues/allianz-venue.js";
 import { attachPlayerPortrait } from "../../src/real-world/player-portraits.js";
 import { createWeatherScene } from "./weather-scene.js";
 import { matchWeather } from "./weather.js";
@@ -346,7 +346,7 @@ for (const sign of [-1, 1]) {
 let sourcedVenue = null,
   venueError = null;
 try {
-  sourcedVenue = createAllianzVenue(scene, selection);
+  sourcedVenue = createHomeVenue(scene, selection);
 } catch (error) {
   venueError = error.message;
 }
@@ -358,7 +358,8 @@ const venueDiagnostics = () =>
     error: venueError,
   };
 $("venue-summary").textContent = sourcedVenue
-  ? "Allianz Arena · source-backed reconstruction; architectural and seating dimensions estimated"
+  ? venueDiagnostics().name +
+    " · source-backed reconstruction; architectural and seating dimensions estimated"
   : "Development stadium · real venue geometry unavailable";
 if (!sourcedVenue)
   for (let row = 0; row < 9; row++) {
