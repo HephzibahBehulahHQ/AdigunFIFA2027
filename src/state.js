@@ -65,7 +65,30 @@ export function validateSave(value) {
     )
   )
     throw Error("Invalid match record");
+  if (
+    value.project !== undefined &&
+    (!value.project ||
+      !/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(
+        value.project.id || "",
+      ) ||
+      typeof value.project.name !== "string" ||
+      !value.project.name.trim() ||
+      value.project.name.length > 100 ||
+      /[\u0000-\u001f]/u.test(value.project.name) ||
+      !Number.isSafeInteger(value.project.revision) ||
+      value.project.revision < 0)
+  )
+    throw Error("Invalid project metadata");
   return structuredClone({
+    ...(value.project
+      ? {
+          project: {
+            id: value.project.id,
+            name: value.project.name,
+            revision: value.project.revision,
+          },
+        }
+      : {}),
     version: 1,
     name: value.name,
     volume: value.volume,

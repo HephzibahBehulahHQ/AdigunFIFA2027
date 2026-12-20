@@ -56,15 +56,21 @@ test("registration, separate sign-in, challenge resume and keyboard close use th
   await dialog
     .getByRole("button", { name: "Create account", exact: true })
     .click();
-  await expect(dialog.getByLabel("Email code")).toBeVisible();
+  await expect(
+    dialog.getByRole("textbox", { name: "Email code", exact: true }),
+  ).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
-  await expect(page.getByLabel("Email code")).toBeVisible();
+  await expect(
+    page.getByRole("textbox", { name: "Email code", exact: true }),
+  ).toBeVisible();
   expect(emails).toBe(1);
   await page.reload();
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
-  await page.getByLabel("Email code").fill("123456");
+  await page
+    .getByRole("textbox", { name: "Email code", exact: true })
+    .fill("123456");
   await page
     .getByRole("button", { name: "Verify email code", exact: true })
     .click();
@@ -80,7 +86,9 @@ test("registration, separate sign-in, challenge resume and keyboard close use th
     .getByLabel("Password", { exact: true })
     .fill("synthetic-fixture-password");
   await dialog.getByRole("button", { name: "Sign in", exact: true }).click();
-  await dialog.getByLabel("Email code").fill("123456");
+  await dialog
+    .getByRole("textbox", { name: "Email code", exact: true })
+    .fill("123456");
   await dialog
     .getByRole("button", { name: "Verify email code", exact: true })
     .click();
@@ -170,7 +178,9 @@ test("same browser account change conceals both tabs and preserves separately sc
     .getByLabel("Password", { exact: true })
     .fill("synthetic-fixture-password");
   await dialog.getByRole("button", { name: "Sign in", exact: true }).click();
-  await dialog.getByLabel("Email code").fill("123456");
+  await dialog
+    .getByRole("textbox", { name: "Email code", exact: true })
+    .fill("123456");
   await dialog
     .getByRole("button", { name: "Verify email code", exact: true })
     .click();
@@ -186,4 +196,59 @@ test("same browser account change conceals both tabs and preserves separately sc
   );
   expect(JSON.parse(preserved!).name).toBe("A private nickname");
   await second.close();
+});
+
+test("native named browser projects rename without losing current progress and reopen durable content", async ({
+  page,
+}) => {
+  await page.route("**/api/account", (route) =>
+    route.fulfill({
+      json: {
+        step: "signed-in",
+        userID: A,
+        identityEpoch: "fixture-projects",
+        email: "fixture@example.test",
+        remainingMs: 3600000,
+      },
+    }),
+  );
+  await page.goto("/#profile");
+  await page.getByLabel("Player name", { exact: true }).fill("Saved player");
+  await page
+    .getByRole("button", { name: "Save game progress", exact: true })
+    .click();
+  const dialog = page.getByRole("dialog", {
+    name: "Save game progress",
+    exact: true,
+  });
+  await dialog.getByLabel("Project name", { exact: true }).fill("Ìrìn ⚽");
+  await dialog
+    .getByLabel("Destination", { exact: true })
+    .selectOption("browser");
+  await dialog.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(dialog.getByRole("status")).toContainText(
+    "Saved in this browser",
+  );
+  await dialog.getByRole("button", { name: "Close", exact: true }).click();
+  await page
+    .getByLabel("Player name", { exact: true })
+    .fill("Current unsaved player");
+  const projects = page.locator(".native-projects");
+  await projects.getByLabel("Project name", { exact: true }).fill("Renamed ⚽");
+  await projects.getByRole("button", { name: "Rename", exact: true }).click();
+  await expect(projects.getByRole("status")).toContainText("Project renamed");
+  await expect(page.getByLabel("Player name", { exact: true })).toHaveValue(
+    "Current unsaved player",
+  );
+  await page.reload();
+  await expect(page.getByLabel("Player name", { exact: true })).toHaveValue(
+    "Current unsaved player",
+  );
+  await projects.getByRole("button", { name: "Reopen", exact: true }).click();
+  await expect(page.getByLabel("Player name", { exact: true })).toHaveValue(
+    "Saved player",
+  );
+  await expect(
+    projects.getByLabel("Project name", { exact: true }),
+  ).toHaveValue("Renamed ⚽");
 });

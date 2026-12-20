@@ -47,3 +47,21 @@ test("disabled account integration preserves existing native storage keys", () =
   assert.equal(raw.getItem("console"), "existing game");
   assert.equal(context.ownerDatabase("seasons").name, "seasons");
 });
+
+test("native project metadata survives validation and rejects invalid identities without changing the existing format", async () => {
+  const { freshSave, validateSave } = await import("../src/state.js");
+  const original = {
+    ...freshSave(),
+    project: { id: A, name: "Ìrìn ⚽", revision: 3 },
+  };
+  assert.deepEqual(
+    validateSave(JSON.parse(JSON.stringify(original))),
+    original,
+  );
+  for (const project of [
+    { ...original.project, id: "unknown" },
+    { ...original.project, name: "" },
+    { ...original.project, revision: -1 },
+  ])
+    assert.throws(() => validateSave({ ...original, project }));
+});

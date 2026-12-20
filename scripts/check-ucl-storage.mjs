@@ -19,10 +19,19 @@ const core = dataURL(
     .replace('"../../football/src/shootout-rules.js"', JSON.stringify(rules))
     .replace('"./suspensions.js"', JSON.stringify(suspensions)),
 );
+const ownerSource = await readFile(
+  new URL("../src/account/owner.js", import.meta.url),
+  "utf8",
+);
+const owner = dataURL(ownerSource);
+const storeSource = await readFile(
+  new URL("../src/ucl/store.js", import.meta.url),
+  "utf8",
+);
 const store = dataURL(
-  (
-    await readFile(new URL("../src/ucl/store.js", import.meta.url), "utf8")
-  ).replace('"./core.js"', JSON.stringify(core)),
+  storeSource
+    .replace('"./core.js"', JSON.stringify(core))
+    .replace('"../account/owner.js"', JSON.stringify(owner)),
 );
 const browser = await chromium.launch({
   executablePath:

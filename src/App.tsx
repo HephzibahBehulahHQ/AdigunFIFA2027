@@ -1,3 +1,4 @@
+import NativeProjects from "./account/NativeProjects";
 import AccountProfile from "./account/AccountProfile";
 import { accountsEnabled, ownerStorage, ownerFence } from "./account/owner.js";
 import { loadSeason, saveSeason } from "./ucl/store.js";
@@ -185,6 +186,7 @@ export default function App() {
     readActiveMatch(localStorage),
   );
   const [resumeMatch, setResumeMatch] = useState(false);
+  const [manualSave, setManualSave] = useState(false);
   const pendingExit = useRef<ReturnType<typeof setTimeout> | null>(null);
   const exitDestination = useRef<"profile" | null>(null);
   const menuSound = useMenuAudio(save.volume);
@@ -506,6 +508,10 @@ export default function App() {
   }, [award, finishTime, notify, exit, finishExit]);
   function exportSave() {
     finishTime();
+    if (accountsEnabled) {
+      setManualSave(true);
+      return;
+    }
     const blob = new Blob(
         [
           JSON.stringify(
@@ -716,7 +722,7 @@ export default function App() {
                 </p>
                 <div className="hero-actions">
                   <button data-nav className="primary" onClick={exportSave}>
-                    {t("Export save")}
+                    {t(accountsEnabled ? "Save game progress" : "Export save")}
                   </button>
                   <button
                     data-nav
@@ -1146,6 +1152,28 @@ export default function App() {
                 </div>
                 <div className="settings-layout">
                   {page === "profile" && <AccountProfile />}
+                  {accountsEnabled && (
+                    <NativeProjects
+                      language={prefs.language}
+                      saving={manualSave}
+                      onClose={() => setManualSave(false)}
+                      value={{
+                        ...save,
+                        activeMatch: readActiveMatch(localStorage),
+                      }}
+                      onOpen={(snapshot: any) => {
+                        identityFence.assert();
+                        if (snapshot.activeMatch)
+                          localStorage.setItem(
+                            ACTIVE_MATCH_KEY,
+                            JSON.stringify(snapshot.activeMatch),
+                          );
+                        else localStorage.removeItem(ACTIVE_MATCH_KEY);
+                        setActiveMatch(readActiveMatch(localStorage));
+                        setSave(validateSave(snapshot));
+                      }}
+                    />
+                  )}
                   <section className="settings-card">
                     <h2>
                       <User size={18} /> {t("Player & preferences")}
@@ -1222,9 +1250,11 @@ export default function App() {
                       <Download size={18} /> {t("Your save data")}
                     </h2>
                     <p>
-                      Your achievements, match history, preferences and play
-                      time stay in this browser. Export them to move to another
-                      device.
+                      {accountsEnabled
+                        ? t(
+                            "Progress recovery is automatic and private to your verified account in this browser. Use Save game progress to name a separate project and choose its destination.",
+                          )
+                        : "Your achievements, match history, preferences and play time stay in this browser. Export them to move to another device."}
                     </p>
                     <div className="save-stats">
                       <span>
@@ -1238,7 +1268,10 @@ export default function App() {
                       </span>
                     </div>
                     <button data-nav className="outline" onClick={exportSave}>
-                      <Download size={16} /> {t("Export save")}
+                      <Download size={16} />{" "}
+                      {t(
+                        accountsEnabled ? "Save game progress" : "Export save",
+                      )}
                     </button>
                     <button
                       data-nav
