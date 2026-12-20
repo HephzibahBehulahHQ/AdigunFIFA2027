@@ -602,7 +602,11 @@ function updateCards() {
   $("card-history").textContent = cards
     .map((c) =>
       [
-        c.second ? "🟥 Second yellow" : "🟨 Yellow",
+        c.reason
+          ? "🟥 Straight red · Denied clear chance"
+          : c.second
+            ? "🟥 Second yellow"
+            : "🟨 Yellow",
         match.teams?.[Math.floor(c.id / 11)]?.name,
         c.name,
         periodClock(c.time, selection),
@@ -628,9 +632,11 @@ function showDiscipline(e) {
   announce(
     [
       c
-        ? c.second
-          ? "🟥 SECOND YELLOW · SENT OFF"
-          : "🟨 YELLOW CARD"
+        ? c.reason
+          ? "🟥 STRAIGHT RED · SENT OFF"
+          : c.second
+            ? "🟥 SECOND YELLOW · SENT OFF"
+            : "🟨 YELLOW CARD"
         : "FOUL",
       c?.name,
       e.penalty ? "PENALTY KICK" : "FREE KICK",

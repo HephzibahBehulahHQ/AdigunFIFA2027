@@ -51,3 +51,46 @@ test("a fifth dismissal abandons play without a recorded win", () => {
   m.tick(0.05);
   assert.equal(m.time, time);
 });
+
+function breakaway(half = 1) {
+  const m = penaltyScenario({ userTeam: 1, half, time: half === 1 ? 10 : 40 });
+  const direction = m.attackDirection(0);
+  m.players[9].x = 32 * direction;
+  m.players[12].x = 31 * direction;
+  m.players[11].x = 49 * direction;
+  m.players[11].z = 0;
+  m.ball.x = 32.8 * direction;
+  return m;
+}
+for (const half of [1, 2])
+  test(
+    "last outfield defender denying a clear chance gets a straight red in half " +
+      half,
+    () => {
+      const m = breakaway(half);
+      m.action("tackle");
+      assert.equal(m.cards[0].reason, "denied-clear-chance");
+      assert.equal(m.cards[0].second, false);
+      assert.equal(m.phase, "restart");
+      assert.equal(m.restart.team, 0);
+      const save = captureMatch(m);
+      const restored = restoreMatch(breakaway(half), save);
+      assert.equal(restored.players[12].sentOff, true);
+      assert.notEqual(restored.controlled, 12);
+      save.cards[0].second = true;
+      assert.throws(() => validateMatchSave(save), /card history/);
+    },
+  );
+test("cover, movement away from goal and a ball challenge inside the area retain yellow", () => {
+  for (const scenario of ["cover", "away", "box"]) {
+    const m =
+      scenario === "box" ? penaltyScenario({ userTeam: 1 }) : breakaway();
+    if (scenario === "cover") Object.assign(m.players[13], { x: 38, z: 2 });
+    if (scenario === "away")
+      m.players[9].angle = m.players[12].angle = -Math.PI / 2;
+    m.action("tackle");
+    assert.equal(m.cards.length, 1);
+    assert.equal(m.cards[0].reason, undefined);
+    assert.ok(!m.players[12].sentOff);
+  }
+});

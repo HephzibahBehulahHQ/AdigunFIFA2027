@@ -19,9 +19,11 @@ export function matchCommentary(event, match, selection) {
       if (event.card)
         return (
           event.card.name +
-          (event.card.second
-            ? " is sent off for a second yellow card. "
-            : " receives a yellow card. ") +
+          (event.card.reason
+            ? " is sent off for denying an obvious goal-scoring opportunity. "
+            : event.card.second
+              ? " is sent off for a second yellow card. "
+              : " receives a yellow card. ") +
           (event.penalty ? "Penalty kick." : "Free kick.")
         );
       return event.penalty

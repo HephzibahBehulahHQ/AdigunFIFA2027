@@ -284,7 +284,7 @@ export class Match {
     ) {
       const heading = carrier.angle - p.angle;
       if (Math.abs(Math.atan2(Math.sin(heading), Math.cos(heading))) < 0.65) {
-        const card = book(this, p);
+        const card = book(this, p, carrier);
         if (this.phase === "abandoned") {
           this.events.push({ type: "abandoned", card });
           return;
