@@ -226,8 +226,7 @@ export function chooseLineup(roster, formation = "4-3-3") {
     "3-5-2": { GK: 1, DEF: 3, MID: 5, FWD: 2 },
   }[formation];
   if (!slots) throw Error("Unsupported formation");
-  const result = [];
-  const usedNumbers = new Set();
+  const candidates = [];
   for (const [role, count] of Object.entries(slots)) {
     const eligible = roster.players
       .filter((p) => p.role === role && p.number !== null)
@@ -238,18 +237,36 @@ export function chooseLineup(roster, formation = "4-3-3") {
       throw Error(
         `Squad lacks ${count} numbered ${role} players for ${formation}`,
       );
-    const chosen = [];
-    for (const player of eligible) {
-      if (usedNumbers.has(player.number)) continue;
-      chosen.push(player);
-      usedNumbers.add(player.number);
-      if (chosen.length === count) break;
+    for (let i = 0; i < count; i++) candidates.push(eligible);
+  }
+  // Prefer source order. Reassign an earlier slot only when a later role
+  // needs its shirt number and has no unused alternative.
+  const result = [];
+  const owners = new Map();
+  function assign(slot, seen) {
+    for (const player of candidates[slot]) {
+      if (!owners.has(player.number)) {
+        owners.set(player.number, slot);
+        result[slot] = player;
+        return true;
+      }
     }
-    if (chosen.length !== count)
+    for (const player of candidates[slot]) {
+      if (seen.has(player.number)) continue;
+      seen.add(player.number);
+      if (assign(owners.get(player.number), seen)) {
+        owners.set(player.number, slot);
+        result[slot] = player;
+        return true;
+      }
+    }
+    return false;
+  }
+  for (let slot = 0; slot < candidates.length; slot++) {
+    if (!assign(slot, new Set()))
       throw Error(
         "Starting XI must have eleven unique players and shirt numbers",
       );
-    result.push(...chosen);
   }
   if (
     new Set(result.map((p) => p.id)).size !== 11 ||
