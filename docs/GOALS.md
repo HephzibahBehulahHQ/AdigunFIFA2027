@@ -142,3 +142,7 @@ Pinned 2026 England, Nigeria, France and Germany records add nine kit variants a
 ## Old Trafford checkpoint
 
 Manchester United home fixtures in England’s top division and the Champions League excluding neutral finals use the estimated existing Old Trafford model. See public/licenses/old-trafford.md for the MIT source and limitations. Desktop and touch testing covered Manchester United against Arsenal, 22 player identities, movement and reload. Authentic athlete geometry and worldwide venue coverage remain open.
+
+## Santiago Bernabéu checkpoint
+
+Real Madrid home games in La Liga and the Champions League excluding neutral finals use the estimated renovated Bernabéu with four seating decks and the roof open. See public/licenses/bernabeu.md for the MIT source and limits. Desktop and touch testing covered Real Madrid against Barcelona, player identities, controls and reload. The classic Camp Nou model predates redevelopment and is excluded from current fixtures.

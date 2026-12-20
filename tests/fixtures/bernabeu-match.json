@@ -1,0 +1,562 @@
+{
+  "version": 1,
+  "competition": {
+    "id": "esp.1",
+    "name": "Spanish LALIGA",
+    "region": "Spain",
+    "hasStandings": true,
+    "sourceId": "740"
+  },
+  "home": {
+    "id": "86",
+    "league": "esp.1",
+    "name": "Real Madrid",
+    "short": "RMA",
+    "color": "#ffffff",
+    "alternateColor": "#1B4D3E",
+    "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+    "sourceUrl": "https://www.espn.com/soccer/club/_/id/86/real-madrid",
+    "lineup": [
+      {
+        "id": "134283",
+        "name": "Thibaut Courtois",
+        "number": 1,
+        "role": "GK",
+        "heightCm": 200.7,
+        "nationality": "Belgium",
+        "position": "Goalkeeper",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/134283/thibaut-courtois"
+      },
+      {
+        "id": "169438",
+        "name": "Antonio Rüdiger",
+        "number": 22,
+        "role": "DEF",
+        "heightCm": 190.5,
+        "nationality": "Germany",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/169438/antonio-rudiger"
+      },
+      {
+        "id": "213248",
+        "name": "Denzel Dumfries",
+        "number": 24,
+        "role": "DEF",
+        "heightCm": 188,
+        "nationality": "Netherlands",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/213248/denzel-dumfries"
+      },
+      {
+        "id": "217475",
+        "name": "Ferland Mendy",
+        "number": 23,
+        "role": "DEF",
+        "heightCm": 180.3,
+        "nationality": "France",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/217475/ferland-mendy"
+      },
+      {
+        "id": "223532",
+        "name": "Trent Alexander-Arnold",
+        "number": 12,
+        "role": "DEF",
+        "heightCm": 175.3,
+        "nationality": "England",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/223532/trent-alexander-arnold"
+      },
+      {
+        "id": "199833",
+        "name": "Bernardo Silva",
+        "number": 20,
+        "role": "MID",
+        "heightCm": 172.7,
+        "nationality": "Portugal",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/199833/bernardo-silva"
+      },
+      {
+        "id": "235818",
+        "name": "Federico Valverde",
+        "number": 8,
+        "role": "MID",
+        "heightCm": 182.9,
+        "nationality": "Uruguay",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/235818/federico-valverde"
+      },
+      {
+        "id": "246532",
+        "name": "Brahim Díaz",
+        "number": 21,
+        "role": "MID",
+        "heightCm": 170.2,
+        "nationality": "Morocco",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/246532/brahim-diaz"
+      },
+      {
+        "id": "231388",
+        "name": "Kylian Mbappé",
+        "number": 10,
+        "role": "FWD",
+        "heightCm": 177.8,
+        "nationality": "France",
+        "position": "Forward",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/231388/kylian-mbappe"
+      },
+      {
+        "id": "252107",
+        "name": "Vinícius Júnior",
+        "number": 7,
+        "role": "FWD",
+        "heightCm": 175.3,
+        "nationality": "Brazil",
+        "position": "Forward",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/252107/vinicius-junior"
+      },
+      {
+        "id": "267804",
+        "name": "Rodrygo",
+        "number": 11,
+        "role": "FWD",
+        "heightCm": 175.3,
+        "nationality": "Brazil",
+        "position": "Forward",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/267804/rodrygo"
+      }
+    ],
+    "bench": [
+      {
+        "id": "84349",
+        "name": "Javier Navarro",
+        "number": 31,
+        "role": "GK",
+        "heightCm": 180.3,
+        "nationality": "Spain",
+        "position": "Goalkeeper",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/84349/javier-navarro"
+      },
+      {
+        "id": "257237",
+        "name": "Andriy Lunin",
+        "number": 13,
+        "role": "GK",
+        "heightCm": 190.5,
+        "nationality": "Ukraine",
+        "position": "Goalkeeper",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/257237/andriy-lunin"
+      },
+      {
+        "id": "350351",
+        "name": "Sergio Mestre",
+        "number": 26,
+        "role": "GK",
+        "heightCm": 193,
+        "nationality": "Spain",
+        "position": "Goalkeeper",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/350351/sergio-mestre"
+      },
+      {
+        "id": "405490",
+        "name": "Illia Voloshyn",
+        "number": 39,
+        "role": "GK",
+        "heightCm": null,
+        "nationality": "Ukraine",
+        "position": "Goalkeeper",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/405490/illia-voloshyn"
+      },
+      {
+        "id": "228402",
+        "name": "Éder Militão",
+        "number": 3,
+        "role": "DEF",
+        "heightCm": 185.4,
+        "nationality": "Brazil",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/228402/eder-militao"
+      },
+      {
+        "id": "251634",
+        "name": "Ibrahima Konaté",
+        "number": 16,
+        "role": "DEF",
+        "heightCm": 193,
+        "nationality": "France",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/251634/ibrahima-konate"
+      },
+      {
+        "id": "259910",
+        "name": "Marc Cucurella",
+        "number": 17,
+        "role": "DEF",
+        "heightCm": 175.3,
+        "nationality": "Spain",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/259910/marc-cucurella"
+      },
+      {
+        "id": "310637",
+        "name": "Álvaro Carreras",
+        "number": 18,
+        "role": "DEF",
+        "heightCm": 185.4,
+        "nationality": "Spain",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/310637/alvaro-carreras"
+      },
+      {
+        "id": "330352",
+        "name": "Mario Rivas",
+        "number": 33,
+        "role": "DEF",
+        "heightCm": 188,
+        "nationality": "Spain",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/330352/mario-rivas"
+      },
+      {
+        "id": "356000",
+        "name": "Dean Huijsen",
+        "number": 4,
+        "role": "DEF",
+        "heightCm": 195.6,
+        "nationality": "Spain",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/356000/dean-huijsen"
+      },
+      {
+        "id": "388338",
+        "name": "Raúl Asencio",
+        "number": 2,
+        "role": "DEF",
+        "heightCm": 182.9,
+        "nationality": "Spain",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/388338/raul-asencio"
+      },
+      {
+        "id": "388339",
+        "name": "Joan Martínez",
+        "number": 30,
+        "role": "DEF",
+        "heightCm": 193,
+        "nationality": "Spain",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/388339/joan-martinez"
+      },
+      {
+        "id": "405544",
+        "name": "Jesús Fortea",
+        "number": 28,
+        "role": "DEF",
+        "heightCm": 175.3,
+        "nationality": "Spain",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/405544/jesus-fortea"
+      },
+      {
+        "id": "265919",
+        "name": "Aurélien Tchouaméni",
+        "number": 14,
+        "role": "MID",
+        "heightCm": 188,
+        "nationality": "France",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/265919/aurelien-tchouameni"
+      },
+      {
+        "id": "285150",
+        "name": "Eduardo Camavinga",
+        "number": 6,
+        "role": "MID",
+        "heightCm": 182.9,
+        "nationality": "France",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/285150/eduardo-camavinga"
+      }
+    ]
+  },
+  "away": {
+    "id": "83",
+    "league": "esp.1",
+    "name": "Barcelona",
+    "short": "BAR",
+    "color": "#990000",
+    "alternateColor": "#FCE38A",
+    "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
+    "sourceUrl": "https://www.espn.com/soccer/club/_/id/83/barcelona",
+    "lineup": [
+      {
+        "id": "297362",
+        "name": "Joan García",
+        "number": 1,
+        "role": "GK",
+        "heightCm": 193,
+        "nationality": "Spain",
+        "position": "Goalkeeper",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/297362/joan-garcia"
+      },
+      {
+        "id": "94947",
+        "name": "Álex Campos",
+        "number": 41,
+        "role": "DEF",
+        "heightCm": null,
+        "nationality": "Spain",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/94947/alex-campos"
+      },
+      {
+        "id": "128714",
+        "name": "Eric García",
+        "number": 24,
+        "role": "DEF",
+        "heightCm": 180.3,
+        "nationality": "Spain",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/128714/eric-garcia"
+      },
+      {
+        "id": "176399",
+        "name": "João Cancelo",
+        "number": 2,
+        "role": "DEF",
+        "heightCm": 182.9,
+        "nationality": "Portugal",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/176399/joao-cancelo"
+      },
+      {
+        "id": "186430",
+        "name": "Andreas Christensen",
+        "number": 15,
+        "role": "DEF",
+        "heightCm": 188,
+        "nationality": "Denmark",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/186430/andreas-christensen"
+      },
+      {
+        "id": "219022",
+        "name": "Frenkie de Jong",
+        "number": 21,
+        "role": "MID",
+        "heightCm": 180.3,
+        "nationality": "Netherlands",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/219022/frenkie-de-jong"
+      },
+      {
+        "id": "227765",
+        "name": "Dani Olmo",
+        "number": 20,
+        "role": "MID",
+        "heightCm": 182.9,
+        "nationality": "Spain",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/227765/dani-olmo"
+      },
+      {
+        "id": "231828",
+        "name": "Rodri",
+        "number": 16,
+        "role": "MID",
+        "heightCm": 190.5,
+        "nationality": "Spain",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/231828/rodri"
+      },
+      {
+        "id": "217289",
+        "name": "Gabriel Jesus",
+        "number": 9,
+        "role": "FWD",
+        "heightCm": 175.3,
+        "nationality": "Brazil",
+        "position": "Forward",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/217289/gabriel-jesus"
+      },
+      {
+        "id": "231050",
+        "name": "Raphinha",
+        "number": 11,
+        "role": "FWD",
+        "heightCm": 175.3,
+        "nationality": "Brazil",
+        "position": "Forward",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/231050/raphinha"
+      },
+      {
+        "id": "268782",
+        "name": "Anthony Gordon",
+        "number": 17,
+        "role": "FWD",
+        "heightCm": 182.9,
+        "nationality": "England",
+        "position": "Forward",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/268782/anthony-gordon"
+      }
+    ],
+    "bench": [
+      {
+        "id": "131634",
+        "name": "Wojciech Szczesny",
+        "number": 13,
+        "role": "GK",
+        "heightCm": 195.6,
+        "nationality": "Poland",
+        "position": "Goalkeeper",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/131634/wojciech-szczesny"
+      },
+      {
+        "id": "187946",
+        "name": "Dominik Livakovic",
+        "number": 25,
+        "role": "GK",
+        "heightCm": 188,
+        "nationality": "Croatia",
+        "position": "Goalkeeper",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/187946/dominik-livakovic"
+      },
+      {
+        "id": "403576",
+        "name": "Iker Rodríguez",
+        "number": 35,
+        "role": "GK",
+        "heightCm": null,
+        "nationality": "Spain",
+        "position": "Goalkeeper",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/403576/iker-rodriguez"
+      },
+      {
+        "id": "403587",
+        "name": "Eder Aller",
+        "number": 31,
+        "role": "GK",
+        "heightCm": 193,
+        "nationality": "Spain",
+        "position": "Goalkeeper",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/403587/eder-aller"
+      },
+      {
+        "id": "231692",
+        "name": "Jules Koundé",
+        "number": 23,
+        "role": "DEF",
+        "heightCm": 180.3,
+        "nationality": "France",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/231692/jules-kounde"
+      },
+      {
+        "id": "312015",
+        "name": "Gerard Martín",
+        "number": 18,
+        "role": "DEF",
+        "heightCm": 185.4,
+        "nationality": "Spain",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/312015/gerard-martin"
+      },
+      {
+        "id": "323703",
+        "name": "Alejandro Balde",
+        "number": 3,
+        "role": "DEF",
+        "heightCm": 177.8,
+        "nationality": "Spain",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/323703/alejandro-balde"
+      },
+      {
+        "id": "368992",
+        "name": "Pau Cubarsí",
+        "number": 5,
+        "role": "DEF",
+        "heightCm": 182.9,
+        "nationality": "Spain",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/368992/pau-cubarsi"
+      },
+      {
+        "id": "403582",
+        "name": "Xavi Espart",
+        "number": 12,
+        "role": "DEF",
+        "heightCm": 175.3,
+        "nationality": "Spain",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/403582/xavi-espart"
+      },
+      {
+        "id": "403583",
+        "name": "Guillem Víctor",
+        "number": 40,
+        "role": "DEF",
+        "heightCm": null,
+        "nationality": "Spain",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/403583/guillem-victor"
+      },
+      {
+        "id": "416511",
+        "name": "Jordi Pesquer",
+        "number": 33,
+        "role": "DEF",
+        "heightCm": null,
+        "nationality": "Spain",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/416511/jordi-pesquer"
+      },
+      {
+        "id": "250465",
+        "name": "Pedri",
+        "number": 8,
+        "role": "MID",
+        "heightCm": 175.3,
+        "nationality": "Spain",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/250465/pedri"
+      },
+      {
+        "id": "323702",
+        "name": "Gavi",
+        "number": 6,
+        "role": "MID",
+        "heightCm": 175.3,
+        "nationality": "Spain",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/323702/gavi"
+      },
+      {
+        "id": "354334",
+        "name": "Fermín López",
+        "number": 7,
+        "role": "MID",
+        "heightCm": 175.3,
+        "nationality": "Spain",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/354334/fermin-lopez"
+      },
+      {
+        "id": "376423",
+        "name": "Marc Bernal",
+        "number": 22,
+        "role": "MID",
+        "heightCm": 193,
+        "nationality": "Spain",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/376423/marc-bernal"
+      }
+    ]
+  },
+  "formation": "4-3-3",
+  "retrievedAt": "2026-12-20T08:24:15.105Z",
+  "source": "ESPN public football data",
+  "seasons": ["2026-27 Spanish LALIGA", "2026-27 Spanish LALIGA"]
+}

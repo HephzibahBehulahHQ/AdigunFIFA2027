@@ -1,6 +1,8 @@
 // Adapted from Stadium Seat Explorer, MIT, commit 24ef369da726b948f7b523b0eb68028408109225.
 // Copyright (c) 2026 Stadium Seat Explorer contributors.
 // Full licence: /licenses/stadium-seat-explorer-MIT.txt.
+import { buildBernabeu } from "./bernabeu.js";
+import { BERNABEU_SECTIONS, getBernabeuPosition } from "./bernabeu-data.js";
 import { buildOldTrafford } from "./old-trafford.js";
 import {
   OLD_TRAFFORD_SECTIONS,
@@ -233,23 +235,53 @@ function chairGeometry() {
   back.dispose();
   return combined;
 }
-export function createHomeVenue(scene, selection) {
-  const united =
+function homeVenue(selection) {
+  if (hasAllianzHomeVenue(selection))
+    return {
+      id: "allianz-arena",
+      name: "Allianz Arena",
+      sections: ALLIANZ_SECTIONS,
+      position: getAllianzPosition,
+      build: buildAllianz,
+      tiers: 3,
+      manifest: "/football/allianz-venue-source.json",
+    };
+  if (selection?.ucl?.round === "final") return null;
+  const league = selection?.competition?.id;
+  if (
     selection?.home?.id === "360" &&
-    ["eng.1", "uefa.champions"].includes(selection?.competition?.id) &&
-    selection?.ucl?.round !== "final";
-  if (!united && !hasAllianzHomeVenue(selection)) return null;
+    ["eng.1", "uefa.champions"].includes(league)
+  )
+    return {
+      id: "old-trafford",
+      name: "Old Trafford",
+      sections: OLD_TRAFFORD_SECTIONS,
+      position: getOldTraffordPosition,
+      build: buildOldTrafford,
+      tiers: 3,
+    };
+  if (
+    selection?.home?.id === "86" &&
+    ["esp.1", "uefa.champions"].includes(league)
+  )
+    return {
+      id: "bernabeu",
+      name: "Santiago Bernabéu",
+      sections: BERNABEU_SECTIONS,
+      position: getBernabeuPosition,
+      build: buildBernabeu,
+      tiers: 4,
+    };
+  return null;
+}
+export function createHomeVenue(scene, selection) {
+  const venue = homeVenue(selection);
+  if (!venue) return null;
   const group = new THREE.Group();
   const viewer = {
-    sections: united ? OLD_TRAFFORD_SECTIONS : ALLIANZ_SECTIONS,
+    sections: venue.sections,
     mats: makePalettes(),
-    position: (section, row, seat) =>
-      (united ? getOldTraffordPosition : getAllianzPosition)(
-        section,
-        row,
-        seat,
-        0,
-      ),
+    position: venue.position,
     buildCrowd() {},
   };
   viewer.mats.red.side = THREE.DoubleSide;
@@ -274,7 +306,7 @@ export function createHomeVenue(scene, selection) {
         : options,
     );
   try {
-    const data = (united ? buildOldTrafford : buildAllianz)(viewer, group, {
+    const data = venue.build(viewer, group, {
       material,
       box,
       beam,
@@ -285,25 +317,21 @@ export function createHomeVenue(scene, selection) {
     });
     batchStaticGeometry(group);
     group.rotation.y = Math.PI / 2;
-    group.name = united
-      ? "Old Trafford"
-      : "Sourced Allianz Arena reconstruction";
+    group.name = venue.name;
     scene.add(group);
     const supporterPositions = venueSupporterPositions(data.chairRecords);
     const info = {
-      id: united ? "old-trafford" : "allianz-arena",
-      name: united ? "Old Trafford" : "Allianz Arena",
+      id: venue.id,
+      name: venue.name,
       status: "ready",
       source: "Stadium Seat Explorer · MIT",
       sourceCommit: "24ef369da726b948f7b523b0eb68028408109225",
       geometry:
         "Venue-specific reconstruction; architectural and seating dimensions estimated",
       estimatedSeatInstances: data.chairRecords.length,
-      tiers: 3,
+      tiers: venue.tiers,
       pitchMeters: { length: 105, width: 68 },
-      sourceManifest: united
-        ? "/licenses/old-trafford.md"
-        : "/football/allianz-venue-source.json",
+      sourceManifest: venue.manifest ?? "/licenses/" + venue.id + ".md",
       supporters: supporterPositions.length,
     };
     return {

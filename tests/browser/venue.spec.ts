@@ -1,14 +1,12 @@
 import { test, expect } from "@playwright/test";
 import { readFileSync } from "node:fs";
-const bayern = JSON.parse(
-  readFileSync(
-    new URL("../fixtures/european-kit-match.json", import.meta.url),
-    "utf8",
-  ),
-);
-for (const united of [false, true])
+for (const [id, title, file, credit, tiers] of [
+  ["allianz-arena", "Bayern", "european-kit", "Allianz", 3],
+  ["old-trafford", "United", "old-trafford", "Old Trafford", 3],
+  ["bernabeu", "Madrid", "bernabeu", "Bernabéu", 4],
+] as const)
   for (const mobile of [false, true])
-    test.describe(`${united ? "United" : "Bayern"} sourced home venue ${mobile ? "touch" : "desktop"}`, () => {
+    test.describe(`${title} sourced home venue ${mobile ? "touch" : "desktop"}`, () => {
       test.use({
         viewport: mobile
           ? { width: 390, height: 844 }
@@ -19,14 +17,12 @@ for (const united of [false, true])
       test("source venue preserves native players, controls and saved club identity", async ({
         page,
       }) => {
-        const selection = united
-          ? JSON.parse(
-              readFileSync(
-                new URL("../fixtures/old-trafford-match.json", import.meta.url),
-                "utf8",
-              ),
-            )
-          : bayern;
+        const selection = JSON.parse(
+          readFileSync(
+            new URL("../fixtures/" + file + "-match.json", import.meta.url),
+            "utf8",
+          ),
+        );
         test.setTimeout(180000);
         await page.addInitScript(
           (selection) =>
@@ -61,9 +57,9 @@ for (const united of [false, true])
             .toBeLessThan(31);
         const first = await state();
         expect(first.venue).toMatchObject({
-          id: united ? "old-trafford" : "allianz-arena",
+          id: id,
           status: "ready",
-          tiers: 3,
+          tiers,
           sourceCommit: "24ef369da726b948f7b523b0eb68028408109225",
           supporters: 9000,
         });
@@ -122,7 +118,7 @@ for (const united of [false, true])
           }
         }
         await page.screenshot({
-          path: `test-results/${united ? "united" : "allianz"}-venue-${mobile ? 390 : 1280}.png`,
+          path: `test-results/${id}-venue-${mobile ? 390 : 1280}.png`,
         });
         await page.getByLabel("Pause match", { exact: true }).click();
         await expect(page.locator("#venue-summary")).toContainText(
@@ -130,18 +126,18 @@ for (const united of [false, true])
         );
         await expect(
           page.getByRole("link", {
-            name:
-              (united ? "Old Trafford" : "Allianz") +
-              " reconstruction · source and limits",
+            name: credit + " reconstruction · source and limits",
           }),
         ).toHaveAttribute(
           "href",
-          united ? "/licenses/old-trafford.md" : "/licenses/allianz-venue.md",
+          id === "allianz-arena"
+            ? "/licenses/allianz-venue.md"
+            : "/licenses/" + id + ".md",
         );
         await page.reload();
         await expect
           .poll(async () => (await state())?.venue?.id, { timeout: 60000 })
-          .toBe(united ? "old-trafford" : "allianz-arena");
+          .toBe(id);
         expect(errors).toEqual([]);
       });
     });

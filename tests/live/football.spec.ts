@@ -326,3 +326,21 @@ test("Manchester United host Arsenal at Old Trafford", async ({ page }) => {
     sourceCommit: "24ef369da726b948f7b523b0eb68028408109225",
   });
 });
+
+test("Real Madrid host Barcelona at the renovated Bernabéu", async ({
+  page,
+}) => {
+  const { snapshot } = await launchRealMatch(
+    page,
+    false,
+    { competition: "esp.1", home: "86", away: "83" },
+    9000,
+  );
+  expect((await snapshot()).venue).toMatchObject({
+    id: "bernabeu",
+    status: "ready",
+    tiers: 4,
+    supporters: 9000,
+    sourceCommit: "24ef369da726b948f7b523b0eb68028408109225",
+  });
+});
