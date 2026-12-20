@@ -1,3 +1,4 @@
+import { assignKeeper } from "./keeper-role.js";
 import { validateCards } from "./discipline.js";
 import { matchWeather } from "./weather.js";
 import { substitutionState, restoreSubstitutions } from "./substitutions.js";
@@ -15,7 +16,7 @@ export function validateMatchSave(s) {
     duration: s.duration,
     half: s.half ?? 1,
   });
-  validateCards(s);
+  const dismissed = validateCards(s);
   if (s.half !== undefined && ![1, 2].includes(s.half))
     throw Error("Invalid saved match half");
   if (s.firstKickoff !== undefined && ![0, 1].includes(s.firstKickoff))
@@ -142,7 +143,7 @@ export function validateMatchSave(s) {
   )
     throw Error("Invalid saved restart kind");
   validateOffsideState(s.offside);
-  validateInMatchPenalty(s.restart, s);
+  validateInMatchPenalty(s.restart, s, dismissed);
   if (
     s.nextKickExemptTeam !== undefined &&
     s.nextKickExemptTeam !== null &&
@@ -234,6 +235,7 @@ export function restoreMatch(match, snapshot) {
   match.cards = structuredClone(s.cards || []);
   const out = validateCards(s);
   for (const p of match.players) p.sentOff = out.has(p.id);
+  for (const team of [0, 1]) assignKeeper(match.players, team);
   match.controlled = s.controlled;
   return match;
 }

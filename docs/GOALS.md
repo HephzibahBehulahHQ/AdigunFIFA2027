@@ -174,3 +174,7 @@ The simplified outfield slide foul from behind now receives a yellow card. A sec
 ## Denial of a clear scoring opportunity
 
 An outfield sliding foul from behind outside the penalty area can now produce a straight red. The simulation considers possession, direction, distance to goal and available cover. Numerical thresholds are game heuristics. The penalty-area ball challenge retains the existing caution. Both types of dismissal survive reload and exclude the offender from control. Goalkeeper sanctions, other straight-red offences and competition suspensions remain open.
+
+## Goalkeeper discipline and emergency cover
+
+Keepers are eligible for the existing slide-foul cautions and denial-of-chance decisions. After a dismissal the game automatically assigns the first available defender in lineup order, then a midfielder or forward if necessary. The team plays short. Keeper control, penalty setup, uniform role and saved decisions follow the new assignment. The emergency player stays in goal for the match. Tactical selection of a reserve keeper and tournament suspensions remain open.

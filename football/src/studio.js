@@ -609,6 +609,7 @@ function updateCards() {
             : "🟨 Yellow",
         match.teams?.[Math.floor(c.id / 11)]?.name,
         c.name,
+        c.replacement ? "In goal: " + c.replacement : null,
         periodClock(c.time, selection),
       ]
         .filter(Boolean)
@@ -639,6 +640,7 @@ function showDiscipline(e) {
             : "🟨 YELLOW CARD"
         : "FOUL",
       c?.name,
+      c?.replacement ? "IN GOAL: " + c.replacement : null,
       e.penalty ? "PENALTY KICK" : "FREE KICK",
     ]
       .filter(Boolean)
@@ -1152,6 +1154,7 @@ window.adigunMatch = {
     time: match.time,
     players: match.players.map((p) => ({
       id: p.id,
+      gk: !!p.gk,
       sentOff: !!p.sentOff,
       rendered: models[p.id].g.visible,
       externalId: p.externalId,

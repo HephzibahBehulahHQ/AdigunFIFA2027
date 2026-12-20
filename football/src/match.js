@@ -214,8 +214,10 @@ export class Match {
     this.nextKickExemptTeam = null;
     for (const p of this.players) {
       const direction = this.attackDirection(p.team);
-      p.x = direction * Math.min(-1, p.homeX * direction);
-      p.z = p.homeZ;
+      p.x = p.gk
+        ? -direction * 49
+        : direction * Math.min(-1, p.homeX * direction);
+      p.z = p.gk ? 0 : p.homeZ;
       p.angle = Math.atan2(direction, 0);
       if (p.team !== team && Math.hypot(p.x, p.z) < 9.15) {
         const length = Math.hypot(p.x, p.z) || 1;
@@ -225,7 +227,9 @@ export class Match {
     }
     const id =
       this.players
-        .filter((p) => !p.sentOff && p.team === team && p.role === "FWD")
+        .filter(
+          (p) => !p.sentOff && !p.gk && p.team === team && p.role === "FWD",
+        )
         .sort((a, b) => Math.abs(a.homeZ) - Math.abs(b.homeZ))[0]?.id ??
       this.players.find((p) => p.team === team && !p.gk && !p.sentOff).id;
     this.players[id].x = -this.attackDirection(team);

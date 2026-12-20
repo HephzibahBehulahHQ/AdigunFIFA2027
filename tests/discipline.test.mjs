@@ -94,3 +94,36 @@ test("cover, movement away from goal and a ball challenge inside the area retain
     assert.ok(!m.players[12].sentOff);
   }
 });
+
+test("dismissed keeper is replaced by an active defender for the penalty, reload and second half", () => {
+  const m = penaltyScenario({ userTeam: 1 });
+  const keeper = m.players[11];
+  foul(m, 11);
+  m.phase = "playing";
+  Object.assign(m.players[9], { x: 45, z: 0 });
+  Object.assign(keeper, { x: 44, z: 0 });
+  m.ball.owner = 9;
+  m.controlled = 11;
+  m.action("tackle");
+  assert.ok(keeper.sentOff);
+  assert.equal(m.penalty.keeperId, 12);
+  assert.equal(m.cards[1].replacement, m.players[12].name);
+  for (let i = 0; i < 60 && m.penalty.status === "setup"; i++) m.tick(0.05);
+  assert.equal(m.controlled, 12);
+  const save = captureMatch(m);
+  const restored = restoreMatch(penaltyScenario({ userTeam: 1 }), save);
+  assert.deepEqual(
+    restored.players.filter((p) => p.gk).map((p) => p.id),
+    [0, 12],
+  );
+  assert.throws(
+    () => applySubstitutions(restored, [{ slot: 1 }]),
+    /Emergency goalkeeper/,
+  );
+  restored.setHalf(2);
+  restored.reset(1);
+  assert.equal(restored.players[12].x, -49);
+  assert.equal(restored.players.filter((p) => !p.sentOff).length, 21);
+  save.restart.keeperId = 13;
+  assert.throws(() => validateMatchSave(save));
+});
