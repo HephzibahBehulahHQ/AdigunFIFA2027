@@ -311,3 +311,18 @@ test("actual national squads use licensed country kits and real shirt numbers", 
     }
   }
 });
+
+test("Manchester United host Arsenal at Old Trafford", async ({ page }) => {
+  const { snapshot } = await launchRealMatch(
+    page,
+    false,
+    { competition: "eng.1", home: "360", away: "359" },
+    9000,
+  );
+  expect((await snapshot()).venue).toMatchObject({
+    id: "old-trafford",
+    status: "ready",
+    supporters: 9000,
+    sourceCommit: "24ef369da726b948f7b523b0eb68028408109225",
+  });
+});

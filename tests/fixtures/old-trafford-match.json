@@ -1,0 +1,565 @@
+{
+  "version": 1,
+  "competition": {
+    "id": "eng.1",
+    "name": "English Premier League",
+    "region": "England",
+    "hasStandings": true,
+    "sourceId": "700"
+  },
+  "home": {
+    "id": "360",
+    "league": "eng.1",
+    "name": "Manchester United",
+    "short": "MAN",
+    "color": "#da020e",
+    "alternateColor": "#4169E1",
+    "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
+    "sourceUrl": "https://www.espn.com/soccer/club/_/id/360/manchester-united",
+    "lineup": [
+      {
+        "id": "301425",
+        "name": "Senne Lammens",
+        "number": 1,
+        "role": "GK",
+        "heightCm": 193,
+        "nationality": "Belgium",
+        "position": "Goalkeeper",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/301425/senne-lammens"
+      },
+      {
+        "id": "157073",
+        "name": "Harry Maguire",
+        "number": 5,
+        "role": "DEF",
+        "heightCm": 193,
+        "nationality": "England",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/157073/harry-maguire"
+      },
+      {
+        "id": "233937",
+        "name": "Lisandro Martínez",
+        "number": 6,
+        "role": "DEF",
+        "heightCm": 175.3,
+        "nationality": "Argentina",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/233937/lisandro-martinez"
+      },
+      {
+        "id": "238902",
+        "name": "Diogo Dalot",
+        "number": 2,
+        "role": "DEF",
+        "heightCm": 182.9,
+        "nationality": "Portugal",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/238902/diogo-dalot"
+      },
+      {
+        "id": "239349",
+        "name": "Matthijs de Ligt",
+        "number": 4,
+        "role": "DEF",
+        "heightCm": 188,
+        "nationality": "Netherlands",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/239349/matthijs-de-ligt"
+      },
+      {
+        "id": "167127",
+        "name": "Luke Shaw",
+        "number": 23,
+        "role": "MID",
+        "heightCm": 177.8,
+        "nationality": "England",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/167127/luke-shaw"
+      },
+      {
+        "id": "124091",
+        "name": "Bruno Fernandes",
+        "number": 8,
+        "role": "MID",
+        "heightCm": 182.9,
+        "nationality": "Portugal",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/124091/bruno-fernandes"
+      },
+      {
+        "id": "193297",
+        "name": "Youri Tielemans",
+        "number": 18,
+        "role": "MID",
+        "heightCm": 175.3,
+        "nationality": "Belgium",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/193297/youri-tielemans"
+      },
+      {
+        "id": "230945",
+        "name": "Marcus Rashford",
+        "number": 9,
+        "role": "FWD",
+        "heightCm": 188,
+        "nationality": "England",
+        "position": "Forward",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/230945/marcus-rashford"
+      },
+      {
+        "id": "259902",
+        "name": "Matheus Cunha",
+        "number": 10,
+        "role": "FWD",
+        "heightCm": 182.9,
+        "nationality": "Brazil",
+        "position": "Forward",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/259902/matheus-cunha"
+      },
+      {
+        "id": "271170",
+        "name": "Bryan Mbeumo",
+        "number": 19,
+        "role": "FWD",
+        "heightCm": 172.7,
+        "nationality": "Cameroon",
+        "position": "Forward",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/271170/bryan-mbeumo"
+      }
+    ],
+    "bench": [
+      {
+        "id": "42250",
+        "name": "Tom Heaton",
+        "number": 22,
+        "role": "GK",
+        "heightCm": 188,
+        "nationality": "England",
+        "position": "Goalkeeper",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/42250/tom-heaton"
+      },
+      {
+        "id": "130877",
+        "name": "Karl Darlow",
+        "number": 12,
+        "role": "GK",
+        "heightCm": 190.5,
+        "nationality": "Wales",
+        "position": "Goalkeeper",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/130877/karl-darlow"
+      },
+      {
+        "id": "325550",
+        "name": "Dermot Mee",
+        "number": 45,
+        "role": "GK",
+        "heightCm": 182.9,
+        "nationality": "Northern Ireland",
+        "position": "Goalkeeper",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/325550/dermot-mee"
+      },
+      {
+        "id": "239350",
+        "name": "Noussair Mazraoui",
+        "number": 3,
+        "role": "DEF",
+        "heightCm": 182.9,
+        "nationality": "Morocco",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/239350/noussair-mazraoui"
+      },
+      {
+        "id": "340206",
+        "name": "Leny Yoro",
+        "number": 15,
+        "role": "DEF",
+        "heightCm": 190.5,
+        "nationality": "France",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/340206/leny-yoro"
+      },
+      {
+        "id": "356044",
+        "name": "Ayden Heaven",
+        "number": 26,
+        "role": "DEF",
+        "heightCm": 188,
+        "nationality": "England",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/356044/ayden-heaven"
+      },
+      {
+        "id": "356940",
+        "name": "Harry Amass",
+        "number": 41,
+        "role": "DEF",
+        "heightCm": 180.3,
+        "nationality": "England",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/356940/harry-amass"
+      },
+      {
+        "id": "366781",
+        "name": "Patrick Dorgu",
+        "number": 13,
+        "role": "DEF",
+        "heightCm": 185.4,
+        "nationality": "Denmark",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/366781/patrick-dorgu"
+      },
+      {
+        "id": "381055",
+        "name": "Daniel Armer",
+        "number": 57,
+        "role": "DEF",
+        "heightCm": null,
+        "nationality": "Scotland",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/381055/daniel-armer"
+      },
+      {
+        "id": "386199",
+        "name": "Jaydan Kamason",
+        "number": 56,
+        "role": "DEF",
+        "heightCm": null,
+        "nationality": "England",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/386199/jaydan-kamason"
+      },
+      {
+        "id": "397133",
+        "name": "Reece Munro",
+        "number": 65,
+        "role": "DEF",
+        "heightCm": null,
+        "nationality": "England",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/397133/reece-munro"
+      },
+      {
+        "id": "205081",
+        "name": "Jack Fletcher",
+        "number": 38,
+        "role": "MID",
+        "heightCm": 180.3,
+        "nationality": "England",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/205081/jack-fletcher"
+      },
+      {
+        "id": "231167",
+        "name": "Mason Mount",
+        "number": 7,
+        "role": "MID",
+        "heightCm": 180.3,
+        "nationality": "England",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/231167/mason-mount"
+      },
+      {
+        "id": "241468",
+        "name": "Manuel Ugarte",
+        "number": 25,
+        "role": "MID",
+        "heightCm": 182.9,
+        "nationality": "Uruguay",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/241468/manuel-ugarte"
+      },
+      {
+        "id": "314858",
+        "name": "Andrey Santos",
+        "number": 17,
+        "role": "MID",
+        "heightCm": 180.3,
+        "nationality": "Brazil",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/314858/andrey-santos"
+      }
+    ]
+  },
+  "away": {
+    "id": "359",
+    "league": "eng.1",
+    "name": "Arsenal",
+    "short": "ARS",
+    "color": "#e20520",
+    "alternateColor": "#003399",
+    "crest": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
+    "sourceUrl": "https://www.espn.com/soccer/club/_/id/359/arsenal",
+    "lineup": [
+      {
+        "id": "196176",
+        "name": "David Raya",
+        "number": 1,
+        "role": "GK",
+        "heightCm": 182.9,
+        "nationality": "Spain",
+        "position": "Goalkeeper",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/196176/david-raya"
+      },
+      {
+        "id": "231859",
+        "name": "Ezri Konsa",
+        "number": 15,
+        "role": "DEF",
+        "heightCm": 182.9,
+        "nationality": "England",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/231859/ezri-konsa"
+      },
+      {
+        "id": "236322",
+        "name": "Gabriel Magalhães",
+        "number": 6,
+        "role": "DEF",
+        "heightCm": 190.5,
+        "nationality": "Brazil",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/236322/gabriel-magalhaes"
+      },
+      {
+        "id": "241077",
+        "name": "Ben White",
+        "number": 4,
+        "role": "DEF",
+        "heightCm": 185.4,
+        "nationality": "England",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/241077/ben-white"
+      },
+      {
+        "id": "277385",
+        "name": "William Saliba",
+        "number": 2,
+        "role": "DEF",
+        "heightCm": 193,
+        "nationality": "France",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/277385/william-saliba"
+      },
+      {
+        "id": "203669",
+        "name": "Martin Ødegaard",
+        "number": 8,
+        "role": "MID",
+        "heightCm": 177.8,
+        "nationality": "Norway",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/203669/martin-%C3%B8degaard"
+      },
+      {
+        "id": "209581",
+        "name": "Mikel Merino",
+        "number": 23,
+        "role": "MID",
+        "heightCm": 188,
+        "nationality": "Spain",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/209581/mikel-merino"
+      },
+      {
+        "id": "218522",
+        "name": "Bruno Guimarães",
+        "number": 39,
+        "role": "MID",
+        "heightCm": 182.9,
+        "nationality": "Brazil",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/218522/bruno-guimaraes"
+      },
+      {
+        "id": "231182",
+        "name": "Kai Havertz",
+        "number": 29,
+        "role": "FWD",
+        "heightCm": 193,
+        "nationality": "Germany",
+        "position": "Forward",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/231182/kai-havertz"
+      },
+      {
+        "id": "258906",
+        "name": "Viktor Gyökeres",
+        "number": 14,
+        "role": "FWD",
+        "heightCm": 188,
+        "nationality": "Sweden",
+        "position": "Forward",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/258906/viktor-gyokeres"
+      },
+      {
+        "id": "280555",
+        "name": "Bukayo Saka",
+        "number": 7,
+        "role": "FWD",
+        "heightCm": 177.8,
+        "nationality": "England",
+        "position": "Forward",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/280555/bukayo-saka"
+      }
+    ],
+    "bench": [
+      {
+        "id": "169532",
+        "name": "Kepa Arrizabalaga",
+        "number": 13,
+        "role": "GK",
+        "heightCm": 188,
+        "nationality": "Spain",
+        "position": "Goalkeeper",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/169532/kepa-arrizabalaga"
+      },
+      {
+        "id": "265921",
+        "name": "Illan Meslier",
+        "number": 30,
+        "role": "GK",
+        "heightCm": 198.1,
+        "nationality": "France",
+        "position": "Goalkeeper",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/265921/illan-meslier"
+      },
+      {
+        "id": "390095",
+        "name": "Jack Porter",
+        "number": 55,
+        "role": "GK",
+        "heightCm": 185.4,
+        "nationality": "England",
+        "position": "Goalkeeper",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/390095/jack-porter"
+      },
+      {
+        "id": "282716",
+        "name": "Jurriën Timber",
+        "number": 12,
+        "role": "DEF",
+        "heightCm": 177.8,
+        "nationality": "Netherlands",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/282716/jurrien-timber"
+      },
+      {
+        "id": "292062",
+        "name": "Piero Hincapié",
+        "number": 5,
+        "role": "DEF",
+        "heightCm": 182.9,
+        "nationality": "Ecuador",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/292062/piero-hincapie"
+      },
+      {
+        "id": "298329",
+        "name": "Riccardo Calafiori",
+        "number": 33,
+        "role": "DEF",
+        "heightCm": 188,
+        "nationality": "Italy",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/298329/riccardo-calafiori"
+      },
+      {
+        "id": "328497",
+        "name": "Cristhian Mosquera",
+        "number": 3,
+        "role": "DEF",
+        "heightCm": 190.5,
+        "nationality": "Spain",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/328497/cristhian-mosquera"
+      },
+      {
+        "id": "352758",
+        "name": "Myles Lewis-Skelly",
+        "number": 49,
+        "role": "DEF",
+        "heightCm": 177.8,
+        "nationality": "England",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/352758/myles-lewis-skelly"
+      },
+      {
+        "id": "399893",
+        "name": "Marcell Washington",
+        "number": 60,
+        "role": "DEF",
+        "heightCm": null,
+        "nationality": "England",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/399893/marcell-washington"
+      },
+      {
+        "id": "400284",
+        "name": "Marli Salmon",
+        "number": 89,
+        "role": "DEF",
+        "heightCm": null,
+        "nationality": "England",
+        "position": "Defender",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/400284/marli-salmon"
+      },
+      {
+        "id": "238262",
+        "name": "Declan Rice",
+        "number": 41,
+        "role": "MID",
+        "heightCm": 188,
+        "nationality": "England",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/238262/declan-rice"
+      },
+      {
+        "id": "251400",
+        "name": "Eberechi Eze",
+        "number": 10,
+        "role": "MID",
+        "heightCm": 177.8,
+        "nationality": "England",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/251400/eberechi-eze"
+      },
+      {
+        "id": "287266",
+        "name": "Martín Zubimendi",
+        "number": 36,
+        "role": "MID",
+        "heightCm": 180.3,
+        "nationality": "Spain",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/287266/martin-zubimendi"
+      },
+      {
+        "id": "393424",
+        "name": "Theo Julienne",
+        "number": 45,
+        "role": "MID",
+        "heightCm": null,
+        "nationality": "England",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/393424/theo-julienne"
+      },
+      {
+        "id": "399007",
+        "name": "Maalik Hashi",
+        "number": 74,
+        "role": "MID",
+        "heightCm": null,
+        "nationality": "England",
+        "position": "Midfielder",
+        "sourceUrl": "https://www.espn.com/soccer/player/_/id/399007/maalik-hashi"
+      }
+    ]
+  },
+  "formation": "4-3-3",
+  "retrievedAt": "2026-12-20T07:23:47.998Z",
+  "source": "ESPN public football data",
+  "seasons": [
+    "2026-27 English Premier League",
+    "2026-27 English Premier League"
+  ]
+}
