@@ -223,7 +223,7 @@ test("native named browser projects rename without losing current progress and r
   });
   await dialog.getByLabel("Project name", { exact: true }).fill("Ìrìn ⚽");
   await dialog
-    .getByLabel("Destination", { exact: true })
+    .getByRole("combobox", { name: "Destination", exact: true })
     .selectOption("browser");
   await dialog.getByRole("button", { name: "Save", exact: true }).click();
   await expect(dialog.getByRole("status")).toContainText(
