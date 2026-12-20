@@ -134,3 +134,7 @@ Detected box fouls now award physical in-match penalties with legal setup, aim/s
 ## Source-backed named venue checkpoint
 
 Supported Bayern home matches can use the MIT source-backed Allianz Arena reconstruction, with three tiers, club lettering, estimated roof/envelope geometry, HB perimeter boards and separately licensed supporters placed at source seats. The neutral UEFA final and unsupported venues retain the development setting. Source records, licence and limits are published through the studio credits. See `docs/verification/allianz-venue.md`. This is one estimated named-venue reconstruction; authentic worldwide venue geometry, athlete likenesses and reference-quality gameplay remain open.
+
+## Sourced national-team checkpoint
+
+Pinned 2026 England, Nigeria, France and Germany records add nine kit variants and 43 licensed pattern snapshots; combined coverage is 29 teams, 71 variants and 339 references. Missing friendly-roster shirt numbers can be recovered only from verified completed same-year appearances for existing athlete IDs, with dated links retained in selection and saves. No players or numbers are invented. Strict year/competition matching and existing club records are preserved. See `docs/verification/national-kits.md`; Actions/live acceptance is required. Authentic athlete geometry, full goalkeeper uniforms, worldwide venues and all other unfinished goals remain open.

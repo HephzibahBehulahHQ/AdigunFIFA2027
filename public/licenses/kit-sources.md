@@ -336,3 +336,79 @@ Each downloaded PNG retains its source page, artist, licence, timestamp and SHA-
 - [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_socks_marseille2627tl.png) — [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
 
 Club crests, when available, are loaded from the selected team’s football-data-provider URL. Club marks retain their respective rights. HB branding remains on the interface and stadium advertising; it is not substituted for club shirt crests.
+
+## Current national-team kit additions
+
+England, Nigeria, France and Germany use the current national-team infoboxes pinned below for matching 2026 national competitions. These are published current-kit snapshots, not claims that every design debuted in 2026. Other years, unsupported competitions and ambiguous multi-year cycles retain the existing fallback. Source garment diagrams and colours do not supply complete back details, sponsors, goalkeeper strips or athlete likenesses.
+
+### England
+
+Source: [England national football team](https://en.wikipedia.org/w/index.php?oldid=1392387608), revision 1392387608, 2026-12-19T14:23:53Z. Provider identity: [448](https://www.espn.com/soccer/team/_/id/448).
+
+- home: shirt #FFFFFF, shorts #000040, socks #FFFFFF.
+  - body: [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_body_eng26H.png) · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en).
+  - leftSleeve: [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_left_arm_eng26H.png) · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en).
+  - rightSleeve: [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_right_arm_eng26H.png) · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en).
+  - shorts: [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_shorts_eng26H.png) · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en).
+  - socks: [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_socks_eng26Hl.png) · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en).
+- away: shirt #FE080A, shorts #000040, socks #FE080A.
+  - body: [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_body_eng26A.png) · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en).
+  - leftSleeve: [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_left_arm_eng26A.png) · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en).
+  - rightSleeve: [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_right_arm_eng26A.png) · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en).
+  - shorts: [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_shorts_eng26A.png) · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en).
+  - socks: [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_socks_eng26Al.png) · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en).
+
+### Nigeria
+
+Source: [Nigeria national football team](https://en.wikipedia.org/w/index.php?oldid=1392236429), revision 1392236429, 2026-12-18T14:24:03Z. Provider identity: [657](https://www.espn.com/soccer/team/_/id/657).
+
+- home: shirt #9FE773, shorts #009B68, socks #009B68.
+  - body: [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_body_nge26h.png) · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en).
+  - leftSleeve: [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_left_arm_nge26h.png) · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en).
+  - rightSleeve: [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_right_arm_nge26h.png) · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en).
+  - shorts: [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_shorts_nge26h.png) · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en).
+- away: shirt #FFFFFF, shorts #FFFFFF, socks #FFFFFF.
+  - body: [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_body_nge26a.png) · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en).
+  - leftSleeve: [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_left_arm_nge26a.png) · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en).
+  - rightSleeve: [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_right_arm_nge26a.png) · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en).
+  - shorts: [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_shorts_nge26a.png) · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en).
+
+### France
+
+Source: [France national football team](https://en.wikipedia.org/w/index.php?oldid=1392415083), revision 1392415083, 2026-12-19T18:54:56Z. Provider identity: [478](https://www.espn.com/soccer/team/_/id/478).
+
+- home: shirt #17367F, shorts #FFFFFF, socks #FF0000.
+  - body: [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_body_fra26H.png) · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en).
+  - leftSleeve: [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_left_arm_fra26H.png) · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en).
+  - rightSleeve: [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_right_arm_fra26H.png) · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en).
+  - shorts: [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_shorts_fra26H2.png) · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en).
+  - socks: [JonasBR](https://commons.wikimedia.org/wiki/File:Kit_socks_fra26Hl.png) · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en).
+- away: shirt #BDE4D7, shorts #BDE4D7, socks #BDE4D7.
+  - body: [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_body_fra26a.png) · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en).
+  - leftSleeve: [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_left_arm_fra26a.png) · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en).
+  - rightSleeve: [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_right_arm_fra26a.png) · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en).
+  - shorts: [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_shorts_fra26a.png) · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en).
+  - socks: [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_socks_fra26al.png) · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en).
+
+### Germany
+
+Source: [Germany national football team](https://en.wikipedia.org/w/index.php?oldid=1391191054), revision 1391191054, 2026-12-12T22:33:26Z. Provider identity: [481](https://www.espn.com/soccer/team/_/id/481).
+
+- home: shirt #FFFFFF, shorts #000000, socks #FFFFFF.
+  - body: [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_body_ger26hA.png) · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en).
+  - leftSleeve: [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_left_arm_ger26h.png) · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en).
+  - rightSleeve: [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_right_arm_ger26h.png) · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en).
+  - shorts: [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_shorts_ger26h.png) · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en).
+  - socks: [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_socks_ger26hl.png) · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en).
+- away: shirt #DD42AA, shorts #241E76, socks #241E76.
+  - body: [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_body_ger26a.png) · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en).
+  - leftSleeve: [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_left_arm_ger26a.png) · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en).
+  - rightSleeve: [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_right_arm_ger26a.png) · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en).
+  - shorts: [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_shorts_ger26a.png) · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en).
+  - socks: [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_socks_ger26al.png) · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en).
+- third: shirt #000000, shorts #000000, socks #000000.
+  - body: [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_body_ger26t.png) · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en).
+  - leftSleeve: [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_left_arm_ger26t.png) · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en).
+  - rightSleeve: [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_right_arm_ger26t.png) · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en).
+  - shorts: [Kanchelskis](https://commons.wikimedia.org/wiki/File:Kit_shorts_adidaswhite.png) · [Public domain](https://commons.wikimedia.org/wiki/File:Kit_shorts_adidaswhite.png).
+  - socks: [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_socks_ger26tl.png) · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en).

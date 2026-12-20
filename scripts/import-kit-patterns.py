@@ -9,6 +9,7 @@ import pathlib
 import re
 import urllib.parse
 import urllib.request
+from kit_source_fields import kit_fields
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DESTINATION = ROOT / "football/data/kit-palettes.json"
@@ -38,7 +39,7 @@ def main():
     texts = {revision["revid"]: revision["slots"]["main"]["*"] for page in response["query"]["pages"].values() for revision in page.get("revisions", [])}
     for record in records:
         text = texts[record["source"]["revision"]]
-        fields = dict(re.findall(r"^\|[ \t]*([a-zA-Z_]+[123])[ \t]*=[ \t]*([^\n]*)", text, re.M))
+        fields = kit_fields(text, record.get("kind") == "national")
         for variant, kit in record["kits"].items():
             number = {"home": 1, "away": 2, "third": 3}[variant]
             kit["patterns"] = {}

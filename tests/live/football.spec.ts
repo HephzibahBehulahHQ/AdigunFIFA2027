@@ -127,9 +127,7 @@ async function launchRealMatch(
   );
   await expect(frame.locator("#model-status")).not.toBeVisible();
   await page.screenshot({
-    path: mobile
-      ? "test-results/live-phone.png"
-      : "test-results/live-desktop.png",
+    path: `test-results/live-${mobile ? "phone" : "desktop"}${clubs ? `-${clubs.competition}-${clubs.home}-${clubs.away}` : ""}.png`,
   });
   return { frame, snapshot, selection };
 }
@@ -275,4 +273,41 @@ test("actual German squads use sourced strips and the reconstructed home venue",
     state.players[state.controlled].externalId,
   );
   expect(state.portrait.visible).toBe(true);
+});
+
+test("actual national squads use licensed country kits and real shirt numbers", async ({
+  page,
+}) => {
+  const { snapshot, selection } = await launchRealMatch(page, false, {
+    competition: "fifa.friendly",
+    home: "657",
+    away: "448",
+  });
+  const state = await snapshot();
+  expect(state.characters.kitPalettes.map((p: any) => p.season)).toEqual([
+    "2026",
+    "2026",
+  ]);
+  expect(
+    state.characters.kitPalettes.map((p: any) => p.patternsLoaded),
+  ).toEqual([3, 3]);
+  expect(state.characters.uniformColors[1]).toMatchObject({
+    shorts: "009b68",
+    socks: "009b68",
+  });
+  expect(state.characters.uniformColors[12]).toMatchObject({
+    shorts: "000040",
+    socks: "fe080a",
+  });
+  for (const team of [selection.home, selection.away]) {
+    expect(new Set(team.lineup.map((p: any) => p.number)).size).toBe(11);
+    for (const p of team.lineup) {
+      if (!p.numberSource) continue;
+      expect(p.numberSource.teamId).toBe(team.id);
+      expect(Date.parse(p.numberSource.date)).toBeLessThanOrEqual(Date.now());
+      expect(p.numberSource.url).toMatch(
+        /^https:\/\/www\.espn\.com\/soccer\/match\/_\/gameId\/\d+$/,
+      );
+    }
+  }
 });

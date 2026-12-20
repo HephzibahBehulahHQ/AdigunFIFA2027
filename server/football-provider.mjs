@@ -1,3 +1,7 @@
+import {
+  recentNationalMatches,
+  addVerifiedShirtNumbers,
+} from "./national-shirt-numbers.mjs";
 const ROOT = "https://site.api.espn.com/apis/";
 const slug = (value) => {
   if (
@@ -223,6 +227,7 @@ export function chooseLineup(roster, formation = "4-3-3") {
   }[formation];
   if (!slots) throw Error("Unsupported formation");
   const result = [];
+  const usedNumbers = new Set();
   for (const [role, count] of Object.entries(slots)) {
     const eligible = roster.players
       .filter((p) => p.role === role && p.number !== null)
@@ -233,7 +238,18 @@ export function chooseLineup(roster, formation = "4-3-3") {
       throw Error(
         `Squad lacks ${count} numbered ${role} players for ${formation}`,
       );
-    result.push(...eligible.slice(0, count));
+    const chosen = [];
+    for (const player of eligible) {
+      if (usedNumbers.has(player.number)) continue;
+      chosen.push(player);
+      usedNumbers.add(player.number);
+      if (chosen.length === count) break;
+    }
+    if (chosen.length !== count)
+      throw Error(
+        "Starting XI must have eleven unique players and shirt numbers",
+      );
+    result.push(...chosen);
   }
   if (
     new Set(result.map((p) => p.id)).size !== 11 ||
@@ -390,6 +406,30 @@ export function createFootballProvider(
         else if (action === "roster") {
           const raw = await get(base + "teams/" + teamId(team) + "/roster");
           data = normalizeRoster(raw, team, league);
+          if (
+            league === "fifa.friendly" &&
+            data.players.filter((p) => p.number !== null).length < 11
+          ) {
+            try {
+              const year = Number(data.season.match(/\b20\d{2}\b/)?.[0]);
+              if (!Number.isInteger(year))
+                throw Error("National season year unavailable");
+              const schedule = await get(
+                base + "teams/" + teamId(team) + "/schedule?season=" + year,
+              );
+              for (const event of recentNationalMatches(schedule, team, year)) {
+                const summary = await get(base + "summary?event=" + event.id);
+                data = addVerifiedShirtNumbers(data, summary, event, team);
+                try {
+                  chooseLineup(data);
+                  break;
+                } catch {}
+              }
+            } catch (error) {
+              if (error?.name === "AbortError") throw error;
+              // Keep the published roster when optional match evidence is unavailable.
+            }
+          }
           providerUpdatedAt = data.providerUpdatedAt;
         } else if (action === "standings") {
           data = normalizeStandings(await get(base + "standings", "v2"));
