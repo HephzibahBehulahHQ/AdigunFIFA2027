@@ -1,3 +1,4 @@
+import { book } from "./discipline.js";
 import { recordFrame } from "./replay.js";
 import { matchWeather, MATCH_WEATHER } from "./weather.js";
 import { applySubstitutions } from "./substitutions.js";
@@ -150,6 +151,7 @@ export class Match {
     }
     this.controlled = this.userTeam * 11 + 9;
     this.lastOwner = 9;
+    this.cards = [];
     this.score = [0, 0];
     this.time = 0;
     this.phase = "playing";
@@ -223,9 +225,9 @@ export class Match {
     }
     const id =
       this.players
-        .filter((p) => p.team === team && p.role === "FWD")
+        .filter((p) => !p.sentOff && p.team === team && p.role === "FWD")
         .sort((a, b) => Math.abs(a.homeZ) - Math.abs(b.homeZ))[0]?.id ??
-      team * 11 + 9;
+      this.players.find((p) => p.team === team && !p.gk && !p.sentOff).id;
     this.players[id].x = -this.attackDirection(team);
     this.players[id].z = 0;
     this.ball = {
@@ -244,7 +246,7 @@ export class Match {
   }
   kick(p, power, target, loft = 0, curve = 0) {
     this.offside = offsideAtKick(
-      this.players,
+      this.players.filter((x) => !x.sentOff),
       p.team,
       this.ball,
       p.id,
@@ -271,6 +273,7 @@ export class Match {
     this.events.push({ type: "kick" });
   }
   attemptTackle(p) {
+    if (p.sentOff || this.phase !== "playing") return;
     const b = this.ball;
     p.slide = 0.5;
     const carrier = this.players[b.owner];
@@ -281,11 +284,16 @@ export class Match {
     ) {
       const heading = carrier.angle - p.angle;
       if (Math.abs(Math.atan2(Math.sin(heading), Math.cos(heading))) < 0.65) {
+        const card = book(this, p);
+        if (this.phase === "abandoned") {
+          this.events.push({ type: "abandoned", card });
+          return;
+        }
         if (
           inDefendingPenaltyArea(carrier, this.attackDirection(carrier.team))
         ) {
           awardInMatchPenalty(this, carrier);
-          this.events.push({ type: "foul", penalty: true });
+          this.events.push({ type: "foul", card, penalty: true });
           return;
         }
         this.phase = "restart";
@@ -299,7 +307,7 @@ export class Match {
             (this.teams?.[carrier.team].name ||
               (carrier.team ? "Away" : "Home")),
         };
-        this.events.push({ type: "foul" });
+        this.events.push({ type: "foul", card });
       } else {
         b.owner = p.id;
         b.last = p.team;
@@ -315,7 +323,11 @@ export class Match {
     if (kind === "switch") {
       this.controlled = this.players
         .filter(
-          (x) => x.team === this.userTeam && !x.gk && x.id !== this.controlled,
+          (x) =>
+            !x.sentOff &&
+            x.team === this.userTeam &&
+            !x.gk &&
+            x.id !== this.controlled,
         )
         .sort(
           (a, c) =>
@@ -343,7 +355,10 @@ export class Match {
     } else if (kind === "pass" || kind === "through" || kind === "lob") {
       const forward = { x: Math.sin(p.angle), z: Math.cos(p.angle) };
       const mates = this.players
-        .filter((x) => x.team === this.userTeam && x.id !== p.id && !x.gk)
+        .filter(
+          (x) =>
+            !x.sentOff && x.team === this.userTeam && x.id !== p.id && !x.gk,
+        )
         .sort((a, c) => {
           const rank = (q) =>
             ((q.x - p.x) * forward.x + (q.z - p.z) * forward.z) * 1.6 -
@@ -375,6 +390,7 @@ export class Match {
   tick(dt, input = {}) {
     dt = clamp(dt, 0, 0.05);
     this.events = [];
+    if (this.phase === "abandoned") return;
     if (this.phase === "finished" || this.phase === "halftime") return;
     if (tickPenaltyPreparation(this, dt, input)) return;
     if (this.phase === "goal" || this.phase === "restart") {
@@ -389,7 +405,7 @@ export class Match {
         } else {
           const r = this.restart,
             p = this.players
-              .filter((p) => p.team === r.team)
+              .filter((p) => !p.sentOff && p.team === r.team)
               .sort(
                 (a, b) =>
                   Math.hypot(a.x - r.x, a.z - r.z) -
@@ -413,7 +429,7 @@ export class Match {
           if (r.indirect) {
             p.angle = (this.attackDirection(r.team) * Math.PI) / 2;
             for (const opponent of this.players.filter(
-              (o) => o.team !== r.team,
+              (o) => !o.sentOff && o.team !== r.team,
             )) {
               const dx = opponent.x - r.x,
                 dz = opponent.z - r.z,
@@ -519,7 +535,10 @@ export class Match {
       this.stats.possession += dt;
     for (const team of [0, 1]) {
       const nearest = this.players
-        .filter((p) => p.team === team && !p.gk && p.id !== this.controlled)
+        .filter(
+          (p) =>
+            !p.sentOff && p.team === team && !p.gk && p.id !== this.controlled,
+        )
         .sort(
           (a, c) =>
             Math.hypot(a.x - b.x, a.z - b.z) - Math.hypot(c.x - b.x, c.z - b.z),
@@ -527,7 +546,7 @@ export class Match {
         .slice(0, 2)
         .map((p) => p.id);
       for (const p of this.players.filter(
-        (p) => p.team === team && p.id !== this.controlled,
+        (p) => !p.sentOff && p.team === team && p.id !== this.controlled,
       )) {
         if (tickPenaltyKeeper(this, p, dt)) continue;
         if (
@@ -537,7 +556,7 @@ export class Match {
           !this.indirect.kicked
         ) {
           const mate = this.players
-            .filter((q) => q.team === team && q.id !== p.id)
+            .filter((q) => !q.sentOff && q.team === team && q.id !== p.id)
             .sort(
               (a, c) =>
                 Math.hypot(a.x - p.x, a.z - p.z) -
@@ -592,7 +611,7 @@ export class Match {
         }
       }
     }
-    separatePlayers(this.players);
+    separatePlayers(this.players.filter((p) => !p.sentOff));
     const carrier = this.players[b.owner];
     if (
       !this.penalty &&
@@ -603,6 +622,7 @@ export class Match {
       const challenger = this.players
         .filter(
           (p) =>
+            !p.sentOff &&
             p.team !== carrier.team &&
             !p.gk &&
             Math.hypot(p.x - carrier.x, p.z - carrier.z) < 1.6,
@@ -661,6 +681,7 @@ export class Match {
         const catcher = this.players
           .filter(
             (p) =>
+              !p.sentOff &&
               Math.hypot(p.x - b.x, p.z - b.z) < (p.gk ? 1.8 : 1) &&
               b.y < (p.gk ? 2.5 : 0.9),
           )

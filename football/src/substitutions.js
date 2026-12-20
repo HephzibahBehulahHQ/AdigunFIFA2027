@@ -90,6 +90,8 @@ export function applySubstitutions(match, changes, team = match.userTeam) {
     throw Error("A sourced team is required");
   if (!["goal", "restart", "halftime"].includes(match.phase) || match.shootout)
     throw Error("Substitutions require a stoppage or halftime");
+  if (changes.some((c) => match.players[team * 11 + c.slot]?.sentOff))
+    throw Error("Dismissed players cannot be replaced");
   const history = [
     ...(match.substitutions || []),
     {

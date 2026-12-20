@@ -32,7 +32,9 @@ export function createSubstitutionPanel(getMatch, onChange, t) {
       const team = match.userTeam,
         previous = off.value;
       off.replaceChildren();
-      for (const p of match.players.filter((p) => p.team === team))
+      for (const p of match.players.filter(
+        (p) => !p.sentOff && p.team === team,
+      ))
         off.add(new Option(`${p.name} · ${p.number}`, String(p.id)));
       if ([...off.options].some((o) => o.value === previous))
         off.value = previous;
