@@ -170,3 +170,7 @@ Arsenal and Real Madrid now use their fifth published goalkeeper variant when th
 ## Match discipline checkpoint
 
 The simplified outfield slide foul from behind now receives a yellow card. A second booking dismisses the offender, prevents replacement and removes them from simulation, display and control. Below seven active players the game abandons the fixture without awarding a result. The pause menu and saved game retain card history. Training, goalkeeper sanctions, straight reds, broader referee judgement and tournament suspensions remain outside this checkpoint.
+
+## Denial of a clear scoring opportunity
+
+An outfield sliding foul from behind outside the penalty area can now produce a straight red. The simulation considers possession, direction, distance to goal and available cover. Numerical thresholds are game heuristics. The penalty-area ball challenge retains the existing caution. Both types of dismissal survive reload and exclude the offender from control. Goalkeeper sanctions, other straight-red offences and competition suspensions remain open.

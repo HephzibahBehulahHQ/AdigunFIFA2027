@@ -1,18 +1,58 @@
+import { inDefendingPenaltyArea } from "./in-match-penalty.js";
+
+// Conservative gameplay interpretation of Law 12 for a slide challenging
+// for the ball. A penalty-area challenge retains the caution.
+function deniesClearChance(match, offender, runner) {
+  const direction = match.attackDirection(runner.team);
+  if (
+    inDefendingPenaltyArea(runner, direction) ||
+    match.ball.owner !== runner.id
+  )
+    return false;
+  const dx = 52.5 * direction - runner.x,
+    dz = -runner.z;
+  const distance = Math.hypot(dx, dz);
+  if (distance > 30 || distance === 0 || Math.abs(runner.z) > 16) return false;
+  const forward = Math.sin(runner.angle) * dx + Math.cos(runner.angle) * dz;
+  if (forward < 0.8 * distance) return false;
+  if ((runner.x - offender.x) * dx + (runner.z - offender.z) * dz <= 0)
+    return false;
+  // Count defenders able to cover the line of approach, including a keeper.
+  let cover = 0;
+  for (const p of match.players) {
+    if (p.team === runner.team || p === offender || p.sentOff) continue;
+    const x = p.x - runner.x,
+      z = p.z - runner.z;
+    const along = (x * dx + z * dz) / distance;
+    const across = Math.abs(x * dz - z * dx) / distance;
+    if (
+      along >= -1 &&
+      along <= distance + 1 &&
+      across <= 4 + Math.max(0, along) * 0.45
+    )
+      cover++;
+  }
+  return cover < 2;
+}
 // The engine's outfield sliding foul from behind is treated as reckless.
-export function book(match, player) {
+export function book(match, player, runner) {
   if (player.gk || player.sentOff || match.training) return null;
-  const second = match.cards.some(
-    (c) => c.id === player.id && c.externalId === player.externalId,
-  );
+  const straight = deniesClearChance(match, player, runner);
+  const second =
+    !straight &&
+    match.cards.some(
+      (c) => c.id === player.id && c.externalId === player.externalId,
+    );
   const card = {
     id: player.id,
     externalId: player.externalId,
     name: player.name,
     time: match.time,
     second,
+    ...(straight ? { reason: "denied-clear-chance" } : {}),
   };
   match.cards.push(card);
-  if (second) {
+  if (second || straight) {
     player.sentOff = true;
     const teammates = match.players.filter(
       (p) => p.team === player.team && !p.sentOff,
@@ -34,6 +74,7 @@ export function validateCards(save) {
     out = new Set();
   let time = 0;
   for (const c of cards) {
+    const straight = c.reason === "denied-clear-chance";
     const team = Math.floor(c.id / 11),
       slot = c.id % 11;
     const source = [save.selection.home, save.selection.away][team];
@@ -54,14 +95,15 @@ export function validateCards(save) {
       c.time < time ||
       c.time > save.time ||
       out.has(c.id) ||
-      booked.has(c.externalId) !== c.second ||
+      (c.reason !== undefined && !straight) ||
+      (!straight && booked.has(c.externalId)) !== c.second ||
       save.training ||
       save.shootout
     )
       throw Error("Invalid card history");
     time = c.time;
     booked.add(c.externalId);
-    if (c.second) {
+    if (c.second || straight) {
       if (
         (save.substitutions || []).some(
           (s) =>

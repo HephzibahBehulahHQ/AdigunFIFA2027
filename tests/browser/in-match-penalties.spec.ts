@@ -153,3 +153,37 @@ test("a second booking removes the defender and preserves the decision on reload
     if (!attempt) await page.reload();
   }
 });
+
+test("straight red survives a saved free kick and excludes the defender from control", async ({
+  page,
+}) => {
+  test.setTimeout(150000);
+  await installFootballFixture(page);
+  const m = penaltyScenario({ userTeam: 1 });
+  Object.assign(m.players[9], { x: 32, z: 0 });
+  Object.assign(m.players[12], { x: 31, z: 0 });
+  Object.assign(m.players[11], { x: 49, z: 0 });
+  m.ball.x = 32.8;
+  m.action("tackle");
+  const game = captureMatch(m);
+  await page.addInitScript(
+    ({ key, game }) => localStorage.setItem(key, JSON.stringify(game)),
+    { key: ACTIVE_MATCH_KEY, game },
+  );
+  await page.goto("/football/?resume=1");
+  const state = () =>
+    page.evaluate(() => (window as any).adigunMatch?.snapshot());
+  await expect
+    .poll(async () => (await state())?.characters.loaded, { timeout: 90000 })
+    .toBe(22);
+  const result = await state();
+  expect(result.players[12]).toMatchObject({ sentOff: true, rendered: false });
+  expect(result.controlled).not.toBe(12);
+  await page.getByLabel("Pause match", { exact: true }).click();
+  await expect(page.locator("#card-history")).toContainText("Straight red");
+  await expect(page.locator("#card-history")).toContainText(m.players[12].name);
+  await page.locator("#player-search").fill(m.players[12].name);
+  await expect(
+    page.getByRole("button", { name: m.players[12].name }),
+  ).toHaveCount(0);
+});
