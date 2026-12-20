@@ -23,6 +23,8 @@ let phase = "preflight",
   appServer,
   providerServer;
 const fatal = (error) => {
+  if (["mail-delivery-failed", "readiness-failed"].includes(error?.message))
+    log("fixed failure reason: " + error.message);
   console.error(
     "FIFA isolated provider FAILED at " +
       phase +
@@ -479,6 +481,45 @@ try {
             : Buffer.concat(chunks),
         },
       );
+      const endpoint = new URL(req.url, expected.FIFA_TEST_APP_URL).pathname
+        .split("/")
+        .at(-1);
+      let action = "invalid";
+      try {
+        const data = JSON.parse(Buffer.concat(chunks).toString());
+        const candidate = data.step || data.operation;
+        if (
+          [
+            "guest",
+            "begin",
+            "verify",
+            "cancel",
+            "sign-out",
+            "list",
+            "read",
+            "save",
+            "rename",
+            "delete",
+            "upload",
+          ].includes(candidate)
+        )
+          action = candidate;
+        if (
+          candidate === "begin" &&
+          ["register", "sign-in", "reset-password"].includes(data.mode)
+        )
+          action += "-" + data.mode;
+      } catch {}
+      log(
+        "native " +
+          (["account", "projects", "profile", "avatar"].includes(endpoint)
+            ? endpoint
+            : "unknown") +
+          "/" +
+          action +
+          " status " +
+          response.status,
+      );
       const headers = Object.fromEntries(response.headers);
       const cookies = response.headers.getSetCookie();
       if (cookies.length) headers["set-cookie"] = cookies;
@@ -920,6 +961,8 @@ try {
 } catch (error) {
   // Deliberately omit exception messages, response bodies, locators, DOM and stack:
   // they may contain an email code, password, test key or provider token.
+  if (["mail-delivery-failed", "readiness-failed"].includes(error?.message))
+    log("fixed failure reason: " + error.message);
   console.error(
     "FIFA isolated provider FAILED at " +
       phase +
