@@ -1,3 +1,11 @@
+import {
+  acceptedEpoch,
+  acceptedEpochKey,
+  signedOutKey,
+  locallySignedOut,
+  denyLocalRestore,
+  acceptVerifiedEpoch,
+} from "./continuity.js";
 import { useEffect, useRef, useState } from "react";
 import App from "../App";
 import { AccountSessionContext } from "./AccountProfile";
@@ -11,7 +19,7 @@ export default function AccountBoundary() {
     [message, setMessage] = useState("");
   const current = useRef<any>(null),
     epoch = useRef(0),
-    signedOut = useRef(false);
+    signedOut = useRef(locallySignedOut());
   const channel = useRef<BroadcastChannel | null>(null);
   const t = (text: string) => translate(text, getPreferences().language);
   function clear() {
@@ -20,7 +28,7 @@ export default function AccountBoundary() {
     current.current = null;
     setIdentity(null);
   }
-  function verified(value: any) {
+  function verified(value: any, interactive = false) {
     if (
       value.step !== "signed-in" ||
       !/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(
@@ -28,6 +36,15 @@ export default function AccountBoundary() {
       )
     )
       return;
+    if (
+      !interactive &&
+      (locallySignedOut() || acceptedEpoch() !== value.identityEpoch)
+    ) {
+      clear();
+      setChecking(false);
+      return;
+    }
+    if (interactive) acceptVerifiedEpoch(value.identityEpoch);
     if (
       current.current?.userID !== value.userID ||
       current.current?.identityEpoch !== value.identityEpoch
@@ -42,7 +59,11 @@ export default function AccountBoundary() {
     signedOut.current = false;
   }
   async function restore() {
-    if (signedOut.current) return;
+    if (signedOut.current || locallySignedOut() || !acceptedEpoch()) {
+      clear();
+      setChecking(false);
+      return;
+    }
     const requestEpoch = ++epoch.current;
     setChecking(true);
     try {
@@ -62,7 +83,7 @@ export default function AccountBoundary() {
     setPreferences(getPreferences());
     restore();
     const hide = () => {
-      if (!document.hasFocus()) setChecking(true);
+      if (current.current && !document.hasFocus()) setChecking(true);
     };
     const focus = () => {
       if (!document.hidden) restore();
@@ -85,8 +106,22 @@ export default function AccountBoundary() {
           clear();
           setChecking(false);
           setOpen(false);
-        } else restore();
+        } else {
+          signedOut.current = locallySignedOut();
+          restore();
+        }
       };
+    const continuity = (event: StorageEvent) => {
+      if ([acceptedEpochKey, signedOutKey].includes(event.key || "")) {
+        signedOut.current = locallySignedOut();
+        if (signedOut.current) {
+          clear();
+          setChecking(false);
+          setOpen(false);
+        } else restore();
+      }
+    };
+    addEventListener("storage", continuity);
     addEventListener("blur", hide);
     addEventListener("focus", focus);
     addEventListener("pagehide", hide);
@@ -98,6 +133,7 @@ export default function AccountBoundary() {
     return () => {
       clearInterval(timer);
       bc?.close();
+      removeEventListener("storage", continuity);
       removeEventListener("blur", hide);
       removeEventListener("focus", focus);
       removeEventListener("pagehide", hide);
@@ -121,6 +157,7 @@ export default function AccountBoundary() {
   async function signOut() {
     signedOut.current = true;
     clear();
+    denyLocalRestore();
     setOpen(false);
     setChecking(true);
     setMessage("");
@@ -174,7 +211,7 @@ export default function AccountBoundary() {
           language={getPreferences().language}
           onClose={() => setOpen(false)}
           onVerified={(value) => {
-            verified(value);
+            verified(value, true);
             channel.current?.postMessage("changed");
           }}
         />

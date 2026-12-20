@@ -13,6 +13,7 @@ const env = {
   ACCOUNT_LIMITER: { limit: async () => ({ success: true }) },
 };
 
+const contextEpochs = new Map();
 function post(data, cookie = "", from = origin) {
   return worker.fetch(
     new Request(origin + "/api/account", {
@@ -21,6 +22,9 @@ function post(data, cookie = "", from = origin) {
         Origin: from,
         Cookie: cookie,
         "Content-Type": "application/json",
+        ...(contextEpochs.has(cookie.split(";")[0])
+          ? { "X-Account-Epoch": contextEpochs.get(cookie.split(";")[0]) }
+          : {}),
       },
       body: JSON.stringify(data),
     }),
@@ -152,6 +156,7 @@ test("product registration and every sign-in require email OTP before releasing 
     assert.equal(JSON.stringify(identity).includes("auth-access"), false);
     const sessionCookie = signedIn.headers.getSetCookie()[1].split(";")[0];
     assert.match(sessionCookie, /^__Host-adigunfifa2027-session=/);
+    contextEpochs.set(sessionCookie, identity.identityEpoch);
     assert.equal(
       (await (await post({ step: "guest" }, sessionCookie)).json()).step,
       "signed-in",
@@ -174,7 +179,10 @@ test("product registration and every sign-in require email OTP before releasing 
         (
           await activeProductAccess(
             new Request(origin, {
-              headers: { Cookie: sessionCookie + "; " + expiredTrial },
+              headers: {
+                Cookie: sessionCookie + "; " + expiredTrial,
+                "X-Account-Epoch": identity.identityEpoch,
+              },
             }),
             env,
           )
@@ -288,6 +296,7 @@ test("session restore revalidates stable owner and provider binding without retu
     identityEpoch: "epoch-A",
     expiresAt: Date.now() + 3600000,
   });
+  contextEpochs.set(saved, "epoch-A");
   let owner = A,
     allowed = true,
     failed = false;
@@ -519,4 +528,43 @@ test("explicit account change and sign-out clear the pending verification cookie
     signedOut.headers.get("set-cookie"),
     /__Host-adigunfifa2027-session=;.*Max-Age=0/,
   );
+});
+
+test("restore requires accepted continuity, while resume never returns prior session identity", async () => {
+  const saved = await storedSession({
+    kind: "session",
+    userID: "11111111-1111-4111-8111-111111111111",
+    accessToken: "synthetic-only-token",
+    identityEpoch: "continuity-current",
+    expiresAt: Date.now() + 3600000,
+  });
+  let calls = 0;
+  const mocked = mock.method(globalThis, "fetch", async () => {
+    calls++;
+    throw Error("No upstream expected for denied continuity");
+  });
+  try {
+    assert.equal(
+      (await (await post({ step: "guest", allowStart: false }, saved)).json())
+        .step,
+      "guest",
+    );
+    const resumed = await (await post({ step: "resume" }, saved)).json();
+    assert.deepEqual(resumed, { step: "resume" });
+    contextEpochs.set(saved, "continuity-current");
+    assert.equal(
+      (
+        await (
+          await post(
+            { step: "guest", allowStart: false },
+            saved + "; __Host-adigunfifa2027-local-signout=1",
+          )
+        ).json()
+      ).step,
+      "guest",
+    );
+    assert.equal(calls, 0);
+  } finally {
+    mocked.mock.restore();
+  }
 });
