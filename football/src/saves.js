@@ -12,6 +12,7 @@ export function validateMatchSave(s) {
   validateSelection(s.selection);
   matchWeather(s.weather);
   substitutionState(s.selection, s.substitutions, {
+    cards: s.cards,
     time: s.time,
     duration: s.duration,
     half: s.half ?? 1,
@@ -223,6 +224,7 @@ export function restoreMatch(match, snapshot) {
   match.time = s.time;
   match.phase = s.phase;
   match.lastBoxChallengeAt = s.lastBoxChallengeAt ?? -1;
+  match.cards = structuredClone(s.cards || []);
   restoreSubstitutions(match, s.substitutions);
   match.score = [...s.score];
   match.wait = s.wait;
@@ -232,7 +234,6 @@ export function restoreMatch(match, snapshot) {
   match.lastOwner = s.ball.owner;
   match.stats = { ...s.stats };
   for (const p of s.players) Object.assign(match.players[p.id], p);
-  match.cards = structuredClone(s.cards || []);
   const out = validateCards(s);
   for (const p of match.players) p.sentOff = out.has(p.id);
   for (const team of [0, 1]) assignKeeper(match.players, team);
