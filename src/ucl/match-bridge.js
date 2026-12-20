@@ -1,3 +1,4 @@
+import { unavailable, eligibleRoster, checkDismissals } from "./suspensions.js";
 import {
   validateSeason,
   recordLeagueResult,
@@ -73,11 +74,18 @@ export async function prepareSeasonMatch(state, readData) {
     a.data?.league !== league
   )
     throw Error("Sourced roster does not match this competition fixture.");
+  const absences = unavailable(state, fixture);
   const selection = {
     version: 1,
     competition: { id: league, name: "UEFA Champions League" },
-    home: { ...home, ...chooseMatchSquad(h.data, "4-3-3") },
-    away: { ...away, ...chooseMatchSquad(a.data, "4-3-3") },
+    home: {
+      ...home,
+      ...chooseMatchSquad(eligibleRoster(h.data, absences), "4-3-3"),
+    },
+    away: {
+      ...away,
+      ...chooseMatchSquad(eligibleRoster(a.data, absences), "4-3-3"),
+    },
     formation: "4-3-3",
     controlledTeam: state.userTeamId === fixture.awayId ? 1 : 0,
     retrievedAt: catalogue.retrievedAt,
@@ -122,6 +130,20 @@ export function applySeasonMatch(state, ticket, result) {
     throw Error(
       "The saved season changed or this fixture was already completed. Its result was not overwritten.",
     );
+  const dismissals = structuredClone(result.dismissals ?? []);
+  checkDismissals({
+    ...fixture,
+    homeGoals: result.home,
+    source: "gameplay",
+    dismissals,
+  });
+  if (
+    dismissals.some((d) =>
+      unavailable(state, fixture).some((p) => p.playerId === d.playerId),
+    )
+  )
+    throw Error("Suspended player cannot appear");
+  const report = dismissals.length ? { dismissals } : {};
   if (fixture.stage === "penalties") {
     const tie = state.rounds[state.phase].find((t) => t.id === fixture.tieId),
       reverse = fixture.homeId !== tie.homeId;
@@ -140,7 +162,7 @@ export function applySeasonMatch(state, ticket, result) {
   if (fixture.stage === "extra-time") {
     const tie = state.rounds[state.phase].find((t) => t.id === fixture.tieId);
     const reversed = fixture.homeId !== tie.homeId;
-    return recordKnockoutExtraTime(
+    const next = recordKnockoutExtraTime(
       state,
       fixture.tieId,
       {
@@ -150,19 +172,36 @@ export function applySeasonMatch(state, ticket, result) {
       },
       { revision: ticket.revision },
     );
+    if (dismissals.length) {
+      const leg = next.rounds[state.phase].find((t) => t.id === fixture.tieId)
+        .legs[fixture.legIndex];
+      leg.dismissals = [...(leg.dismissals || []), ...dismissals];
+      checkDismissals(leg);
+    }
+    return next;
   }
   if (fixture.tieId)
     return recordKnockoutLeg(
       state,
       fixture.tieId,
       fixture.legIndex,
-      { homeGoals: result.home, awayGoals: result.away, source: "gameplay" },
+      {
+        homeGoals: result.home,
+        awayGoals: result.away,
+        source: "gameplay",
+        ...report,
+      },
       { revision: ticket.revision },
     );
   return recordLeagueResult(
     state,
     fixture.id,
-    { homeGoals: result.home, awayGoals: result.away, source: "gameplay" },
+    {
+      homeGoals: result.home,
+      awayGoals: result.away,
+      source: "gameplay",
+      ...report,
+    },
     { revision: ticket.revision },
   );
 }

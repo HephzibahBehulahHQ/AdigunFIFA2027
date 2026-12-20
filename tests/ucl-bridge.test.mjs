@@ -355,3 +355,40 @@ test("incomplete and forged shootout totals cannot decide a UEFA winner", () => 
     /disagrees/,
   );
 });
+
+import { unavailable, eligibleRoster } from "../src/ucl/suspensions.js";
+import { importSeason, exportSeason } from "../src/ucl/store.js";
+test("a dismissal excludes the athlete for exactly one club fixture across export and reload", () => {
+  const s = simulateMatchday(season());
+  const roster = read("arsenal-roster.json").data;
+  const player = roster.players.find((p) => p.role === "DEF");
+  const ban = {
+    teamId: s.userTeamId,
+    playerId: player.id,
+    name: player.name,
+    reason: "straight-red",
+  };
+  const n = importSeason(
+    exportSeason(
+      applySeasonMatch(s, ticket(s), { home: 1, away: 1, dismissals: [ban] }),
+    ),
+  );
+  const absent = unavailable(n, pendingPlayerFixture(n));
+  assert.deepEqual(absent, [ban]);
+  assert.ok(
+    !eligibleRoster({ ...roster, teamId: s.userTeamId }, absent).players.some(
+      (p) => p.id === player.id,
+    ),
+  );
+  const other = simulateMatchday(n);
+  assert.deepEqual(unavailable(other, pendingPlayerFixture(other)), [ban]);
+  const served = applySeasonMatch(other, ticket(other), { home: 2, away: 0 });
+  assert.deepEqual(unavailable(served, pendingPlayerFixture(served)), []);
+  assert.throws(() =>
+    applySeasonMatch(s, ticket(s), {
+      home: 0,
+      away: 0,
+      dismissals: [ban, ban],
+    }),
+  );
+});

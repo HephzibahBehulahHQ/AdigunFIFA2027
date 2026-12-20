@@ -182,3 +182,7 @@ Keepers are eligible for the existing slide-foul cautions and denial-of-chance d
 ## Reserve goalkeeper checkpoint
 
 During an eligible regulation stoppage after a keeper dismissal, select the active emergency goalkeeper marked GK in the substitution panel and bring on a sourced bench goalkeeper. The dismissed slot stays empty. The substitution uses normal allowances and the new keeper retains control after reload. This requires an eligible reserve and does not add extra-time substitution support.
+
+## UEFA dismissal suspensions
+
+Completed gameplay fixtures retain straight-red and second-yellow dismissals in the season result. A dismissed athlete is unavailable to that club for its next fixture. The roster filter runs before selecting starters and substitutes. Extra time and penalties belong to the same leg for eligibility. Import, reload and simulations of unrelated games do not consume the suspension. This is a one-match game rule, without accumulated yellow cards, extended disciplinary rulings or full player-count continuity into separately launched extra time.
