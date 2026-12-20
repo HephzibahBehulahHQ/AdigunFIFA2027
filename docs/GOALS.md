@@ -146,3 +146,7 @@ Manchester United home fixtures in England’s top division and the Champions Le
 ## Santiago Bernabéu checkpoint
 
 Real Madrid home games in La Liga and the Champions League excluding neutral finals use the estimated renovated Bernabéu with four seating decks and the roof open. See public/licenses/bernabeu.md for the MIT source and limits. Desktop and touch testing covered Real Madrid against Barcelona, player identities, controls and reload. The classic Camp Nou model predates redevelopment and is excluded from current fixtures.
+
+## Replay timing checkpoint
+
+Instant replay uses recorded simulation seconds at half speed, interpolates positions and shortest-arc turns, and retains the goal-line crossing. Controlled player, score, radar and ball velocity follow the sampled frame. Shootouts use the same recorder. The buffer remains limited to 360 simulation samples and is held in memory. Long-term match video storage remains open.

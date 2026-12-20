@@ -1,3 +1,4 @@
+import { recordFrame } from "./replay.js";
 import { matchWeather, MATCH_WEATHER } from "./weather.js";
 import { applySubstitutions } from "./substitutions.js";
 import { offsideAtKick, offsideOnTouch } from "./offside.js";
@@ -738,7 +739,7 @@ export class Match {
         this.phase = "goal";
         this.wait = 3;
         this.kickoff = 1 - team;
-        this.replay = this.frames.slice();
+
         this.events.push({ type: "goal", team });
       } else {
         const defending = this.attackDirection(0) === Math.sign(b.x) ? 1 : 0;
@@ -775,21 +776,9 @@ export class Match {
     )
       endPenaltyPeriod(this);
     this.lastOwner = b.owner;
-    this.frames.push({
-      time: this.time,
-      ball: { x: b.x, y: b.y, z: b.z },
-      players: this.players.map((p) => ({
-        x: p.x,
-        z: p.z,
-        angle: p.angle,
-        externalId: p.externalId,
-        name: p.name,
-        number: p.number,
-        team: p.team,
-        gk: p.gk,
-      })),
-    });
-    if (this.frames.length > 360) this.frames.shift();
+    recordFrame(this, dt);
+    if (this.events.some((event) => event.type === "goal"))
+      this.replay = this.frames.slice();
   }
 }
 

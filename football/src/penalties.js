@@ -1,3 +1,4 @@
+import { recordFrame } from "./replay.js";
 import { Match, clamp, BALL_RADIUS } from "./match.js";
 import { shootoutResult } from "./shootout-rules.js";
 const randomFor = (attempt, index) => {
@@ -109,7 +110,7 @@ export class PenaltyMatch extends Match {
     this.events.push({ type: "penalty", label: outcome.toUpperCase() });
     if (shootoutResult(s.attempts).winner !== null) {
       this.phase = "finished";
-      this.replay = [...this.frames];
+
       this.events.push({ type: "fulltime", score: [...this.score] });
     }
   }
@@ -163,11 +164,7 @@ export class PenaltyMatch extends Match {
         }
       }
     }
-    this.frames.push({
-      time: this.time,
-      ball: { x: b.x, y: b.y, z: b.z },
-      players: this.players.map((p) => ({ x: p.x, z: p.z, angle: p.angle })),
-    });
-    if (this.frames.length > 360) this.frames.shift();
+    recordFrame(this, dt);
+    if (this.phase === "finished") this.replay = this.frames.slice();
   }
 }

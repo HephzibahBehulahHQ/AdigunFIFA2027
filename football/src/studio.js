@@ -1,3 +1,4 @@
+import { sampleReplay, replayRate } from "./replay.js";
 import { createPitchSurface } from "./pitch-surface.js";
 import { createRecordedCrowd } from "./crowd.js";
 import { createHumanSupporters } from "./supporters.js";
@@ -742,7 +743,7 @@ function startReplay() {
   shot = false;
   charge = 0;
   announce(
-    replaying ? "INSTANT REPLAY · R TO RETURN" : "BACK TO MATCH",
+    replaying ? "INSTANT REPLAY · ½× · R TO RETURN" : "BACK TO MATCH",
     replaying ? 20 : 2,
   );
 }
@@ -947,7 +948,7 @@ $("player-search").oninput = () => {
   if (!results.children.length) results.textContent = "—";
 };
 const radar = $("radar").getContext("2d");
-function drawRadar() {
+function drawRadar(view) {
   radar.clearRect(0, 0, 210, 136);
   radar.strokeStyle = "#ffffff4d";
   radar.strokeRect(4, 4, 202, 128);
@@ -958,9 +959,9 @@ function drawRadar() {
   radar.beginPath();
   radar.arc(105, 68, 17, 0, Math.PI * 2);
   radar.stroke();
-  for (const p of match.players) {
+  for (const p of view.players) {
     radar.fillStyle =
-      p.id === match.controlled
+      p.id === view.controlled
         ? "#fff"
         : p.team
           ? selection?.away.color || "#f59e0b"
@@ -969,14 +970,14 @@ function drawRadar() {
     radar.arc(
       105 + p.x * 1.9,
       68 + p.z * 1.87,
-      p.id === match.controlled ? 3.5 : 2.4,
+      p.id === view.controlled ? 3.5 : 2.4,
       0,
       Math.PI * 2,
     );
     radar.fill();
   }
   radar.fillStyle = "#fff";
-  radar.fillRect(103 + match.ball.x * 1.9, 66 + match.ball.z * 1.87, 4, 4);
+  radar.fillRect(103 + view.ball.x * 1.9, 66 + view.ball.z * 1.87, 4, 4);
 }
 function resize() {
   if (immersive?.presenting) return;
@@ -1097,6 +1098,8 @@ window.adigunMatch = {
     },
     paused,
     frames: match.frames.length,
+    replaying,
+    replayTime,
     renderedFrames: renderer.info.render.frame,
     camera: {
       mode: cameraMode,
@@ -1234,14 +1237,15 @@ function loop(now) {
   let replayFrame;
   if (replaying) {
     const frames = match.replay.length ? match.replay : match.frames;
-    replayTime += dt * 45;
-    replayFrame = frames[Math.floor(replayTime) % frames.length];
-    if (replayTime >= frames.length) {
+    if (!paused) replayTime += dt * replayRate;
+    if (replayTime > frames.at(-1).recorded - frames[0].recorded + 0.35) {
       replaying = false;
       announce("BACK TO MATCH");
-    }
+    } else replayFrame = sampleReplay(frames, replayTime);
   }
-  const cp = match.players[match.controlled];
+  const view = replayFrame ?? match;
+  const cp = view.players[view.controlled];
+  const motionDt = replayFrame ? dt * replayRate : dt;
   for (let i = 0; i < models.length; i++) {
     const p = replayFrame?.players[i] || match.players[i],
       { g, limbs } = models[i];
@@ -1260,8 +1264,8 @@ function loop(now) {
     if (models[i].rig)
       characters?.update(
         models[i],
-        dt > 0 ? distance / dt : 0,
-        dt,
+        motionDt > 0 ? distance / motionDt : 0,
+        motionDt,
         paused,
         identity,
       );
@@ -1274,8 +1278,8 @@ function loop(now) {
   }
   const b = replayFrame?.ball || match.ball;
   ballMesh.position.set(b.x, b.y, b.z);
-  ballMesh.rotation.z -= match.ball.vx * dt;
-  ballMesh.rotation.x += match.ball.vz * dt;
+  ballMesh.rotation.z -= b.vx * motionDt;
+  ballMesh.rotation.x += b.vz * motionDt;
   ring.position.set(cp.x, 0.025, cp.z);
   arrow.position.set(cp.x, 3.4 + Math.sin(now * 0.004) * 0.08, cp.z);
   const activePenalty = !replaying ? match.penalty : null;
@@ -1336,7 +1340,7 @@ function loop(now) {
   if (!paused) weatherEffects?.update(dt);
   renderer.render(scene, camera);
   if (!attract) {
-    $("score").textContent = `${match.score[0]} : ${match.score[1]}`;
+    $("score").textContent = `${view.score[0]} : ${view.score[1]}`;
     $("model-status").hidden =
       !characters || characters.state.status === "ready";
     $("model-status").textContent =
@@ -1347,7 +1351,7 @@ function loop(now) {
       ? "PENALTIES"
       : match.training
         ? t("Training")
-        : periodClock(match.time, selection);
+        : periodClock(view.time, selection);
     const penalty = match.shootout || match.penalty;
     document.body.classList.toggle("penalty-mode", !!match.penalty);
     document.body.classList.toggle(
@@ -1377,7 +1381,7 @@ function loop(now) {
     $("power").style.width = `${charge * 100}%`;
     announcement -= paused ? 0 : dt;
     $("announcement").style.opacity = announcement > 0 ? "1" : "0";
-    if (frame % 3 === 0) drawRadar();
+    if (frame % 3 === 0) drawRadar(view);
   }
 }
 renderer.setAnimationLoop(loop);
