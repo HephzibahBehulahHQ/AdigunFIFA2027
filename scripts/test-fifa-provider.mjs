@@ -361,15 +361,35 @@ try {
     dataReady,
     "The actual local Data API must expose this product's source SQL before account tests begin",
   );
+  phase = "bundle-actual-account-worker";
+  const bundleDir = process.env.FIFA_TEST_STACK_DIR + "/worker-bundle";
+  execFileSync(
+    process.execPath,
+    [
+      new URL("../node_modules/wrangler/bin/wrangler.js", import.meta.url)
+        .pathname,
+      "deploy",
+      "--config",
+      "wrangler.accounts.toml",
+      "--dry-run",
+      "--outdir",
+      bundleDir,
+    ],
+    {
+      cwd: root,
+      env: { ...process.env, WRANGLER_SEND_METRICS: "false" },
+      stdio: ["ignore", "pipe", "pipe"],
+    },
+  );
+  phase = "start-native-account-worker";
   runtime = new Miniflare(
     convertV4MiniflareOptions({
       workers: [
         {
           name: "fifa-local-accounts",
           modules: true,
-          modulesRoot: new URL("../", import.meta.url).pathname,
-          scriptPath: new URL("../cloudflare/index.mjs", import.meta.url)
-            .pathname,
+          modulesRoot: bundleDir,
+          scriptPath: bundleDir + "/index.js",
           compatibilityDate: "2026-12-01",
           bindings: {
             SUPABASE_URL: expected.FIFA_TEST_SUPABASE_URL,
