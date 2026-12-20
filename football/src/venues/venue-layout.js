@@ -7,7 +7,7 @@ export function hasAllianzHomeVenue(selection) {
 }
 export function venueSupporterPositions(records, count = 9000) {
   const seats = records.filter((r) =>
-    /^(?:OT-)?[A-Z]+[123]-/.test(r.sectionId),
+    /^(?:OT-)?[A-Z]+[1234]A?-/.test(r.sectionId),
   );
   const total = Math.min(count, seats.length);
   return Array.from({ length: total }, (_, i) => {
