@@ -92,6 +92,9 @@ export async function prepareSeasonMatch(state, readData) {
     source: catalogue.source,
     seasons: [h.data.season, a.data.season],
     ucl: {
+      ...(fixture.stage === "extra-time" && fixture.cautions?.length
+        ? { regulationBookings: fixture.cautions.map((c) => c.playerId) }
+        : {}),
       seasonId: state.id,
       revision: state.revision,
       fixtureId: fixture.id,
@@ -131,19 +134,24 @@ export function applySeasonMatch(state, ticket, result) {
       "The saved season changed or this fixture was already completed. Its result was not overwritten.",
     );
   const dismissals = structuredClone(result.dismissals ?? []);
+  const cautions = structuredClone(result.cautions ?? []);
   checkDismissals({
     ...fixture,
     homeGoals: result.home,
     source: "gameplay",
     dismissals,
+    cautions,
   });
   if (
-    dismissals.some((d) =>
+    [...dismissals, ...cautions].some((d) =>
       unavailable(state, fixture).some((p) => p.playerId === d.playerId),
     )
   )
     throw Error("Suspended player cannot appear");
-  const report = dismissals.length ? { dismissals } : {};
+  const report = {
+    ...(dismissals.length ? { dismissals } : {}),
+    ...(cautions.length ? { cautions } : {}),
+  };
   if (fixture.stage === "penalties") {
     const tie = state.rounds[state.phase].find((t) => t.id === fixture.tieId),
       reverse = fixture.homeId !== tie.homeId;
@@ -172,10 +180,23 @@ export function applySeasonMatch(state, ticket, result) {
       },
       { revision: ticket.revision },
     );
-    if (dismissals.length) {
+    if (dismissals.length || cautions.length) {
       const leg = next.rounds[state.phase].find((t) => t.id === fixture.tieId)
         .legs[fixture.legIndex];
       leg.dismissals = [...(leg.dismissals || []), ...dismissals];
+      const previous = leg.cautions || [];
+      for (const card of cautions) {
+        if (
+          previous.some(
+            (c) => c.playerId === card.playerId && c.teamId === card.teamId,
+          )
+        )
+          leg.dismissals.push({ ...card, reason: "second-yellow" });
+      }
+      const dismissed = new Set(leg.dismissals.map((d) => d.playerId));
+      leg.cautions = [...previous, ...cautions].filter(
+        (c) => !dismissed.has(c.playerId),
+      );
       checkDismissals(leg);
     }
     return next;

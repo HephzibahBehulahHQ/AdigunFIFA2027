@@ -1,4 +1,4 @@
-import { dismissalReport } from "../../src/ucl/suspensions.js";
+import { dismissalReport, cautionReport } from "../../src/ucl/suspensions.js";
 import { broadcastView } from "./broadcast.js";
 import { sampleReplay, replayRate } from "./replay.js";
 import { createPitchSurface } from "./pitch-surface.js";
@@ -968,7 +968,9 @@ function recordResult() {
     awayName: selection?.away.name,
     competition: selection?.competition.name,
     ucl: selection?.ucl,
-    ...(selection?.ucl ? { dismissals: dismissalReport(match) } : {}),
+    ...(selection?.ucl
+      ? { dismissals: dismissalReport(match), cautions: cautionReport(match) }
+      : {}),
     ...(match.shootout
       ? { attempts: structuredClone(match.shootout.attempts) }
       : {}),

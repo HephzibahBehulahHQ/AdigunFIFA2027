@@ -144,3 +144,14 @@ test("dismissed keeper is replaced by an active defender for the penalty, reload
   save.restart.keeperId = 13;
   assert.throws(() => validateMatchSave(save));
 });
+test("regulation yellow counts immediately in extra time and survives reload", () => {
+  const m = penaltyScenario({ userTeam: 1 });
+  m.selection.ucl = {
+    stage: "extra-time",
+    regulationBookings: [m.players[12].externalId],
+  };
+  foul(m);
+  assert.equal(m.cards[0].second, true);
+  assert.ok(m.players[12].sentOff);
+  validateMatchSave(captureMatch(m));
+});
