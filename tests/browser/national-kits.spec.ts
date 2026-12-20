@@ -135,10 +135,14 @@ for (const mobile of [false, true])
         first.characters.kitPalettes.map((p: any) => p.patternsLoaded),
       ).toEqual([3, 3]);
       expect(first.characters.uniformColors[1]).toMatchObject({
+        shortsPattern: true,
+        socksPattern: false,
         shorts: "009b68",
         socks: "009b68",
       });
       expect(first.characters.uniformColors[12]).toMatchObject({
+        shortsPattern: true,
+        socksPattern: true,
         shorts: "000040",
         socks: "fe080a",
       });

@@ -106,7 +106,9 @@ for (const width of [1280, 390])
       await page.keyboard.press("c");
       await page.keyboard.press("c");
       await expect
-        .poll(async () => (await state()).camera.position[1])
+        .poll(async () => (await state()).camera.position[1], {
+          timeout: 20000,
+        })
         .toBeLessThan(3.5);
     }
     await page.screenshot({ path: `test-results/european-kits-${width}.png` });

@@ -1,3 +1,4 @@
+import { garmentUV, legTexture } from "./leg-patterns.js";
 import { stride } from "./stride.js";
 import { playerHeight, fitPlayerHeight } from "./player-height.js";
 import { matchKitPalettes } from "./kit-palettes.js";
@@ -169,7 +170,13 @@ export function createFootballCharacters(
           await Promise.all(
             Object.entries(palettes[team]?.patterns || {})
               .filter(([name]) =>
-                ["body", "leftSleeve", "rightSleeve"].includes(name),
+                [
+                  "body",
+                  "leftSleeve",
+                  "rightSleeve",
+                  "shorts",
+                  "socks",
+                ].includes(name),
               )
               .map(async ([name, asset]) => [
                 name,
@@ -180,6 +187,18 @@ export function createFootballCharacters(
       ),
     );
     if (disposed) return;
+    const mapped = new WeakSet();
+    const legMaps = patternImages.map((images, team) =>
+      Object.fromEntries(
+        ["shorts", "socks"].map((part) => [
+          part,
+          legTexture(part, images[part], palettes[team]?.[part]),
+        ]),
+      ),
+    );
+    for (const maps of legMaps)
+      for (const map of Object.values(maps))
+        if (map) resources.texture.add(map);
     for (let i = 0; i < players.length; i++) {
       const player = players[i],
         model = models[i],
@@ -208,6 +227,9 @@ export function createFootballCharacters(
           ["Football_Shorts", "Football_Socks"].includes(o.material.name)
         ) {
           o.material = o.material.clone();
+          const part =
+            o.material.name === "Football_Shorts" ? "shorts" : "socks";
+          const pattern = !player.gk && legMaps[player.team][part];
           o.material.color.set(
             o.material.name === "Football_Shorts"
               ? (!player.gk && palette?.shorts) ||
@@ -215,6 +237,15 @@ export function createFootballCharacters(
                   "#102337"
               : (!player.gk && palette?.socks) || team.color || "#167b89",
           );
+          if (pattern) {
+            if (!mapped.has(o.geometry)) {
+              garmentUV(o.geometry);
+              mapped.add(o.geometry);
+            }
+            o.material.userData.base = o.material.color.getHexString();
+            o.material.color.set("#ffffff");
+            o.material.map = pattern;
+          }
         }
         if (["Football_Shorts", "Football_Socks"].includes(o.material.name))
           clothes[o.material.name] = o.material;
@@ -354,15 +385,21 @@ export function createFootballCharacters(
                 source: palette.source,
                 sourceCompetition: palette.sourceCompetition,
                 variant: palette.variant,
-                patternsLoaded: Object.values(patternImages[team] || {}).filter(
-                  Boolean,
+                patternsLoaded: ["body", "leftSleeve", "rightSleeve"].filter(
+                  (key) => patternImages[team]?.[key],
                 ).length,
               }
             : null;
         }),
         uniformColors: mixers.map((r) => ({
-          shorts: r.clothes.Football_Shorts?.color.getHexString(),
-          socks: r.clothes.Football_Socks?.color.getHexString(),
+          shortsPattern: !!r.clothes.Football_Shorts?.map,
+          shorts:
+            r.clothes.Football_Shorts?.userData.base ??
+            r.clothes.Football_Shorts?.color.getHexString(),
+          socksPattern: !!r.clothes.Football_Socks?.map,
+          socks:
+            r.clothes.Football_Socks?.userData.base ??
+            r.clothes.Football_Socks?.color.getHexString(),
         })),
         bones,
         skinnedMeshes,
