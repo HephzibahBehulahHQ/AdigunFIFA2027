@@ -5,6 +5,58 @@ export const languages = {
   pcm: "Nigerian Pidgin",
 };
 const words = {
+  "Use a valid email and a password of 12–256 characters.": [
+    "Verwende eine gültige E-Mail-Adresse und ein Passwort mit 12–256 Zeichen.",
+    "Lo ímeèlì tó pé àti ọ̀rọ̀ aṣínà oní àmì 12–256.",
+    "Use correct email and password wey get 12–256 characters.",
+  ],
+  "The email or password is incorrect.": [
+    "Die E-Mail-Adresse oder das Passwort ist falsch.",
+    "Ímeèlì tàbí ọ̀rọ̀ aṣínà kò tọ́.",
+    "Email or password no correct.",
+  ],
+  "The email code is incorrect or expired.": [
+    "Der E-Mail-Code ist falsch oder abgelaufen.",
+    "Kóòdù ímeèlì kò tọ́ tàbí àkókò rẹ̀ ti kọjá.",
+    "Email code no correct or e don expire.",
+  ],
+  "Enter the email code using 6–10 digits.": [
+    "Gib den E-Mail-Code mit 6–10 Ziffern ein.",
+    "Tẹ kóòdù ímeèlì onínọ́mbà 6–10.",
+    "Enter email code with 6–10 numbers.",
+  ],
+  "Request a fresh email code before verifying.": [
+    "Fordere vor der Bestätigung einen neuen E-Mail-Code an.",
+    "Béèrè kóòdù ímeèlì tuntun kí o tó jẹ́rìí.",
+    "Request fresh email code before you verify.",
+  ],
+  "Too many attempts. Please try again later.": [
+    "Zu viele Versuche. Bitte versuche es später erneut.",
+    "Ìgbìyànjú ti pọ̀. Jọ̀wọ́ gbìyànjú lẹ́yìn náà.",
+    "Too many attempts. Abeg try again later.",
+  ],
+  "Server retry time": [
+    "Vom Server vorgegebene Wartezeit",
+    "Àkókò àtúngbìyànjú tí ẹ̀rọ fún",
+    "Server retry time",
+  ],
+  "This account request could not be completed. Return to Sign in or Reset password.":
+    [
+      "Die Kontoanfrage konnte nicht abgeschlossen werden. Kehre zu Anmelden oder Passwort zurücksetzen zurück.",
+      "A kò lè parí ìbéèrè àkọọlẹ̀ yìí. Padà sí Wọlé tàbí Tún ọ̀rọ̀ aṣínà ṣe.",
+      "This account request no complete. Go back to Sign in or Reset password.",
+    ],
+  "The verification email could not be sent. Please try again later.": [
+    "Die Bestätigungs-E-Mail konnte nicht gesendet werden. Bitte versuche es später erneut.",
+    "A kò lè fi ímeèlì ìjẹ́rìí ránṣẹ́. Jọ̀wọ́ gbìyànjú lẹ́yìn náà.",
+    "Verification email no send. Abeg try again later.",
+  ],
+  "Remote sign-out could not be confirmed. Your local workspace is locked.": [
+    "Die Abmeldung beim Server konnte nicht bestätigt werden. Dein lokaler Arbeitsbereich ist gesperrt.",
+    "A kò lè jẹ́rìí ìjáde lórí ẹ̀rọ iṣẹ́. A ti ti ibi iṣẹ́ abẹ́lé rẹ pa.",
+    "Server sign-out never confirm. Your local workspace don lock.",
+  ],
+
   "Saved in this browser. Clearing site data can remove it.": [
     "In diesem Browser gespeichert. Beim Löschen der Websitedaten kann es verloren gehen.",
     "A ti fi pamọ́ sínú aṣàwákiri yìí. Pípa dátà ojúlé rẹ́ lè pa á rẹ́.",

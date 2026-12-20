@@ -105,10 +105,26 @@ export default function AccountDialog({
         );
       }
     } catch (error) {
+      const raw = error instanceof Error ? error.message : "";
+      const [code, retry] = raw.split(" · Retry-After: ");
+      const messages: Record<string, string> = {
+        "invalid-email-or-password":
+          "Use a valid email and a password of 12–256 characters.",
+        "invalid-product-credentials": "The email or password is incorrect.",
+        "invalid-or-expired-email-code":
+          "The email code is incorrect or expired.",
+        "invalid-email-code": "Enter the email code using 6–10 digits.",
+        "email-code-request-required":
+          "Request a fresh email code before verifying.",
+        "wait-and-retry": "Too many attempts. Please try again later.",
+        "product-account-not-authorized":
+          "This account request could not be completed. Return to Sign in or Reset password.",
+        "email-code-unavailable":
+          "The verification email could not be sent. Please try again later.",
+      };
       setMessage(
-        error instanceof Error
-          ? error.message
-          : "Account service unavailable. Try again later.",
+        t(messages[code] || "Account service unavailable. Try again later.") +
+          (retry ? " · " + t("Server retry time") + ": " + retry : ""),
       );
     } finally {
       pending.current = false;
