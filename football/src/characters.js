@@ -1,3 +1,4 @@
+import { stride } from "./stride.js";
 import { playerHeight, fitPlayerHeight } from "./player-height.js";
 import { matchKitPalettes } from "./kit-palettes.js";
 import * as THREE from "three";
@@ -302,19 +303,30 @@ export function createFootballCharacters(
         });
         r.identity = key;
       }
-      const name =
-          speed > 0.1
-            ? speed > 3
-              ? "Jog_Fwd_Loop"
-              : "Walk_Loop"
-            : "Idle_Loop",
-        action = r.actions[name];
+      if (paused) return;
+      const { clip, cycles } = stride(
+        speed,
+        r.neutralHeight,
+        r.current?.getClip().name,
+      );
+      const action = r.actions[clip];
       if (action && r.current !== action) {
-        r.current?.fadeOut(0.18);
-        action.reset().fadeIn(0.18).play();
+        const previous = r.current;
+        const phase =
+          previous && previous.getClip().name !== "Idle_Loop"
+            ? previous.time / previous.getClip().duration
+            : 0;
+        previous?.fadeOut(0.18);
+        action.reset();
+        if (cycles) action.time = phase * action.getClip().duration;
+        action.fadeIn(0.18).play();
         r.current = action;
       }
-      if (!paused) r.mixer.update(dt);
+      if (action)
+        action.setEffectiveTimeScale(
+          cycles ? cycles * action.getClip().duration : 1,
+        );
+      r.mixer.update(dt);
     },
     diagnostics() {
       const roots = [];
@@ -364,6 +376,11 @@ export function createFootballCharacters(
           scale: r.root.scale.y / r.base.scale.y,
         })),
         jerseyIdentities: mixers.map((r) => r.identity),
+        strideCycles: mixers.map(({ current }) =>
+          current && current.getClip().name !== "Idle_Loop"
+            ? current.getEffectiveTimeScale() / current.getClip().duration
+            : 0,
+        ),
         facing: mixers.map((r) => {
           r.root.updateWorldMatrix(true, false);
           const forward = new THREE.Vector3(0, 0, 1).transformDirection(

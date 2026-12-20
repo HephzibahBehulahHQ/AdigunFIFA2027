@@ -150,3 +150,7 @@ Real Madrid home games in La Liga and the Champions League excluding neutral fin
 ## Replay timing checkpoint
 
 Instant replay uses recorded simulation seconds at half speed, interpolates positions and shortest-arc turns, and retains the goal-line crossing. Controlled player, score, radar and ball velocity follow the sampled frame. Shootouts use the same recorder. The buffer remains limited to 360 simulation samples and is held in memory. Long-term match video storage remains open.
+
+## Stride cadence checkpoint
+
+Walk and jog clips now respond to movement speed and model height. A sprint increases cadence, and gait changes retain cycle phase. Direction, pause and sprint checks cover desktop and phone models. Cadence is tuned for the existing animation loops. Individual athlete motion capture and authentic 3D likenesses remain open.

@@ -68,6 +68,20 @@ for (const viewport of [
       ).toBeGreaterThan(0.999);
       expect((front.x * dx + front.z * dz) / distance).toBeGreaterThan(0);
     }
+    const cadence = () =>
+      page.evaluate(() => {
+        const state = (window as any).adigunMatch.snapshot();
+        return state.characters.strideCycles[state.controlled];
+      });
+    await page.keyboard.down("ArrowRight");
+    try {
+      await expect.poll(cadence, { timeout: 15000 }).toBeGreaterThan(1.6);
+      await page.keyboard.down("Shift");
+      await expect.poll(cadence, { timeout: 15000 }).toBeGreaterThan(2);
+    } finally {
+      await page.keyboard.up("Shift");
+      await page.keyboard.up("ArrowRight");
+    }
     const b = await page.evaluate(
       () => (window as any).adigunMatch.snapshot().characters,
     );
