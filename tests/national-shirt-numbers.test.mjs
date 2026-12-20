@@ -132,3 +132,17 @@ test("friendly provider returns actual numbered squads and retains its roster if
   assert.deepEqual(partial.data.players, roster().players);
   assert.throws(() => chooseLineup(partial.data), /numbered/);
 });
+
+test("Nigeria 4-4-2 reserves the shared number 2 for the fourth midfielder", () => {
+  const { rosters } = JSON.parse(
+    readFileSync(
+      new URL("./fixtures/national-api-recordings.json", import.meta.url),
+    ),
+  );
+  const squad = rosters["657"].data;
+  const xi = chooseLineup(squad, "4-4-2");
+  assert.equal(new Set(xi.map((p) => p.number)).size, 11);
+  assert.equal(xi.find((p) => p.number === 2).role, "MID");
+  assert.ok(xi.every((p) => squad.players.includes(p)));
+  assert.throws(() => chooseLineup(squad, "3-5-2"), /5 numbered MID/);
+});

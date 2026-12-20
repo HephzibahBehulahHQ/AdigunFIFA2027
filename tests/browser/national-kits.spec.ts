@@ -105,6 +105,7 @@ for (const mobile of [false, true])
         ).toHaveCount(1);
         await page.getByLabel("Home team", { exact: true }).selectOption("657");
         await page.getByLabel("Away team", { exact: true }).selectOption("448");
+        await page.getByLabel("Match formation").selectOption("4-4-2");
         await expect(
           page.locator('a[title^="Shirt number from"]').first(),
         ).toBeVisible();
@@ -142,10 +143,45 @@ for (const mobile of [false, true])
         socks: "fe080a",
       });
       expect(first.players.map((p: any) => [p.externalId, p.number])).toEqual(
-        [...selection.home.lineup, ...selection.away.lineup].map((p: any) => [
-          p.id,
-          p.number,
-        ]),
+        (mobile
+          ? [...selection.home.lineup, ...selection.away.lineup]
+          : [
+              ...[
+                "194669",
+                "178051",
+                "362266",
+                "263110",
+                "347628",
+                "295515",
+                "343114",
+                "406242",
+                "187638",
+                "175063",
+                "187647",
+              ].map((id) =>
+                recordings.rosters["657"].data.players.find(
+                  (p: any) => p.id === id,
+                ),
+              ),
+              ...[
+                "159443",
+                "198138",
+                "231859",
+                "267711",
+                "298524",
+                "238262",
+                "238472",
+                "251400",
+                "265653",
+                "142200",
+                "268782",
+              ].map((id) =>
+                recordings.rosters["448"].data.players.find(
+                  (p: any) => p.id === id,
+                ),
+              ),
+            ]
+        ).map((p: any) => [p.id, p.number]),
       );
       await native.locator("body").click({ position: { x: 200, y: 260 } });
       const before = await state(),
