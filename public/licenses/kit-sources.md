@@ -412,3 +412,23 @@ Source: [Germany national football team](https://en.wikipedia.org/w/index.php?ol
   - rightSleeve: [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_right_arm_ger26t.png) · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en).
   - shorts: [Kanchelskis](https://commons.wikimedia.org/wiki/File:Kit_shorts_adidaswhite.png) · [Public domain](https://commons.wikimedia.org/wiki/File:Kit_shorts_adidaswhite.png).
   - socks: [WikipedyjniAK](https://commons.wikimedia.org/wiki/File:Kit_socks_ger26tl.png) · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en).
+
+## Goalkeeper strips for 2026–27
+
+The game selects published goalkeeper variant 5 for these clubs. The diagrams are projected onto the existing garments. This selection does not establish what a keeper wore in any particular fixture.
+
+### [Arsenal](https://en.wikipedia.org/w/index.php?oldid=1392092308)
+
+- [body](https://commons.wikimedia.org/wiki/File:Kit_body_adidasoriginalsgk26green.png) by M4t1S3lvd · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [leftSleeve](https://commons.wikimedia.org/wiki/File:Kit_left_arm_adidasoriginalsgk26green.png) by M4t1S3lvd · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [rightSleeve](https://commons.wikimedia.org/wiki/File:Kit_right_arm_adidasoriginalsgk26green.png) by M4t1S3lvd · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [shorts](https://commons.wikimedia.org/wiki/File:Kit_shorts_adidasoriginalsgk26green.png) by M4t1S3lvd · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [socks](https://commons.wikimedia.org/wiki/File:Kit_socks_adidasoriginalsgk26greenL.png) by JonasBR · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+
+### [Real Madrid](https://en.wikipedia.org/w/index.php?oldid=1392137178)
+
+- [body](https://commons.wikimedia.org/wiki/File:Kit_body_adidasoriginalsgk26yellow.png) by M4t1S3lvd · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [leftSleeve](https://commons.wikimedia.org/wiki/File:Kit_left_arm_adidasoriginalsgk26yellow.png) by M4t1S3lvd · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [rightSleeve](https://commons.wikimedia.org/wiki/File:Kit_right_arm_adidasoriginalsgk26yellowMt.png) by JonasBR · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [shorts](https://commons.wikimedia.org/wiki/File:Kit_shorts_adidasoriginalsgk26yellow.png) by M4t1S3lvd · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [socks](https://commons.wikimedia.org/wiki/File:Kit_socks_adidasoriginalsgk26yellowL.png) by JonasBR · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)

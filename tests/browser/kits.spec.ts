@@ -33,6 +33,17 @@ for (const viewport of [
     expect(characters.kitPalettes[0].season).toBe("2026-27");
     expect(characters.kitPalettes[0].patternsLoaded).toBeGreaterThan(0);
     expect(characters.kitPalettes[1].patternsLoaded).toBeGreaterThan(0);
+    expect(characters.goalkeeperKits[0]).toMatchObject({
+      shirt: "#16AD6C",
+      variant: 5,
+      loaded: 5,
+    });
+    expect(characters.uniformColors[0]).toMatchObject({
+      shorts: "118855",
+      socks: "118855",
+      shortsPattern: true,
+      socksPattern: true,
+    });
     expect(characters.uniformColors[1].shorts).toBe("ffffff");
     expect(characters.uniformColors[1].socks).toBe("f00000");
     expect(JSON.stringify(characters.kitPalettes)).not.toContain("data:image");

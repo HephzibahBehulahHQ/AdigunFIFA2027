@@ -162,3 +162,7 @@ The default camera tracks the ball closer to play and widens on fast passes. Por
 ## Lower uniform patterns
 
 The renderer now uses 68 licensed shorts and 62 socks pattern references on outfield players. The artwork is cropped from source diagrams, projected over the legs and shared within a team. Missing panels retain base colours. Both shipped character meshes have coverage checks. These are approximate front designs wrapped over stock garments. Individual athlete geometry, full backs, goalkeeper equipment and worldwide coverage remain open.
+
+## Goalkeeper kit checkpoint
+
+Arsenal and Real Madrid now use their fifth published goalkeeper variant when the season and pinned club revision match. Ten CC0 pattern references cover shirts, sleeves, shorts and socks. The design is a game selection and the garment geometry is approximate. Other clubs retain development goalkeeper colours. See public/licenses/kit-sources.md.

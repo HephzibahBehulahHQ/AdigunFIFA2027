@@ -1,3 +1,4 @@
+import keepers from "../data/keeper-kits.json" with { type: "json" };
 import { garmentUV, legTexture } from "./leg-patterns.js";
 import { stride } from "./stride.js";
 import { playerHeight, fitPlayerHeight } from "./player-height.js";
@@ -10,11 +11,11 @@ function jerseyTexture(player, team, badge, palette, patterns) {
   canvas.width = 512;
   canvas.height = 512;
   const c = canvas.getContext("2d");
-  c.fillStyle = player.gk
-    ? "#7f43b0"
-    : palette?.shirt || team.color || "#167b89";
+  const shirt =
+    palette?.shirt || (player.gk ? "#7f43b0" : team.color || "#167b89");
+  c.fillStyle = shirt;
   c.fillRect(0, 0, 512, 512);
-  if (palette && !player.gk) {
+  if (palette) {
     c.fillStyle = palette.leftSleeve;
     c.fillRect(0, 0, 60, 512);
     c.fillRect(452, 0, 60, 512);
@@ -22,19 +23,17 @@ function jerseyTexture(player, team, badge, palette, patterns) {
     c.fillRect(196, 0, 60, 512);
     c.fillRect(256, 0, 60, 512);
   }
-  if (!player.gk) {
+  if (palette) {
     if (patterns?.body) c.drawImage(patterns.body, 60, 0, 136, 512);
     if (patterns?.leftSleeve) c.drawImage(patterns.leftSleeve, 0, 0, 60, 512);
     if (patterns?.rightSleeve)
       c.drawImage(patterns.rightSleeve, 196, 0, 60, 512);
   }
   c.textAlign = "center";
-  const shirt = palette?.shirt || team.color || "#167b89";
+
   const rgb = new THREE.Color(shirt);
   c.fillStyle =
-    !player.gk && rgb.r * 0.21 + rgb.g * 0.72 + rgb.b * 0.07 > 0.6
-      ? "#07131d"
-      : "#ffffff";
+    rgb.r * 0.21 + rgb.g * 0.72 + rgb.b * 0.07 > 0.6 ? "#07131d" : "#ffffff";
   c.shadowColor = "#07131d";
   c.shadowBlur = 3;
   if (badge?.width && badge.height)
@@ -54,7 +53,15 @@ export function createFootballCharacters(
   selection,
   options = {},
 ) {
-  const palettes = matchKitPalettes(selection);
+  const outfield = matchKitPalettes(selection);
+  const palettes = [
+    ...outfield,
+    ...outfield.map((strip, i) => {
+      const kit = keepers[[selection.home, selection.away][i].id];
+      return kit && kit.revision === strip?.source.revision ? kit : null;
+    }),
+  ];
+  const kitIndex = (p) => p.team + (p.gk ? 2 : 0);
   const state = {
     status: "loading",
     loaded: 0,
@@ -165,7 +172,7 @@ export function createFootballCharacters(
       ),
     );
     patternImages = await Promise.all(
-      [0, 1].map(async (team) =>
+      palettes.map(async (_, team) =>
         Object.fromEntries(
           await Promise.all(
             Object.entries(palettes[team]?.patterns || {})
@@ -204,7 +211,8 @@ export function createFootballCharacters(
         model = models[i],
         root = clone(gltf.scene),
         team = [selection.home, selection.away][player.team],
-        palette = palettes[player.team],
+        index = kitIndex(player),
+        palette = palettes[index],
         clothes = {};
       // The exported human faces +Z, matching match heading atan2(dx, dz).
       root.rotation.y = 0;
@@ -219,7 +227,7 @@ export function createFootballCharacters(
             team,
             badgeImages[player.team],
             palette,
-            patternImages[player.team],
+            patternImages[index],
           );
           o.material.color.set("#ffffff");
           o.material.roughness = 0.94;
@@ -229,13 +237,11 @@ export function createFootballCharacters(
           o.material = o.material.clone();
           const part =
             o.material.name === "Football_Shorts" ? "shorts" : "socks";
-          const pattern = !player.gk && legMaps[player.team][part];
+          const pattern = legMaps[index][part];
           o.material.color.set(
             o.material.name === "Football_Shorts"
-              ? (!player.gk && palette?.shorts) ||
-                  team.alternateColor ||
-                  "#102337"
-              : (!player.gk && palette?.socks) || team.color || "#167b89",
+              ? palette?.shorts || team.alternateColor || "#102337"
+              : palette?.socks || team.color || "#167b89",
           );
           if (pattern) {
             if (!mapped.has(o.geometry)) {
@@ -327,8 +333,8 @@ export function createFootballCharacters(
             identity,
             [selection.home, selection.away][identity.team],
             badgeImages[identity.team],
-            palettes[identity.team],
-            patternImages[identity.team],
+            palettes[kitIndex(identity)],
+            patternImages[kitIndex(identity)],
           );
           resources.texture.add(o.material.map);
         });
@@ -377,6 +383,20 @@ export function createFootballCharacters(
       const thigh = mixers[0]?.root.getObjectByName("thigh_l");
       return {
         ...state,
+        goalkeeperKits: palettes
+          .slice(2)
+          .map((kit, i) =>
+            kit
+              ? {
+                  shirt: kit.shirt,
+                  revision: kit.revision,
+                  variant: kit.variant,
+                  loaded: Object.values(patternImages[2 + i] || {}).filter(
+                    Boolean,
+                  ).length,
+                }
+              : null,
+          ),
         kitPalettes: [0, 1].map((team) => {
           const palette = palettes[team];
           return palette
