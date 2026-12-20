@@ -41,6 +41,16 @@ test("actual 22-player match moves, passes, shoots, pauses and replays", async (
   await page.getByRole("button", { name: "Camera", exact: true }).click();
   await page.getByRole("button", { name: "Replay", exact: true }).click();
   await expect(page.getByRole("status")).toContainText("REPLAY");
+  const clip = await snapshot(page);
+  expect(clip.replaying).toBe(true);
+  await expect
+    .poll(async () => (await snapshot(page)).replayTime)
+    .toBeGreaterThan(clip.replayTime);
+  expect((await snapshot(page)).time).toBe(clip.time);
+  await page.keyboard.press("r");
+  await expect
+    .poll(async () => (await snapshot(page)).time)
+    .toBeGreaterThan(clip.time);
   expect(errors).toEqual([]);
 });
 test("match restart clears score, stats and timer", async ({ page }) => {
