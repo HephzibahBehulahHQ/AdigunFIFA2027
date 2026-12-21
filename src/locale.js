@@ -5,6 +5,88 @@ export const languages = {
   pcm: "Nigerian Pidgin",
 };
 const words = {
+  "Guest season files": [
+    "Gast-Saisondateien",
+    "Àwọn fáìlì àsìkò àlejò",
+    "Guest season files",
+  ],
+  "Season downloads keep the original native season format. They do not reopen gameplay or import into an account.":
+    [
+      "Saison-Downloads behalten das ursprüngliche native Saisonformat. Sie öffnen das Spiel nicht erneut und werden nicht in ein Konto importiert.",
+      "Ìgbàsílẹ̀ àsìkò ń tọ́jú ọ̀nà fáìlì àsìkò abinibi rẹ̀. Kò tún eré ṣí tàbí gba á sínú àkọọlẹ̀.",
+      "Season download keep original native season format. E no reopen gameplay or import into account.",
+    ],
+  "Download season file": [
+    "Saisondatei herunterladen",
+    "Ṣe ìgbàsílẹ̀ fáìlì àsìkò",
+    "Download season file",
+  ],
+  "Guest trial": ["Gasttest", "Àkókò àdánwò àlejò", "Guest trial"],
+  "seconds remaining": [
+    "Sekunden verbleibend",
+    "ìṣẹ́jú-àáyá tó kù",
+    "seconds remain",
+  ],
+  "Continue as guest": [
+    "Als Gast fortfahren",
+    "Tẹ̀síwájú gẹ́gẹ́ bí àlejò",
+    "Continue as guest",
+  ],
+  "End guest session": [
+    "Gastsitzung beenden",
+    "Parí àkókò àlejò",
+    "End guest session",
+  ],
+  "Export before ending this guest session. Sign-in does not adopt guest work.":
+    [
+      "Exportiere vor dem Beenden der Gastsitzung. Eine Anmeldung übernimmt keine Gastdaten.",
+      "Gbé dátà jáde kí o tó parí àkókò àlejò yìí. Wíwọlé kò gba iṣẹ́ àlejò sí àkọọlẹ̀.",
+      "Export before you end this guest session. Sign-in no go adopt guest work.",
+    ],
+  "Your four-minute guest trial has ended. Sign in to continue.": [
+    "Dein vierminütiger Gasttest ist abgelaufen. Melde dich an, um fortzufahren.",
+    "Àdánwò àlejò ìṣẹ́jú mẹ́rin rẹ ti parí. Wọlé láti tẹ̀síwájú.",
+    "Your four-minute guest trial don end. Sign in to continue.",
+  ],
+  "Guest browser projects belong to this trial continuity. Download a file before the trial ends to keep a copy.":
+    [
+      "Gastprojekte im Browser gehören zu diesem Test. Lade vor Ablauf eine Datei herunter, um eine Kopie zu behalten.",
+      "Àwọn iṣẹ́ àlejò nínú aṣàwákiri jẹ́ ti àdánwò yìí. Ṣe ìgbàsílẹ̀ fáìlì kí àdánwò tó parí láti tọ́jú ẹ̀dà.",
+      "Guest browser projects belong to this trial. Download file before trial end to keep copy.",
+    ],
+  "No named projects saved for this guest trial.": [
+    "Für diesen Gasttest sind keine benannten Projekte gespeichert.",
+    "Kò sí iṣẹ́ olórúkọ tí a fi pamọ́ fún àdánwò àlejò yìí.",
+    "No named project save for this guest trial.",
+  ],
+  "Guest progress stays in this browser's current trial scope. Sign-in does not adopt it. Download a file to keep a copy.":
+    [
+      "Gastfortschritt bleibt im aktuellen Testbereich dieses Browsers. Eine Anmeldung übernimmt ihn nicht. Lade eine Datei herunter, um eine Kopie zu behalten.",
+      "Ìlọsíwájú àlejò wà nínú àdánwò aṣàwákiri yìí. Wíwọlé kò gba á sí àkọọlẹ̀. Ṣe ìgbàsílẹ̀ fáìlì láti tọ́jú ẹ̀dà.",
+      "Guest progress stay for this browser current trial. Sign-in no adopt am. Download file to keep copy.",
+    ],
+  "Keep your guest progress": [
+    "Gastfortschritt behalten",
+    "Tọ́jú ìlọsíwájú àlejò rẹ",
+    "Keep your guest progress",
+  ],
+  "Gameplay is locked. You can still download this guest session's native progress; sign-in does not adopt it.":
+    [
+      "Das Spiel ist gesperrt. Du kannst den nativen Fortschritt dieser Gastsitzung noch herunterladen; eine Anmeldung übernimmt ihn nicht.",
+      "A ti ti eré pa. O ṣì lè ṣe ìgbàsílẹ̀ ìlọsíwájú abinibi àkókò àlejò yìí; wíwọlé kò gba á sí àkọọlẹ̀.",
+      "Gameplay dey locked. You fit still download this guest session native progress; sign-in no adopt am.",
+    ],
+  "Guest recovery is no longer available.": [
+    "Die Gastwiederherstellung ist nicht mehr verfügbar.",
+    "Ìmúpadàbọ̀ àlejò kò sí mọ́.",
+    "Guest recovery no dey available again.",
+  ],
+  "Trial verification is unavailable. Gameplay is locked; download your guest progress if needed.":
+    [
+      "Die Testprüfung ist nicht verfügbar. Das Spiel ist gesperrt; lade bei Bedarf deinen Gastfortschritt herunter.",
+      "Ìjẹ́rìí àdánwò kò sí. A ti ti eré pa; ṣe ìgbàsílẹ̀ ìlọsíwájú àlejò rẹ bí o bá nílò rẹ̀.",
+      "Trial verification no dey available. Gameplay dey locked; download your guest progress if you need am.",
+    ],
   "Choose a filename without reserved device characters.": [
     "Wähle einen Dateinamen ohne reservierte Gerätezeichen.",
     "Yan orúkọ fáìlì tí kò ní àmì ẹ̀rọ tí a fi pamọ́.",

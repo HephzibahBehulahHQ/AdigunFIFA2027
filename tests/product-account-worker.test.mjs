@@ -226,9 +226,15 @@ test("guest cookies retain one immutable four-minute deadline without Supabase",
       opened.headers.get("Set-Cookie"),
       /^__Host-adigunfifa2027-trial=.*; Secure; HttpOnly; SameSite=Lax$/,
     );
-    assert.deepEqual(await opened.json(), {
+    const first = await opened.json();
+    assert.match(first.continuityID, /^[a-f0-9-]{36}$/i);
+    assert.deepEqual(first, {
       step: "guest",
       remainingMs: 240000,
+      expiresAt: now + 240000,
+      serverNow: now,
+      continuityID: first.continuityID,
+      trialAvailable: false,
     });
     const saved = cookieFrom(opened);
     now += 239999;
@@ -237,12 +243,42 @@ test("guest cookies retain one immutable four-minute deadline without Supabase",
       step: "guest",
       remainingMs: 1,
       trialAvailable: false,
+      expiresAt: first.expiresAt,
+      serverNow: now,
+      continuityID: first.continuityID,
     });
     assert.equal(resumed.headers.get("Set-Cookie"), null);
+    const ended = await post({ step: "sign-out" }, saved);
+    const rotatedCookie = ended.headers
+      .getSetCookie()
+      .find((value) => value.startsWith("__Host-adigunfifa2027-trial="))
+      ?.split(";")[0];
+    assert.ok(rotatedCookie);
+    const rotated = await (
+      await post({ step: "guest", allowStart: true }, rotatedCookie)
+    ).json();
+    assert.equal(rotated.expiresAt, first.expiresAt);
+    assert.equal(rotated.remainingMs, 1);
+    assert.notEqual(rotated.continuityID, first.continuityID);
     now++;
+    assert.equal(
+      (
+        await (
+          await post({ step: "guest", allowStart: true }, rotatedCookie)
+        ).json()
+      ).remainingMs,
+      0,
+    );
     assert.deepEqual(
       await (await post({ step: "guest", allowStart: true }, saved)).json(),
-      { step: "guest", remainingMs: 0, trialAvailable: false },
+      {
+        step: "guest",
+        remainingMs: 0,
+        trialAvailable: false,
+        expiresAt: first.expiresAt,
+        serverNow: now,
+        continuityID: first.continuityID,
+      },
     );
     assert.deepEqual(
       await (await post({ step: "guest", allowStart: false })).json(),

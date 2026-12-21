@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   listProjects,
   nativeProgress,
+  nativeFileName,
   projectName,
   readProject,
   renameProject,
@@ -38,6 +39,8 @@ export default function NativeProjects({
   const dialog = useRef<HTMLDialogElement>(null),
     pending = useRef(false),
     fence = useRef(ownerFence());
+  const guest = fence.current.kind === "guest";
+  const cloudAvailable = privateDataEnabled && !guest;
   const picker = typeof (window as any).showSaveFilePicker === "function";
   const alive = useRef(true);
   function current() {
@@ -127,15 +130,9 @@ export default function NativeProjects({
     let writable: any;
     try {
       check();
-      const title = projectName(name),
+      const title =
+          destination === "file" ? nativeFileName(name) : projectName(name),
         id = (!copy && value.project?.id) || crypto.randomUUID();
-      if (
-        destination === "file" &&
-        (/[\\/:*?"<>|]/.test(title) ||
-          /[. ]$/.test(title) ||
-          /^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])$/i.test(title))
-      )
-        throw Error("Choose a filename without reserved device characters.");
       // Invoke the operating-system picker synchronously from this confirmation.
       const filePromise =
         destination === "file" && picker
@@ -156,7 +153,7 @@ export default function NativeProjects({
         onOpen(saved);
         await refresh();
         setMessage("Saved in this browser. Clearing site data can remove it.");
-      } else if (destination === "cloud" && privateDataEnabled) {
+      } else if (destination === "cloud" && cloudAvailable) {
         const result = await privateRequest("projects", {
           operation: "save",
           id,
@@ -247,13 +244,21 @@ export default function NativeProjects({
       </p>
       <p>
         {t(
-          privateDataEnabled
-            ? "Named browser and private cloud projects are separate from automatic progress recovery."
-            : "Named browser projects are separate from automatic progress recovery. Cloud project storage is not connected.",
+          guest
+            ? "Guest browser projects belong to this trial continuity. Download a file before the trial ends to keep a copy."
+            : cloudAvailable
+              ? "Named browser and private cloud projects are separate from automatic progress recovery."
+              : "Named browser projects are separate from automatic progress recovery. Cloud project storage is not connected.",
         )}
       </p>
       {!rows.length && (
-        <p>{t("No named projects saved in this browser for this account.")}</p>
+        <p>
+          {t(
+            guest
+              ? "No named projects saved for this guest trial."
+              : "No named projects saved in this browser for this account.",
+          )}
+        </p>
       )}
       {rows.map((row) => (
         <article key={row.id}>
@@ -289,7 +294,7 @@ export default function NativeProjects({
           </form>
         </article>
       ))}
-      {privateDataEnabled && (
+      {cloudAvailable && (
         <CloudProjects
           value={value}
           onOpen={onOpen}
@@ -339,7 +344,7 @@ export default function NativeProjects({
               >
                 <option value="">{t("Choose where to save.")}</option>
                 <option value="browser">{t("Save in this browser")}</option>
-                {privateDataEnabled && (
+                {cloudAvailable && (
                   <option value="cloud">{t("Save to my cloud")}</option>
                 )}
                 <option value="file">

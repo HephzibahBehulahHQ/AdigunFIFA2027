@@ -62,7 +62,7 @@ async function handleRequest(request, env, origin, path) {
     if (body?.step === "sign-out") {
       const rawSession=readCookie(request,sessionCookieName),saved=await open(env,rawSession);let revoked=!rawSession;
       if(saved?.userID&&saved?.accessToken){try{const result=await provider(env,'/rest/v1/rpc/'+(env.PRODUCT_ACCOUNT_PREFIX||'adigunfifa2027')+'_revoke_product_session',{},saved.accessToken,'public');revoked=result.ok&&await result.json()===true}catch{revoked=false}}
-      return reply(200,{step:'signed-out',remoteRevocationConfirmed:revoked},[cookie('',0,sessionCookieName),cookie('',0)]);
+      return reply(200,{step:'signed-out',remoteRevocationConfirmed:revoked},[cookie('',0,sessionCookieName),cookie('',0),await rotateGuestContinuity(request,env)]);
     }
     if (body?.step === "begin") {
       return await begin(body, env, origin);
@@ -94,23 +94,20 @@ async function guestTrial(body, request, env) {
   const trial = saved ? await open(env, saved) : null;
   const now = Date.now();
   if (trial?.kind === "guest" && Number.isSafeInteger(trial.expiresAt)) {
-    return reply(200, {
-      ...pending,step: "guest",
-      remainingMs: Math.max(0, trial.expiresAt - now),
-      trialAvailable: false,
-    });
+    const restored = typeof trial.continuityID === "string" ? trial : {...trial,continuityID:crypto.randomUUID()};
+    return reply(200, {...pending,step:"guest",expiresAt:restored.expiresAt,serverNow:now,continuityID:restored.continuityID,remainingMs:Math.max(0,restored.expiresAt-now),trialAvailable:false},restored===trial?undefined:cookie(await seal(env,restored),guestCookieAge,guestCookieName));
   }
   if (saved || body.allowStart !== true)
     return reply(200, {...pending, step: "guest", remainingMs: 0, trialAvailable: !saved });
-  const value = await seal(env, {
-    kind: "guest",
-    expiresAt: now + guestDuration,
-  });
-  return reply(
-    200,
-    {...pending, step: "guest", remainingMs: guestDuration },
-    cookie(value, guestCookieAge, guestCookieName),
-  );
+  const trialValue={kind:"guest",expiresAt:now+guestDuration,continuityID:crypto.randomUUID()};
+  return reply(200,{...pending,step:"guest",expiresAt:trialValue.expiresAt,serverNow:now,continuityID:trialValue.continuityID,remainingMs:guestDuration,trialAvailable:false},cookie(await seal(env,trialValue),guestCookieAge,guestCookieName));
+}
+
+// Rotates recovery only. The original signed absolute budget is never extended.
+async function rotateGuestContinuity(request,env){
+ const value=await open(env,readCookie(request,guestCookieName));
+ if(value?.kind!=="guest"||!Number.isSafeInteger(value.expiresAt))return;
+ return cookie(await seal(env,{...value,continuityID:crypto.randomUUID()}),guestCookieAge,guestCookieName);
 }
 
 async function begin(body, env, origin) {
@@ -252,6 +249,7 @@ async function verify(body, request, env, origin) {
   return reply(200, { step:"signed-in",userID:sealed.userID,identityEpoch:sealed.identityEpoch,email:session.user.email,remainingMs:sealed.expiresAt-Date.now() }, [
     cleared,
     cookie(sessionValue, Math.min(sessionAge,session.expires_in), sessionCookieName),
+    await rotateGuestContinuity(request,env),
   ]);
 }
 

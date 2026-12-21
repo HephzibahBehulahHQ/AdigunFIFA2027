@@ -558,6 +558,74 @@ try {
     passwordA = "Fifa-A-" + randomBytes(18).toString("hex"),
     passwordB = "Fifa-B-" + randomBytes(18).toString("hex"),
     replacement = "Fifa-new-" + randomBytes(18).toString("hex");
+  phase = "native-guest-continuity-before-member";
+  await page
+    .getByRole("button", { name: "Continue as guest", exact: true })
+    .click();
+  await page.locator(".guest-trial-banner").waitFor();
+  assert.equal(await page.locator(".cloud-projects").count(), 0);
+  assert.equal(await page.locator(".private-avatar").count(), 0);
+  assert.equal(
+    await page.getByRole("button", { name: "Sign out", exact: true }).count(),
+    0,
+  );
+  await page
+    .getByLabel("Player name", { exact: true })
+    .fill("Provider guest before member");
+  await page
+    .getByRole("button", { name: "Save game progress", exact: true })
+    .click();
+  const guestSave = page.getByRole("dialog", {
+    name: "Save game progress",
+    exact: true,
+  });
+  await guestSave
+    .getByLabel("Project name", { exact: true })
+    .fill("Provider guest browser ⚽");
+  await guestSave
+    .getByLabel("Destination", { exact: true })
+    .selectOption("browser");
+  assert.equal(
+    await guestSave
+      .getByRole("option", { name: "Save to my cloud", exact: true })
+      .count(),
+    0,
+  );
+  await guestSave.getByRole("button", { name: "Save", exact: true }).click();
+  await guestSave
+    .getByRole("status")
+    .filter({ hasText: "Saved in this browser" })
+    .waitFor();
+  await guestSave.getByRole("button", { name: "Close", exact: true }).click();
+  const guestLease = (
+    await post(context, "/api/account", { step: "guest", allowStart: false })
+  ).value;
+  assert.equal(guestLease.step, "guest");
+  assert.ok(guestLease.remainingMs > 0);
+  const guestPrivate = await context.request.post(
+    expected.FIFA_TEST_APP_URL + "/api/account/projects",
+    {
+      headers: {
+        Origin: expected.FIFA_TEST_APP_URL,
+        "X-Account-Epoch": guestLease.continuityID,
+      },
+      data: { operation: "list" },
+    },
+  );
+  assert.equal(guestPrivate.status(), 401);
+  await page.reload();
+  await page.getByLabel("Player name", { exact: true }).waitFor();
+  assert.equal(
+    await page.getByLabel("Player name", { exact: true }).inputValue(),
+    "Provider guest before member",
+  );
+  const resumedGuest = (
+    await post(context, "/api/account", { step: "guest", allowStart: false })
+  ).value;
+  assert.equal(resumedGuest.expiresAt, guestLease.expiresAt);
+  assert.equal(resumedGuest.continuityID, guestLease.continuityID);
+  assert.ok(resumedGuest.remainingMs <= guestLease.remainingMs);
+  await quotaWindow();
   phase = "native-registration-A-and-independent-fresh-sign-in";
   let mailA = await register(page, emailA, passwordA, true);
   mailA = await registeredSignIn(page, emailA, passwordA, mailA);
@@ -571,6 +639,30 @@ try {
     uidA = authorityA.value.userID,
     tokenA = verifiedTokens.get(uidA);
   assert.ok(tokenA);
+  const retiredGuestResponse = await context.request.post(
+    expected.FIFA_TEST_APP_URL + "/api/account",
+    {
+      headers: { Origin: expected.FIFA_TEST_APP_URL },
+      data: { step: "guest", allowStart: false },
+    },
+  );
+  const retiredGuest = await retiredGuestResponse.json();
+  assert.equal(retiredGuest.expiresAt, guestLease.expiresAt);
+  assert.notEqual(retiredGuest.continuityID, guestLease.continuityID);
+  assert.notEqual(
+    await page.getByLabel("Player name", { exact: true }).inputValue(),
+    "Provider guest before member",
+  );
+  assert.equal(
+    await page
+      .locator(".native-projects > article")
+      .filter({ hasText: "Provider guest browser ⚽" })
+      .count(),
+    0,
+  );
+  log(
+    "PASS actual guest reload continuity and verified member retirement without trial extension or draft adoption",
+  );
   await page
     .getByLabel("Player name", { exact: true })
     .fill("Provider A private player");
@@ -1024,6 +1116,119 @@ try {
   );
   log(
     "PASS actual provider session remains locally denied after aborted logout, reload, focus and a second tab",
+  );
+  phase = "native-real-four-minute-guest-expiry-and-export";
+  const guestContext = await browser.newContext({
+    viewport: { width: 1280, height: 900 },
+    acceptDownloads: true,
+  });
+  await guestContext.route("**/*", (route) => {
+    const url = new URL(route.request().url());
+    return url.origin === expected.FIFA_TEST_APP_URL ||
+      ["data:", "blob:"].includes(url.protocol)
+      ? route.continue()
+      : route.abort();
+  });
+  const guestPage = await guestContext.newPage();
+  await guestPage.goto(expected.FIFA_TEST_APP_URL + "/#profile");
+  await guestPage
+    .getByRole("button", { name: "Continue as guest", exact: true })
+    .click();
+  await guestPage
+    .getByLabel("Player name", { exact: true })
+    .fill("Provider expiring guest");
+  assert.equal(await guestPage.locator(".cloud-projects").count(), 0);
+  const expiringLease = (
+    await post(guestContext, "/api/account", {
+      step: "guest",
+      allowStart: false,
+    })
+  ).value;
+  assert.ok(
+    expiringLease.remainingMs > 0 && expiringLease.remainingMs <= 240000,
+  );
+  await guestPage.reload();
+  await guestPage.getByLabel("Player name", { exact: true }).waitFor();
+  assert.equal(
+    await guestPage.getByLabel("Player name", { exact: true }).inputValue(),
+    "Provider expiring guest",
+  );
+  const guestPeer = await guestContext.newPage();
+  await guestPeer.goto(expected.FIFA_TEST_APP_URL + "/#profile");
+  await guestPeer.locator(".guest-trial-banner").waitFor();
+  while (Date.now() < expiringLease.expiresAt) {
+    await delay(
+      Math.min(31000, Math.max(1, expiringLease.expiresAt - Date.now())),
+    );
+    const current = (
+      await post(guestContext, "/api/account", {
+        step: "guest",
+        allowStart: false,
+      })
+    ).value;
+    assert.equal(current.expiresAt, expiringLease.expiresAt);
+    assert.equal(current.continuityID, expiringLease.continuityID);
+  }
+  await guestPage
+    .getByRole("heading", { name: "Keep your guest progress", exact: true })
+    .waitFor();
+  await guestPeer
+    .getByRole("heading", { name: "Keep your guest progress", exact: true })
+    .waitFor();
+  assert.equal(
+    await guestPage.getByLabel("Player name", { exact: true }).count(),
+    0,
+  );
+  assert.equal(
+    await guestPage
+      .getByRole("button", { name: "Continue as guest", exact: true })
+      .count(),
+    0,
+  );
+  await guestPage
+    .getByLabel("Project name", { exact: true })
+    .fill("Provider guest kept ⚽");
+  const downloaded = guestPage.waitForEvent("download");
+  await guestPage
+    .getByRole("button", { name: "Download a file", exact: true })
+    .click();
+  const nativeDownload = await downloaded;
+  assert.equal(
+    nativeDownload.suggestedFilename(),
+    "Provider guest kept ⚽.json",
+  );
+  const nativeFile = await nativeDownload.path();
+  const nativeContent = JSON.parse(await readFile(nativeFile, "utf8"));
+  assert.equal(nativeContent.name, "Provider expiring guest");
+  assert.equal(nativeContent.project.name, "Provider guest kept ⚽");
+  assert.equal(nativeContent.project.destination, "file");
+  await unlink(nativeFile);
+  await guestPage.reload();
+  await guestPage
+    .getByRole("heading", { name: "Keep your guest progress", exact: true })
+    .waitFor();
+  assert.equal(
+    await guestPage.getByLabel("Player name", { exact: true }).count(),
+    0,
+  );
+  const expired = (
+    await post(guestContext, "/api/account", {
+      step: "guest",
+      allowStart: true,
+    })
+  ).value;
+  assert.equal(expired.remainingMs, 0);
+  assert.equal(expired.expiresAt, expiringLease.expiresAt);
+  const expiredMatch = await guestContext.newPage();
+  await expiredMatch.goto(expected.FIFA_TEST_APP_URL + "/football/?attract=1");
+  await expiredMatch.locator("#error").waitFor({ state: "visible" });
+  assert.equal(
+    await expiredMatch.locator("#error").textContent(),
+    "Sign in through the console before opening a private match.",
+  );
+  await guestContext.close();
+  log(
+    "PASS actual unmodified four-minute expiry across reload and two tabs, native recovery download and expired Studio denial",
   );
   log(
     "ALL REQUIRED DISPOSABLE PROVIDER TESTS EXECUTED; no production/HQ/email-delivery certification is claimed",

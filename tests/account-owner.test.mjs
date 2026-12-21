@@ -65,3 +65,74 @@ test("native project metadata survives validation and rejects invalid identities
   ])
     assert.throws(() => validateSave({ ...original, project }));
 });
+
+test("guest continuity stays distinct from member and legacy scopes, and rotation fences old guest work", () => {
+  const context = createOwnerContext(true),
+    raw = memory();
+  raw.setItem("console", "unknown legacy bytes");
+  context.setGuest(A);
+  const guest = context.ownerStorage(raw),
+    guestFence = context.ownerFence();
+  assert.equal(guestFence.kind, "guest");
+  assert.equal(guestFence.owner, null);
+  assert.equal(guestFence.identityEpoch, null);
+  guest.setItem("console", "guest progress");
+  context.setOwner(A, "verified-member-epoch");
+  assert.equal(guestFence.current(), false);
+  assert.throws(() => guest.getItem("console"));
+  assert.equal(context.ownerStorage(raw).getItem("console"), null);
+  context.ownerStorage(raw).setItem("console", "member progress");
+  context.setGuest(B);
+  assert.equal(context.ownerStorage(raw).getItem("console"), null);
+  context.setGuest(A);
+  assert.equal(context.ownerStorage(raw).getItem("console"), "guest progress");
+  assert.throws(() => guest.setItem("console", "stale guest"));
+  context.setOwner(A, "next-member-epoch");
+  assert.equal(context.ownerStorage(raw).getItem("console"), "member progress");
+  assert.equal(raw.getItem("console"), "unknown legacy bytes");
+});
+
+test("expired guest recovery reads only the server-revalidated accepted continuity, without writes or member adoption", async () => {
+  const { readGuestRecovery } =
+      await import("../src/account/guest-recovery.js"),
+    { SAVE_KEY, freshSave } = await import("../src/state.js");
+  const storage = memory(),
+    guest = { ...freshSave(), name: "Own guest player" };
+  storage.setItem(
+    SAVE_KEY,
+    JSON.stringify({ ...freshSave(), name: "Unknown legacy" }),
+  );
+  storage.setItem(
+    `adigunfifa2027:owner:${A}:` + SAVE_KEY,
+    JSON.stringify({ ...freshSave(), name: "Member A" }),
+  );
+  storage.setItem(
+    `adigunfifa2027:guest:${A}:` + SAVE_KEY,
+    JSON.stringify(guest),
+  );
+  const before = [...storage.values];
+  assert.equal(readGuestRecovery(A, B, storage), null);
+  assert.equal(readGuestRecovery(B, B, storage), null);
+  assert.equal(readGuestRecovery(A, A, storage).name, "Own guest player");
+  assert.deepEqual([...storage.values], before);
+  storage.setItem(`adigunfifa2027:guest:${A}:` + SAVE_KEY, "corrupt");
+  assert.equal(readGuestRecovery(A, A, storage), null);
+});
+
+test("guest season recovery does not open any database without matching current continuity", async () => {
+  const { readGuestSeasons } = await import("../src/account/guest-recovery.js");
+  const factory = {
+    open() {
+      throw Error("Must not open a database");
+    },
+  };
+  assert.deepEqual(await readGuestSeasons(A, B, () => true, factory), []);
+  assert.deepEqual(await readGuestSeasons(A, A, () => false, factory), []);
+});
+
+test("native guest/member file titles preserve Unicode and reject OS-reserved names without rewriting", async () => {
+  const { nativeFileName } = await import("../src/account/projects.js");
+  assert.equal(nativeFileName("Ìrìn ⚽"), "Ìrìn ⚽");
+  for (const name of ["NUL", "NUL.txt", "COM1", "../match", "match.", "a:b"])
+    assert.throws(() => nativeFileName(name), /reserved device/);
+});
