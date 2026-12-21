@@ -137,7 +137,7 @@ export default function AccountBoundary() {
     setIdentity(value);
     setRemaining(Math.max(0, guestClock.current.stopAt - performance.now()));
     setChecking(false);
-    setOpen(false);
+    if (interactive) setOpen(false);
   }
   async function startGuest() {
     const token = ++epoch.current,

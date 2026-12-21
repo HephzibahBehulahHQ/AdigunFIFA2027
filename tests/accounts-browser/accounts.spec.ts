@@ -514,8 +514,20 @@ test("guest continuity resumes its immutable lease, exports native progress afte
   );
   await save.getByRole("button", { name: "Close", exact: true }).click();
   const originalDeadline = deadline;
-  now += 45000;
-  await page.clock.fastForward(45000);
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  const pendingForm = page.getByRole("dialog");
+  await pendingForm
+    .getByLabel("Email", { exact: true })
+    .fill("pending-guest-fixture@example.test");
+  now += 30000;
+  await page.clock.fastForward(30000);
+  await expect(pendingForm).toBeVisible();
+  await expect(pendingForm.getByLabel("Email", { exact: true })).toHaveValue(
+    "pending-guest-fixture@example.test",
+  );
+  await pendingForm.getByRole("button", { name: "Close", exact: true }).click();
+  now += 15000;
+  await page.clock.fastForward(15000);
   await page.reload();
   await expect(page.getByLabel("Player name", { exact: true })).toHaveValue(
     "Guest fixture player",
