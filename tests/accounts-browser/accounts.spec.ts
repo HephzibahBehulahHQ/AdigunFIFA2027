@@ -11,7 +11,7 @@ test("registration, separate sign-in, challenge resume and keyboard close use th
   await page.route("**/api/account", async (route) => {
     const body = route.request().postDataJSON();
     let value: any = { step: "guest", trialAvailable: true, remainingMs: 0 };
-    if (body.step === "guest" && pending)
+    if (["guest", "resume"].includes(body.step) && pending)
       value = {
         ...value,
         challengePending: true,
@@ -135,6 +135,19 @@ test("same browser account change conceals both tabs and preserves separately sc
 }) => {
   const B = "22222222-2222-4222-8222-222222222222";
   let owner: string | null = A;
+  await context.addInitScript(
+    ({ A }) => {
+      if (
+        !localStorage.getItem("adigunfifa2027:account:accepted-epoch") &&
+        localStorage.getItem("adigunfifa2027:account:signed-out") !== "1"
+      )
+        localStorage.setItem(
+          "adigunfifa2027:account:accepted-epoch",
+          "fixture-" + A,
+        );
+    },
+    { A },
+  );
   await context.route("**/api/account", async (route) => {
     const body = route.request().postDataJSON();
     let value: any = { step: "guest", remainingMs: 0 };
@@ -201,6 +214,16 @@ test("same browser account change conceals both tabs and preserves separately sc
 test("native named browser projects rename without losing current progress and reopen durable content", async ({
   page,
 }) => {
+  await page.addInitScript(() => {
+    if (
+      !localStorage.getItem("adigunfifa2027:account:accepted-epoch") &&
+      localStorage.getItem("adigunfifa2027:account:signed-out") !== "1"
+    )
+      localStorage.setItem(
+        "adigunfifa2027:account:accepted-epoch",
+        "fixture-projects",
+      );
+  });
   await page.route("**/api/account", (route) =>
     route.fulfill({
       json: {
@@ -308,4 +331,68 @@ test("mode changes fence credential editing until challenge cancellation acknowl
     dialog.getByRole("textbox", { name: "Email code", exact: true }),
   ).toBeVisible();
   expect(begins).toBe(1);
+});
+
+test("offline logout intent survives reload and focus despite a still-valid provider fixture session", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    if (
+      !localStorage.getItem("adigunfifa2027:account:accepted-epoch") &&
+      localStorage.getItem("adigunfifa2027:account:signed-out") !== "1"
+    )
+      localStorage.setItem(
+        "adigunfifa2027:account:accepted-epoch",
+        "fixture-offline",
+      );
+  });
+  let restores = 0;
+  await page.route("**/api/account", async (route) => {
+    const body = route.request().postDataJSON();
+    if (body.step === "sign-out") {
+      await route.abort();
+      return;
+    }
+    if (body.step === "resume") {
+      await route.fulfill({ json: { step: "resume" } });
+      return;
+    }
+    if (body.step === "guest") restores++;
+    await route.fulfill({
+      json: {
+        step: "signed-in",
+        userID: A,
+        identityEpoch: "fixture-offline",
+        email: "fixture@example.test",
+        remainingMs: 3600000,
+      },
+    });
+  });
+  await page.goto("/#profile");
+  await page
+    .getByLabel("Player name", { exact: true })
+    .fill("A offline private workspace");
+  await page.getByRole("button", { name: "Sign out", exact: true }).click();
+  await expect(page.getByRole("alert")).toContainText(
+    "Remote sign-out could not be confirmed",
+  );
+  const before = restores;
+  await page.reload();
+  await expect(
+    page.getByRole("button", { name: "Sign in", exact: true }),
+  ).toBeVisible();
+  await expect(page.getByLabel("Player name", { exact: true })).toHaveCount(0);
+  await page.evaluate(() => {
+    window.dispatchEvent(new Event("blur"));
+    window.dispatchEvent(new Event("focus"));
+  });
+  await expect(
+    page.getByRole("button", { name: "Sign in", exact: true }),
+  ).toBeVisible();
+  expect(restores).toBe(before);
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  await expect(
+    page.getByRole("dialog").getByLabel("Email", { exact: true }),
+  ).toBeVisible();
+  expect(restores).toBe(before);
 });

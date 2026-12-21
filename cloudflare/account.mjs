@@ -38,7 +38,7 @@ async function handleRequest(request, env, origin, path) {
       if (env.PRIVATE_DATA_ENABLED !== "true") return reply(503, { error: "private-data-unavailable" });
       if (!request.headers.get("Content-Type")?.startsWith("application/json")) return reply(415, { error: "json-required" });
       if (!(await env.ACCOUNT_LIMITER.limit({ key: "private:" + ip })).success) return reply(429, { error: "wait-and-retry" });
-      const session = await checkedSession(request, env);
+      const session = await checkedSession(request, env, false);
       if (!session) return reply(401, { error: "verified-session-required" });
       if (request.headers.get("X-Account-Epoch") !== session.identityEpoch) return reply(409, { error: "account-changed" });
       const raw = await limitedBody(request, path.endsWith("/projects") ? 1100000 : 400000);
@@ -52,6 +52,11 @@ async function handleRequest(request, env, origin, path) {
     const bucket = body?.step === "guest" ? "guest:" : "ip:";
     if (!(await env.ACCOUNT_LIMITER.limit({ key: bucket + ip })).success)
       return reply(429, { error: "wait-and-retry" });
+    if (body?.step === "resume") {
+      const challenge=await open(env,readCookie(request,cookieName));
+      const pending=challenge?.expiresAt>Date.now()&&challenge.origin===origin&&typeof challenge.challengeID==='string'&&['register','sign-in','reset-password'].includes(challenge.mode)?{challengePending:true,mode:challenge.mode,challengeID:challenge.challengeID}:{};
+      return reply(200,{step:"resume",...pending});
+    }
     if (body?.step === "guest") return await guestTrial(body, request, env);
     if (body?.step === "cancel") return reply(200, { step: "cancelled" }, cookie("", 0));
     if (body?.step === "sign-out") {
@@ -366,8 +371,9 @@ async function open(env, value) {
 
 // Public SPA files are not credentials. Cost-bearing/private operations use these
 // encrypted HttpOnly cookies and their absolute server-side deadlines instead.
-async function checkedSession(request,env){
- const value=await open(env,readCookie(request,sessionCookieName));if(value?.kind!=='session'||!Number.isSafeInteger(value.expiresAt)||value.expiresAt<=Date.now()||!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(value.userID||'')||typeof value.accessToken!=='string'||!value.identityEpoch)return null;
+async function checkedSession(request,env,requireExpected=true){
+ if(readCookie(request,"__Host-adigunfifa2027-local-signout")==="1")return null;
+ const value=await open(env,readCookie(request,sessionCookieName));if(value?.kind!=='session'||!Number.isSafeInteger(value.expiresAt)||value.expiresAt<=Date.now()||!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(value.userID||'')||typeof value.accessToken!=='string'||!value.identityEpoch||(requireExpected&&request.headers.get('X-Account-Epoch')!==value.identityEpoch))return null;
  const response=await fetch(new URL('/auth/v1/user',env.SUPABASE_URL),{headers:{apikey:env.SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+value.accessToken},signal:AbortSignal.timeout(10000),cache:'no-store'});if([401,403].includes(response.status))return null;if(!response.ok)throw Error('Account verification unavailable');const user=await response.json();if(user.id!==value.userID||!user.email_confirmed_at||user.is_anonymous)return null;
  const prefix=env.PRODUCT_ACCOUNT_PREFIX||'adigunfifa2027';if(!['adigunfifa2027','adigunfifa2027_preview'].includes(prefix))return null;const verified=await provider(env,'/rest/v1/rpc/'+prefix+'_has_verified_product_session',{},value.accessToken,'public');if([401,403].includes(verified.status))return null;if(!verified.ok)throw Error('Account verification unavailable');if(await verified.json()!==true)return null;return{...value,email:user.email};
 }

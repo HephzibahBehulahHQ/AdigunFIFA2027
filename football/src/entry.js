@@ -1,12 +1,23 @@
+import {
+  acceptedEpoch,
+  locallySignedOut,
+} from "../../src/account/continuity.js";
 import { accountsEnabled, setOwner } from "../../src/account/owner.js";
 import { prepareOpeningSelection } from "./attract.js";
 async function boot() {
   if (accountsEnabled && !new URLSearchParams(location.search).has("attract")) {
+    if (locallySignedOut() || !acceptedEpoch())
+      throw Error(
+        "Sign in through the console before opening a private match.",
+      );
     const response = await fetch("/api/account", {
       method: "POST",
       credentials: "same-origin",
       cache: "no-store",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "X-Account-Epoch": acceptedEpoch(),
+      },
       body: JSON.stringify({ step: "guest", allowStart: false }),
     });
     const account = await response.json();

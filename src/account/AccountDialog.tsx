@@ -1,3 +1,4 @@
+import { acceptedEpoch } from "./continuity.js";
 import { useEffect, useRef, useState } from "react";
 import { translate } from "../locale.js";
 import "./account.css";
@@ -6,7 +7,10 @@ export async function accountRequest(body: object) {
     method: "POST",
     credentials: "same-origin",
     cache: "no-store",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      ...(acceptedEpoch() ? { "X-Account-Epoch": acceptedEpoch()! } : {}),
+    },
     body: JSON.stringify(body),
   });
   const result = await response.json();
@@ -47,7 +51,7 @@ export default function AccountDialog({
     let live = true;
     const generation = interaction.current;
     setBusy(true);
-    accountRequest({ step: "guest", allowStart: false })
+    accountRequest({ step: "resume" })
       .then((value) => {
         if (!live || generation !== interaction.current) return;
         if (value.challengePending) {

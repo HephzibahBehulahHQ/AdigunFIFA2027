@@ -132,8 +132,15 @@ async function quotaWindow() {
 }
 async function post(context, path, body, epochOverride) {
   const headers = { Origin: expected.FIFA_TEST_APP_URL };
+  const storedEpoch = await context
+    .pages()[0]
+    .evaluate(() =>
+      localStorage.getItem("adigunfifa2027:account:accepted-epoch"),
+    );
+  if (storedEpoch) headers["X-Account-Epoch"] = storedEpoch;
   if (path.startsWith("/api/account/")) {
-    headers["X-Account-Epoch"] = epochOverride || contextEpoch.get(context);
+    headers["X-Account-Epoch"] =
+      epochOverride || storedEpoch || contextEpoch.get(context);
     assert.ok(headers["X-Account-Epoch"]);
   }
   const response = await context.request.post(
@@ -954,6 +961,69 @@ try {
   assert.equal(await second.locator(".private-avatar").count(), 0);
   log(
     "PASS real recovery without auto-login, fresh new-password sign-in, stable returning owner and two-tab logout",
+  );
+  await quotaWindow();
+  phase = "native-offline-logout-continuity";
+  mailA = await signIn(page, emailA, replacement, mailA);
+  const epochBeforeOffline = await page.evaluate(() =>
+    localStorage.getItem("adigunfifa2027:account:accepted-epoch"),
+  );
+  const validBeforeOffline = await post(context, "/api/account", {
+    step: "guest",
+    allowStart: false,
+  });
+  assert.equal(validBeforeOffline.value.userID, uidA);
+  const abortLogout = async (route) => {
+    if (route.request().postDataJSON()?.step === "sign-out")
+      await route.abort("internetdisconnected");
+    else await route.continue();
+  };
+  await page.route("**/api/account", abortLogout);
+  await signOut(page);
+  await page
+    .getByRole("alert")
+    .filter({ hasText: "Remote sign-out could not be confirmed" })
+    .waitFor();
+  await page.reload();
+  await page.getByRole("button", { name: "Sign in", exact: true }).waitFor();
+  await page.evaluate(() => dispatchEvent(new Event("focus")));
+  assert.equal(
+    await page.getByRole("button", { name: "Sign out", exact: true }).count(),
+    0,
+  );
+  assert.equal(
+    await page.getByLabel("Player name", { exact: true }).count(),
+    0,
+  );
+  // The actual sealed session cookie still exists after aborted delivery; even
+  // the old expected epoch cannot bypass the durable local denial on the Worker.
+  const deniedRestore = await context.request.post(
+    expected.FIFA_TEST_APP_URL + "/api/account",
+    {
+      headers: {
+        Origin: expected.FIFA_TEST_APP_URL,
+        "X-Account-Epoch": epochBeforeOffline,
+      },
+      data: { step: "guest", allowStart: false },
+    },
+  );
+  assert.equal((await deniedRestore.json()).step, "guest");
+  const deniedPrivate = await post(
+    context,
+    "/api/account/projects",
+    { operation: "read", id: projectA },
+    epochBeforeOffline,
+  );
+  assert.equal(deniedPrivate.status, 401);
+  await page.unroute("**/api/account", abortLogout);
+  await second.reload();
+  await second.getByRole("button", { name: "Sign in", exact: true }).waitFor();
+  assert.equal(
+    await second.getByLabel("Player name", { exact: true }).count(),
+    0,
+  );
+  log(
+    "PASS actual provider session remains locally denied after aborted logout, reload, focus and a second tab",
   );
   log(
     "ALL REQUIRED DISPOSABLE PROVIDER TESTS EXECUTED; no production/HQ/email-delivery certification is claimed",
