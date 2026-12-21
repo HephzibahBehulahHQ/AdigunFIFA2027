@@ -156,7 +156,10 @@ function Brand() {
     </a>
   );
 }
-export default function App() {
+export default function App({
+  guest = false,
+  onGuestSnapshot,
+}: { guest?: boolean; onGuestSnapshot?: (snapshot: any) => void } = {}) {
   const [localStorage] = useState(() => ownerStorage(window.localStorage));
   const [sessionStorage] = useState(() => ownerStorage(window.sessionStorage));
   const [identityFence] = useState(ownerFence);
@@ -185,6 +188,9 @@ export default function App() {
   const [activeMatch, setActiveMatch] = useState(() =>
     readActiveMatch(localStorage),
   );
+  useEffect(() => {
+    if (guest) onGuestSnapshot?.({ ...save, activeMatch });
+  }, [guest, save, activeMatch, onGuestSnapshot]);
   const [resumeMatch, setResumeMatch] = useState(false);
   const [manualSave, setManualSave] = useState(false);
   const pendingExit = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -1259,7 +1265,9 @@ export default function App() {
                     <p>
                       {accountsEnabled
                         ? t(
-                            "Progress recovery is automatic and private to your verified account in this browser. Use Save game progress to name a separate project and choose its destination.",
+                            guest
+                              ? "Guest progress stays in this browser's current trial scope. Sign-in does not adopt it. Download a file to keep a copy."
+                              : "Progress recovery is automatic and private to your verified account in this browser. Use Save game progress to name a separate project and choose its destination.",
                           )
                         : "Your achievements, match history, preferences and play time stay in this browser. Export them to move to another device."}
                     </p>
@@ -1315,7 +1323,11 @@ export default function App() {
                       {online ? "Browser is online" : "Browser is offline"}
                       <br />
                       {accountsEnabled
-                        ? "Private browser progress is scoped to your verified account. Cloud project storage is not connected."
+                        ? guest
+                          ? t(
+                              "Guest progress stays in this browser's current trial scope. Sign-in does not adopt it. Download a file to keep a copy.",
+                            )
+                          : "Private browser progress is scoped to your verified account. Cloud project storage is not connected."
                         : "No account, online multiplayer or cloud sync is connected."}
                     </p>
                   </section>

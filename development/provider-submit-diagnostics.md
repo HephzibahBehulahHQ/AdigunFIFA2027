@@ -1,0 +1,5 @@
+# Test-only account-submit diagnostics
+
+This branch starts from held guest source197d258. It changes no product/runtime/configuration/SQL/publisher behavior. The failed real run50708116899 resumed the account dialog but emitted no Begin request during the offline-login phase; its later mail timeout cannot certify a Mailpit delivery failure. A local autofocus hypothesis probe passed unchanged, so no speculative UI focus change is proposed.
+
+The plain disposable-provider runner now records only fixed Boolean readiness/submit/request classifications. It compares field values only in memory and never emits them, their lengths, passwords, codes, email message bodies or tokens. Native invalid/mutated fields, missing submit events and absent Begin responses fail distinctly, without retries or extended timeouts. Mail is polled only after the actual email-code UI exists. Failed account cases are not skipped. No diagnostic pass alone resolves the prior unexplained failure or authorizes merge/activation.

@@ -115,3 +115,21 @@
 .private-profile {
   margin: 16px 0;
 }
+.guest-trial-banner {
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--border, #b99755);
+  background: var(--panel, #101c34);
+  color: var(--text, #fff);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+.guest-trial-banner p {
+  margin: 0;
+}
+[data-theme="light"] .guest-trial-banner {
+  background: #dce7f1;
+  color: #173148;
+  border-color: #aec1d0;
+}

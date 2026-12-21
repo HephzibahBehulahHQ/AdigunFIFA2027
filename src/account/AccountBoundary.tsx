@@ -1,26 +1,170 @@
 import {
   acceptedEpoch,
+  acceptedGuest,
+  acceptGuest,
+  retireGuest,
+  guestConsentKey,
   acceptedEpochKey,
   signedOutKey,
   locallySignedOut,
   denyLocalRestore,
   acceptVerifiedEpoch,
 } from "./continuity.js";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import App from "../App";
+import GuestExport from "./GuestExport";
+import { readGuestRecovery } from "./guest-recovery.js";
 import { AccountSessionContext } from "./AccountProfile";
 import AccountDialog, { accountRequest } from "./AccountDialog";
 import { getPreferences, setPreferences, translate } from "../locale.js";
-import { accountsEnabled, setOwner } from "./owner.js";
+import { accountsEnabled, setOwner, setGuest } from "./owner.js";
 export default function AccountBoundary() {
   const [identity, setIdentity] = useState<any>(null),
-    [checking, setChecking] = useState(accountsEnabled),
+    [checking, setCheckingState] = useState(accountsEnabled),
     [open, setOpen] = useState(false),
-    [message, setMessage] = useState("");
+    [message, setMessage] = useState(""),
+    [guestStatus, setGuestStatus] = useState<any>(null),
+    [guestSnapshot, setGuestSnapshot] = useState<any>(null),
+    [remaining, setRemaining] = useState(0);
   const current = useRef<any>(null),
     epoch = useRef(0),
     signedOut = useRef(locallySignedOut());
   const channel = useRef<BroadcastChannel | null>(null);
+  const checkingRef = useRef(accountsEnabled);
+  function setChecking(value: boolean) {
+    checkingRef.current = value;
+    setCheckingState(value);
+  }
+  const guestClock = useRef<any>(null),
+    guestDraft = useRef<any>(null);
+  const captureGuest = useCallback((snapshot: any) => {
+    if (current.current?.step === "guest")
+      guestDraft.current = {
+        continuityID: current.current.continuityID,
+        snapshot,
+      };
+  }, []);
+  function retireGuestView() {
+    retireGuest();
+    guestDraft.current = null;
+    setGuestSnapshot(null);
+  }
+  function expireGuest() {
+    if (current.current?.step !== "guest") return;
+    if (guestDraft.current?.continuityID === current.current.continuityID)
+      setGuestSnapshot(guestDraft.current);
+    setGuestStatus((value: any) => ({
+      ...value,
+      remainingMs: 0,
+      trialAvailable: false,
+    }));
+    clear();
+    setChecking(false);
+  }
+  function verifiedGuest(
+    value: any,
+    interactive = false,
+    started = performance.now(),
+  ) {
+    if (value.step !== "guest") {
+      retireGuestView();
+      clear();
+      setChecking(false);
+      return;
+    }
+    setGuestStatus(value);
+    if (
+      value.remainingMs === 0 &&
+      Number.isSafeInteger(value.expiresAt) &&
+      value.continuityID === acceptedGuest()
+    ) {
+      if (
+        current.current?.step === "guest" &&
+        current.current.continuityID === value.continuityID
+      )
+        expireGuest();
+      else {
+        clear();
+        const snapshot = readGuestRecovery(
+          value.continuityID,
+          acceptedGuest(),
+          window.localStorage,
+        );
+        guestDraft.current = { continuityID: value.continuityID, snapshot };
+        setGuestSnapshot(guestDraft.current);
+      }
+      setChecking(false);
+      return;
+    }
+    if (
+      !Number.isSafeInteger(value.expiresAt) ||
+      !Number.isFinite(value.remainingMs) ||
+      value.remainingMs <= 0 ||
+      typeof value.continuityID !== "string" ||
+      !/^[a-f0-9-]{36}$/i.test(value.continuityID)
+    ) {
+      if (
+        current.current?.step === "guest" &&
+        value.continuityID === current.current.continuityID
+      )
+        expireGuest();
+      else {
+        retireGuestView();
+        clear();
+      }
+      setChecking(false);
+      return;
+    }
+    if (interactive) acceptGuest(value.continuityID);
+    if (acceptedGuest() !== value.continuityID) {
+      clear();
+      setChecking(false);
+      return;
+    }
+    const stopAt = started + Math.min(240000, value.remainingMs);
+    guestClock.current = {
+      expiresAt: value.expiresAt,
+      stopAt:
+        guestClock.current?.expiresAt === value.expiresAt
+          ? Math.min(guestClock.current.stopAt, stopAt)
+          : stopAt,
+    };
+    if (
+      current.current?.step !== "guest" ||
+      current.current.continuityID !== value.continuityID
+    ) {
+      clear();
+      setGuest(value.continuityID);
+      guestDraft.current = null;
+      setGuestSnapshot(null);
+    }
+    current.current = value;
+    setIdentity(value);
+    setRemaining(Math.max(0, guestClock.current.stopAt - performance.now()));
+    setChecking(false);
+    if (interactive) setOpen(false);
+  }
+  async function startGuest() {
+    const token = ++epoch.current,
+      started = performance.now();
+    setChecking(true);
+    setMessage("");
+    try {
+      const value = await accountRequest({ step: "guest", allowStart: true });
+      if (token !== epoch.current) return;
+      if (value.step === "signed-in") verified(value);
+      else {
+        verifiedGuest(value, true, started);
+        channel.current?.postMessage("changed");
+      }
+    } catch {
+      if (token === epoch.current) {
+        clear();
+        setMessage("Account service unavailable. Try again later.");
+        setChecking(false);
+      }
+    }
+  }
   const t = (text: string) => translate(text, getPreferences().language);
   function clear() {
     epoch.current++;
@@ -44,6 +188,7 @@ export default function AccountBoundary() {
       setChecking(false);
       return;
     }
+    retireGuestView();
     if (interactive) acceptVerifiedEpoch(value.identityEpoch);
     if (
       current.current?.userID !== value.userID ||
@@ -59,20 +204,32 @@ export default function AccountBoundary() {
     signedOut.current = false;
   }
   async function restore() {
-    if (signedOut.current || locallySignedOut() || !acceptedEpoch()) {
+    if ((signedOut.current || locallySignedOut()) && !acceptedGuest()) {
       clear();
       setChecking(false);
       return;
     }
-    const requestEpoch = ++epoch.current;
+    const requestEpoch = ++epoch.current,
+      started = performance.now();
     setChecking(true);
     try {
       const value = await accountRequest({ step: "guest", allowStart: false });
       if (requestEpoch !== epoch.current) return;
       if (value.step === "signed-in") verified(value);
-      else clear();
+      else verifiedGuest(value, false, started);
     } catch {
-      if (requestEpoch === epoch.current) clear();
+      if (requestEpoch === epoch.current) {
+        if (
+          current.current?.step === "guest" &&
+          guestDraft.current?.continuityID === current.current.continuityID
+        ) {
+          setGuestSnapshot(guestDraft.current);
+          setMessage(
+            "Trial verification is unavailable. Gameplay is locked; download your guest progress if needed.",
+          );
+        }
+        clear();
+      }
     } finally {
       if (requestEpoch === epoch.current || !current.current)
         setChecking(false);
@@ -103,6 +260,7 @@ export default function AccountBoundary() {
       bc.onmessage = (event) => {
         if (event.data === "signed-out") {
           signedOut.current = true;
+          retireGuestView();
           clear();
           setChecking(false);
           setOpen(false);
@@ -112,9 +270,17 @@ export default function AccountBoundary() {
         }
       };
     const continuity = (event: StorageEvent) => {
-      if ([acceptedEpochKey, signedOutKey].includes(event.key || "")) {
+      if (
+        [acceptedEpochKey, signedOutKey, guestConsentKey].includes(
+          event.key || "",
+        )
+      ) {
         signedOut.current = locallySignedOut();
-        if (signedOut.current) {
+        if (event.key === guestConsentKey && !acceptedGuest()) {
+          guestDraft.current = null;
+          setGuestSnapshot(null);
+        }
+        if (signedOut.current && !acceptedGuest()) {
           clear();
           setChecking(false);
           setOpen(false);
@@ -144,7 +310,7 @@ export default function AccountBoundary() {
     };
   }, []);
   useEffect(() => {
-    if (!identity) return;
+    if (!identity || identity.step === "guest") return;
     const timer = setTimeout(
       () => {
         clear();
@@ -154,8 +320,30 @@ export default function AccountBoundary() {
     );
     return () => clearTimeout(timer);
   }, [identity]);
+  useEffect(() => {
+    if (identity?.step !== "guest") return;
+    const tick = () => {
+      const left = Math.max(
+        0,
+        (guestClock.current?.stopAt || 0) - performance.now(),
+      );
+      setRemaining(left);
+      if (left <= 0) expireGuest();
+    };
+    tick();
+    const timer = setInterval(tick, 250),
+      deadline = setTimeout(
+        tick,
+        Math.max(0, (guestClock.current?.stopAt || 0) - performance.now()),
+      );
+    return () => {
+      clearInterval(timer);
+      clearTimeout(deadline);
+    };
+  }, [identity]);
   async function signOut() {
     signedOut.current = true;
+    retireGuestView();
     clear();
     denyLocalRestore();
     setOpen(false);
@@ -182,9 +370,40 @@ export default function AccountBoundary() {
       {identity && (
         <div hidden={checking}>
           <AccountSessionContext.Provider
-            value={{ email: identity.email || "", signOut }}
+            value={
+              identity.step === "guest"
+                ? null
+                : { email: identity.email || "", signOut }
+            }
           >
-            <App key={identity.userID + identity.identityEpoch} />
+            {identity.step === "guest" && (
+              <aside className="guest-trial-banner">
+                <p role="status">
+                  {t("Guest trial")} · {Math.ceil(remaining / 1000)}{" "}
+                  {t("seconds remaining")}
+                </p>
+                <p>
+                  {t(
+                    "Export before ending this guest session. Sign-in does not adopt guest work.",
+                  )}
+                </p>
+                <button className="outline" onClick={() => setOpen(true)}>
+                  {t("Sign in")}
+                </button>
+                <button className="outline" onClick={signOut}>
+                  {t("End guest session")}
+                </button>
+              </aside>
+            )}
+            <App
+              key={
+                identity.step === "guest"
+                  ? identity.continuityID
+                  : identity.userID + identity.identityEpoch
+              }
+              guest={identity.step === "guest"}
+              onGuestSnapshot={captureGuest}
+            />
           </AccountSessionContext.Provider>
         </div>
       )}
@@ -200,9 +419,42 @@ export default function AccountBoundary() {
             )}
           </p>
           {!checking && (
-            <button className="primary" onClick={() => setOpen(true)}>
-              {t("Sign in")}
-            </button>
+            <>
+              <button className="primary" onClick={() => setOpen(true)}>
+                {t("Sign in")}
+              </button>
+              {(guestStatus?.trialAvailable ||
+                guestStatus?.remainingMs > 0 ||
+                guestStatus === null) && (
+                <button className="outline" onClick={startGuest}>
+                  {t("Continue as guest")}
+                </button>
+              )}
+              {guestStatus?.trialAvailable === false &&
+                guestStatus?.remainingMs === 0 && (
+                  <p>
+                    {t(
+                      "Your four-minute guest trial has ended. Sign in to continue.",
+                    )}
+                  </p>
+                )}
+            </>
+          )}
+          {guestSnapshot && (
+            <div hidden={checking}>
+              <GuestExport
+                key={guestSnapshot.continuityID}
+                snapshot={guestSnapshot.snapshot}
+                continuityID={guestSnapshot.continuityID}
+                language={getPreferences().language}
+                allowed={() =>
+                  !checkingRef.current &&
+                  !current.current &&
+                  acceptedGuest() === guestSnapshot.continuityID &&
+                  guestDraft.current === guestSnapshot
+                }
+              />
+            </div>
           )}
         </main>
       )}

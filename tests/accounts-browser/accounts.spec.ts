@@ -116,9 +116,20 @@ for (const [language, signIn, email, password, close] of [
       { language },
     );
     await page.route("**/api/account", (route) =>
-      route.fulfill({ json: { step: "guest", remainingMs: 0 } }),
+      route.fulfill({
+        json: { step: "guest", remainingMs: 0, trialAvailable: true },
+      }),
     );
     await page.goto("/#profile");
+    const continueGuest = {
+      en: "Continue as guest",
+      de: "Als Gast fortfahren",
+      yo: "Tẹ̀síwájú gẹ́gẹ́ bí àlejò",
+      pcm: "Continue as guest",
+    }[language]!;
+    await expect(
+      page.getByRole("button", { name: continueGuest, exact: true }),
+    ).toBeVisible();
     await page.getByRole("button", { name: signIn, exact: true }).click();
     const dialog = page.getByRole("dialog");
     await expect(dialog.getByLabel(email, { exact: true })).toBeVisible();
@@ -395,4 +406,261 @@ test("offline logout intent survives reload and focus despite a still-valid prov
     page.getByRole("dialog").getByLabel("Email", { exact: true }),
   ).toBeVisible();
   expect(restores).toBe(before);
+});
+
+test("guest continuity resumes its immutable lease, exports native progress after expiry and never becomes member recovery", async ({
+  page,
+}) => {
+  const G = "33333333-3333-4333-8333-333333333333",
+    G2 = "44444444-4444-4444-8444-444444444444";
+  let now = 1800000000000,
+    deadline = 0,
+    member = false,
+    continuity = G,
+    starts = 0;
+  let holdExpiredStatus = false;
+  const pendingExpired: Array<() => void> = [];
+  await page.clock.install({ time: new Date(now) });
+  await page.route("**/api/account", async (route) => {
+    const body = route.request().postDataJSON();
+    let value: any = { step: "resume" };
+    if (body.step === "guest") {
+      if (member)
+        value = {
+          step: "signed-in",
+          userID: A,
+          identityEpoch: "fixture-member-after-guest",
+          remainingMs: 3600000,
+        };
+      else {
+        if (body.allowStart && deadline === 0) {
+          deadline = now + 240000;
+          starts++;
+        }
+        value = deadline
+          ? {
+              step: "guest",
+              expiresAt: deadline,
+              serverNow: now,
+              continuityID: continuity,
+              remainingMs: Math.max(0, deadline - now),
+              trialAvailable: false,
+            }
+          : { step: "guest", remainingMs: 0, trialAvailable: true };
+      }
+    }
+    if (body.step === "begin")
+      value = { step: "verify", challengeID: "guest-followup-fixture" };
+    if (body.step === "verify") {
+      member = true;
+      continuity = G2;
+      value = {
+        step: "signed-in",
+        userID: A,
+        identityEpoch: "fixture-member-after-guest",
+        remainingMs: 3600000,
+      };
+    }
+    if (body.step === "sign-out") {
+      member = false;
+      continuity = G2;
+      value = { step: "signed-out", remoteRevocationConfirmed: true };
+    }
+    if (body.step === "guest" && holdExpiredStatus)
+      await new Promise<void>((resolve) => pendingExpired.push(resolve));
+    await route.fulfill({ json: value });
+  });
+  await page.goto("/#profile");
+  await expect(page.getByLabel("Player name", { exact: true })).toHaveCount(0);
+  await page
+    .getByRole("button", { name: "Continue as guest", exact: true })
+    .click();
+  await expect(page.locator(".guest-trial-banner")).toBeVisible();
+  const guestSeasonID = await page.evaluate(async () => {
+    const core = await import("/src/ucl/core.js"),
+      store = await import("/src/ucl/store.js");
+    const teams = Array.from({ length: 36 }, (_, index) => ({
+      id: String(index + 1),
+      name: `Guest season fixture ${index + 1}`,
+      country: `Fixture association ${index % 9}`,
+      pot: Math.floor(index / 9) + 1,
+    }));
+    const season = core.createSeason(teams, {
+      userTeamId: "1",
+      season: "Guest fixture season",
+      venue: "Guest fixture venue",
+    });
+    await store.saveSeason(season);
+    return season.id;
+  });
+  await expect(
+    page.getByRole("button", { name: "Sign out", exact: true }),
+  ).toHaveCount(0);
+  await page
+    .getByLabel("Player name", { exact: true })
+    .fill("Guest fixture player");
+  await page
+    .getByRole("button", { name: "Save game progress", exact: true })
+    .click();
+  const save = page.getByRole("dialog", {
+    name: "Save game progress",
+    exact: true,
+  });
+  await save
+    .getByLabel("Project name", { exact: true })
+    .fill("Guest fixture ⚽");
+  await save
+    .getByRole("combobox", { name: "Destination", exact: true })
+    .selectOption("browser");
+  await save.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(page.locator(".native-projects > article")).toContainText(
+    "Guest fixture ⚽",
+  );
+  await save.getByRole("button", { name: "Close", exact: true }).click();
+  const originalDeadline = deadline;
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  const pendingForm = page.getByRole("dialog");
+  await pendingForm
+    .getByLabel("Email", { exact: true })
+    .fill("pending-guest-fixture@example.test");
+  now += 30000;
+  await page.clock.fastForward(30000);
+  await expect(pendingForm).toBeVisible();
+  await expect(pendingForm.getByLabel("Email", { exact: true })).toHaveValue(
+    "pending-guest-fixture@example.test",
+  );
+  await pendingForm.getByRole("button", { name: "Close", exact: true }).click();
+  now += 15000;
+  await page.clock.fastForward(15000);
+  await page.reload();
+  await expect(page.getByLabel("Player name", { exact: true })).toHaveValue(
+    "Guest fixture player",
+  );
+  await expect(page.locator(".native-projects > article")).toContainText(
+    "Guest fixture ⚽",
+  );
+  expect(starts).toBe(1);
+  expect(deadline).toBe(originalDeadline);
+  now = deadline;
+  await page.clock.fastForward(195000);
+  await expect(
+    page.getByRole("heading", {
+      name: "Keep your guest progress",
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(page.getByLabel("Player name", { exact: true })).toHaveCount(0);
+  await expect(
+    page.getByRole("button", { name: "Continue as guest", exact: true }),
+  ).toHaveCount(0);
+  await page.getByLabel("Project name", { exact: true }).fill("Guest kept ⚽");
+  holdExpiredStatus = true;
+  const checkingRecovery = page.waitForResponse(
+    (response) =>
+      response.url().endsWith("/api/account") &&
+      response.request().postDataJSON()?.step === "guest",
+  );
+  await page.evaluate(() => dispatchEvent(new Event("focus")));
+  await expect(
+    page.getByText("Checking account…", { exact: true }),
+  ).toBeVisible();
+  await expect(page.getByLabel("Project name", { exact: true })).toBeHidden();
+  holdExpiredStatus = false;
+  for (const release of pendingExpired.splice(0)) release();
+  await checkingRecovery;
+  await expect(
+    page.getByRole("heading", {
+      name: "Keep your guest progress",
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(page.getByLabel("Project name", { exact: true })).toHaveValue(
+    "Guest kept ⚽",
+  );
+  const download = page.waitForEvent("download");
+  await page
+    .getByRole("button", { name: "Download a file", exact: true })
+    .click();
+  const file = await download;
+  expect(file.suggestedFilename()).toBe("Guest kept ⚽.json");
+  const stream = await file.createReadStream();
+  const chunks = [];
+  for await (const chunk of stream!) chunks.push(chunk);
+  const content = JSON.parse(Buffer.concat(chunks).toString());
+  expect(content.name).toBe("Guest fixture player");
+  expect(content.project.name).toBe("Guest kept ⚽");
+  expect(content.project.destination).toBe("file");
+  const seasonDownload = page.waitForEvent("download");
+  await page
+    .getByRole("button", { name: "Download season file", exact: true })
+    .click();
+  const seasonFile = await seasonDownload;
+  expect(seasonFile.suggestedFilename()).toBe("ADIGUNFIFA2027-season.json");
+  const seasonStream = await seasonFile.createReadStream(),
+    seasonChunks = [];
+  for await (const chunk of seasonStream!) seasonChunks.push(chunk);
+  const nativeSeason = JSON.parse(Buffer.concat(seasonChunks).toString());
+  expect(nativeSeason.format).toBe("ucl-season");
+  expect(nativeSeason.version).toBe(1);
+  expect(nativeSeason.season.id).toBe(guestSeasonID);
+  await page.reload();
+  await expect(
+    page.getByRole("heading", {
+      name: "Keep your guest progress",
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(page.getByLabel("Player name", { exact: true })).toHaveCount(0);
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog
+    .getByLabel("Email", { exact: true })
+    .fill("guest-fixture@example.test");
+  await dialog
+    .getByLabel("Password", { exact: true })
+    .fill("synthetic-guest-fixture-password");
+  await dialog.getByRole("button", { name: "Sign in", exact: true }).click();
+  await dialog.getByLabel("Email code", { exact: true }).fill("123456");
+  await dialog
+    .getByRole("button", { name: "Verify email code", exact: true })
+    .click();
+  await expect(page.getByLabel("Player name", { exact: true })).not.toHaveValue(
+    "Guest fixture player",
+  );
+  await expect(page.locator(".native-projects > article")).toHaveCount(0);
+  await expect(
+    page.getByRole("heading", {
+      name: "Keep your guest progress",
+      exact: true,
+    }),
+  ).toHaveCount(0);
+  await page.getByRole("button", { name: "Sign out", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Continue as guest", exact: true }),
+  ).toHaveCount(0);
+  const retiredLease = await page.evaluate(async () => {
+    const response = await fetch("/api/account", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ step: "guest", allowStart: true }),
+    });
+    return response.json();
+  });
+  expect(retiredLease.remainingMs).toBe(0);
+  expect(retiredLease.expiresAt).toBe(originalDeadline);
+  expect(retiredLease.continuityID).toBe(G2);
+  await expect(
+    page.getByText(
+      "Your four-minute guest trial has ended. Sign in to continue.",
+      { exact: true },
+    ),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", {
+      name: "Keep your guest progress",
+      exact: true,
+    }),
+  ).toHaveCount(0);
+  expect(starts).toBe(1);
+  expect(deadline).toBe(originalDeadline);
 });

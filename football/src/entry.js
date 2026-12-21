@@ -1,35 +1,62 @@
 import {
   acceptedEpoch,
+  acceptedGuest,
   locallySignedOut,
 } from "../../src/account/continuity.js";
-import { accountsEnabled, setOwner } from "../../src/account/owner.js";
+import {
+  accountsEnabled,
+  setOwner,
+  setGuest,
+  ownerStorage,
+} from "../../src/account/owner.js";
 import { prepareOpeningSelection } from "./attract.js";
 async function boot() {
-  if (accountsEnabled && !new URLSearchParams(location.search).has("attract")) {
-    if (locallySignedOut() || !acceptedEpoch())
+  if (accountsEnabled) {
+    if ((locallySignedOut() || !acceptedEpoch()) && !acceptedGuest())
       throw Error(
         "Sign in through the console before opening a private match.",
       );
+    const started = performance.now();
     const response = await fetch("/api/account", {
       method: "POST",
       credentials: "same-origin",
       cache: "no-store",
       headers: {
         "Content-Type": "application/json",
-        "X-Account-Epoch": acceptedEpoch(),
+        ...(acceptedEpoch() ? { "X-Account-Epoch": acceptedEpoch() } : {}),
       },
       body: JSON.stringify({ step: "guest", allowStart: false }),
     });
     const account = await response.json();
-    if (!response.ok || account.step !== "signed-in")
+    const guest =
+      response.ok &&
+      account.step === "guest" &&
+      account.continuityID === acceptedGuest() &&
+      account.remainingMs > 0;
+    if (
+      !response.ok ||
+      (!guest && (account.step !== "signed-in" || locallySignedOut()))
+    )
       throw Error(
         "Sign in through the console before opening a private match.",
       );
-    setOwner(account.userID, account.identityEpoch);
+    if (guest) setGuest(account.continuityID);
+    else setOwner(account.userID, account.identityEpoch);
     const conceal = () => {
       document.body.hidden = true;
       setOwner(null);
     };
+    if (guest)
+      setTimeout(
+        () => {
+          conceal();
+          location.replace("/#profile");
+        },
+        Math.max(
+          0,
+          started + Math.min(240000, account.remainingMs) - performance.now(),
+        ),
+      );
     const check = () => {
       if (parent === window) location.replace("/#profile");
     };
@@ -45,7 +72,9 @@ async function boot() {
   }
   if (new URLSearchParams(location.search).has("attract")) {
     document.body.classList.add("attract");
-    await prepareOpeningSelection(sessionStorage);
+    await prepareOpeningSelection(
+      accountsEnabled ? ownerStorage(sessionStorage) : sessionStorage,
+    );
   }
   await import("./studio.js");
 }

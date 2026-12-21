@@ -5,8 +5,10 @@ export const accountsEnabled =
 export function createOwnerContext(enabled) {
   let authority = null,
     generation = 0,
-    serverEpoch = null;
+    serverEpoch = null,
+    guest = null;
   function setOwner(userID, identityEpoch = null) {
+    guest = null;
     serverEpoch = typeof identityEpoch === "string" ? identityEpoch : null;
     generation++;
     authority =
@@ -17,19 +19,36 @@ export function createOwnerContext(enabled) {
         ? userID
         : null;
   }
+  function setGuest(continuityID) {
+    setOwner(null);
+    guest =
+      typeof continuityID === "string" && /^[a-f0-9-]{36}$/i.test(continuityID)
+        ? continuityID
+        : null;
+  }
   function ownerFence() {
     const owner = authority,
+      guestID = guest,
       epoch = generation;
     return {
       owner,
+      guestID,
+      kind: owner ? "member" : guestID ? "guest" : null,
       identityEpoch: serverEpoch,
       current: () =>
         !enabled ||
-        (owner !== null && owner === authority && epoch === generation),
+        ((owner !== null || guestID !== null) &&
+          owner === authority &&
+          guestID === guest &&
+          epoch === generation),
       assert() {
         if (!this.current()) throw Error("Account verification required");
       },
-      prefix: enabled ? `adigunfifa2027:owner:${owner}:` : "",
+      prefix: enabled
+        ? owner
+          ? `adigunfifa2027:owner:${owner}:`
+          : `adigunfifa2027:guest:${guestID}:`
+        : "",
     };
   }
   function ownerStorage(storage) {
@@ -54,7 +73,7 @@ export function createOwnerContext(enabled) {
     fence.assert();
     return { name: fence.prefix + name, fence };
   }
-  return { setOwner, ownerFence, ownerStorage, ownerDatabase };
+  return { setOwner, setGuest, ownerFence, ownerStorage, ownerDatabase };
 }
-export const { setOwner, ownerFence, ownerStorage, ownerDatabase } =
+export const { setOwner, setGuest, ownerFence, ownerStorage, ownerDatabase } =
   createOwnerContext(accountsEnabled);

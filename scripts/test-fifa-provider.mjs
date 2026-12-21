@@ -23,7 +23,16 @@ let phase = "preflight",
   appServer,
   providerServer;
 const fatal = (error) => {
-  if (["mail-delivery-failed", "readiness-failed"].includes(error?.message))
+  if (
+    [
+      "mail-delivery-failed",
+      "readiness-failed",
+      "native-credential-fields-changed",
+      "native-credential-form-invalid",
+      "native-credential-submit-not-observed",
+      "native-credential-begin-not-observed",
+    ].includes(error?.message)
+  )
     log("fixed failure reason: " + error.message);
   console.error(
     "FIFA isolated provider FAILED at " +
@@ -153,6 +162,9 @@ async function post(context, path, body, epochOverride) {
   return result;
 }
 async function verifyMail(page, email, previous) {
+  await page
+    .getByRole("textbox", { name: "Email code", exact: true })
+    .waitFor();
   const mail = await codeFromMail(email, previous);
   await page
     .getByRole("textbox", { name: "Email code", exact: true })
@@ -164,11 +176,78 @@ async function verifyMail(page, email, previous) {
   return mail.id;
 }
 async function credentials(page, email, password, button) {
-  const dialog = page.getByRole("dialog");
-  await dialog.getByLabel("Email", { exact: true }).fill(email);
-  await dialog.getByLabel(/^(New password|Password)$/).fill(password);
+  const dialog = page.getByRole("dialog"),
+    emailField = dialog.getByLabel("Email", { exact: true }),
+    passwordField = dialog.getByLabel(/^(New password|Password)$/);
+  await emailField.fill(email);
+  await passwordField.fill(password);
   await delay(1100);
-  await dialog.getByRole("button", { name: button, exact: true }).click();
+  const emailMatches = (await emailField.inputValue()) === email,
+    passwordMatches = (await passwordField.inputValue()) === password;
+  const valid = await dialog
+    .locator("form")
+    .evaluate((form) => form.checkValidity());
+  log(
+    "credential readiness emailMatches=" +
+      emailMatches +
+      " passwordMatches=" +
+      passwordMatches +
+      " nativeValid=" +
+      valid,
+  );
+  if (!emailMatches || !passwordMatches)
+    throw Error("native-credential-fields-changed");
+  if (!valid) throw Error("native-credential-form-invalid");
+  await dialog.locator("form").evaluate((form) => {
+    form.dataset.fifaSubmitObserved = "0";
+    form.addEventListener(
+      "submit",
+      () => {
+        form.dataset.fifaSubmitObserved = "1";
+      },
+      { once: true },
+    );
+  });
+  let requested = false;
+  const isBegin = (request) => {
+    try {
+      return (
+        new URL(request.url()).pathname === "/api/account" &&
+        request.method() === "POST" &&
+        request.postDataJSON()?.step === "begin"
+      );
+    } catch {
+      return false;
+    }
+  };
+  const observe = (request) => {
+    if (isBegin(request)) requested = true;
+  };
+  page.on("request", observe);
+  const begun = page
+    .waitForResponse((response) => isBegin(response.request()))
+    .then(
+      (response) => response,
+      () => null,
+    );
+  try {
+    await dialog.getByRole("button", { name: button, exact: true }).click();
+    const submitted = await dialog
+      .locator("form")
+      .evaluate((form) => form.dataset.fifaSubmitObserved === "1");
+    log("native submit event observed=" + submitted);
+    if (!submitted) throw Error("native-credential-submit-not-observed");
+    const response = await begun;
+    log(
+      "native begin request observed=" +
+        requested +
+        " responseObserved=" +
+        Boolean(response),
+    );
+    if (!response) throw Error("native-credential-begin-not-observed");
+  } finally {
+    page.off("request", observe);
+  }
 }
 async function signOut(page) {
   await page.getByRole("button", { name: "Sign out", exact: true }).click();
@@ -193,6 +272,9 @@ async function register(page, email, password, closeResume = false) {
     .getByRole("button", { name: "Create account", exact: true })
     .click();
   await credentials(page, email, password, "Create account");
+  await page
+    .getByRole("textbox", { name: "Email code", exact: true })
+    .waitFor();
   if (closeResume) {
     const first = await codeFromMail(email);
     const count = (await messages(email)).length;
@@ -498,6 +580,7 @@ try {
         if (
           [
             "guest",
+            "resume",
             "begin",
             "verify",
             "cancel",
@@ -558,6 +641,74 @@ try {
     passwordA = "Fifa-A-" + randomBytes(18).toString("hex"),
     passwordB = "Fifa-B-" + randomBytes(18).toString("hex"),
     replacement = "Fifa-new-" + randomBytes(18).toString("hex");
+  phase = "native-guest-continuity-before-member";
+  await page
+    .getByRole("button", { name: "Continue as guest", exact: true })
+    .click();
+  await page.locator(".guest-trial-banner").waitFor();
+  assert.equal(await page.locator(".cloud-projects").count(), 0);
+  assert.equal(await page.locator(".private-avatar").count(), 0);
+  assert.equal(
+    await page.getByRole("button", { name: "Sign out", exact: true }).count(),
+    0,
+  );
+  await page
+    .getByLabel("Player name", { exact: true })
+    .fill("Provider guest before member");
+  await page
+    .getByRole("button", { name: "Save game progress", exact: true })
+    .click();
+  const guestSave = page.getByRole("dialog", {
+    name: "Save game progress",
+    exact: true,
+  });
+  await guestSave
+    .getByLabel("Project name", { exact: true })
+    .fill("Provider guest browser ⚽");
+  await guestSave
+    .getByRole("combobox", { name: "Destination", exact: true })
+    .selectOption("browser");
+  assert.equal(
+    await guestSave
+      .getByRole("option", { name: "Save to my cloud", exact: true })
+      .count(),
+    0,
+  );
+  await guestSave.getByRole("button", { name: "Save", exact: true }).click();
+  await guestSave
+    .getByRole("status")
+    .filter({ hasText: "Saved in this browser" })
+    .waitFor();
+  await guestSave.getByRole("button", { name: "Close", exact: true }).click();
+  const guestLease = (
+    await post(context, "/api/account", { step: "guest", allowStart: false })
+  ).value;
+  assert.equal(guestLease.step, "guest");
+  assert.ok(guestLease.remainingMs > 0);
+  const guestPrivate = await context.request.post(
+    expected.FIFA_TEST_APP_URL + "/api/account/projects",
+    {
+      headers: {
+        Origin: expected.FIFA_TEST_APP_URL,
+        "X-Account-Epoch": guestLease.continuityID,
+      },
+      data: { operation: "list" },
+    },
+  );
+  assert.equal(guestPrivate.status(), 401);
+  await page.reload();
+  await page.getByLabel("Player name", { exact: true }).waitFor();
+  assert.equal(
+    await page.getByLabel("Player name", { exact: true }).inputValue(),
+    "Provider guest before member",
+  );
+  const resumedGuest = (
+    await post(context, "/api/account", { step: "guest", allowStart: false })
+  ).value;
+  assert.equal(resumedGuest.expiresAt, guestLease.expiresAt);
+  assert.equal(resumedGuest.continuityID, guestLease.continuityID);
+  assert.ok(resumedGuest.remainingMs <= guestLease.remainingMs);
+  await quotaWindow();
   phase = "native-registration-A-and-independent-fresh-sign-in";
   let mailA = await register(page, emailA, passwordA, true);
   mailA = await registeredSignIn(page, emailA, passwordA, mailA);
@@ -571,6 +722,30 @@ try {
     uidA = authorityA.value.userID,
     tokenA = verifiedTokens.get(uidA);
   assert.ok(tokenA);
+  const retiredGuestResponse = await context.request.post(
+    expected.FIFA_TEST_APP_URL + "/api/account",
+    {
+      headers: { Origin: expected.FIFA_TEST_APP_URL },
+      data: { step: "guest", allowStart: false },
+    },
+  );
+  const retiredGuest = await retiredGuestResponse.json();
+  assert.equal(retiredGuest.expiresAt, guestLease.expiresAt);
+  assert.notEqual(retiredGuest.continuityID, guestLease.continuityID);
+  assert.notEqual(
+    await page.getByLabel("Player name", { exact: true }).inputValue(),
+    "Provider guest before member",
+  );
+  assert.equal(
+    await page
+      .locator(".native-projects > article")
+      .filter({ hasText: "Provider guest browser ⚽" })
+      .count(),
+    0,
+  );
+  log(
+    "PASS actual guest reload continuity and verified member retirement without trial extension or draft adoption",
+  );
   await page
     .getByLabel("Player name", { exact: true })
     .fill("Provider A private player");
@@ -1024,6 +1199,144 @@ try {
   );
   log(
     "PASS actual provider session remains locally denied after aborted logout, reload, focus and a second tab",
+  );
+  phase = "native-real-four-minute-guest-expiry-and-export";
+  const guestContext = await browser.newContext({
+    viewport: { width: 1280, height: 900 },
+    acceptDownloads: true,
+  });
+  await guestContext.route("**/*", (route) => {
+    const url = new URL(route.request().url());
+    return url.origin === expected.FIFA_TEST_APP_URL ||
+      ["data:", "blob:"].includes(url.protocol)
+      ? route.continue()
+      : route.abort();
+  });
+  const guestPage = await guestContext.newPage();
+  await guestPage.goto(expected.FIFA_TEST_APP_URL + "/#profile");
+  await guestPage
+    .getByRole("button", { name: "Continue as guest", exact: true })
+    .click();
+  await guestPage
+    .getByLabel("Player name", { exact: true })
+    .fill("Provider expiring guest");
+  assert.equal(await guestPage.locator(".cloud-projects").count(), 0);
+  const expiringLease = (
+    await post(guestContext, "/api/account", {
+      step: "guest",
+      allowStart: false,
+    })
+  ).value;
+  assert.ok(
+    expiringLease.remainingMs > 0 && expiringLease.remainingMs <= 240000,
+  );
+  await guestPage.reload();
+  await guestPage.getByLabel("Player name", { exact: true }).waitFor();
+  assert.equal(
+    await guestPage.getByLabel("Player name", { exact: true }).inputValue(),
+    "Provider expiring guest",
+  );
+  const guestPeer = await guestContext.newPage();
+  await guestPeer.goto(expected.FIFA_TEST_APP_URL + "/#profile");
+  await guestPeer.locator(".guest-trial-banner").waitFor();
+  while (Date.now() < expiringLease.expiresAt) {
+    await delay(
+      Math.min(31000, Math.max(1, expiringLease.expiresAt - Date.now())),
+    );
+    const current = (
+      await post(guestContext, "/api/account", {
+        step: "guest",
+        allowStart: false,
+      })
+    ).value;
+    assert.equal(current.expiresAt, expiringLease.expiresAt);
+    assert.equal(current.continuityID, expiringLease.continuityID);
+  }
+  phase = "guest-expiry-first-recovery";
+  await guestPage
+    .getByRole("heading", { name: "Keep your guest progress", exact: true })
+    .waitFor();
+  phase = "guest-expiry-peer-recovery";
+  await guestPeer
+    .getByRole("heading", { name: "Keep your guest progress", exact: true })
+    .waitFor();
+  assert.equal(
+    await guestPage.getByLabel("Player name", { exact: true }).count(),
+    0,
+  );
+  assert.equal(
+    await guestPage
+      .getByRole("button", { name: "Continue as guest", exact: true })
+      .count(),
+    0,
+  );
+  await guestPage.bringToFront();
+  await guestPage
+    .getByLabel("Project name", { exact: true })
+    .fill("Provider guest kept ⚽");
+  phase = "guest-expiry-export-filename";
+  const recoveryCheck = guestPage.waitForResponse(
+    (response) =>
+      response.url().endsWith("/api/account") &&
+      response.request().postDataJSON()?.step === "guest",
+  );
+  await guestPage.evaluate(() => dispatchEvent(new Event("focus")));
+  await recoveryCheck;
+  await guestPage
+    .getByRole("status")
+    .filter({ hasText: "Checking account…" })
+    .waitFor({ state: "hidden" });
+  await guestPage
+    .getByRole("heading", { name: "Keep your guest progress", exact: true })
+    .waitFor();
+  assert.equal(
+    await guestPage.getByLabel("Project name", { exact: true }).inputValue(),
+    "Provider guest kept ⚽",
+  );
+  phase = "guest-expiry-native-download";
+  const downloaded = guestPage.waitForEvent("download");
+  await guestPage
+    .getByRole("button", { name: "Download a file", exact: true })
+    .click();
+  const nativeDownload = await downloaded;
+  assert.equal(
+    nativeDownload.suggestedFilename(),
+    "Provider guest kept ⚽.json",
+  );
+  const nativeFile = await nativeDownload.path();
+  const nativeContent = JSON.parse(await readFile(nativeFile, "utf8"));
+  assert.equal(nativeContent.name, "Provider expiring guest");
+  assert.equal(nativeContent.project.name, "Provider guest kept ⚽");
+  assert.equal(nativeContent.project.destination, "file");
+  await unlink(nativeFile);
+  phase = "guest-expiry-reload-recovery";
+  await guestPage.reload();
+  await guestPage
+    .getByRole("heading", { name: "Keep your guest progress", exact: true })
+    .waitFor();
+  assert.equal(
+    await guestPage.getByLabel("Player name", { exact: true }).count(),
+    0,
+  );
+  const expired = (
+    await post(guestContext, "/api/account", {
+      step: "guest",
+      allowStart: true,
+    })
+  ).value;
+  assert.equal(expired.remainingMs, 0);
+  assert.equal(expired.expiresAt, expiringLease.expiresAt);
+  phase = "guest-expiry-studio-denial";
+  const expiredMatch = await guestContext.newPage();
+  await expiredMatch.goto(expected.FIFA_TEST_APP_URL + "/football/?attract=1");
+  await expiredMatch.locator("#error").waitFor({ state: "visible" });
+  assert.equal(
+    await expiredMatch.locator("#error").textContent(),
+    "Sign in through the console before opening a private match.",
+  );
+  await guestContext.close();
+  log(
+    "PASS actual unmodified four-minute expiry across reload and two tabs, native recovery download and expired Studio denial",
   );
   log(
     "ALL REQUIRED DISPOSABLE PROVIDER TESTS EXECUTED; no production/HQ/email-delivery certification is claimed",

@@ -64,3 +64,33 @@ export function acceptVerifiedEpoch(epoch) {
   } catch {}
   writeCookie(denyCookie, "", 0);
 }
+
+export const guestConsentKey = "adigunfifa2027:account:guest-continuity";
+const guestConsentCookie = "__Host-adigunfifa2027-guest-continuity";
+export function acceptedGuest() {
+  let value;
+  try {
+    value = localStorage.getItem(guestConsentKey);
+  } catch {}
+  value ||= readCookie(guestConsentCookie);
+  return typeof value === "string" && /^[a-f0-9-]{36}$/i.test(value)
+    ? value
+    : null;
+}
+export function acceptGuest(continuityID) {
+  if (
+    typeof continuityID !== "string" ||
+    !/^[a-f0-9-]{36}$/i.test(continuityID)
+  )
+    throw Error("Trial verification required");
+  try {
+    localStorage.setItem(guestConsentKey, continuityID);
+  } catch {}
+  writeCookie(guestConsentCookie, continuityID, 31536000);
+}
+export function retireGuest() {
+  try {
+    localStorage.removeItem(guestConsentKey);
+  } catch {}
+  writeCookie(guestConsentCookie, "", 0);
+}

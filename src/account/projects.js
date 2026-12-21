@@ -11,6 +11,16 @@ export function projectName(value) {
     throw Error("Choose a project name of 1–100 characters.");
   return value.trim();
 }
+export function nativeFileName(value) {
+  const title = projectName(value);
+  if (
+    /[\\/:*?"<>|]/.test(title) ||
+    /[. ]$/.test(title) ||
+    /^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\.|$)/i.test(title)
+  )
+    throw Error("Choose a filename without reserved device characters.");
+  return title;
+}
 export function nativeProgress(value) {
   const save = validateSave(value);
   return {
