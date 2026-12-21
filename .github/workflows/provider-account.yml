@@ -1,0 +1,49 @@
+name: Validate FIFA accounts against disposable Auth and Mailpit
+on:
+  pull_request:
+    paths:
+      - cloudflare/**
+      - src/account/**
+      - src/state.js
+      - tests/mailpit/**
+      - scripts/start-fifa-mailpit-ci.sh
+      - scripts/stop-fifa-mailpit-ci.sh
+      - scripts/test-fifa-provider.mjs
+      - supabase/migrations/**
+      - development/proposals/**
+      - wrangler.accounts.toml
+      - .github/workflows/provider-account.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  disposable-provider:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Install local database client and browser CA tooling
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends postgresql-client libnss3-tools
+      - name: Start this run's loopback-only Auth, Postgres, Storage and Mailpit
+        run: bash scripts/start-fifa-mailpit-ci.sh
+      - name: Build the native test runtime with isolated account capabilities
+        env:
+          VITE_PRODUCT_ACCOUNTS: "true"
+          VITE_FIFA_PRIVATE_DATA: "true"
+        run: npm run build
+      - name: Exercise actual native account flows and owner isolation without logging credentials
+        env:
+          FIFA_TEST_APP_URL: https://127.0.0.1:54443
+          FIFA_TEST_SUPABASE_URL: https://127.0.0.1:54444
+          FIFA_TEST_SUPABASE_HTTP_URL: http://127.0.0.1:54321
+          FIFA_TEST_MAILPIT_URL: http://127.0.0.1:54324
+        run: node scripts/test-fifa-provider.mjs
+      - name: Stop only this disposable provider stack
+        if: always()
+        run: bash scripts/stop-fifa-mailpit-ci.sh

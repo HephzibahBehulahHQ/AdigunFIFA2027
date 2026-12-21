@@ -33,7 +33,7 @@ export default function AccountBoundary() {
       current.current?.identityEpoch !== value.identityEpoch
     ) {
       clear();
-      setOwner(value.userID);
+      setOwner(value.userID, value.identityEpoch);
     }
     current.current = value;
     setIdentity(value);
@@ -68,6 +68,11 @@ export default function AccountBoundary() {
       if (!document.hidden) restore();
     };
     const openAccount = () => setOpen(true);
+    const invalid = () => {
+      clear();
+      setChecking(false);
+      setOpen(false);
+    };
     const bc =
       typeof BroadcastChannel !== "undefined"
         ? new BroadcastChannel("adigunfifa2027-account")
@@ -88,6 +93,7 @@ export default function AccountBoundary() {
     addEventListener("pageshow", focus);
     document.addEventListener("visibilitychange", focus);
     addEventListener("adigun-account", openAccount);
+    addEventListener("adigun-account-invalid", invalid);
     const timer = setInterval(focus, 30_000);
     return () => {
       clearInterval(timer);
@@ -98,6 +104,7 @@ export default function AccountBoundary() {
       removeEventListener("pageshow", focus);
       document.removeEventListener("visibilitychange", focus);
       removeEventListener("adigun-account", openAccount);
+      removeEventListener("adigun-account-invalid", invalid);
     };
   }, []);
   useEffect(() => {

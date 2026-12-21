@@ -1,3 +1,4 @@
+import { handlePrivateData } from "./private-data.mjs";
 const cookieName = "__Host-adigunfifa2027-account";
 const guestCookieName = "__Host-adigunfifa2027-trial";
 const sessionCookieName = "__Host-adigunfifa2027-session";
@@ -10,17 +11,17 @@ const textEncoder = new TextEncoder();
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname !== "/api/account")
+    if (!["/api/account", "/api/account/projects", "/api/account/profile", "/api/account/avatar"].includes(url.pathname))
       return reply(404, { error: "not-found" });
     const origin = request.headers.get("Origin");
     if (origin !== url.origin) return reply(403, { error: "origin-required" });
     if (request.method !== "POST")
       return reply(405, { error: "method-not-allowed" });
-    return handleRequest(request, env, origin);
+    return handleRequest(request, env, origin, url.pathname);
   },
 };
 
-async function handleRequest(request, env, origin) {
+async function handleRequest(request, env, origin, path) {
   if (
     !env.SUPABASE_URL ||
     !env.SUPABASE_PUBLISHABLE_KEY ||
@@ -33,6 +34,18 @@ async function handleRequest(request, env, origin) {
   try {
     if(new URL(env.SUPABASE_URL).protocol!=='https:')return reply(503,{error:'account-unavailable'});
     const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+    if (path !== "/api/account") {
+      if (env.PRIVATE_DATA_ENABLED !== "true") return reply(503, { error: "private-data-unavailable" });
+      if (!request.headers.get("Content-Type")?.startsWith("application/json")) return reply(415, { error: "json-required" });
+      if (!(await env.ACCOUNT_LIMITER.limit({ key: "private:" + ip })).success) return reply(429, { error: "wait-and-retry" });
+      const session = await checkedSession(request, env);
+      if (!session) return reply(401, { error: "verified-session-required" });
+      if (request.headers.get("X-Account-Epoch") !== session.identityEpoch) return reply(409, { error: "account-changed" });
+      const raw = await limitedBody(request, path.endsWith("/projects") ? 1100000 : 400000);
+      if (raw === null) return reply(413, { error: "request-too-large" });
+      let body; try { body = JSON.parse(raw); } catch { return reply(400, { error: "invalid-request" }); }
+      return handlePrivateData(path.split("/").at(-1), body, session, env);
+    }
     if (!request.headers.get("Content-Type")?.startsWith("application/json"))
       return reply(415, { error: "json-required" });
     const raw=await limitedBody(request);if(raw===null)return reply(413,{error:'request-too-large'});let body;try{body=JSON.parse(raw)}catch{return reply(400,{error:'invalid-request'})}
@@ -57,7 +70,7 @@ async function handleRequest(request, env, origin) {
   }
 }
 
-async function limitedBody(request){const declared=request.headers.get('Content-Length');if(declared&&(!/^\d+$/.test(declared)||Number(declared)>4096))return null;if(!request.body)return'';const reader=request.body.getReader(),blocks=[];let total=0;try{for(;;){const{done,value}=await reader.read();if(done)break;total+=value.byteLength;if(total>4096){await reader.cancel();return null}blocks.push(value)}}finally{reader.releaseLock()}const bytes=new Uint8Array(total);let offset=0;for(const block of blocks){bytes.set(block,offset);offset+=block.byteLength}return new TextDecoder().decode(bytes)}
+async function limitedBody(request,limit=4096){const declared=request.headers.get('Content-Length');if(declared&&(!/^\d+$/.test(declared)||Number(declared)>limit))return null;if(!request.body)return'';const reader=request.body.getReader(),blocks=[];let total=0;try{for(;;){const{done,value}=await reader.read();if(done)break;total+=value.byteLength;if(total>limit){await reader.cancel();return null}blocks.push(value)}}finally{reader.releaseLock()}const bytes=new Uint8Array(total);let offset=0;for(const block of blocks){bytes.set(block,offset);offset+=block.byteLength}return new TextDecoder().decode(bytes)}
 
 function readCookie(request, name) {
   return request.headers

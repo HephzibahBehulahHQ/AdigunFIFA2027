@@ -5,6 +5,134 @@ export const languages = {
   pcm: "Nigerian Pidgin",
 };
 const words = {
+  "Choose a filename without reserved device characters.": [
+    "Wähle einen Dateinamen ohne reservierte Gerätezeichen.",
+    "Yan orúkọ fáìlì tí kò ní àmì ẹ̀rọ tí a fi pamọ́.",
+    "Choose file name without reserved device characters.",
+  ],
+  "Choose the native .json file extension.": [
+    "Wähle die native Dateiendung .json.",
+    "Yan ìparí fáìlì abinibi .json.",
+    "Choose the native .json file extension.",
+  ],
+
+  "Save to my cloud": [
+    "In meiner Cloud speichern",
+    "Fi pamọ́ sínú ìkùukùu mi",
+    "Save for my cloud",
+  ],
+  "My private cloud projects": [
+    "Meine privaten Cloudprojekte",
+    "Àwọn iṣẹ́ ìkùukùu àdáni mi",
+    "My private cloud projects",
+  ],
+  "No private cloud projects for this account.": [
+    "Keine privaten Cloudprojekte für dieses Konto.",
+    "Kò sí iṣẹ́ ìkùukùu àdáni fún àkọọlẹ̀ yìí.",
+    "No private cloud project for this account.",
+  ],
+  "Private cloud saving requires your current verified product session.": [
+    "Cloudspeicherung erfordert deine aktuelle bestätigte Produktsitzung.",
+    "Ìpamọ́ ìkùukùu nílò àkókò àkọọlẹ̀ ọjà tí a ti jẹ́rìí rẹ.",
+    "Private cloud save need your current verified product session.",
+  ],
+  "Saved to your private cloud.": [
+    "In deiner privaten Cloud gespeichert.",
+    "A ti fi pamọ́ sínú ìkùukùu àdáni rẹ.",
+    "Saved for your private cloud.",
+  ],
+  "Private cloud operation failed. Your saved work is unchanged.": [
+    "Cloudvorgang fehlgeschlagen. Deine gespeicherte Arbeit bleibt unverändert.",
+    "Iṣẹ́ ìkùukùu kùnà. Iṣẹ́ tí o fi pamọ́ kò yí padà.",
+    "Private cloud action fail. Your saved work no change.",
+  ],
+  "Private cloud services are not connected.": [
+    "Private Clouddienste sind nicht verbunden.",
+    "Iṣẹ́ ìkùukùu àdáni kò tíì sopọ̀.",
+    "Private cloud services never connect.",
+  ],
+  "Named browser and private cloud projects are separate from automatic progress recovery.":
+    [
+      "Benannte Browser- und Cloudprojekte sind von der automatischen Wiederherstellung getrennt.",
+      "Àwọn iṣẹ́ olórúkọ aṣàwákiri àti ìkùukùu yàtọ̀ sí ìgbàpadà ìtẹ̀síwájú aládàáṣiṣẹ́.",
+      "Named browser and private cloud projects dey separate from automatic progress recovery.",
+    ],
+  "Delete this private cloud project? Your current progress remains open.": [
+    "Dieses private Cloudprojekt löschen? Dein aktueller Fortschritt bleibt geöffnet.",
+    "Ṣé kí a pa iṣẹ́ ìkùukùu àdáni yìí rẹ́? Ìtẹ̀síwájú rẹ yóò ṣì wà ní ṣíṣí.",
+    "Delete this private cloud project? Your current progress go remain open.",
+  ],
+  "Private cloud project deleted.": [
+    "Privates Cloudprojekt gelöscht.",
+    "A ti pa iṣẹ́ ìkùukùu àdáni rẹ́.",
+    "Private cloud project don delete.",
+  ],
+  Refresh: ["Aktualisieren", "Tún ṣe", "Refresh"],
+  Delete: ["Löschen", "Pa rẹ́", "Delete"],
+  "Account display name": [
+    "Anzeigename des Kontos",
+    "Orúkọ ìfihàn àkọọlẹ̀",
+    "Account display name",
+  ],
+  "Private profile image": [
+    "Privates Profilbild",
+    "Àwòrán àkọọlẹ̀ àdáni",
+    "Private profile image",
+  ],
+  "Profile image": ["Profilbild", "Àwòrán àkọọlẹ̀", "Profile image"],
+  "Save profile": ["Profil speichern", "Fi àkọọlẹ̀ pamọ́", "Save profile"],
+  "Reload profile": [
+    "Profil neu laden",
+    "Tún àkọọlẹ̀ gbé wọlé",
+    "Reload profile",
+  ],
+  "Profile saved.": [
+    "Profil gespeichert.",
+    "A ti fi àkọọlẹ̀ pamọ́.",
+    "Profile don save.",
+  ],
+  "Profile saved. Its image could not be loaded.": [
+    "Profil gespeichert. Das Bild konnte nicht geladen werden.",
+    "A ti fi àkọọlẹ̀ pamọ́. A kò lè gbé àwòrán rẹ̀ wọlé.",
+    "Profile don save. Image no load.",
+  ],
+  "Profile could not be loaded.": [
+    "Profil konnte nicht geladen werden.",
+    "A kò lè gbé àkọọlẹ̀ wọlé.",
+    "Profile no load.",
+  ],
+  "Profile could not be saved.": [
+    "Profil konnte nicht gespeichert werden.",
+    "A kò lè fi àkọọlẹ̀ pamọ́.",
+    "Profile no save.",
+  ],
+  "Choose a PNG, JPEG or WebP image up to 256 KB.": [
+    "Wähle ein PNG-, JPEG- oder WebP-Bild bis 256 KB.",
+    "Yan àwòrán PNG, JPEG tàbí WebP tí kò ju 256 KB lọ.",
+    "Choose PNG, JPEG or WebP image wey no pass 256 KB.",
+  ],
+  "Choose an image up to 4096 × 4096 pixels.": [
+    "Wähle ein Bild bis 4096 × 4096 Pixel.",
+    "Yan àwòrán tí kò ju 4096 × 4096 pixels lọ.",
+    "Choose image wey no pass 4096 × 4096 pixels.",
+  ],
+  "PNG, JPEG or WebP, up to 256 KB and 4096 × 4096 pixels. Your image is private to your verified account.":
+    [
+      "PNG, JPEG oder WebP, bis 256 KB und 4096 × 4096 Pixel. Das Bild bleibt privat in deinem bestätigten Konto.",
+      "PNG, JPEG tàbí WebP, tí kò ju 256 KB àti 4096 × 4096 pixels lọ. Àwòrán rẹ jẹ́ àdáni fún àkọọlẹ̀ tí a ti jẹ́rìí rẹ.",
+      "PNG, JPEG or WebP, up to 256 KB and 4096 × 4096 pixels. Image dey private for your verified account.",
+    ],
+  "This project changed in another tab. Reload before saving.": [
+    "Dieses Projekt wurde in einem anderen Tab geändert. Lade es vor dem Speichern neu.",
+    "Iṣẹ́ yìí ti yí padà nínú tàábù mìíràn. Tún gbé e wọlé kí o tó fi pamọ́.",
+    "This project don change for another tab. Reload before you save.",
+  ],
+  "Account verification required": [
+    "Kontobestätigung erforderlich",
+    "Ìjẹ́rìí àkọọlẹ̀ ṣe pàtàkì",
+    "Account verification dey required",
+  ],
+
   "Use a valid email and a password of 12–256 characters.": [
     "Verwende eine gültige E-Mail-Adresse und ein Passwort mit 12–256 Zeichen.",
     "Lo ímeèlì tó pé àti ọ̀rọ̀ aṣínà oní àmì 12–256.",

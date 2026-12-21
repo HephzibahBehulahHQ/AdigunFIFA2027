@@ -105,3 +105,13 @@
   padding: 24px;
   text-align: center;
 }
+.private-avatar {
+  display: block;
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.private-profile {
+  margin: 16px 0;
+}

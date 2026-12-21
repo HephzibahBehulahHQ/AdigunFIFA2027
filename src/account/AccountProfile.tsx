@@ -1,3 +1,4 @@
+import PrivateProfile from "./PrivateProfile";
 import { createContext, useContext } from "react";
 import { getPreferences, translate } from "../locale.js";
 export const AccountSessionContext = createContext<{
@@ -12,6 +13,7 @@ export default function AccountProfile() {
     <section className="settings-card">
       <h2>{t("Account")}</h2>
       <p>{session.email}</p>
+      <PrivateProfile />
       <button className="outline" onClick={session.signOut}>
         {t("Sign out")}
       </button>

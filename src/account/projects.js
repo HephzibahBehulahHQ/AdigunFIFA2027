@@ -103,7 +103,11 @@ export function readProject(id) {
     const request = store.get(id);
     request.onsuccess = guard(() => {
       if (!request.result) throw Error("Project not found");
-      done(nativeProgress(request.result.content));
+      const content = nativeProgress(request.result.content);
+      done({
+        ...content,
+        project: { ...content.project, destination: "browser" },
+      });
     });
   });
 }
@@ -111,7 +115,11 @@ export function writeProject(value, name, { copy = false } = {}) {
   const content = nativeProgress(value),
     title = projectName(name),
     id = (!copy && content.project?.id) || crypto.randomUUID();
-  const expected = copy ? 0 : content.project?.revision || 0;
+  const expected =
+    copy ||
+    (content.project?.destination && content.project.destination !== "browser")
+      ? 0
+      : content.project?.revision || 0;
   return transact("readwrite", (store, done, _fail, guard) => {
     const request = store.get(id);
     request.onsuccess = guard(() => {
@@ -121,7 +129,10 @@ export function writeProject(value, name, { copy = false } = {}) {
         );
       const revision = expected + 1,
         updatedAt = new Date().toISOString();
-      const saved = { ...content, project: { id, name: title, revision } };
+      const saved = {
+        ...content,
+        project: { id, name: title, revision, destination: "browser" },
+      };
       if (new TextEncoder().encode(JSON.stringify(saved)).byteLength > 1000000)
         throw Error("Project exceeds the 1 MB native save limit.");
       store.put({ id, name: title, revision, updatedAt, content: saved });
@@ -142,7 +153,7 @@ export function renameProject(id, name, expectedRevision) {
       const revision = row.revision + 1;
       const content = {
         ...nativeProgress(row.content),
-        project: { id, name: title, revision },
+        project: { id, name: title, revision, destination: "browser" },
       };
       store.put({
         ...row,

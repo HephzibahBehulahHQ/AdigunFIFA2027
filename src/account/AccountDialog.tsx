@@ -31,6 +31,7 @@ export default function AccountDialog({
   const dialog = useRef<HTMLDialogElement>(null);
   const pending = useRef(false);
   const mounted = useRef(true);
+  const interaction = useRef(0);
   const [mode, setMode] = useState("sign-in"),
     [challenge, setChallenge] = useState("");
   const [email, setEmail] = useState(""),
@@ -44,24 +45,40 @@ export default function AccountDialog({
     mounted.current = true;
     dialog.current?.showModal();
     let live = true;
+    const generation = interaction.current;
+    setBusy(true);
     accountRequest({ step: "guest", allowStart: false })
       .then((value) => {
-        if (!live) return;
+        if (!live || generation !== interaction.current) return;
         if (value.challengePending) {
           setMode(value.mode);
           setChallenge(value.challengeID);
         }
       })
       .catch(() => {
-        if (live) setMessage("Account service unavailable. Try again later.");
+        if (live && generation === interaction.current)
+          setMessage("Account service unavailable. Try again later.");
+      })
+      .finally(() => {
+        if (live && generation === interaction.current && !pending.current)
+          setBusy(false);
       });
     return () => {
       live = false;
       mounted.current = false;
     };
   }, []);
+  useEffect(() => {
+    if (!busy)
+      dialog.current
+        ?.querySelector<HTMLInputElement>(
+          "input:not([type=checkbox]):not(:disabled)",
+        )
+        ?.focus();
+  }, [busy, mode, challenge]);
   async function change(next: string) {
     if (pending.current) return;
+    interaction.current++;
     pending.current = true;
     setBusy(true);
     try {
@@ -81,6 +98,7 @@ export default function AccountDialog({
   async function submit(event: React.FormEvent) {
     event.preventDefault();
     if (pending.current) return;
+    interaction.current++;
     pending.current = true;
     setBusy(true);
     setMessage("");
@@ -171,6 +189,7 @@ export default function AccountDialog({
               inputMode="numeric"
               pattern="[0-9]{6,10}"
               value={code}
+              disabled={busy}
               onChange={(event) => setCode(event.target.value)}
               required
             />
@@ -184,6 +203,7 @@ export default function AccountDialog({
                 type="email"
                 autoComplete="email"
                 value={email}
+                disabled={busy}
                 onChange={(event) => setEmail(event.target.value)}
                 maxLength={254}
                 required
@@ -199,6 +219,7 @@ export default function AccountDialog({
                 minLength={12}
                 maxLength={256}
                 value={password}
+                disabled={busy}
                 onChange={(event) => setPassword(event.target.value)}
                 required
               />
@@ -207,6 +228,7 @@ export default function AccountDialog({
               <input
                 type="checkbox"
                 checked={visible}
+                disabled={busy}
                 onChange={(event) => setVisible(event.target.checked)}
               />
               {t("Show password")}

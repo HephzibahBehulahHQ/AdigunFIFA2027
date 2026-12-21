@@ -252,3 +252,60 @@ test("native named browser projects rename without losing current progress and r
     projects.getByLabel("Project name", { exact: true }),
   ).toHaveValue("Renamed ⚽");
 });
+
+test("mode changes fence credential editing until challenge cancellation acknowledges", async ({
+  page,
+}) => {
+  let release!: () => void,
+    observed!: () => void,
+    begins = 0;
+  const cancellation = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const started = new Promise<void>((resolve) => {
+    observed = resolve;
+  });
+  await page.route("**/api/account", async (route) => {
+    const body = route.request().postDataJSON();
+    if (body.step === "cancel") {
+      observed();
+      await cancellation;
+      await route.fulfill({ json: { step: "cancelled" } });
+      return;
+    }
+    if (body.step === "begin") {
+      begins++;
+      await route.fulfill({
+        json: { step: "verify", challengeID: "delayed-cancel-fixture" },
+      });
+      return;
+    }
+    await route.fulfill({ json: { step: "guest", remainingMs: 0 } });
+  });
+  await page.goto("/#profile");
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog
+    .getByRole("button", { name: "Create account", exact: true })
+    .click();
+  await started;
+  try {
+    await expect(dialog.getByLabel("Email", { exact: true })).toBeDisabled();
+    await expect(dialog.getByLabel("Password", { exact: true })).toBeDisabled();
+  } finally {
+    release();
+  }
+  await dialog
+    .getByLabel("Email", { exact: true })
+    .fill("fixture-mode@example.test");
+  await dialog
+    .getByLabel("Password", { exact: true })
+    .fill("synthetic-mode-password");
+  await dialog
+    .getByRole("button", { name: "Create account", exact: true })
+    .click();
+  await expect(
+    dialog.getByRole("textbox", { name: "Email code", exact: true }),
+  ).toBeVisible();
+  expect(begins).toBe(1);
+});

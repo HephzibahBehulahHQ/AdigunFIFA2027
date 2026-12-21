@@ -4,8 +4,10 @@ export const accountsEnabled =
   import.meta.env?.VITE_PRODUCT_ACCOUNTS === "true";
 export function createOwnerContext(enabled) {
   let authority = null,
-    generation = 0;
-  function setOwner(userID) {
+    generation = 0,
+    serverEpoch = null;
+  function setOwner(userID, identityEpoch = null) {
+    serverEpoch = typeof identityEpoch === "string" ? identityEpoch : null;
     generation++;
     authority =
       userID &&
@@ -20,6 +22,7 @@ export function createOwnerContext(enabled) {
       epoch = generation;
     return {
       owner,
+      identityEpoch: serverEpoch,
       current: () =>
         !enabled ||
         (owner !== null && owner === authority && epoch === generation),

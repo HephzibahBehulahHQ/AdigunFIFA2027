@@ -1,0 +1,30 @@
+{
+  "project_id": "fifa-mailpit-ci",
+  "api": { "enabled": true, "port": 54321 },
+  "db": { "port": 54322, "major_version": 17, "seed": { "enabled": false } },
+  "local_smtp": { "enabled": true, "port": 54324 },
+  "auth": {
+    "enabled": true,
+    "site_url": "https://127.0.0.1:54443",
+    "rate_limit": { "email_sent": 30 },
+    "email": {
+      "enabled": true,
+      "enable_confirmations": true,
+      "max_frequency": "1s",
+      "template": {
+        "confirmation": {
+          "subject": "FIFA test confirmation",
+          "content_path": "./supabase/otp.html"
+        },
+        "magic_link": {
+          "subject": "FIFA test sign in",
+          "content_path": "./supabase/otp.html"
+        },
+        "recovery": {
+          "subject": "FIFA test recovery",
+          "content_path": "./supabase/otp.html"
+        }
+      }
+    }
+  }
+}
