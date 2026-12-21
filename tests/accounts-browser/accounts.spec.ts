@@ -664,3 +664,142 @@ test("guest continuity resumes its immutable lease, exports native progress afte
   expect(starts).toBe(1);
   expect(deadline).toBe(originalDeadline);
 });
+
+for (const scenario of ["file", "older-browser", "legacy"]) {
+  test(`renaming a newer browser row preserves ${scenario} working provenance and requires copy`, async ({
+    page,
+  }) => {
+    await page.addInitScript(() =>
+      localStorage.setItem(
+        "adigunfifa2027:account:accepted-epoch",
+        "fixture-rename-revision",
+      ),
+    );
+    await page.route("**/api/account", (route) =>
+      route.fulfill({
+        json: {
+          step: "signed-in",
+          userID: A,
+          identityEpoch: "fixture-rename-revision",
+          remainingMs: 3600000,
+        },
+      }),
+    );
+    await page.goto("/#profile");
+    await page.getByLabel("Player name", { exact: true }).waitFor();
+    const seeded = await page.evaluate(
+      async ({ scenario, A }) => {
+        const { freshSave, SAVE_KEY } = await import("/src/state.js"),
+          store = await import("/src/account/projects.js");
+        const original = await store.writeProject(
+          { ...freshSave(), name: "Original browser content" },
+          "Native earlier",
+        );
+        const newer = await store.writeProject(
+          { ...original, name: "Newer browser content" },
+          "Native newer",
+        );
+        const working = {
+          ...original,
+          name: "Working " + scenario,
+          project: { ...original.project },
+        };
+        if (scenario === "legacy") {
+          delete working.project.destination;
+          working.project.revision = 3;
+        }
+        return {
+          original,
+          newer,
+          working,
+          key: `adigunfifa2027:owner:${A}:` + SAVE_KEY,
+        };
+      },
+      { scenario, A },
+    );
+    if (scenario !== "file")
+      await page.addInitScript(
+        ({ key, working }) =>
+          localStorage.setItem(key, JSON.stringify(working)),
+        seeded,
+      );
+    await page.reload();
+    if (scenario === "file")
+      await page
+        .locator('input[type="file"][accept="application/json,.json"]')
+        .setInputFiles({
+          name: "earlier-native.json",
+          mimeType: "application/json",
+          buffer: Buffer.from(JSON.stringify(seeded.working)),
+        });
+    await expect(page.getByLabel("Player name", { exact: true })).toHaveValue(
+      "Working " + scenario,
+    );
+    const row = page.locator(".native-projects > article").first();
+    await row
+      .getByLabel("Project name", { exact: true })
+      .fill("Renamed newest");
+    await row.getByRole("button", { name: "Rename", exact: true }).click();
+    await expect(
+      page.locator('.native-projects > p[role="status"]'),
+    ).toContainText("Project renamed.");
+    const working = await page.evaluate(
+      (key) => JSON.parse(localStorage.getItem(key)!),
+      seeded.key,
+    );
+    expect(working.name).toBe("Working " + scenario);
+    expect(working.project.id).toBe(seeded.original.project.id);
+    expect(working.project.destination).toBe(
+      scenario === "file"
+        ? "file"
+        : scenario === "legacy"
+          ? undefined
+          : "browser",
+    );
+    expect(working.project.revision).toBe(
+      scenario === "file" ? 0 : scenario === "legacy" ? 3 : 1,
+    );
+    await page
+      .getByRole("button", { name: "Save game progress", exact: true })
+      .click();
+    const dialog = page.getByRole("dialog", {
+      name: "Save game progress",
+      exact: true,
+    });
+    await dialog
+      .getByLabel("Project name", { exact: true })
+      .fill("Working must conflict");
+    await dialog
+      .getByRole("combobox", { name: "Destination", exact: true })
+      .selectOption("browser");
+    await dialog.getByRole("button", { name: "Save", exact: true }).click();
+    await expect(dialog.getByRole("status")).toContainText(
+      "changed in another tab",
+    );
+    const preserved = await page.evaluate(
+      async (id) => (await import("/src/account/projects.js")).readProject(id),
+      seeded.original.project.id,
+    );
+    expect(preserved.name).toBe("Newer browser content");
+    expect(preserved.project.name).toBe("Renamed newest");
+    expect(preserved.project.revision).toBe(3);
+    await dialog
+      .getByRole("checkbox", { name: "Save as a separate copy", exact: true })
+      .check();
+    await dialog
+      .getByLabel("Project name", { exact: true })
+      .fill("Explicit " + scenario + " copy");
+    await dialog.getByRole("button", { name: "Save", exact: true }).click();
+    await expect(dialog.getByRole("status")).toContainText(
+      "Saved in this browser",
+    );
+    const copied = await page.evaluate(
+      (key) => JSON.parse(localStorage.getItem(key)!),
+      seeded.key,
+    );
+    expect(copied.name).toBe("Working " + scenario);
+    expect(copied.project.id).not.toBe(seeded.original.project.id);
+    expect(copied.project.revision).toBe(1);
+    await dialog.getByRole("button", { name: "Close", exact: true }).click();
+  });
+}

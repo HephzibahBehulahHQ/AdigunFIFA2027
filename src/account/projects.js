@@ -21,6 +21,20 @@ export function nativeFileName(value) {
     throw Error("Choose a filename without reserved device characters.");
   return title;
 }
+// Only an explicitly matching named-store revision may adopt rename metadata.
+// A coincident UUID in a file/legacy/older working copy is not that revision.
+export function matchesProjectRevision(project, destination, row) {
+  return (
+    ["browser", "cloud"].includes(destination) &&
+    project?.destination === destination &&
+    typeof row?.id === "string" &&
+    row.id.length > 0 &&
+    project.id === row.id &&
+    Number.isSafeInteger(row.revision) &&
+    row.revision > 0 &&
+    project.revision === row.revision
+  );
+}
 export function nativeProgress(value) {
   const save = validateSave(value);
   return {
@@ -126,8 +140,7 @@ export function writeProject(value, name, { copy = false } = {}) {
     title = projectName(name),
     id = (!copy && content.project?.id) || crypto.randomUUID();
   const expected =
-    copy ||
-    (content.project?.destination && content.project.destination !== "browser")
+    copy || content.project?.destination !== "browser"
       ? 0
       : content.project?.revision || 0;
   return transact("readwrite", (store, done, _fail, guard) => {

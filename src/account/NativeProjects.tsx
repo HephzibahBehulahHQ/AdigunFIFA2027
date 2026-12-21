@@ -9,6 +9,7 @@ import {
   listProjects,
   nativeProgress,
   nativeFileName,
+  matchesProjectRevision,
   projectName,
   readProject,
   renameProject,
@@ -38,7 +39,9 @@ export default function NativeProjects({
     [message, setMessage] = useState("");
   const dialog = useRef<HTMLDialogElement>(null),
     pending = useRef(false),
-    fence = useRef(ownerFence());
+    fence = useRef(ownerFence()),
+    working = useRef(value);
+  working.current = value;
   const guest = fence.current.kind === "guest";
   const cloudAvailable = privateDataEnabled && !guest;
   const picker = typeof (window as any).showSaveFilePicker === "function";
@@ -107,8 +110,9 @@ export default function NativeProjects({
     try {
       const saved = await renameProject(row.id, title, row.revision);
       check();
-      if (value.project?.id === row.id)
-        onOpen({ ...value, project: saved.project });
+      const active = working.current;
+      if (matchesProjectRevision(active.project, "browser", row))
+        onOpen({ ...active, project: saved.project });
       await refresh();
       setMessage("Project renamed.");
     } catch (error) {
