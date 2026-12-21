@@ -596,9 +596,20 @@ test("guest continuity resumes its immutable lease, exports native progress afte
     }),
   ).toHaveCount(0);
   await page.getByRole("button", { name: "Sign out", exact: true }).click();
-  await page
-    .getByRole("button", { name: "Continue as guest", exact: true })
-    .click();
+  await expect(
+    page.getByRole("button", { name: "Continue as guest", exact: true }),
+  ).toHaveCount(0);
+  const retiredLease = await page.evaluate(async () => {
+    const response = await fetch("/api/account", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ step: "guest", allowStart: true }),
+    });
+    return response.json();
+  });
+  expect(retiredLease.remainingMs).toBe(0);
+  expect(retiredLease.expiresAt).toBe(originalDeadline);
+  expect(retiredLease.continuityID).toBe(G2);
   await expect(
     page.getByText(
       "Your four-minute guest trial has ended. Sign in to continue.",
