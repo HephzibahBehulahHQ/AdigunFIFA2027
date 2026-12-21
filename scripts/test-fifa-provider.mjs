@@ -23,7 +23,16 @@ let phase = "preflight",
   appServer,
   providerServer;
 const fatal = (error) => {
-  if (["mail-delivery-failed", "readiness-failed"].includes(error?.message))
+  if (
+    [
+      "mail-delivery-failed",
+      "readiness-failed",
+      "native-credential-fields-changed",
+      "native-credential-form-invalid",
+      "native-credential-submit-not-observed",
+      "native-credential-begin-not-observed",
+    ].includes(error?.message)
+  )
     log("fixed failure reason: " + error.message);
   console.error(
     "FIFA isolated provider FAILED at " +
@@ -153,6 +162,9 @@ async function post(context, path, body, epochOverride) {
   return result;
 }
 async function verifyMail(page, email, previous) {
+  await page
+    .getByRole("textbox", { name: "Email code", exact: true })
+    .waitFor();
   const mail = await codeFromMail(email, previous);
   await page
     .getByRole("textbox", { name: "Email code", exact: true })
@@ -164,11 +176,78 @@ async function verifyMail(page, email, previous) {
   return mail.id;
 }
 async function credentials(page, email, password, button) {
-  const dialog = page.getByRole("dialog");
-  await dialog.getByLabel("Email", { exact: true }).fill(email);
-  await dialog.getByLabel(/^(New password|Password)$/).fill(password);
+  const dialog = page.getByRole("dialog"),
+    emailField = dialog.getByLabel("Email", { exact: true }),
+    passwordField = dialog.getByLabel(/^(New password|Password)$/);
+  await emailField.fill(email);
+  await passwordField.fill(password);
   await delay(1100);
-  await dialog.getByRole("button", { name: button, exact: true }).click();
+  const emailMatches = (await emailField.inputValue()) === email,
+    passwordMatches = (await passwordField.inputValue()) === password;
+  const valid = await dialog
+    .locator("form")
+    .evaluate((form) => form.checkValidity());
+  log(
+    "credential readiness emailMatches=" +
+      emailMatches +
+      " passwordMatches=" +
+      passwordMatches +
+      " nativeValid=" +
+      valid,
+  );
+  if (!emailMatches || !passwordMatches)
+    throw Error("native-credential-fields-changed");
+  if (!valid) throw Error("native-credential-form-invalid");
+  await dialog.locator("form").evaluate((form) => {
+    form.dataset.fifaSubmitObserved = "0";
+    form.addEventListener(
+      "submit",
+      () => {
+        form.dataset.fifaSubmitObserved = "1";
+      },
+      { once: true },
+    );
+  });
+  let requested = false;
+  const isBegin = (request) => {
+    try {
+      return (
+        new URL(request.url()).pathname === "/api/account" &&
+        request.method() === "POST" &&
+        request.postDataJSON()?.step === "begin"
+      );
+    } catch {
+      return false;
+    }
+  };
+  const observe = (request) => {
+    if (isBegin(request)) requested = true;
+  };
+  page.on("request", observe);
+  const begun = page
+    .waitForResponse((response) => isBegin(response.request()))
+    .then(
+      (response) => response,
+      () => null,
+    );
+  try {
+    await dialog.getByRole("button", { name: button, exact: true }).click();
+    const submitted = await dialog
+      .locator("form")
+      .evaluate((form) => form.dataset.fifaSubmitObserved === "1");
+    log("native submit event observed=" + submitted);
+    if (!submitted) throw Error("native-credential-submit-not-observed");
+    const response = await begun;
+    log(
+      "native begin request observed=" +
+        requested +
+        " responseObserved=" +
+        Boolean(response),
+    );
+    if (!response) throw Error("native-credential-begin-not-observed");
+  } finally {
+    page.off("request", observe);
+  }
 }
 async function signOut(page) {
   await page.getByRole("button", { name: "Sign out", exact: true }).click();
@@ -193,6 +272,9 @@ async function register(page, email, password, closeResume = false) {
     .getByRole("button", { name: "Create account", exact: true })
     .click();
   await credentials(page, email, password, "Create account");
+  await page
+    .getByRole("textbox", { name: "Email code", exact: true })
+    .waitFor();
   if (closeResume) {
     const first = await codeFromMail(email);
     const count = (await messages(email)).length;
@@ -498,6 +580,7 @@ try {
         if (
           [
             "guest",
+            "resume",
             "begin",
             "verify",
             "cancel",
