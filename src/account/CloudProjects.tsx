@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { ownerFence } from "./owner.js";
-import { nativeProgress, projectName } from "./projects.js";
+import {
+  nativeProgress,
+  projectName,
+  matchesProjectRevision,
+} from "./projects.js";
 import {
   cloudContent,
   privateDataEnabled,
@@ -22,7 +26,9 @@ export default function CloudProjects({
     [message, setMessage] = useState(""),
     [busy, setBusy] = useState(false);
   const fence = useRef(ownerFence()),
-    pending = useRef(false);
+    pending = useRef(false),
+    working = useRef(value);
+  working.current = value;
   const alive = useRef(true);
   function current() {
     return alive.current && fence.current.current();
@@ -89,11 +95,10 @@ export default function CloudProjects({
         onOpen(cloudContent(nativeProgress(result.content)));
       else if (
         operation === "rename" &&
-        value.project?.id === row.id &&
-        value.project?.destination === "cloud"
+        matchesProjectRevision(working.current.project, "cloud", row)
       )
         onOpen({
-          ...value,
+          ...working.current,
           project: cloudContent(nativeProgress(result.content)).project,
         });
       else if (
