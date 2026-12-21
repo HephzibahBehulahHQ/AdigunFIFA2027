@@ -116,9 +116,20 @@ for (const [language, signIn, email, password, close] of [
       { language },
     );
     await page.route("**/api/account", (route) =>
-      route.fulfill({ json: { step: "guest", remainingMs: 0 } }),
+      route.fulfill({
+        json: { step: "guest", remainingMs: 0, trialAvailable: true },
+      }),
     );
     await page.goto("/#profile");
+    const continueGuest = {
+      en: "Continue as guest",
+      de: "Als Gast fortfahren",
+      yo: "Tẹ̀síwájú gẹ́gẹ́ bí àlejò",
+      pcm: "Continue as guest",
+    }[language]!;
+    await expect(
+      page.getByRole("button", { name: continueGuest, exact: true }),
+    ).toBeVisible();
     await page.getByRole("button", { name: signIn, exact: true }).click();
     const dialog = page.getByRole("dialog");
     await expect(dialog.getByLabel(email, { exact: true })).toBeVisible();
@@ -494,7 +505,9 @@ test("guest continuity resumes its immutable lease, exports native progress afte
   await save
     .getByLabel("Project name", { exact: true })
     .fill("Guest fixture ⚽");
-  await save.getByLabel("Destination", { exact: true }).selectOption("browser");
+  await save
+    .getByRole("combobox", { name: "Destination", exact: true })
+    .selectOption("browser");
   await save.getByRole("button", { name: "Save", exact: true }).click();
   await expect(page.locator(".native-projects > article")).toContainText(
     "Guest fixture ⚽",

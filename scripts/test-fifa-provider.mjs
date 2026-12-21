@@ -583,7 +583,7 @@ try {
     .getByLabel("Project name", { exact: true })
     .fill("Provider guest browser ⚽");
   await guestSave
-    .getByLabel("Destination", { exact: true })
+    .getByRole("combobox", { name: "Destination", exact: true })
     .selectOption("browser");
   assert.equal(
     await guestSave

@@ -128,3 +128,8 @@
 .guest-trial-banner p {
   margin: 0;
 }
+[data-theme="light"] .guest-trial-banner {
+  background: #dce7f1;
+  color: #173148;
+  border-color: #aec1d0;
+}
