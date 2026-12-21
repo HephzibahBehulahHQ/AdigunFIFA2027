@@ -418,6 +418,8 @@ test("guest continuity resumes its immutable lease, exports native progress afte
     member = false,
     continuity = G,
     starts = 0;
+  let holdExpiredStatus = false;
+  const pendingExpired: Array<() => void> = [];
   await page.clock.install({ time: new Date(now) });
   await page.route("**/api/account", async (route) => {
     const body = route.request().postDataJSON();
@@ -464,6 +466,8 @@ test("guest continuity resumes its immutable lease, exports native progress afte
       continuity = G2;
       value = { step: "signed-out", remoteRevocationConfirmed: true };
     }
+    if (body.step === "guest" && holdExpiredStatus)
+      await new Promise<void>((resolve) => pendingExpired.push(resolve));
     await route.fulfill({ json: value });
   });
   await page.goto("/#profile");
@@ -550,6 +554,29 @@ test("guest continuity resumes its immutable lease, exports native progress afte
     page.getByRole("button", { name: "Continue as guest", exact: true }),
   ).toHaveCount(0);
   await page.getByLabel("Project name", { exact: true }).fill("Guest kept ⚽");
+  holdExpiredStatus = true;
+  const checkingRecovery = page.waitForResponse(
+    (response) =>
+      response.url().endsWith("/api/account") &&
+      response.request().postDataJSON()?.step === "guest",
+  );
+  await page.evaluate(() => dispatchEvent(new Event("focus")));
+  await expect(
+    page.getByText("Checking account…", { exact: true }),
+  ).toBeVisible();
+  await expect(page.getByLabel("Project name", { exact: true })).toBeHidden();
+  holdExpiredStatus = false;
+  for (const release of pendingExpired.splice(0)) release();
+  await checkingRecovery;
+  await expect(
+    page.getByRole("heading", {
+      name: "Keep your guest progress",
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(page.getByLabel("Project name", { exact: true })).toHaveValue(
+    "Guest kept ⚽",
+  );
   const download = page.waitForEvent("download");
   await page
     .getByRole("button", { name: "Download a file", exact: true })

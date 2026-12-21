@@ -1169,9 +1169,11 @@ try {
     assert.equal(current.expiresAt, expiringLease.expiresAt);
     assert.equal(current.continuityID, expiringLease.continuityID);
   }
+  phase = "guest-expiry-first-recovery";
   await guestPage
     .getByRole("heading", { name: "Keep your guest progress", exact: true })
     .waitFor();
+  phase = "guest-expiry-peer-recovery";
   await guestPeer
     .getByRole("heading", { name: "Keep your guest progress", exact: true })
     .waitFor();
@@ -1185,9 +1187,30 @@ try {
       .count(),
     0,
   );
+  await guestPage.bringToFront();
   await guestPage
     .getByLabel("Project name", { exact: true })
     .fill("Provider guest kept ⚽");
+  phase = "guest-expiry-export-filename";
+  const recoveryCheck = guestPage.waitForResponse(
+    (response) =>
+      response.url().endsWith("/api/account") &&
+      response.request().postDataJSON()?.step === "guest",
+  );
+  await guestPage.evaluate(() => dispatchEvent(new Event("focus")));
+  await recoveryCheck;
+  await guestPage
+    .getByRole("status")
+    .filter({ hasText: "Checking account…" })
+    .waitFor({ state: "hidden" });
+  await guestPage
+    .getByRole("heading", { name: "Keep your guest progress", exact: true })
+    .waitFor();
+  assert.equal(
+    await guestPage.getByLabel("Project name", { exact: true }).inputValue(),
+    "Provider guest kept ⚽",
+  );
+  phase = "guest-expiry-native-download";
   const downloaded = guestPage.waitForEvent("download");
   await guestPage
     .getByRole("button", { name: "Download a file", exact: true })
@@ -1203,6 +1226,7 @@ try {
   assert.equal(nativeContent.project.name, "Provider guest kept ⚽");
   assert.equal(nativeContent.project.destination, "file");
   await unlink(nativeFile);
+  phase = "guest-expiry-reload-recovery";
   await guestPage.reload();
   await guestPage
     .getByRole("heading", { name: "Keep your guest progress", exact: true })
@@ -1219,6 +1243,7 @@ try {
   ).value;
   assert.equal(expired.remainingMs, 0);
   assert.equal(expired.expiresAt, expiringLease.expiresAt);
+  phase = "guest-expiry-studio-denial";
   const expiredMatch = await guestContext.newPage();
   await expiredMatch.goto(expected.FIFA_TEST_APP_URL + "/football/?attract=1");
   await expiredMatch.locator("#error").waitFor({ state: "visible" });

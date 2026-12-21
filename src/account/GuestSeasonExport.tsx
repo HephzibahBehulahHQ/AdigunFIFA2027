@@ -34,7 +34,7 @@ export default function GuestSeasonExport({
     return () => {
       alive = false;
     };
-  }, [continuityID]);
+  }, [continuityID, allowed]);
   return (
     <section className="settings-card">
       <h2>{t("Guest season files")}</h2>

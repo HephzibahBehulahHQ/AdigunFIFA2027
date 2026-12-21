@@ -20,7 +20,7 @@ import { getPreferences, setPreferences, translate } from "../locale.js";
 import { accountsEnabled, setOwner, setGuest } from "./owner.js";
 export default function AccountBoundary() {
   const [identity, setIdentity] = useState<any>(null),
-    [checking, setChecking] = useState(accountsEnabled),
+    [checking, setCheckingState] = useState(accountsEnabled),
     [open, setOpen] = useState(false),
     [message, setMessage] = useState(""),
     [guestStatus, setGuestStatus] = useState<any>(null),
@@ -30,6 +30,11 @@ export default function AccountBoundary() {
     epoch = useRef(0),
     signedOut = useRef(locallySignedOut());
   const channel = useRef<BroadcastChannel | null>(null);
+  const checkingRef = useRef(accountsEnabled);
+  function setChecking(value: boolean) {
+    checkingRef.current = value;
+    setCheckingState(value);
+  }
   const guestClock = useRef<any>(null),
     guestDraft = useRef<any>(null);
   const captureGuest = useCallback((snapshot: any) => {
@@ -433,19 +438,23 @@ export default function AccountBoundary() {
                     )}
                   </p>
                 )}
-              {guestSnapshot && (
-                <GuestExport
-                  snapshot={guestSnapshot.snapshot}
-                  continuityID={guestSnapshot.continuityID}
-                  language={getPreferences().language}
-                  allowed={() =>
-                    !current.current &&
-                    acceptedGuest() === guestSnapshot.continuityID &&
-                    guestDraft.current === guestSnapshot
-                  }
-                />
-              )}
             </>
+          )}
+          {guestSnapshot && (
+            <div hidden={checking}>
+              <GuestExport
+                key={guestSnapshot.continuityID}
+                snapshot={guestSnapshot.snapshot}
+                continuityID={guestSnapshot.continuityID}
+                language={getPreferences().language}
+                allowed={() =>
+                  !checkingRef.current &&
+                  !current.current &&
+                  acceptedGuest() === guestSnapshot.continuityID &&
+                  guestDraft.current === guestSnapshot
+                }
+              />
+            </div>
           )}
         </main>
       )}
